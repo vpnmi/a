@@ -1,0 +1,33 @@
+.?AUIAtlStringMgr@ATL@@
+.?AVCAtlStringMgr@ATL@@
+.tls$ZZZ
+2DigiCert Trusted G4 RSA4096 SHA256 TimeStamping CA
+2DigiCert Trusted G4 RSA4096 SHA256 TimeStamping CA0
+4|sal|accs-iot
+ACCS-Connection start, isAlive:%d
+Ihttp://crl3.digicert.com/DigiCertTrustedG4RSA4096SHA256TimeStampingCA.crl0
+Lhttp://cacerts.digicert.com/DigiCertTrustedG4RSA4096SHA256TimeStampingCA.crt0
+NAL_set_slightssl_get_publicKey_cb
+Software\ACCS
+accs ping pStaticConns NULL.
+accs set ping timer %d
+build compress success, dataLen=%d, compressLen=%d
+close accs session %p
+https://%s:%d/accs/auth?1=%s&2=%s&3=%s&5=1&8=%d&13=%s&17=%d
+https://www.taobao.com
+msgacs.m.taobao.com
+msgacs.wapa.taobao.com
+msgacs.waptest.taobao.com
+on accs ping timer: nIDEvent=%u
+on_getSSLMeta, ticket_len:%d
+on_putSSLMeta metalen=%d
+sendMessage
+sendMessage create and start connection!
+sendMessage error msg type,%d
+sendMessage msgId:%u, serviceId:%s msgType:%d command:%d
+sendMessage not alive or msg null, isAlive:%d
+session_on_getSSLMeta
+session_on_putSSLMeta
+slightssl_get_pubkey_cb
+slightssl_get_pubkey_cb error seqnum=%d buflen=%d
+slightssl_get_pubkey_cb seqnum=%d buflen=%d

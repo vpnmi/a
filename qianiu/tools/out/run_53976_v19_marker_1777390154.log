@@ -1,0 +1,22 @@
+[*] attach pid=53976 marker='QNRECON-V19-MARKER-XYZ789'
+[*] log=c:\Users\li\Desktop\curosr\qianiu\tools\out\run_53976_v19_marker_1777390154.log
+
+========== rw_summary() ==========
+[!] rw_summary failed: unable to find method 'rwSummary'
+
+========== marker step ==========
+[*] 用第二个号给店铺发这条消息(逐字复制): QNRECON-V19-MARKER-XYZ789
+[*] 消息出现在千牛聊天窗后,按回车继续
+[!] no tty, 跳过等待,直接 scan
+
+========== scan_heap() ==========
+[!] scan_heap failed: unable to find method 'scanHeap'
+
+========== scan_quick() (modules-only) ==========
+[!] scan_quick failed: unable to find method 'scanQuick'
+
+========== scan() (full RW, slow) ==========
+[*] full hits: 0
+
+[*] done. total hits=0
+[*] log saved: c:\Users\li\Desktop\curosr\qianiu\tools\out\run_53976_v19_marker_1777390154.log

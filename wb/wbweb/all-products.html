@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      try {
+        if (window.self !== window.top) document.documentElement.classList.add("wb-in-iframe");
+      } catch (e) {}
+    </script>
+    <script src="js/session.js?v=ls-3-wb-http"></script>
+    <script src="js/auth-guard.js?v=8-top-only-embed"></script>
+    <title>商品管理 - WB 采集台</title>
+    <link rel="stylesheet" href="css/wb-theme.css?v=1" />
+    <link rel="stylesheet" href="css/wb-state.css?v=1" />
+    <link rel="stylesheet" href="css/collected-products.css?v=all-products-th-web-topbar-7-shop-wide" />
+    <link rel="stylesheet" href="css/wb-bootstrap-shim.css?v=1-solid-sync-btns" />
+    <link rel="stylesheet" href="css/wb-app-shell.css?v=3-narrow-180" />
+    <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="vendor/font-awesome/css/font-awesome.min.css" />
+    <link rel="stylesheet" href="css/selection-market.css" />
+  </head>
+  <body class="wb-app-body">
+    <div class="wb-app d-flex min-vh-100">
+      <aside class="wb-sidebar border-end bg-white d-flex flex-column" aria-label="主导航">
+        <div id="wb-sidebar-nav-mount"></div>
+        <div class="wb-sidebar-auth border-top px-2 py-3 mt-auto small" id="wb-nav-auth-host"></div>
+      </aside>
+      <main class="wb-main flex-grow-1 min-vw-0">
+        <div class="container-fluid px-4 wb-all-products-main">
+          <h1 class="h4 mb-1">商品管理</h1>
+          <div class="mb-2">
+            <div class="sm-cat-filter-wrap" id="sm-cat-filter-wrap">
+              <div class="sm-cat-chips" id="sm-cat-chips" aria-live="polite"></div>
+              <div class="sm-cat-toolbar">
+                <button type="button" class="btn btn-sm btn-sm-cat-primary" id="sm-cat-toggle">类目筛选</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" id="sm-cat-clear" type="button">清除</button>
+                <div class="d-flex align-items-center gap-1 flex-shrink-0">
+                  <span class="form-label small mb-0 text-nowrap" id="wb-all-tag-filter-lbl">标签</span>
+                  <input type="hidden" id="wb-all-tag-filter" value="" autocomplete="off" />
+                  <div
+                    class="wb-simple-select"
+                    style="width: 7rem; min-width: 6.5rem; max-width: 9rem"
+                    title="标签筛选：按商品标签过滤列表"
+                  >
+                    <button
+                      type="button"
+                      id="wb-all-tag-filter-btn"
+                      class="btn btn-sm btn-outline-secondary w-100 text-start text-truncate"
+                      aria-expanded="false"
+                      disabled
+                    >
+                      全部
+                    </button>
+                    <ul id="wb-all-tag-filter-menu" class="wb-simple-select-menu d-none">
+                      <li>
+                        <button type="button" class="wb-simple-option" data-value="" data-label="全部">全部</button>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="d-flex flex-nowrap align-items-center gap-1 flex-shrink-0">
+                  <span class="form-label small mb-0 text-nowrap" id="wb-all-wh-filter-lbl">仓库</span>
+                  <input type="hidden" id="wb-all-wh-filter" value="" autocomplete="off" />
+                  <div
+                    class="wb-simple-select"
+                    style="min-width: 8rem; max-width: 11rem"
+                    title="仓库筛选：按商品所在仓库过滤列表"
+                  >
+                    <button
+                      type="button"
+                      id="wb-all-wh-filter-btn"
+                      class="btn btn-sm btn-outline-secondary w-100 text-start text-truncate"
+                      aria-expanded="false"
+                    >
+                      全部
+                    </button>
+                    <ul id="wb-all-wh-filter-menu" class="wb-simple-select-menu d-none">
+                      <li>
+                        <button type="button" class="wb-simple-option" data-value="" data-label="全部">全部</button>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="d-flex flex-wrap align-items-center gap-2 flex-shrink-0">
+                  <div class="d-flex align-items-center gap-2 flex-shrink-0" role="radiogroup" aria-label="排序字段">
+                    <div class="form-check form-check-inline mb-0">
+                      <input
+                        class="form-check-input"
+                        type="radio"
+                        name="wb-all-time-field"
+                        id="wb-all-time-publish"
+                        value="publish"
+                        checked
+                      />
+                      <label class="form-check-label small mb-0 text-nowrap" for="wb-all-time-publish">发布时间</label>
+                    </div>
+                    <div class="form-check form-check-inline mb-0">
+                      <input
+                        class="form-check-input"
+                        type="radio"
+                        name="wb-all-time-field"
+                        id="wb-all-time-update"
+                        value="update"
+                      />
+                      <label class="form-check-label small mb-0 text-nowrap" for="wb-all-time-update">更新时间</label>
+                    </div>
+                  </div>
+                  <div class="wb-toolbar-date-range">
+                    <span class="small text-muted text-nowrap">时间</span>
+                    <input type="date" id="wb-all-time-from" class="form-control form-control-sm" title="开始时间" />
+                    <span class="small text-muted">~</span>
+                    <input type="date" id="wb-all-time-to" class="form-control form-control-sm" title="结束时间" />
+                  </div>
+                </div>
+              </div>
+              <div id="sm-cat-panel" class="sm-cat-panel d-none" role="dialog" aria-label="类目选择">
+                <div class="sm-cat-bc" id="sm-cat-bc"></div>
+                <div class="sm-cat-panel-inner">
+                  <div class="sm-cat-col"><div id="sm-cat-left"></div></div>
+                  <div class="sm-cat-col"><div id="sm-cat-right"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="d-flex flex-nowrap align-items-center gap-2 mb-3 wb-all-toolbar-actions">
+            <div class="flex-grow-1 min-w-0 wb-all-toolbar-scroll">
+              <div class="d-flex flex-nowrap align-items-center gap-2">
+                <div class="flex-shrink-0">
+              <div class="d-flex align-items-center gap-1">
+                <span class="form-label small mb-0 text-nowrap">同步上限</span>
+                <input
+                  type="number"
+                  id="wb-all-sync-max-pages"
+                  class="form-control form-control-sm"
+                  style="width: 4.5rem"
+                  min="0"
+                  max="2000"
+                  step="1"
+                  value="0"
+                  inputmode="numeric"
+                  title="0=不限制；N 表示同步前 N 页，每页最多 100 条"
+                />
+              </div>
+                </div>
+                <div class="flex-shrink-0">
+              <button
+                type="button"
+                class="btn btn-sm btn-success"
+                id="wb-all-sync"
+                disabled
+                title="同步商品到本地库；若异常请先强刷缓存（Ctrl+F5）"
+              >
+                同步商品
+              </button>
+                </div>
+                <div class="flex-shrink-0">
+              <button
+                type="button"
+                class="btn btn-sm btn-info"
+                id="wb-all-stock-sync"
+                disabled
+                title="使用 Marketplace Token 同步当前店铺仓库库存"
+              >
+                同步库存
+              </button>
+                </div>
+                <div class="flex-shrink-0">
+              <button
+                type="button"
+                class="btn btn-sm btn-secondary"
+                id="wb-all-price-sync"
+                disabled
+                title="同步价格快照，需当前店铺 Token 且可能耗时较久"
+              >
+                同步价格
+              </button>
+                </div>
+                <div class="flex-shrink-0">
+              <button
+                type="button"
+                class="btn btn-sm btn-primary"
+                id="wb-all-sync-all"
+                disabled
+                title="按顺序执行：同步商品 → 同步库存 → 同步价格"
+              >
+                同步全部
+              </button>
+                </div>
+                <div class="flex-shrink-0">
+              <button
+                type="button"
+                class="btn btn-sm btn-outline-danger"
+                id="wb-all-delete"
+                disabled
+                title="删除选中的本地商品，不影响 WB 卖家后台"
+              >
+                删除
+              </button>
+                </div>
+                <div class="flex-shrink-0">
+              <button
+                type="button"
+                class="btn btn-sm btn-outline-secondary"
+                id="wb-all-batch-tags"
+                disabled
+                title="批量给选中的商品追加标签，单商品最多 15 个标签"
+              >
+                修改标签
+              </button>
+                </div>
+                <div class="flex-shrink-0">
+              <button
+                type="button"
+                class="btn btn-sm btn-outline-primary"
+                id="wb-all-batch-edit"
+                disabled
+                title="批量修改价格、库存、品牌或合并 SKU 后写入数据库"
+              >
+                批量编辑
+              </button>
+                </div>
+              </div>
+            </div>
+            <div class="flex-shrink-0">
+              <div
+                class="wb-pagination-container d-flex flex-nowrap align-items-center gap-2 py-1 px-2 border rounded bg-light wb-all-pager-bar"
+                aria-label="分页"
+              >
+                <button type="button" class="btn btn-sm btn-outline-secondary" id="wb-all-first" disabled title="第一页">
+                  首页
+                </button>
+                <div class="btn-group btn-group-sm" role="group" aria-label="分页按钮">
+                  <button type="button" class="btn btn-outline-secondary" id="wb-all-prev" disabled>上一页</button>
+                  <button type="button" class="btn btn-outline-secondary" id="wb-all-next" disabled>下一页</button>
+                </div>
+                <div class="d-flex align-items-center gap-1 flex-shrink-0 border-start ps-2 ms-1">
+                  <span class="small text-nowrap text-muted mb-0" id="wb-all-page-size-label">每页</span>
+                  <input type="hidden" id="wb-all-page-size" value="20" />
+                  <div class="wb-simple-select wb-all-page-size-select" style="width: 4.25rem" title="每页条数">
+                    <button
+                      type="button"
+                      id="wb-all-page-size-btn"
+                      class="btn btn-sm btn-outline-secondary w-100 text-start"
+                      aria-expanded="false"
+                    >
+                      20
+                    </button>
+                    <ul id="wb-all-page-size-menu" class="wb-simple-select-menu d-none">
+                      <li><button type="button" class="wb-simple-option" data-value="20" data-label="20">20</button></li>
+                      <li><button type="button" class="wb-simple-option" data-value="50" data-label="50">50</button></li>
+                      <li><button type="button" class="wb-simple-option" data-value="100" data-label="100">100</button></li>
+                      <li><button type="button" class="wb-simple-option" data-value="300" data-label="300">300</button></li>
+                      <li><button type="button" class="wb-simple-option" data-value="500" data-label="500">500</button></li>
+                    </ul>
+                  </div>
+                </div>
+                <span
+                  class="small text-muted text-nowrap flex-shrink-0 border-start ps-2 ms-2 wb-all-page-info-wrap"
+                  id="wb-all-page-info"
+                  >条/页</span>
+              </div>
+            </div>
+          </div>
+          <div id="wb-all-msg" class="alert d-none py-2 px-3 small" role="alert"></div>
+          <div class="table-responsive border rounded">
+            <table id="wb-all-products-table" class="table table-sm table-hover mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th class="text-center align-middle" style="width: 40px" scope="col" title="全选">
+                    <label class="mb-0 user-select-none">
+                      <input type="checkbox" id="wb-all-bt-select-all" aria-label="全选" />
+                    </label>
+                  </th>
+                  <th class="text-start sm-th-product align-middle" style="min-width: min(96vw, 520px)">
+                    <div class="d-flex align-items-center flex-wrap gap-2">
+                      <button
+                        type="button"
+                        class="btn btn-sm btn-outline-secondary py-0 px-2 text-nowrap"
+                        id="wb-all-frontend-merge-imt-btn"
+                        disabled
+                        aria-pressed="false"
+                        title="将同一上家 imt 合并显示"
+                      >
+                        合并同类SKU
+                      </button>
+                      <div class="d-flex align-items-center gap-2 flex-nowrap wb-all-list-search-bar wb-all-th-search flex-grow-1 min-w-0">
+                        <div class="flex-shrink-0 wb-all-list-search-input-wrap">
+                          <input
+                            type="text"
+                            id="wb-all-nmid"
+                            class="form-control form-control-sm"
+                            placeholder="标题 / imt / nmID / 卖家编码"
+                            autocomplete="off"
+                          />
+                        </div>
+                        <button
+                          type="button"
+                          class="btn btn-sm btn-outline-secondary flex-shrink-0"
+                          id="wb-all-search-btn"
+                          title="搜索"
+                        >
+                          搜索
+                        </button>
+                        <button
+                          type="button"
+                          class="btn btn-sm btn-outline-secondary flex-shrink-0"
+                          id="wb-all-search-cancel"
+                          title="取消搜索"
+                        >
+                          取消
+                        </button>
+                      </div>
+                    </div>
+                  </th>
+                  <th>品牌</th>
+                  <th style="min-width: 7rem">类目</th>
+                  <th>标签</th>
+                  <th class="text-nowrap">
+                    <button
+                      type="button"
+                      class="btn btn-link btn-sm p-0 text-decoration-none text-dark fw-normal wb-all-sort-price"
+                      id="wb-all-sort-price"
+                      title="按价格排序"
+                    >
+                      价格 <i class="fa fa-sort text-muted" id="wb-all-sort-price-icon" aria-hidden="true"></i>
+                    </button>
+                  </th>
+                  <th>所在仓库</th>
+                  <th class="text-nowrap">
+                    <button
+                      type="button"
+                      class="btn btn-link btn-sm p-0 text-decoration-none text-dark fw-normal wb-all-sort-time"
+                      id="wb-all-sort-time"
+                      title="按时间排序"
+                    >
+                      时间 <i class="fa fa-sort text-muted" id="wb-all-sort-time-icon" aria-hidden="true"></i>
+                    </button>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="wb-all-tbody">
+                <tr>
+                  <td colspan="8" class="text-center p-0"><div class="wb-empty-state">当前筛选条件下没有结果，试试清除类目、仓库或搜索词</div></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+    <div class="modal fade" id="wb-all-wh-modal" tabindex="-1" aria-labelledby="wb-all-wh-modal-title" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header py-2">
+            <h5 class="modal-title h6" id="wb-all-wh-modal-title">修改仓库库存</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="关闭"></button>
+          </div>
+          <div class="modal-body">
+            <p class="small text-muted mb-2" id="wb-all-wh-summary"></p>
+            <p class="small text-muted mb-2">
+              仅可修改<strong>本地数据库</strong>里的库存数量；需要当前店铺 WB Marketplace Token 才能同步回 WB。            </p>
+            <div class="mb-2">
+              <div class="d-flex align-items-center justify-content-between">
+                <label class="form-label small mb-0" for="wb-all-wh-warehouse">卖家仓库</label>
+                <button type="button" class="btn btn-link btn-sm p-0 small" id="wb-all-wh-warehouse-sync">
+                  同步商品
+                </button>
+              </div>
+              <input type="hidden" id="wb-all-wh-warehouse" value="" />
+              <div class="wb-simple-select w-100">
+                <button
+                  type="button"
+                  id="wb-all-wh-warehouse-btn"
+                  class="btn btn-sm btn-outline-secondary w-100 text-start"
+                  disabled
+                >
+                  同步商品?                </button>
+                <ul id="wb-all-wh-warehouse-menu" class="wb-simple-select-menu d-none"></ul>
+              </div>
+            </div>
+            <div class="mb-0">
+              <label class="form-label small mb-0" for="wb-all-wh-amount">数量</label>
+              <input type="number" id="wb-all-wh-amount" class="form-control form-control-sm" min="1" step="1" value="1" />
+            </div>
+            <p class="small text-danger mb-0 mt-2 d-none" id="wb-all-wh-err"></p>
+          </div>
+          <div class="modal-footer py-2">
+            <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">取消</button>
+            <button type="button" class="btn btn-sm btn-primary" id="wb-all-wh-confirm">确定</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      class="modal fade"
+      id="wb-all-batch-tag-modal"
+      tabindex="-1"
+      aria-labelledby="wb-all-batch-tag-modal-label"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header py-2">
+            <h5 class="modal-title fs-6" id="wb-all-batch-tag-modal-label">批量设置标签</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="关闭"></button>
+          </div>
+          <div class="modal-body py-3">
+            <p class="small text-muted mb-2">
+              选中商品后可为<strong>多个标签</strong>批量追加到 WB 商品上，单商品最多 15 个标签。            </p>
+            <p class="small mb-2">已选<strong id="wb-all-batch-tag-count">0</strong> 项</p>
+            <p class="form-label small mb-1">勾选标签</p>
+            <div
+              id="wb-all-batch-tag-checkboxes"
+              class="border rounded p-2 small wb-all-batch-tag-checkboxes"
+              role="group"
+              aria-label="标签选择"
+            ></div>
+            <p class="small text-muted mb-0 mt-2">若标签目录缺失，请先同步或刷新页面后再试。</p>
+            <div id="wb-all-batch-tag-msg" class="alert py-2 px-3 small mb-0 mt-2 d-none" role="status"></div>
+          </div>
+          <div class="modal-footer py-2 d-flex justify-content-between">
+            <button type="button" class="btn btn-sm btn-outline-danger" id="wb-all-batch-tag-clear">清除标签</button>
+            <div>
+              <button type="button" class="btn btn-sm btn-outline-secondary me-2" data-bs-dismiss="modal">取消</button>
+              <button type="button" class="btn btn-sm btn-primary" id="wb-all-batch-tag-apply">应用</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      class="modal fade"
+      id="wb-all-batch-edit-modal"
+      tabindex="-1"
+      aria-labelledby="wb-all-batch-edit-modal-title"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered modal-lg wb-all-batch-edit-dialog">
+        <div class="modal-content">
+          <div class="modal-header py-2">
+            <h5 class="modal-title h6" id="wb-all-batch-edit-modal-title">批量编辑</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="关闭"></button>
+          </div>
+          <div class="modal-body">
+            <p class="small text-muted mb-2">
+              当前将影响<strong id="wb-all-be-count">0</strong> 条商品，以下修改会写回 <strong>Wildberries</strong> 与本地数据库。            </p>
+            <div class="mb-3">
+              <div class="fw-semibold small mb-2">价格与库存设置</div>
+              <div class="wb-batch-psp-price-grid">
+                <div class="wb-batch-psp-price-field">
+                  <label
+                    class="small mb-0 d-block wb-batch-psp-lbl wb-batch-psp-lbl--percent"
+                    for="wb-all-be-percent"
+                    >百分比调整</label
+                  >
+                  <input
+                    type="number"
+                    step="any"
+                    class="form-control form-control-sm mt-1"
+                    id="wb-all-be-percent"
+                    placeholder="例如 0 或 +0%"
+                  />
+                </div>
+                <div class="wb-batch-psp-price-field">
+                  <label
+                    class="small mb-0 d-block wb-batch-psp-lbl wb-batch-psp-lbl--fixed"
+                    for="wb-all-be-fixed"
+                    >固定加减</label
+                  >
+                  <input
+                    type="number"
+                    step="any"
+                    class="form-control form-control-sm mt-1"
+                    id="wb-all-be-fixed"
+                    placeholder="例如 0 或 +0"
+                  />
+                </div>
+                <div class="wb-batch-psp-price-field wb-all-be-discount-fullrow">
+                  <div class="wb-all-be-discount-one-row">
+                    <label
+                      class="small mb-0 wb-batch-psp-lbl wb-batch-psp-lbl--discount wb-all-be-discount-main-lbl"
+                      for="wb-all-be-discount"
+                      >设置折扣</label
+                    >
+                    <div class="wb-all-be-discount-modes">
+                      <div class="form-check form-check-inline mb-0">
+                        <input
+                          class="form-check-input"
+                          type="checkbox"
+                          id="wb-all-be-disc-mode-strike"
+                          checked
+                        />
+                        <label
+                          class="form-check-label"
+                          for="wb-all-be-disc-mode-strike"
+                          style="cursor: help"
+                          title="将卖家折扣应用到划线价（折前价）"
+                          ><span class="fw-semibold">调整折前</span></label
+                        >
+                      </div>
+                      <div class="form-check form-check-inline mb-0">
+                        <input
+                          class="form-check-input"
+                          type="checkbox"
+                          id="wb-all-be-disc-mode-final"
+                        />
+                        <label
+                          class="form-check-label"
+                          for="wb-all-be-disc-mode-final"
+                          style="cursor: help"
+                          title="将卖家折扣应用到成交折后价"
+                          ><span class="fw-semibold">调整折后</span></label
+                        >
+                      </div>
+                    </div>
+                    <input
+                      type="number"
+                      min="0"
+                      max="99"
+                      step="1"
+                      class="form-control form-control-sm wb-all-be-discount-input"
+                      id="wb-all-be-discount"
+                      placeholder="折扣百分比，0-99"
+                    />
+                  </div>
+                </div>
+                <div class="wb-batch-psp-price-field wb-all-be-final-fullrow">
+                  <div class="wb-all-be-final-merge-row">
+                    <div class="wb-all-be-final-col">
+                      <label
+                        class="small mb-0 d-block wb-batch-psp-lbl wb-batch-psp-lbl--final"
+                        for="wb-all-be-final-cny"
+                        >最终价格（¥）</label
+                      >
+                      <input
+                        type="number"
+                        min="0.01"
+                        step="0.01"
+                        class="form-control form-control-sm mt-1"
+                        id="wb-all-be-final-cny"
+                        placeholder="失焦后保存，支持直接输入人民币最终价"
+                        inputmode="decimal"
+                      />
+                    </div>
+                    <div class="wb-all-be-merge-sku-col">
+                      <div
+                        class="form-check mb-0"
+                        style="cursor: help"
+                        title="合并 SKU 时，先统一类目再提交；支持按 target imt 合并发布。"
+                      >
+                        <input class="form-check-input" type="checkbox" id="wb-all-be-merge-sku" />
+                        <label class="form-check-label small fw-semibold" for="wb-all-be-merge-sku"
+                          >合并 SKU</label
+                        >
+                      </div>
+                    </div>
+                  </div>
+                  <div id="wb-all-be-merge-extra" class="d-none mt-2">
+                    <label class="form-label small mb-0" for="wb-all-be-merge-target-imt">目标 imt</label>
+                    <input
+                      type="number"
+                      id="wb-all-be-merge-target-imt"
+                      class="form-control form-control-sm mt-1"
+                      min="1"
+                      step="1"
+                      disabled
+                      placeholder="请输入目标 imt，合并到指定卡片"
+                      title="合并到指定上家 imt"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="border-top pt-2 mt-2 mb-2 wb-all-be-stock-band">
+              <div class="wb-all-be-stock-one-row">
+                <span class="small fw-semibold text-nowrap wb-all-be-stock-title"
+                  >当前 Marketplace 店铺</span
+                >
+                <label class="form-label small mb-0 text-nowrap" for="wb-all-be-wh">卖家仓库</label>
+                <select id="wb-all-be-wh" class="form-select form-select-sm" disabled>
+                  <option value="">请选择仓库</option>
+                </select>
+                <label class="form-label small mb-0 text-nowrap" for="wb-all-be-amt">计划库存</label>
+                <input
+                  type="number"
+                  id="wb-all-be-amt"
+                  class="form-control form-control-sm wb-all-be-stock-amt-input"
+                  min="0"
+                  step="1"
+                  value="0"
+                  disabled
+                />
+              </div>
+            </div>
+            <div class="border-top pt-2 mb-2">
+              <div class="form-check mb-1">
+                <input class="form-check-input" type="checkbox" id="wb-all-be-apply-brand" />
+                <label class="form-check-label small" for="wb-all-be-apply-brand"
+                  >勾选<strong>修改品牌</strong>后可批量设置或清空品牌</label>
+              </div>
+              <p class="small text-muted mb-2">
+                若勾选品牌修改，请先确认当前类目一致，再提交到 WB。              </p>
+              <div id="wb-all-be-brand-panel" class="small d-none">
+                <div class="form-check form-check-inline mb-2">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    id="wb-all-be-brand-clear"
+                    checked
+                  />
+                  <label class="form-check-label" for="wb-all-be-brand-clear">清空品牌</label>
+                </div>
+                <div class="form-check form-check-inline mb-2">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    id="wb-all-be-brand-set"
+                  />
+                  <label class="form-check-label" for="wb-all-be-brand-set">指定品牌</label>
+                </div>
+                <input
+                  type="text"
+                  class="form-control form-control-sm"
+                  id="wb-all-be-brand-text"
+                  placeholder="品牌名称"
+                  maxlength="200"
+                  disabled
+                />
+              </div>
+            </div>
+            <p class="small text-danger mb-0 mt-2 d-none" id="wb-all-be-err"></p>
+          </div>
+          <div class="modal-footer py-2 d-flex justify-content-between align-items-center">
+            <button
+              type="button"
+              class="btn btn-sm btn-primary"
+              id="wb-all-be-clone-to-collect"
+              title="复制到采集草稿并应用改价后，加入批量发布列队（非仅保存到 WB）"
+            >
+              修改成功 加入发布列队
+            </button>
+            <div class="d-flex gap-2">
+              <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">取消</button>
+              <button type="button" class="btn btn-sm btn-primary" id="wb-all-be-confirm">保存到 WB</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="wb-all-tag-layers" aria-live="polite"></div>
+    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="js/wb-sidebar-deps-bundle.js?v=3-shop-hid-sync"></script>
+    <script src="js/wb-product-thumb-hover.js?v=2-wb-basket-hover"></script>
+    <script src="js/app-sidebar.js?v=13-impersonate-slot"></script>
+    <script src="js/nav-auth.js?v=8-iframe-dedupe"></script>
+    <script src="js/admin-impersonate.js?v=4-sidebar"></script>
+    <script src="js/sm-category-filter.js"></script>
+    <script src="js/all-products.js?v=all-products-loading-fix-1"></script>
+  </body>
+</html>

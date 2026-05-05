@@ -1,0 +1,137 @@
+{
+  "itemId": 1030709502561,
+  "title": "测试发布的  看看sku\n感兴趣的话点“我想要”和我私聊吧～",
+  "desc": "测试发布的  看看sku\n感兴趣的话点“我想要”和我私聊吧～",
+  "price": "99",
+  "maxPrice": null,
+  "sellerNick": "ai权益批发商",
+  "sellerId": 2676903089,
+  "sellerAvatar": "http://img.alicdn.com/bao/uploaded/i1/6000000006544/O1CN012Hlua21yDCZg2ENpz_!!6000000006544-0-ggpersonal.jpg",
+  "mainPic": "http://img.alicdn.com/bao/uploaded/i1/O1CN01tnOm5M1YgoZcPmD3C_!!2676903089-0-fleamarket.jpg",
+  "imageUrls": [
+    "http://img.alicdn.com/bao/uploaded/i1/O1CN01tnOm5M1YgoZcPmD3C_!!2676903089-0-fleamarket.jpg"
+  ],
+  "browseCnt": 3,
+  "soldCnt": 0,
+  "wantCnt": 0,
+  "collectCnt": 0,
+  "quantity": 2,
+  "categoryId": 50025404,
+  "categoryName": "",
+  "itemCatDTO": {
+    "catId": "50025404",
+    "catName": "类目-50025404",
+    "channelCatId": "201456601",
+    "tbCatId": "50009040"
+  },
+  "skuList": [
+    {
+      "spec": "黄色",
+      "price": 99.0,
+      "priceInCent": 9900,
+      "quantity": 1,
+      "features": {
+        "sku_order_num": "0",
+        "item_dim": "0",
+        "idlePvPairs": "0#颜色^0#黄色",
+        "idleOriginalQuantity": "1"
+      }
+    },
+    {
+      "spec": "黄色的",
+      "price": 99.0,
+      "priceInCent": 9900,
+      "quantity": 1,
+      "features": {
+        "sku_order_num": "1",
+        "item_dim": "0",
+        "idlePvPairs": "0#颜色^0#黄色的",
+        "idleOriginalQuantity": "1"
+      }
+    }
+  ],
+  "rawIdleItemSkuForPublish": [
+    {
+      "features": {
+        "sku_order_num": "0",
+        "item_dim": "0",
+        "idlePvPairs": "0#颜色^0#黄色",
+        "idleOriginalQuantity": "1"
+      },
+      "priceInCent": 9900,
+      "quantity": 1
+    },
+    {
+      "features": {
+        "sku_order_num": "1",
+        "item_dim": "0",
+        "idlePvPairs": "0#颜色^0#黄色的",
+        "idleOriginalQuantity": "1"
+      },
+      "priceInCent": 9900,
+      "quantity": 1
+    }
+  ],
+  "publishItemProperties": [
+    {
+      "propertyName": "颜色",
+      "supportImage": true,
+      "propertyValues": [
+        {
+          "propertyValue": "黄色"
+        },
+        {
+          "propertyValue": "黄色的"
+        },
+        {}
+      ]
+    }
+  ],
+  "publishItemSkuList": [
+    {
+      "priceInCent": "9900",
+      "quantity": 1,
+      "propertyList": [
+        {
+          "propertyText": "颜色",
+          "valueText": "黄色"
+        }
+      ]
+    },
+    {
+      "priceInCent": "9900",
+      "quantity": 1,
+      "propertyList": [
+        {
+          "propertyText": "颜色",
+          "valueText": "黄色的"
+        }
+      ]
+    }
+  ],
+  "itemAddrDTO": {
+    "area": "虹口区",
+    "city": "上海市",
+    "divisionId": 310109,
+    "gps": "31.244455,121.489948",
+    "poiId": "B00156DHEW",
+    "poiName": "上海大厦"
+  },
+  "url": "https://www.goofish.com/item?id=1030709502561",
+  "itemLabelExtList": [
+    {
+      "channelCateId": 201456601,
+      "labelId": "15480795",
+      "labelType": "common",
+      "from": "newPublishChoice",
+      "text": "面料/布类",
+      "properties": "-10000##分类:201456601##面料/布类"
+    }
+  ],
+  "itemPostFeeDTO": {
+    "canFreeShipping": true,
+    "supportFreight": true,
+    "onlyTakeSelf": false
+  },
+  "itemAddrResolvedKeyword": "上海"
+}

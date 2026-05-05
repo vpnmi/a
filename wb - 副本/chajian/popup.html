@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        width: 340px;
+        padding: 12px;
+        margin: 0;
+        font-size: 13px;
+      }
+      label {
+        display: block;
+        margin-top: 8px;
+        color: #444;
+      }
+      .login-block label:first-of-type {
+        margin-top: 0;
+      }
+      input,
+      select,
+      textarea {
+        width: 100%;
+        box-sizing: border-box;
+        margin-top: 4px;
+        padding: 6px 8px;
+      }
+      textarea {
+        min-height: 52px;
+        resize: vertical;
+      }
+      button {
+        width: 100%;
+        padding: 8px;
+        margin-top: 10px;
+        cursor: pointer;
+      }
+      .btn-row {
+        display: flex;
+        gap: 8px;
+        margin-top: 10px;
+      }
+      .btn-row button {
+        margin-top: 0;
+        flex: 1;
+      }
+      .row {
+        margin-top: 6px;
+      }
+      .muted {
+        color: #666;
+        font-size: 11px;
+        margin-top: 6px;
+      }
+      .err {
+        color: #b00020;
+        margin-top: 6px;
+        white-space: pre-wrap;
+      }
+      .ok {
+        color: #0a0;
+        margin-top: 6px;
+        white-space: pre-wrap;
+      }
+      .auth-status {
+        font-size: 12px;
+        margin-top: 8px;
+        padding: 8px;
+        border-radius: 6px;
+        background: #f5f5f5;
+      }
+      .auth-status.logged-in {
+        background: #e8f5e9;
+        color: #1b5e20;
+      }
+      .auth-status.logged-out {
+        background: #fff3e0;
+        color: #e65100;
+      }
+      hr.sep {
+        border: none;
+        border-top: 1px solid #e0e0e0;
+        margin: 14px 0;
+      }
+      a {
+        font-size: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <div><strong>WB 采集 / 发布</strong></div>
+
+    <div class="login-block" style="margin-top: 10px">
+      <label for="server-base">服务器根地址</label>
+      <input type="url" id="server-base" placeholder="http://81.68.81.201:8765" autocomplete="off" />
+      <label for="username">用户名</label>
+      <input type="text" id="username" autocomplete="username" />
+      <label for="password">密码</label>
+      <input type="password" id="password" autocomplete="current-password" />
+      <div class="btn-row">
+        <button type="button" id="btn-login">登录</button>
+        <button type="button" id="btn-logout">退出</button>
+      </div>
+      <p class="muted" style="margin-top: 8px">
+        <a href="#" id="open-options">高级：选项页（Ping、详细 WB 测试）</a>
+        · 店铺 WB Token 在网页端「全局设置」绑定
+      </p>
+    </div>
+
+    <div id="auth-status" class="auth-status logged-out" aria-live="polite">加载中…</div>
+
+    <hr class="sep" />
+
+    <label>采集 nm_id（或打开商品页后点「从当前页」）</label>
+    <input type="text" id="nm-input" placeholder="例如 211422296" />
+    <button type="button" id="btn-from-tab">从当前页取 nm</button>
+    <button type="button" id="btn-collect">采集入库</button>
+    <label>发布 nm_id（逗号或换行分隔）</label>
+    <textarea id="publish-ids" placeholder="123,456"></textarea>
+    <label>店铺 seller_sid</label>
+    <input type="text" id="seller-sid" placeholder="在 Web 设置中查看" />
+    <button type="button" id="btn-load-shops">拉取我的店铺</button>
+    <select id="shop-select" style="margin-top: 6px">
+      <option value="">— 选择店铺 —</option>
+    </select>
+    <button type="button" id="btn-wb-api-test">测试插件 ↔ Wildberries API（三项）</button>
+    <p class="muted">
+      使用当前选中店铺从服务器取 Token，由扩展后台直连 WB（seller-info / 商品列表 / 价折网关探测）。需服务器已部署
+      <code>/api/chajian/wb-token</code>。
+    </p>
+    <button type="button" id="btn-publish">发布（服务端执行 WB API）</button>
+    <div id="msg" class="err"></div>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,64 @@
+{
+  "name": "cursor-local-bridge-extension",
+  "displayName": "Cursor Local Bridge",
+  "description": "Connect local Cursor/VS Code IDE to a local bridge for controlled automation.",
+  "version": "0.0.1",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:localBridge.start",
+    "onCommand:localBridge.stop",
+    "onCommand:localBridge.status"
+  ],
+  "main": "./src/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "localBridge.start",
+        "title": "Local Bridge: Start"
+      },
+      {
+        "command": "localBridge.stop",
+        "title": "Local Bridge: Stop"
+      },
+      {
+        "command": "localBridge.status",
+        "title": "Local Bridge: Show Status"
+      }
+    ],
+    "configuration": {
+      "title": "Local Bridge",
+      "properties": {
+        "localBridge.baseUrl": {
+          "type": "string",
+          "default": "http://127.0.0.1:8765",
+          "description": "Local bridge server base URL."
+        },
+        "localBridge.token": {
+          "type": "string",
+          "default": "dev-bridge-token",
+          "description": "Shared bearer token for bridge auth."
+        },
+        "localBridge.enableWrites": {
+          "type": "boolean",
+          "default": true,
+          "description": "Allow apply_edit commands."
+        },
+        "localBridge.allowedWriteRoots": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Allowed absolute root paths for file writes. Empty means current workspace folders."
+        }
+      }
+    }
+  }
+}

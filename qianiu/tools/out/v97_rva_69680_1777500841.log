@@ -1,0 +1,106 @@
+[*] attach pid=69680
+[*] log=c:\Users\li\Desktop\curosr\qianiu\tools\out\v97_rva_69680_1777500841.log
+
+========== libaccs RVA mapping (JSON) ==========
+{
+  "sendRequest": {
+    "found": true,
+    "rva996": 14496,
+    "rva997": "0x38a0",
+    "name": "?sendRequest@ACCSClient@@QEAA_JPEAVARequest@@@Z"
+  },
+  "registerPushCb": {
+    "found": true,
+    "rva996": 10064,
+    "rva997": "0x2750",
+    "name": "?registerPushCb@ACCSClient@@QEAAXPEBDPEAVMessageReceiveCallback@@@Z"
+  },
+  "registerConnectCb": {
+    "found": true,
+    "rva996": 10992,
+    "rva997": "0x2af0",
+    "name": "?registerConnectCb@ACCSClient@@QEAAXPEAVConnectCallback@@@Z"
+  },
+  "bindApp": {
+    "found": true,
+    "rva996": 11072,
+    "rva997": "0x2b40",
+    "name": "?bindApp@ACCSClient@@QEAAXPEAVBindCallback@@@Z"
+  },
+  "bindUser": {
+    "found": "multiple",
+    "rva996": 11840,
+    "candidates": [
+      {
+        "rva": "0x2e40",
+        "name": "?bindUser@ACCSClient@@QEAAXPEBD@Z"
+      },
+      {
+        "rva": "0x3100",
+        "name": "?unbindUser@ACCSClient@@QEAAXPEBD@Z"
+      }
+    ]
+  },
+  "init": {
+    "found": "multiple",
+    "rva996": 7360,
+    "candidates": [
+      {
+        "rva": "0x1cc0",
+        "name": "?init@ACCSClient@@SA_NPEAUAccsConfig@@@Z"
+      },
+      {
+        "rva": "0x20d0",
+        "name": "?uninit@ACCSClient@@SAXXZ"
+      }
+    ]
+  },
+  "getClient": {
+    "found": true,
+    "rva996": 9760,
+    "rva997": "0x2620",
+    "name": "?getClient@ACCSClient@@SAPEAV1@XZ"
+  }
+}
+
+========== wtnet RVA mapping (JSON) ==========
+{
+  "NAL_init_Tnet": {
+    "found": true,
+    "rva996": 4856,
+    "rva997": "0x12f8",
+    "name": "NAL_init_Tnet"
+  },
+  "NAL_session_Create": {
+    "found": true,
+    "rva996": 5016,
+    "rva997": "0x1398",
+    "name": "NAL_session_Create"
+  },
+  "NAL_session_SendFrame": {
+    "found": true,
+    "rva996": 4371,
+    "rva997": "0x1113",
+    "name": "NAL_session_SendFrame"
+  },
+  "NAL_session_SendData": {
+    "found": true,
+    "rva996": 4841,
+    "rva997": "0x12e9",
+    "name": "NAL_session_SendData"
+  },
+  "NAL_session_SubmitRequest": {
+    "found": true,
+    "rva996": 7111,
+    "rva997": "0x1bc7",
+    "name": "NAL_session_SubmitRequest"
+  },
+  "NAL_set_slightssl_get_publicKey_cb": {
+    "found": true,
+    "rva996": 7371,
+    "rva997": "0x1ccb",
+    "name": "NAL_set_slightssl_get_publicKey_cb"
+  }
+}
+
+[*] log saved: c:\Users\li\Desktop\curosr\qianiu\tools\out\v97_rva_69680_1777500841.log

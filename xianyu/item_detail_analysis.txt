@@ -1,0 +1,233 @@
+============================================================
+获取商品详情 - 测试分析报告
+============================================================
+商品ID: 847577715204
+成功: True
+
+原始 API 响应已保存到: C:\Users\Administrator\Desktop\cursor\xianyukefu\xianyu-auto-reply-main\item_detail_raw.json
+
+--- 已解析字段（data）---
+  itemId: 847577715204
+  title: 【4.8元包邮处理】 铝柄螺丝刀套装25件套笔记本电脑手机维修工具多功能清灰拆机小型多功能组合螺丝刀套装
+ ～～～～～～～～～～～～～～～～～
+以前做五金，现在不做了，有几十盒螺丝刀套装，25合一螺丝...
+  desc: 【4.8元包邮处理】 铝柄螺丝刀套装25件套笔记本电脑手机维修工具多功能清灰拆机小型多功能组合螺丝刀套装
+ ～～～～～～～～～～～～～～～～～
+以前做五金，现在不做了，有几十盒螺丝刀套装，25合一螺丝...
+  price: 4.80
+  maxPrice: None
+  sellerNick: 平安是福
+  sellerAvatar: http://img.alicdn.com/bao/uploaded/i1/O1CN01RCtdP51aaydAJWWua_!!0-mtopupload.jpg
+  mainPic: http://img.alicdn.com/bao/uploaded/i1/O1CN01OvHFqn1aaydVvXlLd_!!0-fleamarket.jpg
+  imageUrls: [复杂类型, 长度/键数: 8]
+  browseCnt: 57362
+  soldCnt: 0
+  categoryId: 125958001
+  categoryName: 
+  itemCatDTO: [复杂类型, 长度/键数: 5]
+  skuList: []
+  rawIdleItemSkuForPublish: []
+  publishItemProperties: []
+  publishItemSkuList: []
+  itemAddrDTO: [复杂类型, 长度/键数: 6]
+  url: https://www.goofish.com/item?id=847577715204
+  itemAddrResolvedKeyword: 广州
+
+--- API data 下所有字段路径（前 120 个）---
+  b2cBuyerDO
+  b2cBuyerDO.buyQualificationActList
+  b2cBuyerDO.favored
+  b2cBuyerDO.isFirstOrderUser
+  b2cBuyerDO.isNewUserIn7Day
+  b2cItemDO
+  b2cItemDO.activityInfo
+  b2cItemDO.benefitLabels
+  b2cItemDO.benefitTags
+  b2cItemDO.browseCnt
+  b2cItemDO.commonTags
+  b2cItemDO.descRelativeTags
+  b2cItemDO.needCollapseTitle
+  b2cItemDO.priceRelativeTags
+  b2cItemDO.priceTextTags
+  b2cItemDO.templateId
+  b2cSellerDO
+  b2cSellerDO.identityTags
+  b2cSellerDO.levelTags
+  b2cSellerDO.sellerBizTags
+  b2cSellerDO.sellerInfoTags
+  b2cSellerDO.sellerStatisticsInfoList
+  b2cSellerDO.userRegDay
+  b2cSellerDO.yxpPro
+  b2cUiIdleDetailConfigDO
+  b2cUiIdleDetailConfigDO.enableJumpXyh
+  b2cUiIdleDetailConfigDO.enableNfgcService
+  b2cUiIdleDetailConfigDO.enableNfrService
+  b2cUiIdleDetailConfigDO.enableSdrService
+  b2cUiIdleDetailConfigDO.enableSellerVipLogo
+  b2cUiIdleDetailConfigDO.enableShowBidInfo
+  b2cUiIdleDetailConfigDO.enableShowOthersSellInfoGuide
+  b2cUiIdleDetailConfigDO.enableShowQuickAskExp
+  b2cUiIdleDetailConfigDO.enableShowSellSimple
+  b2cUiIdleDetailConfigDO.extendDescItemType
+  b2cUiIdleDetailConfigDO.extendPriceUnit
+  b2cUiIdleDetailConfigDO.extendSellerCertificate
+  b2cUiIdleDetailConfigDO.extendSellerInfoTags
+  b2cUiIdleDetailConfigDO.extendSellerLevelTags
+  b2cUiIdleDetailConfigDO.extendSellerStatisticInfo
+  b2cUiIdleDetailConfigDO.extendUserWantUnit
+  b2cUiIdleDetailConfigDO.hit202109NewDetail
+  b2cUiIdleDetailConfigDO.needFishPoolInfo
+  b2cUiIdleDetailConfigDO.needGroupInfo
+  b2cUiIdleDetailConfigDO.needItemGuideInfo
+  b2cUiIdleDetailConfigDO.needShirenInfo
+  b2cUiIdleDetailConfigDO.needZhimaInfo
+  b2cUiIdleDetailConfigDO.showManager
+  b2cUiIdleDetailConfigDO.showSellerOtherItems
+  b2cUiIdleDetailConfigDO.supportTradeTips
+  bizFlagDO
+  brokerDO
+  buyerDO
+  buyerDO.IS_FIRST_ORDER_SAFE_GUARD_USER_KEY
+  buyerDO.attentionState
+  buyerDO.buyQualificationActList
+  buyerDO.buyerId
+  buyerDO.favored
+  buyerDO.isCollected
+  buyerDO.isFirstOrderUser
+  buyerDO.isNewUserIn7Day
+  buyerDO.isShopUser
+  buyerDO.isSuperFavored
+  commerceDO
+  configInfo
+  configInfo.hitIdleFishCreditAb
+  configInfo.jumpXyh
+  configInfo.navBarFollowButton
+  configInfo.paymentGuideMask
+  configInfo.showResellList
+  configInfo.skuBannerShow
+  flexibleJobInfoDO
+  interactDO
+  itemDO
+  itemDO.GMT_CREATE_DATE_KEY
+  itemDO.bargained
+  itemDO.browseCnt
+  itemDO.categoryId
+  itemDO.channelUmpCreateOrderUrl
+  itemDO.charitableItem
+  itemDO.charitableTag
+  itemDO.charitableTag.iconHeight
+  itemDO.charitableTag.iconUrl
+  itemDO.charitableTag.iconWidth
+  itemDO.collectCnt
+  itemDO.commonTags
+  itemDO.commonTags[0].additionMap
+  itemDO.commonTags[0].bgColor
+  itemDO.commonTags[0].borderColor
+  itemDO.commonTags[0].order
+  itemDO.commonTags[0].text
+  itemDO.commonTags[0].textColor
+  itemDO.cpvLabels
+  itemDO.cpvLabels[0].propertyId
+  itemDO.cpvLabels[0].propertyName
+  itemDO.cpvLabels[0].valueId
+  itemDO.cpvLabels[0].valueName
+  itemDO.cpvLabels[0].valueObject
+  itemDO.cpvTopics
+  itemDO.createOrderUrl
+  itemDO.croControl
+  itemDO.defaultPicture
+  itemDO.defaultPrice
+  itemDO.desc
+  itemDO.descRelativeTags
+  itemDO.descTagColor
+  itemDO.favorCnt
+  itemDO.gmtCreate
+  itemDO.imageInfos
+  itemDO.imageInfos[0].heightSize
+  itemDO.imageInfos[0].labels
+  itemDO.imageInfos[0].major
+  itemDO.imageInfos[0].photoSearchUrl
+  itemDO.imageInfos[0].type
+  itemDO.imageInfos[0].url
+  itemDO.imageInfos[0].widthSize
+  itemDO.interactFavorCnt
+  itemDO.itemCatDTO
+  itemDO.itemCatDTO.catId
+  itemDO.itemCatDTO.channelCatId
+
+--- 可能与「想要人数」相关的字段 ---
+  b2cBuyerDO.favored = False
+  buyerDO.favored = False
+  buyerDO.isSuperFavored = False
+  buyerDO.isCollected = False
+  itemDO.wantCntUnit = '人想要'
+  itemDO.interactFavorCnt = 0
+  itemDO.collectCnt = 791
+  itemDO.favorCnt = 0
+  itemDO.wantCnt = 4991
+  b2cUiIdleDetailConfigDO.extendUserWantUnit = False
+
+--- itemDO 直接子键及值预览 ---
+  GMT_CREATE_DATE_KEY: 2024-10-28 10:33:51
+  bargained: False
+  browseCnt: 57362
+  categoryId: 125958001
+  channelUmpCreateOrderUrl: fleamarket://order_create?item_id=847577715204&sourceInApp=detail
+  charitableItem: False
+  charitableTag: {'iconHeight': '60', 'iconWidth': '204', 'iconUrl': 'http://gw.alicdn.com/mt/TB1...
+  collectCnt: 791
+  commonTags: [{'borderColor': 'ECF9FF', 'bgColor': 'ECF9FF', 'text': '包邮', 'additionMap': {},...
+  cpvLabels: [{'valueObject': '21456', 'valueId': 21456, 'propertyName': '成色', 'valueName': '...
+  cpvTopics: []
+  createOrderUrl: fleamarket://order_create?item_id=847577715204&sourceInApp=detail
+  croControl: []
+  defaultPicture: False
+  defaultPrice: False
+  desc: 【4.8元包邮处理】 铝柄螺丝刀套装25件套笔记本电脑手机维修工具多功能清灰拆机小型多功能组合螺丝刀套装
+ ～～～～～～～～～～～～～～～～～
+以前做五金，现在...
+  descRelativeTags: []
+  descTagColor: #FFF58300
+  favorCnt: 0
+  gmtCreate: 1730082831000
+  imageInfos: [省略，见 raw 文件]
+  interactFavorCnt: 0
+  itemCatDTO: {'catId': 125958001, 'leafId': 254, 'rootChannelCatId': 126866996, 'sugShow': Fa...
+  itemId: 847577715204
+  itemLabelExtList: [{'channelCateId': 126864621, 'labelId': '15472882', 'labelType': 'common', 'fro...
+  itemStatus: 0
+  itemStatusStr: 在线
+  itemType: detailCommonBuy
+  liveRoomCreateOrderUrl: fleamarket://order_create?item_id=847577715204&sourceInApp=detail
+  noPicItem: False
+  originalPrice: 0
+  pcSupportTrade: True
+  priceRelativeTags: [{'borderColor': '#FFFFFF', 'trackParams': {'tagType': 'baoyou'}, 'bgColor': '#F...
+  priceTextTags: []
+  priceUnit: 
+  promotionPriceDO: {'reserved': False, 'additionMap': {}}
+  qualityUrl: https://gw.alicdn.com/imgextra/i3/O1CN015hOhg21hTpVIveeDA_!!6000000004279-2-tps-...
+  quantity: 9999
+  recommendTagList: []
+  reportUrl: https://h5.m.goofish.com/wow/moyu/moyu-project/cro-report-center/pages/report-ty...
+  richTextDesc: {"type":null,"children":[{"type":"Element","children":[{"type":"Text","text":"【4...
+  secuGuide: {'secuTitle': '什么是闲鱼支付宝担保交易？', 'secuIcon': 'https://img.alicdn.com/imgextra/i4/O...
+  shareData: [省略，见 raw 文件]
+  simpleItem: True
+  soldCnt: 0
+  soldPrice: 4.80
+  spuBottomBarItem: {'trackParams': {'bucket_id': '10', 'category_id': '126864621', 'item_id': '8475...
+  spuTopics: []
+  tbSupportTrade: True
+  templateId: 0
+  title: 【4.8元包邮处理】 铝柄螺丝刀套装25件套笔记本电脑手机维
+  titleIsUserInput: False
+  trackParams: {'itemId': '847577715204', 'sellerId': '2218785343347', 'idlelabel_serviceUtPara...
+  tradeAccessType: 1
+  tradeBanners: []
+  transportFee: 0.00
+  uiItemServiceDOList: []
+  userInputTopics: []
+  wantCnt: 4991
+  wantCntUnit: 人想要
+  worthBuySimilarFeeds: False

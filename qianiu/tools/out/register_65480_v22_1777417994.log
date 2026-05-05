@@ -1,0 +1,55 @@
+[*] attach pid=65480
+[*] log=c:\Users\li\Desktop\curosr\qianiu\tools\out\register_65480_v22_1777417994.log
+
+========== 操作指引(请按顺序做)==========
+[阶段 1] 现在你有 30 秒 — 不做任何事,看 idle 基线
+     [phase 1] 10s 已过
+     [phase 1] 20s 已过
+     [phase 1] 30s 已过
+
+[*] phase 1 snapshot:
+{
+  "registerCalls": 0,
+  "registerCallList": [],
+  "dynamicHooksInstalled": 0,
+  "cbInvocations": []
+}
+
+[阶段 2] 现在请做 → 关 Wi-Fi(或拔网线)5 秒 → 重新连网
+           目的:断 ACCS 长连接,触发千牛 re-register
+           期间会看到 [REG-CALL registerPushCb] / [REG-CALL registerConnectCb] fire
+           你有 60 秒做这个动作
+     [phase 2] 10s 已过
+     [phase 2] 20s 已过
+     [phase 2] 30s 已过
+     [phase 2] 40s 已过
+     [phase 2] 50s 已过
+     [phase 2] 60s 已过
+
+[*] phase 2 snapshot (after re-connect):
+{
+  "registerCalls": 0,
+  "registerCallList": [],
+  "dynamicHooksInstalled": 0,
+  "cbInvocations": []
+}
+
+[阶段 3] 现在请用第二个号 / 客户号给店铺发 2 条消息
+           如果 cb 真的是入站咽喉,会看到 [★ CB-HIT] 含 ACCS 字段
+           你有 60 秒做这个动作
+     [phase 3] 10s 已过
+     [phase 3] 20s 已过
+     [phase 3] 30s 已过
+     [phase 3] 40s 已过
+     [phase 3] 50s 已过
+     [phase 3] 60s 已过
+
+[*] phase 3 snapshot (after recv-in):
+{
+  "registerCalls": 0,
+  "registerCallList": [],
+  "dynamicHooksInstalled": 0,
+  "cbInvocations": []
+}
+
+[*] log saved: c:\Users\li\Desktop\curosr\qianiu\tools\out\register_65480_v22_1777417994.log

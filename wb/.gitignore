@@ -1,0 +1,30 @@
+# 浏览器内嵌/自动化产生的缓存（体积大、无版本价值）
+.browser_data/
+
+# 运行日志
+logs/
+wb_desktop.log
+wbweb/wb_web_runtime.log
+wbweb/wb_web_runtime.log.*
+
+# 本地身份/会话（不要提交）
+client_id.txt
+desktop_auth_session.json
+desktop_embed_shop_selection.json
+
+# 运行时上传文件（可在生产/测试环境重新生成）
+wbweb/uploads/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# fetch_portal_offices.py 一次性拉取（体积大，可重新生成）
+portal_map_offices_*.json
+
+# Vue SPA 依赖（在 wbweb/spa-app 下 npm install / npm ci）
+wbweb/spa-app/node_modules/
+
+# 数据看板磁盘缓存（WB 限流回退用，运行时生成）
+wbweb/dashboard_cache.json

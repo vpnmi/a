@@ -1,0 +1,72 @@
+# 在仓库根目录一条命令起全套:
+#   docker compose up -d --build
+#
+# 服务: chat2api:5005 | grok2api:宿主机 GROK_HOST_PORT（默认 8000）| token_manager:5010
+# 若改 Grok 映射端口，请在同目录 .env 中设置 GROK_HOST_PORT=新端口（与 grok2api ports 左侧一致）。
+
+name: cs2
+
+services:
+  chat2api:
+    build:
+      context: ./webtoapi
+      dockerfile: Dockerfile
+    image: chat2api:local
+    container_name: chat2api
+    restart: unless-stopped
+    ports:
+      - "5005:5005"
+    volumes:
+      - ./webtoapi/data:/app/data
+      - ./webtoapi/.env:/app/.env:ro
+    environment:
+      - TZ=Asia/Shanghai
+
+  grok2api:
+    build:
+      context: ./grok2api
+      dockerfile: Dockerfile
+    image: grok2api:local
+    container_name: grok2api
+    restart: unless-stopped
+    ports:
+      - "${GROK_HOST_PORT:-8000}:${GROK_SERVER_PORT:-8000}"
+    environment:
+      TZ: Asia/Shanghai
+      SERVER_HOST: "0.0.0.0"
+      SERVER_PORT: ${GROK_SERVER_PORT:-8000}
+      SERVER_WORKERS: ${GROK_SERVER_WORKERS:-1}
+      ACCOUNT_STORAGE: local
+      ACCOUNT_LOCAL_PATH: data/accounts.db
+      CS2_ADMIN_SECRET: ${CS2_ADMIN_SECRET:-cs2_shared_key_change_me}
+    volumes:
+      - ./grok2api/data:/app/data
+      - ./grok2api/logs:/app/logs
+
+  token_manager:
+    build:
+      context: ./token_manager
+      dockerfile: Dockerfile
+    container_name: token_manager
+    restart: unless-stopped
+    depends_on:
+      - chat2api
+      - grok2api
+    ports:
+      - "5010:5010"
+    volumes:
+      - ./token_manager/data:/app/data
+      - ./webtoapi/data:/srv/chat2api_data
+      - ./webtoapi/.env:/srv/webtoapi.env
+      - ./gemini-api:/srv/gemini-api:ro
+    environment:
+      - TZ=Asia/Shanghai
+      - CHAT2API_BASE_URL=http://chat2api:5005
+      - CHAT2API_DATA_DIR=/srv/chat2api_data
+      - CHAT2API_ENV_PATH=/srv/webtoapi.env
+      - GEMINI_API_DIR=/srv/gemini-api
+      - PUBLIC_CHAT2API_PORT=5005
+      - PUBLIC_GROK2API_PORT=${GROK_HOST_PORT:-8000}
+      - GROK2API_INTERNAL_BASE=http://grok2api:8000
+      - CS2_ADMIN_SECRET=${CS2_ADMIN_SECRET:-cs2_shared_key_change_me}
+      - PUBLIC_NEWAPI_PORT=${PUBLIC_NEWAPI_PORT:-3000}

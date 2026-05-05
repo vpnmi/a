@@ -1,0 +1,641 @@
+{% extends "base.html" %}
+{% block title %}Gemini Token 管理{% endblock %}
+{% block topbar_title %}Gemini Token 管理{% endblock %}
+
+{% block content %}
+<!-- 对外接入面板 -->
+<div style="background:var(--bg-card,#fff);border:1px solid var(--border,#e5e7eb);border-radius:10px;padding:16px 18px;margin-bottom:20px;">
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+    <div style="font-weight:600;font-size:15px;">对外接入（OpenAI 兼容）</div>
+    <div style="display:flex;gap:8px;">
+      <button class="btn btn-ghost btn-sm" onclick="copyOutboundCurl()">复制 curl 示例</button>
+      <button class="btn btn-ghost btn-sm" onclick="regenOutboundKey()">重置 Key</button>
+      <button class="btn btn-primary btn-sm" onclick="saveOutboundConfig()">保存</button>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:120px 1fr;gap:10px 14px;font-size:13px;align-items:center;">
+    <div style="color:var(--text-muted,#6b7280);">调用 URL</div>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <input type="text" id="outboundEndpoint" class="form-control" readonly style="flex:1;font-family:ui-monospace,monospace;background:var(--bg-input,#f9fafb);" />
+      <button class="btn btn-ghost btn-sm" onclick="copyText('outboundEndpoint')">复制</button>
+    </div>
+    <div style="color:var(--text-muted,#6b7280);">公网 BaseURL（可选）</div>
+    <div>
+      <input type="text" id="outboundBaseUrl" class="form-control" placeholder="留空使用当前请求 Host；外网部署写如 https://webapi.tejiaapi.com" />
+    </div>
+    <div style="color:var(--text-muted,#6b7280);">API Key</div>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <input type="password" id="outboundApiKey" class="form-control" style="flex:1;font-family:ui-monospace,monospace;" />
+      <button class="btn btn-ghost btn-sm" onclick="toggleKeyVisibility()">显示/隐藏</button>
+      <button class="btn btn-ghost btn-sm" onclick="copyText('outboundApiKey')">复制</button>
+    </div>
+    <div style="color:var(--text-muted,#6b7280);">客户端用法</div>
+    <div style="font-size:12px;color:var(--text-muted,#6b7280);line-height:1.6;">
+      调用模型字段填 <code>gemini-2.5-pro</code> / <code>gemini-2.5-flash</code> 等；请求头加 <code>Authorization: Bearer &lt;API Key&gt;</code>。重置 Key 后旧 Key 立即失效。
+    </div>
+  </div>
+</div>
+
+<!-- Stats -->
+<div class="stat-grid" style="margin-bottom:20px;">
+  <div class="stat-card total"><div class="label">总 Token 数</div><div class="value" id="gs-total">-</div></div>
+  <div class="stat-card active"><div class="label">活跃</div><div class="value" id="gs-active">-</div></div>
+  <div class="stat-card" style=""><div class="label">运行中</div><div class="value" id="gs-running" style="color:var(--success);">-</div></div>
+  <div class="stat-card" style=""><div class="label">已停止</div><div class="value" id="gs-stopped" style="color:var(--text-muted);">-</div></div>
+  <div class="stat-card dead"><div class="label">异常</div><div class="value" id="gs-error">-</div></div>
+  <div class="stat-card rate"><div class="label">总调用</div><div class="value" id="gs-calls">-</div></div>
+  <div class="stat-card" style=""><div class="label">24h调用</div><div class="value" id="gs-calls24" style="color:var(--info);">-</div></div>
+  <div class="stat-card" style=""><div class="label">图片生成</div><div class="value" id="gs-images" style="color:var(--warning);">-</div></div>
+  <div class="stat-card" style=""><div class="label">视频生成</div><div class="value" id="gs-videos" style="color:var(--cooldown);">-</div></div>
+</div>
+
+<!-- Toolbar -->
+<div class="toolbar">
+  <div class="toolbar-left" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+    <input type="text" class="form-control search-input" placeholder="搜索 token..." id="gSearchInput" oninput="debounceGSearch()">
+    <div style="display:flex;gap:8px;align-items:center;">
+      <button type="button" class="btn btn-success btn-sm" onclick="batchStartGemini()">批量启动</button>
+      <button type="button" class="btn btn-danger btn-sm" onclick="batchStopGemini()">批量停止</button>
+      <button type="button" class="btn btn-ghost btn-sm" onclick="batchSelfcheckGemini()">批量自检</button>
+    </div>
+  </div>
+  <div class="toolbar-right">
+    <button class="btn btn-ghost btn-sm" onclick="openBatchAdd()">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+      批量导入
+    </button>
+    <button class="btn btn-primary btn-sm" onclick="openAddGemini()">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 4v16m8-8H4"/></svg>
+      添加 Token
+    </button>
+  </div>
+</div>
+
+<!-- Table -->
+<div class="card">
+  <div class="card-body" style="padding:0;">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:44px;text-align:center;">
+              <input type="checkbox" id="gSelectAll" title="全选本页" onclick="toggleGeminiSelectAll(this)">
+            </th>
+            <th>账号</th>
+            <th>添加时间</th>
+            <th>分组</th>
+            <th>状态</th>
+            <th>进程</th>
+            <th>端口</th>
+            <th>调用</th>
+            <th>图片</th>
+            <th>视频</th>
+            <th>失败</th>
+            <th>最近错误</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody id="geminiTable"></tbody>
+      </table>
+    </div>
+    <div class="pagination" id="geminiPagination"></div>
+  </div>
+</div>
+
+<!-- Add Single Token Modal -->
+<div class="modal-overlay" id="addGeminiModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>添加 Gemini Token</h3>
+      <button class="modal-close" onclick="closeModal('addGeminiModal')">&times;</button>
+    </div>
+    <div class="form-group">
+      <label class="form-label">账号名称（可选）</label>
+      <input type="text" class="form-control" id="gAddAccount" placeholder="示例: alice.example@gmail.com（不填则自动从 Google 获取）">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Cookie（直接粘贴完整 Cookie 字符串，程序自动提取 PSID 和 PSIDTS）</label>
+      <textarea class="form-control" id="gAddCookie" rows="5" placeholder="从浏览器 F12 → Application → Cookies → gemini.google.com，全选复制粘贴这里。&#10;&#10;示例格式（按这种结构粘整串，长度通常 1500-3000 字符）：&#10;__Secure-1PSID=g.a000oxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx; __Secure-1PSIDTS=sidts-CjEBxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx; HSID=xxxxxxxxxxxxxxxx; SSID=xxxxxxxxxxxxxxxx; APISID=xxxxxxxx/xxxxxxxx; SAPISID=xxxxxxxx/xxxxxxxx; __Secure-1PAPISID=xxxxxxxx/xxxxxxxx; __Secure-1PSIDCC=AKEyXzVxxxxxxxxxxxx; NID=xxx=xxxxxxxx"></textarea>
+      <div class="form-hint" style="font-size:12px;color:var(--text-muted);margin-top:6px;">保存时会用当前 Cookie 请求 Google 解析账号邮箱（需能访问 Google；国内可在「设置」里添加并启用 HTTP 代理，或设置环境变量 GEMINI_FETCH_PROXY）。</div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">分组</label>
+      <input type="text" class="form-control" id="gAddGroup" value="default" placeholder="示例: default / pool-jp / vip">
+    </div>
+    <div class="form-group">
+      <label class="form-label">代理（可选）</label>
+      <div style="display:flex; gap:8px;">
+        <select class="form-control" id="gAddProxyType" style="flex:0 0 140px;" onchange="onProxyTypeChange('gAddProxyType','gAddProxyUrl')">
+          <option value="">无代理</option>
+          <option value="socks5">SOCKS5</option>
+          <option value="http">HTTP/HTTPS</option>
+          <option value="cloudflare">Cloudflare Worker 反代</option>
+        </select>
+        <input type="text" class="form-control" id="gAddProxyUrl" style="flex:1" placeholder="无代理">
+      </div>
+      <div class="form-hint" style="font-size:12px;color:var(--text-muted);margin-top:6px;">
+        SOCKS5: <code>socks5://user:pass@host:1080</code> · HTTP: <code>http://127.0.0.1:7890</code> · HTTPS: <code>https://proxy.example.com:8443</code> · Cloudflare: <code>https://xxx.workers.dev</code>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('addGeminiModal')">取消</button>
+      <button class="btn btn-primary" onclick="submitAddGemini()">确认添加</button>
+    </div>
+  </div>
+</div>
+
+<!-- Batch Add Modal -->
+<div class="modal-overlay" id="batchAddModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>批量导入 Gemini Token</h3>
+      <button class="modal-close" onclick="closeModal('batchAddModal')">&times;</button>
+    </div>
+    <div class="form-group">
+      <label class="form-label">每行一个完整 Cookie 字符串（程序自动提取 PSID 和 PSIDTS）</label>
+      <textarea class="form-control" id="gBatchTokens" rows="6" placeholder="一行一个账号，每行都是从 F12 复制的完整 Cookie 字符串。示例：&#10;&#10;__Secure-1PSID=g.a000oxxxxxxxx...; __Secure-1PSIDTS=sidts-CjEBxxxxxxxxxx...; HSID=xxxxxxxx; SSID=xxxxxxxx; APISID=xxxx/xxxx; SAPISID=xxxx/xxxx; __Secure-1PSIDCC=AKEyXzxxxxxxxx&#10;__Secure-1PSID=g.a000oyyyyyyyy...; __Secure-1PSIDTS=sidts-CjEByyyyyyyyyy...; HSID=yyyyyyyy; SSID=yyyyyyyy; APISID=yyyy/yyyy; SAPISID=yyyy/yyyy; __Secure-1PSIDCC=AKEyXzyyyyyyyy"></textarea>
+    </div>
+    <div class="form-group">
+      <label class="form-label">分组</label>
+      <input type="text" class="form-control" id="gBatchGroup" value="default" placeholder="示例: default / pool-jp / vip">
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('batchAddModal')">取消</button>
+      <button class="btn btn-primary" onclick="submitBatchAdd()">导入</button>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Modal -->
+<div class="modal-overlay" id="editGeminiModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>编辑 Gemini Token</h3>
+      <button class="modal-close" onclick="closeModal('editGeminiModal')">&times;</button>
+    </div>
+    <input type="hidden" id="gEditId">
+    <div class="form-group">
+      <label class="form-label">账号名称（方便区分）</label>
+      <input type="text" class="form-control" id="gEditAccount" placeholder="示例: alice.example@gmail.com 或 账号1">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Cookie（粘贴完整 Cookie 字符串更新，不修改可留空）</label>
+      <textarea class="form-control" id="gEditCookie" rows="5" placeholder="留空表示不修改。要更新就粘贴新的完整 Cookie，示例格式：&#10;__Secure-1PSID=g.a000oxxxxxxxx...; __Secure-1PSIDTS=sidts-CjEBxxxxxxxxxx...; HSID=xxxxxxxx; SSID=xxxxxxxx; APISID=xxxx/xxxx; SAPISID=xxxx/xxxx; __Secure-1PSIDCC=AKEyXzxxxxxxxx"></textarea>
+    </div>
+    <div class="form-group">
+      <label class="form-label">分组</label>
+      <input type="text" class="form-control" id="gEditGroup" placeholder="示例: default / pool-jp / vip">
+    </div>
+    <div class="form-group">
+      <label class="form-label">代理（可选）</label>
+      <div style="display:flex; gap:8px;">
+        <select class="form-control" id="gEditProxyType" style="flex:0 0 140px;" onchange="onProxyTypeChange('gEditProxyType','gEditProxyUrl')">
+          <option value="">无代理</option>
+          <option value="socks5">SOCKS5</option>
+          <option value="http">HTTP/HTTPS</option>
+          <option value="cloudflare">Cloudflare Worker 反代</option>
+        </select>
+        <input type="text" class="form-control" id="gEditProxyUrl" style="flex:1" placeholder="无代理">
+      </div>
+      <div class="form-hint" style="font-size:12px;color:var(--text-muted);margin-top:6px;">
+        SOCKS5: <code>socks5://user:pass@host:1080</code> · HTTP: <code>http://127.0.0.1:7890</code> · HTTPS: <code>https://proxy.example.com:8443</code> · Cloudflare: <code>https://xxx.workers.dev</code>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('editGeminiModal')">取消</button>
+      <button class="btn btn-primary" onclick="submitEditGemini()">保存</button>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+let gPage = 1, gTimer;
+
+function debounceGSearch() {
+  clearTimeout(gTimer);
+  gTimer = setTimeout(() => { gPage = 1; loadGeminiTokens(); }, 300);
+}
+
+async function loadGeminiTokens() {
+  const q = document.getElementById('gSearchInput').value;
+  const params = new URLSearchParams({ page: gPage, page_size: 20 });
+  if (q) params.set('q', q);
+  const d = await api('GET', `/api/gemini/tokens?${params}`);
+  window.__geminiTokens = d.items || [];
+  renderGeminiTable(d.items);
+  loadGeminiStats();
+}
+
+async function loadGeminiStats() {
+  const d = await api('GET', '/api/gemini/stats');
+  document.getElementById('gs-total').textContent = d.total;
+  document.getElementById('gs-active').textContent = d.active;
+  document.getElementById('gs-running').textContent = d.running;
+  document.getElementById('gs-stopped').textContent = d.stopped;
+  document.getElementById('gs-error').textContent = d.error;
+  document.getElementById('gs-calls').textContent = d.total_calls || 0;
+  document.getElementById('gs-calls24').textContent = d.calls_24h || 0;
+  document.getElementById('gs-images').textContent = d.image_calls || 0;
+  document.getElementById('gs-videos').textContent = d.video_calls || 0;
+}
+
+function statusLabel(s) {
+  return { active:'活跃', dead:'失效', cooldown:'冷却', disabled:'禁用' }[s] || s;
+}
+
+function processStatusBadge(status) {
+  const map = {
+    running: ['badge-active', '运行中'],
+    stopped: ['badge-disabled', '已停止'],
+    error: ['badge-dead', '异常'],
+  };
+  const [cls, label] = map[status] || ['badge-disabled', status];
+  return `<span class="badge ${cls}">${label}</span>`;
+}
+
+function formatGeminiCreatedAt(iso) {
+  if (!iso) return '-';
+  try {
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return '-';
+    return d.toLocaleString('zh-CN', { hour12: false });
+  } catch (_) {
+    return '-';
+  }
+}
+
+function toggleGeminiSelectAll(master) {
+  document.querySelectorAll('.g-row-cb').forEach(cb => { cb.checked = master.checked; });
+}
+
+function getSelectedGeminiIds() {
+  return [...document.querySelectorAll('.g-row-cb:checked')].map(cb => parseInt(cb.getAttribute('data-id'), 10)).filter(n => !Number.isNaN(n));
+}
+
+function renderGeminiTable(items) {
+  const tbody = document.getElementById('geminiTable');
+  const selAll = document.getElementById('gSelectAll');
+  if (selAll) { selAll.checked = false; selAll.indeterminate = false; }
+  if (!items.length) {
+    tbody.innerHTML = '<tr><td colspan="13"><div class="empty-state"><p>暂无 Gemini Token</p></div></td></tr>';
+    return;
+  }
+  tbody.innerHTML = items.map(t => `
+    <tr>
+      <td style="text-align:center;vertical-align:middle;">
+        <input type="checkbox" class="g-row-cb" data-id="${t.id}" onclick="onGeminiRowCheck()">
+      </td>
+      <td style="font-size:12px;font-weight:500;color:var(--text);">${t.account_name || '<span style="color:var(--text-muted)">未知</span>'}</td>
+      <td style="font-size:12px;color:var(--text-muted);white-space:nowrap;">${formatGeminiCreatedAt(t.created_at)}</td>
+      <td style="font-size:12px;color:var(--text-muted);">${t.group_name||'default'}</td>
+      <td><span class="badge badge-${t.status}">${statusLabel(t.status)}</span></td>
+      <td>${processStatusBadge(t.gemini_status||'stopped')}</td>
+      <td style="font-size:12px;font-family:monospace;">${t.gemini_port||'-'}</td>
+      <td style="text-align:center;font-weight:600;color:var(--primary);">${t.call_count||0}</td>
+      <td style="text-align:center;font-weight:600;color:var(--warning);">${t.image_count||0}</td>
+      <td style="text-align:center;font-weight:600;color:var(--cooldown);">${t.video_count||0}</td>
+      <td style="text-align:center;color:${t.fail_count>0?'var(--danger)':'inherit'};">${t.fail_count}</td>
+      <td style="font-size:11px;color:var(--text-muted);max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${t.last_error||''}">${t.last_error||'-'}</td>
+      <td>
+        <div style="display:flex;gap:4px;">
+          <button class="btn-icon" title="自检（cookie/模型）" onclick="selfcheckGemini(${t.id})">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </button>
+          <button class="btn-icon" title="重启" onclick="restartGemini(${t.id})">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          </button>
+          <button class="btn-icon" title="编辑" onclick="openEditGemini(${t.id})">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+          </button>
+          <button class="btn-icon" title="删除" style="color:var(--danger);" onclick="deleteGemini(${t.id})">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+          </button>
+        </div>
+      </td>
+    </tr>
+  `).join('');
+}
+
+// 代理类型切换时更新输入框的 placeholder (方便用户)
+function onProxyTypeChange(typeId, urlId) {
+  const type = document.getElementById(typeId).value;
+  const input = document.getElementById(urlId);
+  const placeholders = {
+    '': '无代理',
+    'socks5': '示例: socks5://user:pass@host:1080',
+    'http': '示例: http://127.0.0.1:7890 或 https://proxy.example.com:8443',
+    'cloudflare': '示例: https://your-worker.xxx.workers.dev',
+  };
+  input.placeholder = placeholders[type] || '';
+}
+
+// 从 URL 反推代理类型 (用于编辑时恢复下拉状态)
+function _detectProxyType(url) {
+  if (!url) return '';
+  if (url.startsWith('socks5://') || url.startsWith('socks://')) return 'socks5';
+  if (url.includes('workers.dev') || url.includes('/gemini')) return 'cloudflare';
+  if (url.startsWith('http://') || url.startsWith('https://')) return 'http';
+  return '';
+}
+
+// CRUD
+function openAddGemini() {
+  document.getElementById('gAddCookie').value = '';
+  document.getElementById('gAddAccount').value = '';
+  document.getElementById('gAddGroup').value = 'default';
+  document.getElementById('gAddProxyType').value = '';
+  document.getElementById('gAddProxyUrl').value = '';
+  onProxyTypeChange('gAddProxyType', 'gAddProxyUrl');
+  document.getElementById('addGeminiModal').classList.add('open');
+}
+
+async function submitAddGemini() {
+  const cookie = document.getElementById('gAddCookie').value.trim();
+  const group = document.getElementById('gAddGroup').value || 'default';
+  if (!cookie) { showToast('请粘贴 Cookie', 'error'); return; }
+  const account = document.getElementById('gAddAccount').value.trim();
+  const proxyUrl = document.getElementById('gAddProxyUrl').value.trim();
+  showToast('正在解析账号并保存…', 'info');
+  const r = await api('POST', '/api/gemini/tokens', {
+    cookie,
+    group_name: group,
+    account_name: account || null,
+    proxy_url: proxyUrl || null,
+  });
+  if (r.error) { showToast(r.error, 'error'); return; }
+  const label = r.account_name ? `（账号：${r.account_name}）` : '';
+  showToast('添加成功' + label, 'success');
+  closeModal('addGeminiModal');
+  loadGeminiTokens();
+}
+
+function openBatchAdd() {
+  document.getElementById('gBatchTokens').value = '';
+  document.getElementById('batchAddModal').classList.add('open');
+}
+
+async function submitBatchAdd() {
+  const tokens = document.getElementById('gBatchTokens').value;
+  const group = document.getElementById('gBatchGroup').value || 'default';
+  if (!tokens.trim()) { showToast('请输入 token', 'error'); return; }
+  const r = await api('POST', '/api/gemini/tokens/batch', { tokens, group_name: group });
+  showToast(`添加 ${r.added} 个，跳过 ${r.skipped} 个`, 'success');
+  closeModal('batchAddModal');
+  loadGeminiTokens();
+}
+
+async function openEditGemini(id) {
+  document.getElementById('gEditId').value = id;
+  // 从已加载的 token 列表里找这条记录 (loadGeminiTokens 会把数据存到 window.__geminiTokens)
+  const t = (window.__geminiTokens || []).find(x => x.id === id) || {};
+  document.getElementById('gEditAccount').value = t.account_name || '';
+  document.getElementById('gEditCookie').value = '';
+  document.getElementById('gEditGroup').value = t.group_name || 'default';
+  const proxyUrl = t.proxy_url || '';
+  document.getElementById('gEditProxyUrl').value = proxyUrl;
+  document.getElementById('gEditProxyType').value = _detectProxyType(proxyUrl);
+  onProxyTypeChange('gEditProxyType', 'gEditProxyUrl');
+  document.getElementById('editGeminiModal').classList.add('open');
+}
+
+async function submitEditGemini() {
+  const id = document.getElementById('gEditId').value;
+  const cookie = document.getElementById('gEditCookie').value.trim();
+  const group = document.getElementById('gEditGroup').value;
+  const account = document.getElementById('gEditAccount').value.trim();
+  const proxyUrl = document.getElementById('gEditProxyUrl').value.trim();
+  const body = { group_name: group, proxy_url: proxyUrl };
+  if (cookie) body.cookie = cookie;
+  if (account) body.account_name = account;
+  await api('PATCH', `/api/gemini/tokens/${id}`, body);
+  showToast('已保存', 'success');
+  closeModal('editGeminiModal');
+  loadGeminiTokens();
+}
+
+async function deleteGemini(id) {
+  if (!confirm('确认删除此 Gemini Token?')) return;
+  await api('DELETE', `/api/gemini/tokens/${id}`);
+  showToast('已删除', 'success');
+  loadGeminiTokens();
+}
+
+// Process management
+async function startGemini(id) {
+  showToast('启动中...', 'info');
+  const r = await api('POST', `/api/gemini/tokens/${id}/start`);
+  if (r.error) { showToast(r.error, 'error'); return; }
+  showToast(`已启动 (端口: ${r.port})`, 'success');
+  loadGeminiTokens();
+}
+
+async function stopGemini(id) {
+  const r = await api('POST', `/api/gemini/tokens/${id}/stop`);
+  if (r.error) { showToast(r.error, 'error'); return; }
+  showToast('已停止', 'success');
+  loadGeminiTokens();
+}
+
+function onGeminiRowCheck() {
+  const boxes = [...document.querySelectorAll('.g-row-cb')];
+  const selAll = document.getElementById('gSelectAll');
+  if (!selAll || !boxes.length) return;
+  const allOn = boxes.every(b => b.checked);
+  const anyOn = boxes.some(b => b.checked);
+  selAll.checked = allOn;
+  selAll.indeterminate = anyOn && !allOn;
+}
+
+async function batchStartGemini() {
+  const ids = getSelectedGeminiIds();
+  if (!ids.length) { showToast('请先勾选要启动的行（本页）', 'error'); return; }
+  showToast('正在批量启动…', 'info');
+  try {
+    const r = await api('POST', '/api/gemini/batch/start', { ids });
+    if (r.error) { showToast(r.error, 'error'); loadGeminiTokens(); return; }
+    const errN = (r.errors && r.errors.length) || 0;
+    let msg = `已启动 ${r.started} 个`;
+    if (r.skipped) msg += `，已在运行 ${r.skipped} 个`;
+    if (errN) msg += `，失败 ${errN} 个`;
+    showToast(msg, errN ? 'error' : 'success');
+    loadGeminiTokens();
+    return;
+  } catch (_) {
+    // Fallback: if batch endpoint fails, execute one-by-one to ensure action takes effect.
+  }
+
+  let started = 0, skipped = 0, failed = 0;
+  for (const id of ids) {
+    try {
+      const r = await api('POST', `/api/gemini/tokens/${id}/start`);
+      if (r.error) {
+        if (r.error === 'Instance already running') skipped += 1;
+        else failed += 1;
+      } else {
+        started += 1;
+      }
+    } catch (_) {
+      failed += 1;
+    }
+  }
+  let msg = `已启动 ${started} 个`;
+  if (skipped) msg += `，已在运行 ${skipped} 个`;
+  if (failed) msg += `，失败 ${failed} 个`;
+  showToast(msg + '（已启用逐个执行）', failed ? 'error' : 'success');
+  loadGeminiTokens();
+}
+
+async function batchStopGemini() {
+  const ids = getSelectedGeminiIds();
+  if (!ids.length) { showToast('请先勾选要停止的行（本页）', 'error'); return; }
+  if (!confirm(`确定停止已勾选的 ${ids.length} 个实例？`)) return;
+  showToast('正在批量停止…', 'info');
+  try {
+    const r = await api('POST', '/api/gemini/batch/stop', { ids });
+    if (r.error) { showToast(r.error, 'error'); loadGeminiTokens(); return; }
+    const errN = (r.errors && r.errors.length) || 0;
+    showToast(`已停止 ${r.stopped || 0} 个` + (errN ? `，失败 ${errN} 个` : ''), errN ? 'error' : 'success');
+    loadGeminiTokens();
+    return;
+  } catch (_) {
+    // Fallback: if batch endpoint fails, execute one-by-one to ensure action takes effect.
+  }
+
+  let stopped = 0, failed = 0;
+  for (const id of ids) {
+    try {
+      const r = await api('POST', `/api/gemini/tokens/${id}/stop`);
+      if (r.error) failed += 1;
+      else stopped += 1;
+    } catch (_) {
+      failed += 1;
+    }
+  }
+  showToast(`已停止 ${stopped} 个` + (failed ? `，失败 ${failed} 个` : '') + '（已启用逐个执行）', failed ? 'error' : 'success');
+  loadGeminiTokens();
+}
+
+async function restartGemini(id) {
+  showToast('重启中...', 'info');
+  const r = await api('POST', `/api/gemini/tokens/${id}/restart`);
+  if (r.error) { showToast(r.error, 'error'); return; }
+  showToast(`已重启 (端口: ${r.port})`, 'success');
+  loadGeminiTokens();
+}
+
+const _SELFCHECK_LABEL = {
+  ok: ['通过', 'success'],
+  cookie_invalid: ['Cookie 失效', 'error'],
+  provider_not_ready: ['Provider 未就绪', 'error'],
+  port_dead: ['端口/进程未运行', 'error'],
+  not_found: ['Token 不存在', 'error'],
+  exception: ['自检异常', 'error'],
+  unknown: ['未知', 'error'],
+};
+
+function _selfcheckSummary(r) {
+  const [label] = _SELFCHECK_LABEL[r.status] || [r.status, 'error'];
+  const parts = [`状态: ${label}`];
+  if (r.port) parts.push(`端口: ${r.port}`);
+  if (typeof r.models_count === 'number') parts.push(`模型数: ${r.models_count}`);
+  if (typeof r.probe_status !== 'undefined') parts.push(`探测: HTTP ${r.probe_status}`);
+  if (r.reason) parts.push(`原因: ${r.reason}`);
+  return parts.join('\n');
+}
+
+async function selfcheckGemini(id) {
+  showToast('自检中…', 'info');
+  try {
+    const r = await api('POST', `/api/gemini/tokens/${id}/selfcheck`);
+    const [label, type] = _SELFCHECK_LABEL[r.status] || ['未知', 'error'];
+    showToast(`自检: ${label}` + (r.reason ? ` · ${r.reason.substring(0, 80)}` : ''), type);
+    // 不弹 alert, 结果直接在"最近错误"列显示 (后端已写 token.last_error)
+  } catch (e) {
+    showToast('自检请求失败', 'error');
+  }
+  loadGeminiTokens();
+}
+
+async function batchSelfcheckGemini() {
+  const ids = getSelectedGeminiIds();
+  showToast(ids.length ? `正在自检 ${ids.length} 个…` : '正在自检全部…', 'info');
+  try {
+    const r = await api('POST', '/api/gemini/batch/selfcheck', { ids });
+    if (!r || !r.results) { showToast('自检无结果', 'error'); return; }
+    const lines = r.results.map(x => {
+      const [label] = _SELFCHECK_LABEL[x.status] || [x.status, 'error'];
+      return `#${x.id}  [${label}]  port=${x.port || '-'}  models=${x.models_count || 0}` +
+             (x.reason ? `\n        ${x.reason.substring(0, 180)}` : '');
+    });
+    const msg = `总数 ${r.total}，通过 ${r.passed}，失败 ${r.total - r.passed}\n\n` + lines.join('\n');
+    showToast(`自检完成：${r.passed}/${r.total} 通过`, r.passed === r.total ? 'success' : 'error');
+    alert(msg);
+  } catch (e) {
+    showToast('批量自检请求失败', 'error');
+  }
+  loadGeminiTokens();
+}
+
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.modal-overlay').forEach(m => {
+  m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); });
+});
+
+// ─── 对外接入面板 ───
+async function loadOutboundConfig() {
+  try {
+    const d = await api('GET', '/api/gemini/outbound');
+    document.getElementById('outboundEndpoint').value = d.endpoint || '';
+    document.getElementById('outboundApiKey').value = d.api_key || '';
+    const baseInput = document.getElementById('outboundBaseUrl');
+    if (!baseInput.value) {
+      const fromSettings = await api('GET', '/api/settings');
+      baseInput.value = fromSettings.gemini_outbound_base_url || '';
+    }
+  } catch (e) {}
+}
+async function saveOutboundConfig() {
+  const base = document.getElementById('outboundBaseUrl').value.trim();
+  const key = document.getElementById('outboundApiKey').value.trim();
+  await api('POST', '/api/gemini/outbound/save', { base_url: base, api_key: key });
+  showToast('保存成功', 'success');
+  loadOutboundConfig();
+}
+async function regenOutboundKey() {
+  if (!confirm('确定重置 API Key？旧 Key 立即失效，所有客户端要换新 Key 才能继续调用。')) return;
+  const r = await api('POST', '/api/gemini/outbound/regenerate');
+  if (r && r.api_key) {
+    document.getElementById('outboundApiKey').value = r.api_key;
+    showToast('已重置，记得复制新 Key', 'success');
+  }
+}
+function copyText(id) {
+  const el = document.getElementById(id);
+  const wasPwd = el.type === 'password';
+  if (wasPwd) el.type = 'text';
+  el.select();
+  document.execCommand('copy');
+  if (wasPwd) el.type = 'password';
+  showToast('已复制', 'success');
+}
+function toggleKeyVisibility() {
+  const el = document.getElementById('outboundApiKey');
+  el.type = el.type === 'password' ? 'text' : 'password';
+}
+function copyOutboundCurl() {
+  const ep = document.getElementById('outboundEndpoint').value;
+  const key = document.getElementById('outboundApiKey').value;
+  const cmd = `curl ${ep}/chat/completions \\
+  -H "Authorization: Bearer ${key}" \\
+  -H "Content-Type: application/json" \\
+  -d '{"model":"gemini-2.5-flash","messages":[{"role":"user","content":"hi"}]}'`;
+  navigator.clipboard.writeText(cmd).then(() => showToast('curl 示例已复制', 'success'));
+}
+
+loadOutboundConfig();
+loadGeminiTokens();
+setInterval(loadGeminiTokens, 15000);
+</script>
+{% endblock %}

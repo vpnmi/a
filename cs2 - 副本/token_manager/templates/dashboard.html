@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% block title %}仪表盘 - Token 管理{% endblock %}
+{% block topbar_title %}仪表盘{% endblock %}
+
+{% block content %}
+<div class="stat-grid" id="statGrid">
+  <div class="stat-card total"><div class="label">总 Token 数</div><div class="value" id="s-total">-</div></div>
+  <div class="stat-card active"><div class="label">活跃</div><div class="value" id="s-active">-</div></div>
+  <div class="stat-card dead"><div class="label">失效</div><div class="value" id="s-dead">-</div></div>
+  <div class="stat-card cooldown"><div class="label">冷却中</div><div class="value" id="s-cooldown">-</div></div>
+  <div class="stat-card disabled"><div class="label">已禁用</div><div class="value" id="s-disabled">-</div></div>
+  <div class="stat-card rate"><div class="label">24h 成功率</div><div class="value" id="s-rate">-</div></div>
+</div>
+
+<div class="chart-grid">
+  <div class="card">
+    <div class="card-header"><h3>24小时成功率趋势</h3></div>
+    <div class="card-body"><div class="chart-wrap"><canvas id="chartLine"></canvas></div></div>
+  </div>
+  <div class="card">
+    <div class="card-header"><h3>模型调用分布</h3></div>
+    <div class="card-body"><div class="chart-wrap"><canvas id="chartPie"></canvas></div></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header"><h3>失败 Top 5 Token</h3></div>
+  <div class="card-body" style="padding:0;">
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Token</th><th>失败次数</th><th>状态</th><th>最近错误</th></tr></thead>
+        <tbody id="topFailures"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+let lineChart, pieChart;
+
+async function loadStats() {
+  const d = await api('GET', '/api/dashboard/stats');
+  document.getElementById('s-total').textContent = d.total;
+  document.getElementById('s-active').textContent = d.active;
+  document.getElementById('s-dead').textContent = d.dead;
+  document.getElementById('s-cooldown').textContent = d.cooldown;
+  document.getElementById('s-disabled').textContent = d.disabled;
+  document.getElementById('s-rate').textContent = d.success_rate_24h + '%';
+}
+
+async function loadLineChart() {
+  const d = await api('GET', '/api/dashboard/chart/success-rate');
+  const ctx = document.getElementById('chartLine').getContext('2d');
+  if (lineChart) lineChart.destroy();
+  lineChart = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: d.labels,
+      datasets: [{
+        label: '成功率 %',
+        data: d.rates,
+        borderColor: '#4f46e5',
+        backgroundColor: 'rgba(79,70,229,0.08)',
+        fill: true,
+        tension: 0.4,
+        pointRadius: 3,
+        spanGaps: true,
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        y: { min: 0, max: 100, grid: { color: '#f1f5f9' }, ticks: { callback: v => v+'%' } },
+        x: { grid: { display: false }, ticks: { maxTicksLimit: 8 } }
+      }
+    }
+  });
+}
+
+async function loadPieChart() {
+  const d = await api('GET', '/api/dashboard/chart/model-distribution');
+  const ctx = document.getElementById('chartPie').getContext('2d');
+  if (pieChart) pieChart.destroy();
+  if (!d.labels.length) {
+    ctx.canvas.parentElement.innerHTML = '<div class="empty-state"><p>暂无调用数据</p></div>';
+    return;
+  }
+  pieChart = new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+      labels: d.labels,
+      datasets: [{ data: d.values, borderWidth: 2 }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { position: 'bottom', labels: { font: { size: 11 } } } }
+    }
+  });
+}
+
+async function loadTopFailures() {
+  const items = await api('GET', '/api/dashboard/top-failures');
+  const tbody = document.getElementById('topFailures');
+  if (!items.length) {
+    tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--text-muted);padding:24px;">暂无失败记录</td></tr>';
+    return;
+  }
+  tbody.innerHTML = items.map(t => `
+    <tr>
+      <td><span class="token-code">${t.display_token}</span></td>
+      <td><span style="color:var(--danger);font-weight:600;">${t.fail_count}</span></td>
+      <td><span class="badge badge-${t.status}">${statusLabel(t.status)}</span></td>
+      <td style="color:var(--text-muted);font-size:12px;max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${t.last_error || '-'}</td>
+    </tr>
+  `).join('');
+}
+
+function statusLabel(s) {
+  return { active:'活跃', dead:'失效', cooldown:'冷却', disabled:'禁用' }[s] || s;
+}
+
+async function refresh() {
+  await Promise.all([loadStats(), loadLineChart(), loadPieChart(), loadTopFailures()]);
+}
+
+refresh();
+setInterval(refresh, 30000);
+</script>
+{% endblock %}

@@ -1,0 +1,1033 @@
+/**
+ * 选品市场 — 多选级联类目筛选（紫色风格，对齐参考 UI）
+ */
+
+/* 精选市场 / 第三方选品 主标签 */
+.wb-sm-main-tabs {
+  gap: 0.25rem;
+}
+.wb-sm-main-tab {
+  border: none;
+  background: transparent;
+  padding: 0.5rem 0.75rem;
+  margin-bottom: -1px;
+  color: var(--bs-secondary, #6c757d);
+  border-bottom: 3px solid transparent;
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+.wb-sm-main-tab:hover {
+  color: var(--wb-purple);
+}
+.wb-sm-main-tab.active {
+  color: var(--wb-purple);
+  font-weight: 600;
+  border-bottom-color: var(--wb-purple);
+}
+
+.sm-th-product .btn.active {
+  background-color: var(--bs-secondary-bg, #e9ecef);
+  border-color: var(--bs-secondary, #6c757d);
+}
+
+.sm-merge-fold-hint {
+  max-width: 300px;
+}
+
+.sm-cat-filter-wrap {
+  position: relative;
+  flex: 1 1 280px;
+  min-width: 200px;
+  max-width: 100%;
+}
+
+/* 选品市场：类目按钮并入「筛选」工具行时用，避免占满整行 flex */
+.sm-cat-filter-wrap.sm-cat-filter-wrap--toolbar-inline {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: none;
+}
+
+.sm-cat-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  margin-bottom: 6px;
+}
+
+.sm-cat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px 2px 10px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #8b6dff 0%, var(--wb-purple) 100%);
+  color: #fff;
+  font-size: 12px;
+  max-width: 280px;
+  line-height: 1.35;
+}
+
+.sm-cat-chip span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sm-cat-chip-more {
+  background: #e8e4ff;
+  color: #5b2ea6;
+  font-weight: 600;
+}
+
+.sm-cat-chip button {
+  border: none;
+  background: rgba(255, 255, 255, 0.25);
+  color: #fff;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  line-height: 1;
+  padding: 0;
+  font-size: 12px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.sm-cat-chip-more button {
+  background: rgba(91, 46, 166, 0.15);
+  color: #5b2ea6;
+}
+
+.sm-cat-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.sm-cat-search {
+  padding: 10px 10px 6px;
+  border-top: 1px solid #eee;
+  border-bottom: 1px solid #f3f0fa;
+  background: #fff;
+}
+
+.sm-cat-search-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sm-cat-search-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 32px;
+  padding: 6px 10px;
+  border: 1px solid #d4c8f5;
+  border-radius: 8px;
+  outline: none;
+  font-size: 13px;
+}
+
+.sm-cat-search-input:focus {
+  border-color: var(--wb-purple);
+  box-shadow: 0 0 0 3px rgba(123, 97, 255, 0.15);
+}
+
+.sm-cat-search-clear {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid #d4c8f5;
+  background: #fff;
+  color: #5b2ea6;
+  line-height: 1;
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+
+.sm-cat-search-results {
+  margin-top: 8px;
+  max-height: 240px;
+  overflow-y: auto;
+  border: 1px solid #f0ecfb;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.sm-cat-search-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  background: #fff;
+  border-bottom: 1px solid #f3f0fa;
+  text-align: left;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.sm-cat-search-item:hover {
+  background: #faf7ff;
+}
+
+.sm-cat-search-item:last-child {
+  border-bottom: 0;
+}
+
+.sm-cat-search-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sm-cat-search-meta {
+  flex: 0 0 auto;
+  color: #8a869b;
+  font-size: 12px;
+}
+
+.sm-cat-panel {
+  position: absolute;
+  z-index: 1080;
+  left: 0;
+  top: 100%;
+  margin-top: 4px;
+  width: min(640px, 96vw);
+  background: #fff;
+  border: 1px solid #d4c8f5;
+  border-radius: 10px;
+  box-shadow: 0 12px 40px rgba(111, 66, 193, 0.18);
+  padding: 0;
+  overflow: hidden;
+}
+
+.sm-cat-panel-inner {
+  display: flex;
+  min-height: 280px;
+  max-height: 420px;
+}
+
+.sm-cat-col {
+  flex: 1 1 50%;
+  min-width: 0;
+  border-right: 1px solid #eee;
+  overflow-y: auto;
+}
+
+.sm-cat-col:last-child {
+  border-right: none;
+}
+
+.sm-cat-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 10px;
+  cursor: default;
+  border: none;
+  width: 100%;
+  text-align: left;
+  background: #fff;
+  font-size: 13px;
+  border-bottom: 1px solid #f3f0fa;
+}
+
+/* 左栏：复选框 + 文案 + › 整块点击 = 展开右侧并全选/取消该父级下全部叶子类目 */
+.sm-cat-left-hit {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  cursor: pointer;
+  padding: 2px 0;
+  border-radius: 6px;
+}
+
+.sm-cat-left-hit:focus {
+  outline: 2px solid rgba(111, 66, 193, 0.45);
+  outline-offset: 1px;
+}
+
+.sm-cat-left-hit .sm-cat-left-cb {
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
+.sm-cat-left-hit .sm-cat-row-label {
+  cursor: pointer;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.sm-cat-left-hit .sm-cat-chev-inline {
+  flex-shrink: 0;
+  margin-left: auto;
+  padding: 4px 6px;
+  color: #9b8bc4;
+  font-size: 14px;
+}
+
+.sm-cat-left-hit:hover .sm-cat-chev-inline {
+  color: var(--wb-purple);
+}
+
+/* 右栏下钻箭头（与左栏整块点击不同，仍为行内点击下钻） */
+.sm-cat-col:last-child .sm-cat-row > .sm-cat-chev {
+  flex-shrink: 0;
+  color: #9b8bc4;
+  font-size: 14px;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+
+.sm-cat-row:hover {
+  background: #faf8ff;
+}
+
+.sm-cat-row.active {
+  background: #ede8ff;
+}
+
+.sm-cat-row .sm-cat-cb {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--wb-purple);
+}
+
+.sm-cat-row .sm-cat-row-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+.sm-cat-bc {
+  padding: 6px 12px;
+  font-size: 12px;
+  background: #fff;
+  border-bottom: 1px solid #eee;
+  color: #555;
+}
+
+.sm-cat-bc button {
+  border: none;
+  background: none;
+  color: var(--wb-purple);
+  padding: 0 2px;
+  cursor: pointer;
+}
+
+.sm-cat-bc button:hover {
+  text-decoration: underline;
+}
+
+.sm-cat-empty {
+  padding: 24px 12px;
+  text-align: center;
+  color: #999;
+  font-size: 13px;
+}
+
+.sm-cat-panel-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1070;
+  background: transparent;
+}
+
+/* 选品市场 — 按发货仓查询（弹层与类目同款紫色面板） */
+.sm-wh-filter-wrap {
+  position: relative;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.sm-wh-panel {
+  width: min(520px, 96vw);
+}
+
+.sm-wh-search-top {
+  border-top: none;
+}
+
+.sm-wh-list {
+  max-height: min(55vh, 400px);
+  overflow-y: auto;
+  padding: 0 4px 8px;
+  background: #fff;
+}
+
+.sm-wh-list .sm-cat-search-item {
+  border-radius: 0;
+}
+
+.btn-sm-cat-primary {
+  background: linear-gradient(135deg, #8b6dff 0%, var(--wb-purple) 100%);
+  border: none;
+  color: #fff;
+}
+
+.btn-sm-cat-primary:hover {
+  background: linear-gradient(135deg, #7d5ef0 0%, #5e36a8 100%);
+  color: #fff;
+}
+
+/*
+ * 表内复选框：与商品管理（wb-all-row-check）一致用原生控件，不用 Bootstrap .form-check-input。
+ * Qt WebEngine 下对 tbody 批量 .checked 后，form-check-input 常不重绘，需悬停才显示勾选。
+ */
+#sm-table input.sm-table-native-cb {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  vertical-align: middle;
+  cursor: pointer;
+  /* 显式使用系统默认绘制，避免被 Bootstrap 的 appearance/background 覆盖 */
+  appearance: auto;
+  -webkit-appearance: checkbox;
+}
+
+/* 采集时间列：升降序（仅手动点击才请求按 created_at 排序） */
+.sm-sort-arrows {
+  line-height: 1;
+}
+.sm-sort-btn {
+  border: none;
+  background: transparent;
+  padding: 0 1px;
+  margin: 0;
+  line-height: 0.85;
+  font-size: 9px;
+  color: #b0b4bf;
+  cursor: pointer;
+  border-radius: 2px;
+}
+.sm-sort-btn:hover {
+  color: var(--wb-purple);
+  background: rgba(111, 66, 193, 0.08);
+}
+.sm-sort-btn.is-active {
+  color: var(--wb-purple);
+  font-weight: 700;
+}
+.sm-th-collect-time .sm-sort-btn:focus-visible {
+  outline: 2px solid rgba(111, 66, 193, 0.45);
+  outline-offset: 1px;
+}
+
+/* 选品市场：发货仓列默认 6 字 + …；全文仅 title 提示，格内不因悬停/聚焦改排版 */
+#sm-table td.sm-wh-td {
+  max-width: 9rem;
+  vertical-align: middle;
+}
+.sm-wh-cell {
+  display: inline-block;
+  max-width: 100%;
+  cursor: default;
+  outline: none;
+  text-align: start;
+  line-height: 1.35;
+}
+.sm-wh-cell.sm-wh-single {
+  word-break: break-word;
+}
+.sm-wh-cell.sm-wh-truncated {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: clip;
+  max-width: 100%;
+  vertical-align: bottom;
+}
+
+/* Seerfar / WB 热卖搜索：Bootstrap Table 风格结果区 */
+.sf-fixed-table-container {
+  position: relative;
+}
+.sf-fixed-table-body {
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.sf-fixed-table-body::-webkit-scrollbar {
+  height: 0;
+}
+.sf-fixed-loading {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.88);
+  pointer-events: none;
+}
+.sf-fixed-loading.d-none {
+  display: none !important;
+}
+.sf-fixed-loading .loading-wrap {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+.sf-fixed-loading .loading-text {
+  font-size: 16px;
+  color: #626976;
+}
+.sf-fixed-loading .animation-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--wb-purple);
+  animation: sf-dot-pulse 0.9s ease-in-out infinite;
+}
+@keyframes sf-dot-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+#sf-product-table .product-avatar {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 4px;
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: #f1f3f5;
+  flex-shrink: 0;
+}
+#sf-product-table .multi-text-truncate {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+#sf-product-table .copySku svg,
+#sf-product-table .copy-seller-name svg {
+  width: 16px;
+  height: 16px;
+  vertical-align: text-bottom;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+ * 第三方选品 — 重构后紧凑布局（精装版）
+ * ═══════════════════════════════════════════════════════════════════ */
+
+/* ── 统一标签样式 ── */
+#sm-panel-seerfar .sf-label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #6e7581;
+  margin-bottom: 0.2rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+/* ── 面板内所有 form-control / form-select 统一美化 ── */
+#sm-panel-seerfar .form-control-sm,
+#sm-panel-seerfar .form-select-sm {
+  border-radius: 6px;
+  border-color: #ddd6f0;
+  font-size: 0.8rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+#sm-panel-seerfar .form-control-sm:focus,
+#sm-panel-seerfar .form-select-sm:focus {
+  border-color: #9b7fea;
+  box-shadow: 0 0 0 3px rgba(111, 66, 193, 0.1);
+}
+#sm-panel-seerfar .form-control-sm::placeholder {
+  color: #b5b9c2;
+  font-size: 0.76rem;
+}
+
+/* ── 认证卡片 ── */
+.sf-auth-card {
+  padding: 12px 16px 0;
+  background: linear-gradient(135deg, #faf9ff 0%, #f6f4fc 100%);
+  border-color: #ddd6f0 !important;
+  border-radius: 8px !important;
+  box-shadow: 0 1px 4px rgba(111, 66, 193, 0.06);
+  position: relative;
+  overflow: hidden;
+}
+/* 左侧紫色装饰条 */
+.sf-auth-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(180deg, #8b6dff 0%, var(--wb-purple) 100%);
+  border-radius: 8px 0 0 8px;
+}
+.sf-auth-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto 1.5fr 1fr;
+  gap: 8px 12px;
+  align-items: end;
+}
+.sf-auth-btn-cell {
+  padding-top: 0.15rem;
+  min-width: 0;
+}
+.sf-auth-btn-cell .btn {
+  white-space: nowrap;
+  font-size: 0.78rem;
+  padding: 0.3rem 1rem;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #8b6dff 0%, var(--wb-purple) 100%);
+  border: none;
+  box-shadow: 0 2px 6px rgba(111, 66, 193, 0.25);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.sf-auth-btn-cell .btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgba(111, 66, 193, 0.35);
+}
+.sf-auth-btn-cell .btn:active {
+  transform: translateY(0);
+}
+/* 认证卡片响应式 */
+@media (max-width: 900px) {
+  .sf-auth-grid {
+    grid-template-columns: 1fr 1fr auto;
+  }
+  .sf-auth-token-cell {
+    grid-column: span 2;
+  }
+}
+@media (max-width: 576px) {
+  .sf-auth-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── 使用说明折叠 ── */
+.sf-auth-help {
+  margin-top: 8px;
+  padding: 8px 4px 10px;
+  border-top: 1px dashed #e0d8f0;
+  font-size: 0.72rem;
+  color: #7c8290;
+  line-height: 1.55;
+}
+.sf-auth-help summary {
+  cursor: pointer;
+  color: #7c5ec9;
+  font-weight: 600;
+  font-size: 0.73rem;
+  user-select: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: color 0.15s;
+}
+.sf-auth-help summary:hover {
+  color: #5a32a3;
+  text-decoration: none;
+}
+.sf-auth-help summary::marker {
+  color: #9b7fea;
+}
+.sf-auth-help p {
+  margin-top: 6px;
+  padding: 6px 8px;
+  background: #f9f7ff;
+  border-radius: 6px;
+  border: 1px solid #ece7f8;
+}
+.sf-auth-help code {
+  font-size: 0.72em;
+  background: #ece7f8;
+  padding: 1px 4px;
+  border-radius: 3px;
+  color: #5b2ea6;
+}
+
+/* ── 筛选表单卡片 ── */
+.sf-filter-card {
+  padding: 14px 16px 0;
+  font-size: 0.8125rem;
+  border-color: #ddd6f0 !important;
+  border-radius: 8px !important;
+  box-shadow: 0 1px 4px rgba(111, 66, 193, 0.06);
+  position: relative;
+  overflow: visible;
+}
+/* 左侧紫色装饰条 */
+.sf-filter-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(180deg, #a78bfa 0%, #7c3aed 100%);
+  border-radius: 8px 0 0 8px;
+}
+.sf-filter-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px 16px;
+}
+@media (max-width: 900px) {
+  .sf-filter-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 576px) {
+  .sf-filter-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.sf-fg-item {
+  min-width: 0;
+  padding-bottom: 2px;
+}
+/* 类目 + 卖家类型 + 配送方式：独占一整行（跨网格全部列） */
+#sm-panel-seerfar .sf-filter-grid .sf-fg-item.sf-fg-span-row {
+  grid-column: 1 / -1;
+}
+/* 类目 + 卖家类型 + 配送方式：同一整行 flex */
+#sm-panel-seerfar .sf-filter-grid .sf-fg-item.sf-fg-seller-ful-row {
+  align-items: stretch;
+}
+#sm-panel-seerfar .sf-seller-ful-inner {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.65rem 1.25rem;
+  width: 100%;
+  min-width: 0;
+}
+#sm-panel-seerfar .sf-sfu-part {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.45rem 0.65rem;
+  min-width: 0;
+}
+/* 不占满中间空白：类目仅内容宽，卖家类型紧跟「清除」 */
+#sm-panel-seerfar .sf-sfu-part--cat {
+  flex: 0 0 auto;
+  align-items: flex-start;
+  min-width: 0;
+  max-width: 100%;
+}
+#sm-panel-seerfar .sf-sfu-part--cat .sf-label {
+  padding-top: 0.35rem;
+  white-space: nowrap;
+}
+#sm-panel-seerfar .sf-sfu-part--cat .sm-cat-filter-wrap {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+#sm-panel-seerfar .sf-sfu-part:not(.sf-sfu-part--cat):not(.sf-sfu-part--ful) {
+  flex: 0 0 auto;
+}
+#sm-panel-seerfar .sf-sfu-part .sf-label {
+  flex: 0 0 4.75rem;
+  width: 4.75rem;
+  margin-bottom: 0;
+  text-align: right;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+#sm-panel-seerfar .sf-sfu-part #sf-seller-type {
+  width: 7.5rem;
+  max-width: 12rem;
+  flex-shrink: 0;
+}
+#sm-panel-seerfar .sf-sfu-part--ful {
+  flex: 1 1 200px;
+  align-items: flex-start;
+  min-width: 0;
+}
+#sm-panel-seerfar .sf-sfu-part--ful .sf-label {
+  padding-top: 0.3rem;
+  white-space: nowrap;
+}
+#sm-panel-seerfar .sf-sfu-part--ful .sf-ful-inline {
+  flex: 1 1 0;
+  min-width: 0;
+}
+/* 第三方选品：筛选项名称与控件同一行（与 seerfar 官网横排一致） */
+#sm-panel-seerfar .sf-filter-grid .sf-fg-item {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+#sm-panel-seerfar .sf-filter-grid .sf-fg-item > .sf-label {
+  flex: 0 0 7rem;
+  width: 7rem;
+  max-width: 38%;
+  margin-bottom: 0;
+  text-align: right;
+  line-height: 1.25;
+  white-space: normal;
+  word-break: break-word;
+}
+/* 普通单行控件：标签垂直居中 */
+#sm-panel-seerfar .sf-filter-grid .sf-fg-item:not(.sf-fg-cat):not(:has(.sf-ful-inline)) > .sf-label {
+  align-self: center;
+}
+/* 含配送方式的整行：外层与内层顶对齐 */
+#sm-panel-seerfar .sf-filter-grid .sf-fg-item:has(.sf-ful-inline) {
+  align-items: flex-start;
+}
+#sm-panel-seerfar .sf-filter-grid .sf-fg-item > :not(.sf-label) {
+  flex: 1 1 0;
+  min-width: 0;
+}
+/* 品牌：避免 Bootstrap .input-group 默认 flex-wrap 把「下拉 + 文本框」折成两行 */
+#sm-panel-seerfar .sf-filter-grid .sf-fg-item .input-group {
+  flex-wrap: nowrap;
+  width: 100%;
+}
+#sm-panel-seerfar .sf-filter-grid .sf-fg-item .input-group > .form-select {
+  flex: 0 0 auto;
+  width: auto;
+  max-width: 5rem;
+}
+#sm-panel-seerfar .sf-filter-grid .sf-fg-item .input-group > .form-control {
+  flex: 1 1 0;
+  min-width: 0;
+}
+#sm-panel-seerfar .sf-fg-item .sf-ful-inline {
+  margin-top: 0;
+}
+/* 类目单元格需要 position:relative 来承载弹出面板 */
+.sf-fg-cat {
+  position: relative;
+}
+.sf-fg-cat .sm-cat-filter-wrap {
+  position: relative;
+  max-width: 100%;
+}
+.sf-category-ids-input {
+  font-size: 0.75rem;
+}
+
+/* ── 区间输入行 ── */
+#sm-panel-seerfar .sf-range-inline {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+}
+#sm-panel-seerfar .sf-range-inline .form-control {
+  flex: 1 1 0;
+  min-width: 0;
+}
+#sm-panel-seerfar .sf-range-sep {
+  flex: 0 0 auto;
+  color: #a9adb6;
+  font-size: 0.85rem;
+  user-select: none;
+}
+#sm-panel-seerfar .sf-weight-kg-range .input-group {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.sf-form-help {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1rem;
+  height: 1rem;
+  margin-left: 0.15rem;
+  border-radius: 50%;
+  background: #cfe2ff;
+  color: #0d6efd;
+  font-size: 0.65rem;
+  line-height: 1;
+  cursor: help;
+  vertical-align: middle;
+  user-select: none;
+}
+
+/* ── 配送方式：inline tag 样式 ── */
+.sf-ful-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 1px;
+}
+.sf-ful-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px 2px 5px;
+  border-radius: 5px;
+  background: linear-gradient(135deg, #f0ecfa 0%, #e8e3f5 100%);
+  border: 1px solid #ddd6f0;
+  font-size: 0.72rem;
+  color: #4a4d56;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+.sf-ful-tag:hover {
+  background: linear-gradient(135deg, #e5dff5 0%, #dbd3f0 100%);
+  border-color: #c4b8e4;
+}
+.sf-ful-tag .form-check-input {
+  width: 0.8rem;
+  height: 0.8rem;
+  margin: 0;
+  accent-color: var(--wb-purple);
+  border-radius: 3px;
+}
+.sf-ful-tag .form-check-input:checked + span,
+.sf-ful-tag:has(.form-check-input:checked) {
+  color: #5b2ea6;
+  font-weight: 600;
+}
+
+/* ── 底部操作栏 ── */
+.sf-filter-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0 12px;
+  margin-top: 10px;
+  border-top: 1px solid #e9e3f4;
+}
+.sf-filter-actions .sf-select-compact {
+  min-width: 3.75rem;
+}
+.sf-filter-actions .sf-label {
+  color: #7c8290;
+}
+.sf-filter-actions .sf-search-primary {
+  background: linear-gradient(135deg, #8b6dff 0%, var(--wb-purple) 100%);
+  border: none;
+  color: #fff;
+  letter-spacing: 0.3em;
+  padding: 0.32rem 1.6rem;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.82rem;
+  box-shadow: 0 2px 8px rgba(111, 66, 193, 0.25);
+  transition: transform 0.15s, box-shadow 0.15s;
+  margin-left: auto;
+}
+.sf-filter-actions .sf-search-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(111, 66, 193, 0.35);
+  background: linear-gradient(135deg, #7d5ef0 0%, #5e36a8 100%);
+}
+.sf-filter-actions .sf-search-primary:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 4px rgba(111, 66, 193, 0.2);
+}
+
+/* ── 状态行 ── */
+#sm-panel-seerfar .sf-status-line {
+  line-height: 1.35;
+  color: #8c919b;
+  font-size: 0.76rem;
+}
+
+/* ── Seerfar 表格头优化 ── */
+.sf-product-table th {
+  font-size: 0.75rem;
+  padding: 0.25rem 0.4rem !important;
+  white-space: nowrap;
+}
+
+/* ── Tab 淡入淡出动画 ── */
+.content-tab {
+  animation: fadeInTab var(--wb-transition) cubic-bezier(0.4, 0, 0.2, 1);
+}
+@keyframes fadeInTab {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+ * 分组工具栏：单行内 筛选 | 操作 | 分页（flex-wrap；整站可复用）
+ * ═══════════════════════════════════════════════════════════════════ */
+.wb-toolbar-grouped {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--wb-bg-subtle, #fafaff);
+  border: 1px solid var(--wb-border-color, #e4e0ed);
+  border-radius: var(--wb-radius, 8px);
+}
+
+.wb-toolbar-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.wb-toolbar-row + .wb-toolbar-row {
+  padding-top: 8px;
+  border-top: 1px dashed var(--wb-border-color, #e4e0ed);
+}
+
+.wb-toolbar-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.wb-toolbar-group-label {
+  font-size: 12px;
+  color: var(--wb-text-muted, #8b92a3);
+  padding-right: 4px;
+  letter-spacing: 0.02em;
+  user-select: none;
+}
+
+.wb-toolbar-pagination {
+  margin-left: auto;
+}
+
+@media (max-width: 640px) {
+  .wb-toolbar-pagination {
+    margin-left: 0;
+  }
+}

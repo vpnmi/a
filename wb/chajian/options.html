@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>WB 扩展设置</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        max-width: 480px;
+        padding: 16px;
+      }
+      label {
+        display: block;
+        margin-top: 12px;
+      }
+      input,
+      select {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 8px;
+        margin-top: 4px;
+      }
+      button {
+        margin-top: 12px;
+        padding: 8px 16px;
+        cursor: pointer;
+      }
+      .note {
+        color: #555;
+        font-size: 13px;
+        margin-top: 8px;
+      }
+      .err {
+        color: #b00020;
+        margin-top: 8px;
+      }
+      .ok {
+        color: #080;
+        margin-top: 8px;
+      }
+      pre#wb-test-out {
+        margin-top: 12px;
+        padding: 10px;
+        background: #f6f6f6;
+        border-radius: 8px;
+        font-size: 12px;
+        white-space: pre-wrap;
+        word-break: break-word;
+        max-height: 420px;
+        overflow: auto;
+      }
+      hr.sep {
+        border: none;
+        border-top: 1px solid #ddd;
+        margin: 20px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>WB 采集发布扩展</h2>
+    <p class="note">
+      填写与浏览器访问的采集台一致的根地址（无末尾斜杠）。若部署在 https 域名，保存时会请求浏览器授权访问该来源。
+    </p>
+    <label>服务器根 URL</label>
+    <input type="url" id="server-base" placeholder="http://81.68.81.201:8765" />
+    <label>用户名</label>
+    <input type="text" id="username" autocomplete="username" />
+    <label>密码</label>
+    <input type="password" id="password" autocomplete="current-password" />
+    <button type="button" id="btn-save-url">保存地址并申请权限</button>
+    <button type="button" id="btn-login">登录</button>
+    <button type="button" id="btn-ping">检测 /api/chajian/ping</button>
+    <div id="msg"></div>
+
+    <hr class="sep" />
+    <h3>WB 官方 API 直连测试</h3>
+    <p class="note">
+      在扩展后台直接请求 Wildberries HTTPS 接口（与采集台 Python
+      <code>wb_api.py</code> 相同域名与鉴权）。用于验证插件能否不经你们服务器与 WB
+      通信。推荐：先在上方登录采集台账号，再选店铺由服务器下发 Token（与「全局设置」里绑定的密钥一致）。
+      完整 Token 仅经内存交给扩展后台做本次测试，不会写入扩展 storage。
+      第 ③ 步故意提交空的 <code>upload/task</code> 列表，用于探测价折网关，不执行真实改价。
+    </p>
+    <label>从服务器使用已绑定店铺的 Token</label>
+    <select id="wb-shop-for-test">
+      <option value="">— 请先登录后刷新列表 —</option>
+    </select>
+    <button type="button" id="btn-refresh-wb-shops">刷新店铺列表</button>
+    <button type="button" id="btn-wb-test-from-server">拉取 Token 并运行三项测试</button>
+    <label>或手动粘贴 WB API Token（可选）</label>
+    <input type="password" id="wb-token-test" placeholder="不选店铺时可粘贴 Token" autocomplete="off" />
+    <button type="button" id="btn-wb-direct-test">用手动 Token 运行三项测试</button>
+    <pre id="wb-test-out" aria-live="polite"></pre>
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

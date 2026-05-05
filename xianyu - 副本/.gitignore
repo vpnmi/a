@@ -1,0 +1,121 @@
+__pycache__
+*node_modules/*
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+# Python lib directories (but not static/lib)
+lib/
+!static/lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+MANIFEST
+*.manifest
+*.spec
+.cache
+*.log
+local_settings.py
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+db.sqlite3
+__pypackages__/
+.venv
+
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Temporary files
+*.tmp
+*.temp
+temp/
+tmp/
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Local environment files
+.env.local
+.env.*.local
+.reply-server.service
+
+# ==================== 项目特定文件 ====================
+# 日志文件
+logs/
+realtime.log
+
+# 数据目录
+data/
+backups/
+
+# 闲鱼助手内嵌浏览器持久化数据（Cookie/缓存，含登录状态）
+.browser_data/
+
+# 比特浏览器采集：缓存的窗口 ID，供下次运行复用
+bite/.browser_id
+
+# 本店商品缓存（从闲鱼获取后持久化，可删除后点「更新缓存」重建）
+shop_cache/
+
+# 测试用 Cookie（获取后保存，勿提交）
+cookie.txt
+
+# Excel测试文件
+keywords_*.xlsx
+*.xls
+
+# 图片缓存
+*.png.cache
+*.jpg.cache
+
+# 配置文件（包含敏感信息）
+config.local.yml
+global_config.local.yml
+
+# 服务器账号密码（仅本地保存，切勿提交）
+server_credentials.txt
+.server_login.txt
+
+# 飞书应用凭证（切勿提交）
+feishu_app_credentials.txt
+feishu_relay/.env
+
+# 测试文件
+test_*.py
+*_test.py
+keywords_sample.xlsx
+
+# 备份文件
+*.bak
+*.backup
+*.old
+
+# 压缩文件
+*.zip
+*.tar.gz
+*.rar
+*.7z

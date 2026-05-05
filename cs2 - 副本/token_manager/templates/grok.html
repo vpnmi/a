@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}Grok2API{% endblock %}
+{% block topbar_title %}Grok2API{% endblock %}
+
+{% block content %}
+<div class="card" style="margin-bottom:16px;">
+  <div class="card-header"><h3>说明</h3></div>
+  <div class="card-body" style="font-size:13px;color:var(--text-muted);line-height:1.65;">
+    <p style="margin:0 0 10px 0;">Grok 网页转 API 由独立服务 <strong>chenyme/grok2api</strong> 提供（仓库内 <code>grok2api/</code>，默认端口 <strong>{{ public_grok2api_port }}</strong>）。</p>
+    <p style="margin:0 0 10px 0;">添加账号、Cookie、轮询池、配额等请在 <strong>Grok 自带后台</strong> 操作；本页通过管理接口拉取账号列表，仅作统一查看入口。</p>
+    <p style="margin:0;">请先在 <a href="/settings" style="color:var(--primary);">设置 → Grok2API 对接</a> 填写 <strong>内部访问地址</strong>（本机一般为空，Docker 为 <code>http://grok2api:8000</code>）和 <strong>管理密钥</strong>（与 grok2api 的 <code>app.app_key</code> 一致，默认常为 <code>grok2api</code>）。</p>
+  </div>
+</div>
+
+<div class="toolbar" style="margin-bottom:14px;">
+  <div class="toolbar-left" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+    <button type="button" class="btn btn-primary btn-sm" onclick="openGrokAdmin()">打开 Grok 后台</button>
+    <button type="button" class="btn btn-ghost btn-sm" onclick="loadGrokAccounts()">刷新账号列表</button>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-body" style="padding:0;">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>账号</th>
+            <th>Token</th>
+            <th>池</th>
+            <th>状态</th>
+            <th>使用次数</th>
+            <th>配额摘要</th>
+            <th>标签</th>
+          </tr>
+        </thead>
+        <tbody id="grokTable"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const _GK_PORT = {{ public_grok2api_port }};
+
+function openGrokAdmin() {
+  const h = location.hostname;
+  window.open('http://' + h + ':' + _GK_PORT + '/admin', '_blank', 'noopener,noreferrer');
+}
+
+function quotaBrief(q) {
+  if (!q || typeof q !== 'object') return '-';
+  const parts = [];
+  for (const k of ['auto', 'fast', 'expert', 'heavy']) {
+    const v = q[k];
+    if (v && typeof v.remaining === 'number') parts.push(k + ':' + v.remaining + '/' + (v.total || '?'));
+  }
+  return parts.length ? parts.join(' ') : '-';
+}
+
+async function loadGrokAccounts() {
+  const tbody = document.getElementById('grokTable');
+  tbody.innerHTML = '<tr><td colspan="7" style="padding:16px;color:var(--text-muted);">加载中…</td></tr>';
+  try {
+    const r = await api('GET', '/api/grok/accounts');
+    if (r.error) {
+      tbody.innerHTML = '<tr><td colspan="7"><div class="empty-state"><p>' + r.error + '</p></div></td></tr>';
+      return;
+    }
+    const items = r.tokens || [];
+    if (!items.length) {
+      tbody.innerHTML = '<tr><td colspan="7"><div class="empty-state"><p>暂无账号，请到 Grok 后台添加</p></div></td></tr>';
+      return;
+    }
+    tbody.innerHTML = items.map(t => {
+      const acc = (t.display_name && String(t.display_name).trim()) ? String(t.display_name).trim() : '—';
+      const tok = (t.token && t.token.length > 24) ? (t.token.slice(0, 10) + '…' + t.token.slice(-8)) : (t.token || '-');
+      const tags = (t.tags && t.tags.length) ? t.tags.join(', ') : '-';
+      return '<tr>' +
+        '<td style="font-size:13px;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="' + acc.replace(/"/g, '&quot;') + '">' + acc.replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</td>' +
+        '<td><span class="token-code" style="font-size:12px;">' + tok + '</span></td>' +
+        '<td style="font-size:12px;">' + (t.pool || 'basic') + '</td>' +
+        '<td><span class="badge badge-active">' + (t.status || '-') + '</span></td>' +
+        '<td style="text-align:center;">' + (t.use_count != null ? t.use_count : 0) + '</td>' +
+        '<td style="font-size:11px;color:var(--text-muted);">' + quotaBrief(t.quota) + '</td>' +
+        '<td style="font-size:11px;">' + tags + '</td>' +
+        '</tr>';
+    }).join('');
+  } catch (e) {
+    tbody.innerHTML = '<tr><td colspan="7"><div class="empty-state"><p>' + (e.message || '请求失败') + '</p></div></td></tr>';
+  }
+}
+
+loadGrokAccounts();
+</script>
+{% endblock %}

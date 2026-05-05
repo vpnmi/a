@@ -1,0 +1,87 @@
+/* =============================================================
+ * WB 跨境 ERP — 设计 Token
+ * 作用域：仅 SPA 根（.wb-spa）下生效，避免污染 legacy iframe 页
+ * ============================================================= */
+
+.wb-spa {
+  /* ---- 品牌主色（紫） ---- */
+  --wb2-brand: #6d5bff;
+  --wb2-brand-hover: #5744e6;
+  --wb2-brand-active: #4632c2;
+  --wb2-brand-soft: #eeebff;
+  --wb2-brand-softer: #f6f4ff;
+  --wb2-brand-grad: linear-gradient(135deg, #8170ff 0%, #5744e6 100%);
+
+  /* ---- 语义色 ---- */
+  --wb2-success: #16a34a;
+  --wb2-success-soft: #dcfce7;
+  --wb2-warning: #f59e0b;
+  --wb2-warning-soft: #fef3c7;
+  --wb2-danger: #dc2626;
+  --wb2-danger-soft: #fee2e2;
+  --wb2-info: #0ea5e9;
+  --wb2-info-soft: #e0f2fe;
+
+  /* ---- 中性灰（从亮到暗） ---- */
+  --wb2-bg-app: #f4f5f9;
+  --wb2-bg-card: #ffffff;
+  --wb2-bg-subtle: #fafbfd;
+  --wb2-bg-hover: #f5f6fa;
+  --wb2-bg-active: #eceef5;
+
+  --wb2-border: #e6e8ef;
+  --wb2-border-strong: #d5d9e4;
+  --wb2-divider: #eef0f5;
+
+  --wb2-text-1: #111827;
+  --wb2-text-2: #4b5563;
+  --wb2-text-3: #6b7280;
+  --wb2-text-4: #9ca3af;
+  --wb2-text-inverse: #ffffff;
+
+  /* ---- 圆角 ---- */
+  --wb2-radius-xs: 4px;
+  --wb2-radius-sm: 6px;
+  --wb2-radius: 8px;
+  --wb2-radius-lg: 12px;
+  --wb2-radius-xl: 16px;
+  --wb2-radius-pill: 999px;
+
+  /* ---- 阴影（分级） ---- */
+  --wb2-shadow-xs: 0 1px 2px rgba(17, 24, 39, 0.04);
+  --wb2-shadow-sm: 0 1px 3px rgba(17, 24, 39, 0.06), 0 1px 2px rgba(17, 24, 39, 0.04);
+  --wb2-shadow: 0 4px 12px rgba(17, 24, 39, 0.06), 0 2px 4px rgba(17, 24, 39, 0.04);
+  --wb2-shadow-md: 0 8px 20px rgba(17, 24, 39, 0.08), 0 2px 6px rgba(17, 24, 39, 0.04);
+  --wb2-shadow-lg: 0 16px 32px rgba(17, 24, 39, 0.1), 0 4px 8px rgba(17, 24, 39, 0.06);
+  --wb2-shadow-brand: 0 8px 20px rgba(109, 91, 255, 0.18);
+
+  /* ---- 间距 ---- */
+  --wb2-space-1: 4px;
+  --wb2-space-2: 8px;
+  --wb2-space-3: 12px;
+  --wb2-space-4: 16px;
+  --wb2-space-5: 20px;
+  --wb2-space-6: 24px;
+  --wb2-space-8: 32px;
+  --wb2-space-10: 40px;
+
+  /* ---- 字号 ---- */
+  --wb2-fs-xs: 12px;
+  --wb2-fs-sm: 13px;
+  --wb2-fs-base: 14px;
+  --wb2-fs-md: 15px;
+  --wb2-fs-lg: 16px;
+  --wb2-fs-xl: 18px;
+  --wb2-fs-2xl: 22px;
+  --wb2-fs-3xl: 28px;
+
+  /* ---- 布局常量 ---- */
+  --wb2-topbar-h: 56px;
+  --wb2-sidebar-w: 220px;
+  --wb2-sidebar-w-collapsed: 64px;
+
+  /* ---- 动效 ---- */
+  --wb2-trans-fast: 120ms ease;
+  --wb2-trans: 180ms cubic-bezier(0.4, 0, 0.2, 1);
+  --wb2-trans-slow: 260ms cubic-bezier(0.4, 0, 0.2, 1);
+}

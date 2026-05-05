@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Video 渲染测试</title>
+<style>
+body { font-family: sans-serif; padding: 20px; max-width: 800px; margin: auto; }
+.case { border: 1px solid #ccc; margin: 16px 0; padding: 16px; }
+.case h3 { margin: 0 0 8px; }
+.input { background: #f5f5f5; padding: 8px; font-family: monospace; font-size: 12px; }
+.output { border: 2px dashed #4f46e5; padding: 12px; margin-top: 8px; min-height: 50px; }
+video { max-width: 100%; }
+</style>
+</head>
+<body>
+<h1>OpenWebUI 视频渲染测试</h1>
+<p>模拟 OpenWebUI 用同款 marked v9 + DOMPurify 渲染流程, 看 4 种格式哪种能出播放器.</p>
+
+<div id="cases"></div>
+
+<script type="module">
+import { marked } from 'https://esm.sh/marked@9';
+import DOMPurify from 'https://esm.sh/dompurify@3';
+
+const URL = 'https://chat.tejiaapi.com/v1/files/video?id=a630432f4b40ccbeaa3a45b422d14b62';
+const cases = [
+  ['1. 直接 <video src> 属性', `\n\n<video src="${URL}" controls></video>\n\n`],
+  ['2. <video>URL</video> URL 在内容', `\n\n<video>${URL}</video>\n\n`],
+  ['3. <div><video>URL</video></div>', `\n\n<div><video>${URL}</video></div>\n\n`],
+  ['4. <div><video src=URL></video></div>', `\n\n<div><video src="${URL}" controls></video></div>\n\n`],
+  ['5. 直接原生 video 标签 (跳过 marked)', `<video src="${URL}" controls width="400"></video>`],
+];
+
+const container = document.getElementById('cases');
+
+for (const [label, content] of cases) {
+  const div = document.createElement('div');
+  div.className = 'case';
+
+  const tokens = marked.lexer(content);
+
+  let html = '';
+  for (const t of tokens) {
+    if (t.type === 'html') {
+      // 模拟 OpenWebUI HTMLToken 处理
+      const sanitized = DOMPurify.sanitize(t.text);
+      const videoMatch = sanitized.match(/<video[^>]*>([\s\S]*?)<\/video>/);
+      if (videoMatch) {
+        const src = videoMatch[1].trim() || (sanitized.match(/<video[^>]*src="([^"]+)"/) || [])[1];
+        if (src && src.startsWith('http')) {
+          html += `<video src="${src}" controls class="w-full"></video>`;
+        } else {
+          html += `<pre>HTMLToken got video tag, but src="${src}" 不是 URL → 渲染 fallback text: ${sanitized}</pre>`;
+        }
+      } else {
+        html += sanitized;
+      }
+    } else if (t.type === 'paragraph') {
+      html += `<p style="background:#fee;padding:4px;">paragraph (=text): ${t.text.replace(/</g,'&lt;')}</p>`;
+    } else if (t.type === 'space') {
+      // skip
+    } else {
+      html += `<pre>未处理 token type=${t.type}</pre>`;
+    }
+  }
+
+  div.innerHTML = `
+    <h3>${label}</h3>
+    <div class="input">INPUT: ${JSON.stringify(content)}</div>
+    <div>marked tokens: ${tokens.map(t => t.type).join(', ')}</div>
+    <div class="output">${html}</div>
+  `;
+  container.appendChild(div);
+}
+</script>
+</body>
+</html>

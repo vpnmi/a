@@ -1,0 +1,55 @@
+"""只跑测试不部署 (避免 SSH 踢)."""
+import paramiko, base64
+ssh = paramiko.SSHClient()
+ssh.set_missing_host_key_policy(paramiko.AutoAddPolicy())
+ssh.connect("130.94.30.195", username="root", password="Vpn@070809", timeout=30)
+
+script = r"""
+import requests, time, json
+r = requests.get('http://aizh-token-manager:5010/api/keys', timeout=5)
+sk = r.json()['keys'][0]['key']
+
+t0 = time.time()
+first_byte = None
+chunks = []
+content = []
+with requests.post(
+    'http://aizh-token-manager:5010/v1/chat/completions',
+    headers={'Authorization': f'Bearer {sk}', 'Content-Type': 'application/json'},
+    json={'model': 'gpt-5-3', 'messages': [{'role':'user','content':'用500个字介绍一下上海'}], 'stream': True},
+    stream=True, timeout=120,
+) as r:
+    for line in r.iter_lines(decode_unicode=True):
+        if not line: continue
+        if not line.startswith('data:'): continue
+        body = line[5:].strip()
+        if body == '[DONE]': break
+        if first_byte is None:
+            first_byte = time.time() - t0
+        try:
+            evt = json.loads(body)
+            piece = evt['choices'][0]['delta'].get('content', '')
+            if piece:
+                chunks.append((time.time() - t0, len(piece)))
+                content.append(piece)
+        except: pass
+
+total = time.time() - t0
+full = ''.join(content)
+print(f'first_byte:  {first_byte*1000:.0f}ms' if first_byte else 'NO first byte')
+print(f'total:       {total:.1f}s')
+print(f'chunks:      {len(chunks)}')
+print(f'content len: {len(full)}')
+if len(chunks) >= 5:
+    intervals = [int((chunks[i][0]-chunks[i-1][0])*1000) for i in range(1, min(15, len(chunks)))]
+    print(f'前 15 chunks 间隔(ms): {intervals}')
+print(f'\\n首 100: {full[:100]}')
+print(f'末 100: {full[-100:]}')
+"""
+b64 = base64.b64encode(script.encode()).decode()
+_, stdout, _ = ssh.exec_command(
+    f"docker exec aizh-chat2api sh -c \"echo {b64} | base64 -d > /tmp/t.py && python /tmp/t.py 2>&1\"",
+    timeout=180
+)
+print(stdout.read().decode(errors='ignore'))
+ssh.close()

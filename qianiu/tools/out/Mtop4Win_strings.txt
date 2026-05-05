@@ -1,0 +1,12 @@
+.?AUIAtlStringMgr@ATL@@
+.?AVCAtlStringMgr@ATL@@
+.tls$ZZZ
+2DigiCert Trusted G4 RSA4096 SHA256 TimeStamping CA
+2DigiCert Trusted G4 RSA4096 SHA256 TimeStamping CA0
+Ihttp://crl3.digicert.com/DigiCertTrustedG4RSA4096SHA256TimeStampingCA.crl0
+Lhttp://cacerts.digicert.com/DigiCertTrustedG4RSA4096SHA256TimeStampingCA.crt0
+acs.m.taobao.com
+acs.wapa.taobao.com
+acs.waptest.taobao.com
+amdc.m.taobao.com
+amdc.wapa.taobao.com

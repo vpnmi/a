@@ -1,0 +1,8 @@
+{
+  "api": "mtop.1688.freightinfoservice.getfreightinfowithscene",
+  "v": "1.0",
+  "ret": [
+    "FAIL_SYS_BIZPARAM_MISSED::缺少业务参数sendAddressCode"
+  ],
+  "data": {}
+}

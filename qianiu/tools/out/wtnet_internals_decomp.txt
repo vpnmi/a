@@ -1,0 +1,573 @@
+=== wtnet.dll internals decompiled (Ghidra) ===
+program: wtnet.dll
+base:    180000000
+targets: 18
+
+
+==============================================================================
+FUNCTION LAB_1032 @ wtnet+0x1032 (180001032)
+==============================================================================
+
+[*] no enclosing function — try createFunctionCmd at exact addr...
+name:      thunk_FUN_18001cdd0
+entry:     180001032
+signature: undefined8 __fastcall thunk_FUN_18001cdd0(longlong param_1, undefined8 param_2, undefined8 param_3, undefined8 param_4)
+body:      5 addresses
+
+
+undefined8
+thunk_FUN_18001cdd0(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+
+{
+  undefined8 uVar1;
+  
+  uVar1 = FUN_18001cdd0(param_1,param_2,param_3,param_4);
+  return uVar1;
+}
+
+
+
+==============================================================================
+FUNCTION LAB_10eb @ wtnet+0x10eb (1800010eb)
+==============================================================================
+
+[*] no enclosing function — try createFunctionCmd at exact addr...
+name:      thunk_FUN_18001ce70
+entry:     1800010eb
+signature: undefined8 __fastcall thunk_FUN_18001ce70(longlong param_1, undefined8 param_2, undefined8 param_3, undefined8 param_4)
+body:      5 addresses
+
+
+undefined8
+thunk_FUN_18001ce70(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+
+{
+  undefined8 uVar1;
+  
+  uVar1 = FUN_18001ce70(param_1,param_2,param_3,param_4);
+  return uVar1;
+}
+
+
+
+==============================================================================
+FUNCTION LAB_1195 @ wtnet+0x1195 (180001195)
+==============================================================================
+
+[*] no enclosing function — try createFunctionCmd at exact addr...
+name:      thunk_FUN_18001cb70
+entry:     180001195
+signature: undefined8 __fastcall thunk_FUN_18001cb70(longlong param_1)
+body:      5 addresses
+
+
+undefined8 thunk_FUN_18001cb70(longlong param_1)
+
+{
+  undefined8 uVar1;
+  
+  uVar1 = FUN_18001cb70(param_1);
+  return uVar1;
+}
+
+
+
+==============================================================================
+FUNCTION LAB_1465 @ wtnet+0x1465 (180001465)
+==============================================================================
+
+[*] no enclosing function — try createFunctionCmd at exact addr...
+name:      thunk_FUN_18001cec0
+entry:     180001465
+signature: undefined8 __fastcall thunk_FUN_18001cec0(longlong param_1, undefined8 param_2, ulonglong param_3, undefined8 param_4)
+body:      5 addresses
+
+
+undefined8
+thunk_FUN_18001cec0(longlong param_1,undefined8 param_2,ulonglong param_3,undefined8 param_4)
+
+{
+  undefined8 uVar1;
+  
+  uVar1 = FUN_18001cec0(param_1,param_2,param_3,param_4);
+  return uVar1;
+}
+
+
+
+==============================================================================
+FUNCTION LAB_185c @ wtnet+0x185c (18000185c)
+==============================================================================
+
+[*] no enclosing function — try createFunctionCmd at exact addr...
+name:      thunk_FUN_18001ccc0
+entry:     18000185c
+signature: undefined8 __fastcall thunk_FUN_18001ccc0(longlong param_1)
+body:      5 addresses
+
+
+undefined8 thunk_FUN_18001ccc0(longlong param_1)
+
+{
+  undefined8 uVar1;
+  
+  uVar1 = FUN_18001ccc0(param_1);
+  return uVar1;
+}
+
+
+
+==============================================================================
+FUNCTION LAB_18ca @ wtnet+0x18ca (1800018ca)
+==============================================================================
+
+[*] no enclosing function — try createFunctionCmd at exact addr...
+name:      thunk_FUN_18001cd10
+entry:     1800018ca
+signature: undefined8 __fastcall thunk_FUN_18001cd10(undefined8 * param_1)
+body:      5 addresses
+
+
+undefined8 thunk_FUN_18001cd10(undefined8 *param_1)
+
+{
+  undefined8 uVar1;
+  
+  uVar1 = FUN_18001cd10(param_1);
+  return uVar1;
+}
+
+
+
+==============================================================================
+FUNCTION LAB_1aeb @ wtnet+0x1aeb (180001aeb)
+==============================================================================
+
+[*] no enclosing function — try createFunctionCmd at exact addr...
+name:      thunk_FUN_18001ca00
+entry:     180001aeb
+signature: undefined __fastcall thunk_FUN_18001ca00(longlong * param_1, undefined2 param_2, undefined1 param_3, undefined4 param_4, undefined8 param_5)
+body:      5 addresses
+
+
+void thunk_FUN_18001ca00(longlong *param_1,undefined2 param_2,undefined1 param_3,undefined4 param_4,
+                        undefined8 param_5)
+
+{
+  FUN_18001ca00(param_1,param_2,param_3,param_4,param_5);
+  return;
+}
+
+
+
+==============================================================================
+FUNCTION LAB_1aff @ wtnet+0x1aff (180001aff)
+==============================================================================
+
+[*] no enclosing function — try createFunctionCmd at exact addr...
+name:      thunk_FUN_18001c4f0
+entry:     180001aff
+signature: undefined8 __fastcall thunk_FUN_18001c4f0(longlong * param_1, undefined8 * param_2, uint param_3, undefined8 param_4)
+body:      5 addresses
+
+
+undefined8
+thunk_FUN_18001c4f0(longlong *param_1,undefined8 *param_2,uint param_3,undefined8 param_4)
+
+{
+  undefined8 uVar1;
+  
+  uVar1 = FUN_18001c4f0(param_1,param_2,param_3,param_4);
+  return uVar1;
+}
+
+
+
+==============================================================================
+FUNCTION LAB_1c3f @ wtnet+0x1c3f (180001c3f)
+==============================================================================
+
+[*] no enclosing function — try createFunctionCmd at exact addr...
+name:      thunk_FUN_18001caf0
+entry:     180001c3f
+signature: undefined8 __fastcall thunk_FUN_18001caf0(longlong param_1, undefined8 param_2, undefined8 param_3, undefined8 param_4)
+body:      5 addresses
+
+
+undefined8
+thunk_FUN_18001caf0(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+
+{
+  undefined8 uVar1;
+  
+  uVar1 = FUN_18001caf0(param_1,param_2,param_3,param_4);
+  return uVar1;
+}
+
+
+
+==============================================================================
+FUNCTION LAB_1c5d @ wtnet+0x1c5d (180001c5d)
+==============================================================================
+
+[*] no enclosing function — try createFunctionCmd at exact addr...
+name:      thunk_FUN_18001c330
+entry:     180001c5d
+signature: undefined8 __fastcall thunk_FUN_18001c330(longlong * param_1, undefined8 param_2, undefined8 param_3, undefined8 param_4)
+body:      5 addresses
+
+
+undefined8
+thunk_FUN_18001c330(longlong *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+
+{
+  undefined8 uVar1;
+  
+  uVar1 = FUN_18001c330(param_1,param_2,param_3,param_4);
+  return uVar1;
+}
+
+
+
+==============================================================================
+FUNCTION LAB_1ad2 @ wtnet+0x1ad2 (180001ad2)
+==============================================================================
+
+[*] no enclosing function — try createFunctionCmd at exact addr...
+name:      thunk_FUN_18001c0a0
+entry:     180001ad2
+signature: undefined4 __fastcall thunk_FUN_18001c0a0(longlong * param_1, undefined8 param_2, undefined8 param_3, ulonglong param_4)
+body:      5 addresses
+
+
+undefined4
+thunk_FUN_18001c0a0(longlong *param_1,undefined8 param_2,undefined8 param_3,ulonglong param_4)
+
+{
+  undefined4 uVar1;
+  
+  uVar1 = FUN_18001c0a0(param_1,param_2,param_3,param_4);
+  return uVar1;
+}
+
+
+
+==============================================================================
+FUNCTION LAB_1dfc @ wtnet+0x1dfc (180001dfc)
+==============================================================================
+
+[*] no enclosing function — try createFunctionCmd at exact addr...
+name:      thunk_FUN_18001c3b0
+entry:     180001dfc
+signature: int __fastcall thunk_FUN_18001c3b0(uint param_1, void * param_2, uint * param_3, void * param_4)
+body:      5 addresses
+
+
+int thunk_FUN_18001c3b0(uint param_1,void *param_2,uint *param_3,void *param_4)
+
+{
+  int iVar1;
+  
+  iVar1 = FUN_18001c3b0(param_1,param_2,param_3,param_4);
+  return iVar1;
+}
+
+
+
+==============================================================================
+FUNCTION thunk_easy_io_create_7eb0 @ wtnet+0x7eb0 (180007eb0)
+==============================================================================
+
+name:      FUN_180007eb0
+entry:     180007eb0
+signature: longlong * __fastcall FUN_180007eb0(longlong * param_1, undefined8 param_2, undefined8 * param_3, undefined8 param_4)
+body:      612 addresses
+
+
+longlong *
+FUN_180007eb0(longlong *param_1,undefined8 param_2,undefined8 *param_3,undefined8 param_4)
+
+{
+  int *piVar1;
+  undefined *puVar2;
+  int iVar3;
+  longlong *plVar4;
+  int *piVar5;
+  undefined8 *puVar6;
+  undefined1 *puVar7;
+  uint uVar8;
+  int *piVar9;
+  bool bVar10;
+  undefined1 auStack_68 [32];
+  _SYSTEM_INFO local_48;
+  
+  puVar7 = auStack_68;
+  thunk_FUN_180003070("easy_eio_create1, cnt=%d",param_2,param_3,param_4);
+  LOCK();
+  iVar3 = DAT_180061918 + 1;
+  UNLOCK();
+  bVar10 = DAT_180061918 == 0;
+  DAT_180061918 = iVar3;
+  if (bVar10) {
+    InitializeCriticalSection((LPCRITICAL_SECTION)&DAT_1800618f0);
+  }
+  thunk_FUN_1800221e0(FUN_1800087f0);
+  iVar3 = __intrinsic_setjmp();
+  if (iVar3 == 0) {
+    if ((param_1 != (longlong *)0x0) && (*param_1 != 0)) {
+      return param_1;
+    }
+    uVar8 = (uint)param_2;
+    if (0x3f < (uint)param_2 - 1) {
+      GetSystemInfo(&local_48);
+      uVar8 = local_48.dwNumberOfProcessors;
+    }
+    plVar4 = thunk_FUN_18000f930(0);
+    if (plVar4 == (longlong *)0x0) {
+      return (longlong *)0x0;
+    }
+    if ((param_1 == (longlong *)0x0) &&
+       (param_1 = thunk_FUN_18000f5d0((longlong)plVar4,0x68,4), param_1 == (longlong *)0x0)) {
+      thunk_FUN_18000f9f0(plVar4);
+      return (longlong *)0x0;
+    }
+    *param_1 = 0;
+    param_1[1] = 0;
+    param_1[2] = 0;
+    param_1[3] = 0;
+    param_1[4] = 0;
+    param_1[5] = 0;
+    param_1[6] = 0;
+    param_1[7] = 0;
+    param_1[8] = 0;
+    param_1[9] = 0;
+    param_1[10] = 0;
+    param_1[0xb] = 0;
+    param_1[0xc] = 0;
+    *param_1 = (longlong)plVar4;
+    *(uint *)(param_1 + 8) = uVar8;
+    InitializeCriticalSection((LPCRITICAL_SECTION)(param_1 + 3));
+    thunk_FUN_180022190(PTR_thunk_FUN_18000f420_180060030);
+    param_3 = (undefined8 *)0x120;
+    puVar7 = (undefined1 *)(ulonglong)uVar8;
+    piVar5 = thunk_FUN_180002d80(param_1,uVar8,0x120);
+    if (piVar5 != (int *)0x0) {
+      param_1[9] = (longlong)piVar5;
+      piVar9 = piVar5 + 8;
+      *(uint *)(param_1 + 0xb) = *(uint *)(param_1 + 0xb) & 0xffffffdb | 0x88;
+      *(undefined4 *)((longlong)param_1 + 0x5c) = 0x400;
+      if (piVar9 < *(int **)(piVar5 + 6)) {
+        do {
+          piVar1 = piVar9 + 0x3c;
+          *(int **)piVar1 = piVar1;
+          *(int **)(piVar9 + 0x3e) = piVar1;
+          piVar1 = piVar9 + 0x40;
+          *(int **)piVar1 = piVar1;
+          *(int **)(piVar9 + 0x42) = piVar1;
+          puVar6 = thunk_FUN_180011dd0((longlong)plVar4,(uint)(0x400 / (longlong)(int)uVar8),0x28);
+          *(undefined8 **)(piVar9 + 0x38) = puVar6;
+          puVar6 = thunk_FUN_18000eb40(0x70);
+          *(undefined8 **)(piVar9 + 0x3a) = puVar6;
+          piVar1 = piVar9 + 0x2e;
+          *(int **)piVar1 = piVar1;
+          *(int **)(piVar9 + 0x30) = piVar1;
+          thunk_FUN_180002c80((undefined8 *)piVar9,(longlong)piVar5,FUN_1800085c0,&LAB_180001393);
+          piVar9 = (int *)((longlong)piVar9 + (longlong)piVar5[1]);
+        } while (piVar9 < *(int **)(piVar5 + 6));
+      }
+      EnterCriticalSection((LPCRITICAL_SECTION)&DAT_1800618f0);
+      puVar2 = PTR_LOOP_180060020;
+      plVar4 = param_1 + 1;
+      PTR_LOOP_180060020 = (undefined *)plVar4;
+      *plVar4 = (longlong)&PTR_LOOP_180060018;
+      param_1[2] = (longlong)puVar2;
+      *(longlong **)puVar2 = plVar4;
+      LeaveCriticalSection((LPCRITICAL_SECTION)&DAT_1800618f0);
+      thunk_FUN_1800221e0(0);
+      return param_1;
+    }
+  }
+  thunk_FUN_1800221e0(0);
+  thunk_FUN_1800081b0(param_1,(longlong)puVar7,param_3,param_4);
+  return (longlong *)0x0;
+}
+
+
+
+==============================================================================
+FUNCTION thunk_register_cb_9a40 @ wtnet+0x9a40 (180009a40)
+==============================================================================
+
+name:      FUN_180009a40
+entry:     180009a40
+signature: undefined8 __fastcall FUN_180009a40(longlong param_1, undefined8 param_2, undefined8 param_3, undefined8 param_4)
+body:      69 addresses
+
+
+undefined8 FUN_180009a40(longlong param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+
+{
+  undefined **ppuVar1;
+  undefined8 *puVar2;
+  
+  if (*(longlong *)(param_1 + 0x60) == 0) {
+    ppuVar1 = thunk_FUN_180025690();
+    puVar2 = thunk_FUN_180024770(ppuVar1);
+    if (puVar2 == (undefined8 *)0x0) {
+      thunk_FUN_180003070("SLIGHT_SSL_CTX_new() failed",param_2,param_3,param_4);
+      return 0xffffffff;
+    }
+    *(undefined8 **)(param_1 + 0x60) = puVar2;
+  }
+  return 0;
+}
+
+
+
+==============================================================================
+FUNCTION thunk_easy_io_start_8340 @ wtnet+0x8340 (180008340)
+==============================================================================
+
+name:      FUN_180008340
+entry:     180008340
+signature: undefined8 __fastcall FUN_180008340(longlong * param_1)
+body:      194 addresses
+
+
+undefined8 FUN_180008340(longlong *param_1)
+
+{
+  uint uVar1;
+  uintptr_t uVar2;
+  undefined8 *_ArgList;
+  uint local_res8 [2];
+  
+  if ((param_1 != (longlong *)0x0) && (*param_1 != 0)) {
+    uVar1 = *(uint *)(param_1 + 0xb);
+    if ((uVar1 & 2) != 0) {
+      return 0xfffffffe;
+    }
+    if ((uVar1 & 8) != 0) {
+      *(uint *)(param_1 + 0xb) = uVar1 & 0xffffff7b;
+    }
+    EnterCriticalSection((LPCRITICAL_SECTION)(param_1 + 3));
+    _ArgList = (undefined8 *)(param_1[9] + 0x20);
+    if (_ArgList < *(undefined8 **)(param_1[9] + 0x18)) {
+      do {
+        uVar2 = _beginthreadex((void *)0x0,0,(_StartAddress *)*_ArgList,_ArgList,2,local_res8);
+        _ArgList[1] = uVar2;
+        _ArgList = (undefined8 *)((longlong)_ArgList + (longlong)*(int *)(param_1[9] + 4));
+      } while (_ArgList < *(undefined8 **)(param_1[9] + 0x18));
+    }
+    *(uint *)(param_1 + 0xb) = *(uint *)(param_1 + 0xb) | 2;
+    LeaveCriticalSection((LPCRITICAL_SECTION)(param_1 + 3));
+    return 0;
+  }
+  return 0xffffffff;
+}
+
+
+
+==============================================================================
+FUNCTION thunk_alloc_session_3950 @ wtnet+0x3950 (180003950)
+==============================================================================
+
+name:      FUN_180003950
+entry:     180003950
+signature: undefined8 * __fastcall FUN_180003950(undefined8 * param_1, undefined8 param_2, int param_3, undefined8 param_4, int param_5, longlong param_6)
+body:      178 addresses
+
+
+undefined8 *
+FUN_180003950(undefined8 *param_1,undefined8 param_2,int param_3,undefined8 param_4,int param_5,
+             longlong param_6)
+
+{
+  undefined8 uVar1;
+  
+  uVar1 = 0;
+  if (param_1 == (undefined8 *)0x0) {
+    param_1 = thunk_FUN_180008ae0(0);
+    uVar1 = param_1[1];
+  }
+  memset(param_1,0,0x1a0);
+  param_1[1] = uVar1;
+  *(undefined1 *)((longlong)param_1 + 0x32) = 3;
+  param_1[0x25] = param_2;
+  param_1[0x30] = param_4;
+  param_1[0x24] = (longlong)param_5;
+  param_1[10] = (double)param_3;
+  if (param_6 != 0) {
+    param_1[0x31] = param_6;
+    param_1[0x24] = (longlong)param_5 | 2;
+  }
+  return param_1;
+}
+
+
+
+==============================================================================
+FUNCTION thunk_alloc_keys_f740 @ wtnet+0xf740 (18000f740)
+==============================================================================
+
+name:      FUN_18000f740
+entry:     18000f740
+signature: undefined8 * __fastcall FUN_18000f740(longlong param_1, uint param_2)
+body:      58 addresses
+
+
+undefined8 * FUN_18000f740(longlong param_1,uint param_2)
+
+{
+  undefined8 *_Dst;
+  
+  _Dst = thunk_FUN_18000f5d0(param_1,param_2,4);
+  if (_Dst != (undefined8 *)0x0) {
+    memset(_Dst,0,(ulonglong)param_2);
+  }
+  return _Dst;
+}
+
+
+
+==============================================================================
+FUNCTION thunk_connect_38d0 @ wtnet+0x38d0 (1800038d0)
+==============================================================================
+
+name:      FUN_1800038d0
+entry:     1800038d0
+signature: int __fastcall FUN_1800038d0(longlong param_1, short * param_2, longlong param_3, undefined8 param_4)
+body:      92 addresses
+
+
+int FUN_1800038d0(longlong param_1,short *param_2,longlong param_3,undefined8 param_4)
+
+{
+  int iVar1;
+  short *psVar2;
+  longlong lVar3;
+  undefined8 local_28;
+  undefined8 uStack_20;
+  undefined8 local_18;
+  
+  if ((*param_2 != 0) && (param_3 != 0)) {
+    local_28 = *(undefined8 *)param_2;
+    uStack_20 = *(undefined8 *)(param_2 + 4);
+    local_18 = *(undefined8 *)(param_2 + 8);
+    psVar2 = (short *)&local_28;
+    lVar3 = param_3;
+    iVar1 = thunk_FUN_1800030e0(param_1,psVar2,param_3,param_4);
+    if (iVar1 != 0) {
+      thunk_FUN_180008ba0(param_3,psVar2,lVar3,param_4);
+    }
+    return iVar1;
+  }
+  return -1;
+}
+
+
+
+==============================================================================
+SUMMARY
+==============================================================================
+decompiled OK: 18 / 18

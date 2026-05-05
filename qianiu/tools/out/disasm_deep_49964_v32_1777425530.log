@@ -1,0 +1,856 @@
+[*] attach pid=49964
+[*] log=c:\Users\li\Desktop\curosr\qianiu\tools\out\disasm_deep_49964_v32_1777425530.log
+
+========== results JSON ==========
+{
+  "registerPushCb": {
+    "rva": "0x2750",
+    "insns": 155,
+    "stores": [
+      {
+        "insOff": "0x2750",
+        "baseReg": "rsp",
+        "baseTag": "rsp",
+        "offset": "+0x18",
+        "valReg": "rbx",
+        "valTag": "cb*",
+        "raw": "mov [rsp+ 0x18], rbx"
+      },
+      {
+        "insOff": "0x276e",
+        "baseReg": "rbp",
+        "baseTag": "rbp",
+        "offset": "+0x40",
+        "valReg": "rax",
+        "valTag": "a3",
+        "raw": "mov [rbp+ 0x40], rax"
+      },
+      {
+        "insOff": "0x27d4",
+        "baseReg": "rbp",
+        "baseTag": "rbp",
+        "offset": "-0x20",
+        "valReg": "rdi",
+        "valTag": "a3",
+        "raw": "mov [rbp- 0x20], rdi"
+      },
+      {
+        "insOff": "0x2838",
+        "baseReg": "rsp",
+        "baseTag": "rsp",
+        "offset": "+0x48",
+        "valReg": "0",
+        "valTag": "0",
+        "raw": "mov [rsp+ 0x48], 0"
+      },
+      {
+        "insOff": "0x284e",
+        "baseReg": "rbp",
+        "baseTag": "rbp",
+        "offset": "+0x30",
+        "valReg": "rax",
+        "valTag": "a3",
+        "raw": "mov [rbp+ 0x30], rax"
+      },
+      {
+        "insOff": "0x2870",
+        "baseReg": "rbp",
+        "baseTag": "rbp",
+        "offset": "-0x10",
+        "valReg": "0",
+        "valTag": "0",
+        "raw": "mov [rbp- 0x10], 0"
+      },
+      {
+        "insOff": "0x2891",
+        "baseReg": "rbp",
+        "baseTag": "rbp",
+        "offset": "+0x10",
+        "valReg": "0",
+        "valTag": "0",
+        "raw": "mov [rbp+ 0x10], 0"
+      },
+      {
+        "insOff": "0x2895",
+        "baseReg": "rbp",
+        "baseTag": "rbp",
+        "offset": "-0x50",
+        "valReg": "rax",
+        "valTag": "a3",
+        "raw": "mov [rbp- 0x50], rax"
+      },
+      {
+        "insOff": "0x28a0",
+        "baseReg": "rsp",
+        "baseTag": "rsp",
+        "offset": "+0x30",
+        "valReg": "rax",
+        "valTag": "a3",
+        "raw": "mov [rsp+ 0x30], rax"
+      },
+      {
+        "insOff": "0x28a5",
+        "baseReg": "rsp",
+        "baseTag": "rsp",
+        "offset": "+0x28",
+        "valReg": "0",
+        "valTag": "0",
+        "raw": "mov [rsp+ 0x28], 0"
+      },
+      {
+        "insOff": "0x28aa",
+        "baseReg": "rsp",
+        "baseTag": "rsp",
+        "offset": "+0x20",
+        "valReg": "0",
+        "valTag": "0",
+        "raw": "mov [rsp+ 0x20], 0"
+      },
+      {
+        "insOff": "0x290b",
+        "baseReg": "rbp",
+        "baseTag": "rbp",
+        "offset": "-0x70",
+        "valReg": "0",
+        "valTag": "0",
+        "raw": "mov [rbp- 0x70], 0"
+      },
+      {
+        "insOff": "0x299c",
+        "baseReg": "rsp",
+        "baseTag": "rsp",
+        "offset": "+0x20",
+        "valReg": "rax",
+        "valTag": "a3",
+        "raw": "mov [rsp+ 0x20], rax"
+      }
+    ],
+    "callTargets": [
+      "0x4b60",
+      "0x4b60",
+      "0x4640",
+      "0x50d0",
+      "0x2a894",
+      "0x2a894",
+      "0x2a894",
+      "0x114c0",
+      "0x2a4c0"
+    ],
+    "followedCallees": [
+      {
+        "name": "registerPushCb_callee_0x4b60",
+        "rva": "0x4b60",
+        "stores": [
+          {
+            "insOff": "0x4b60",
+            "baseReg": "rsp",
+            "baseTag": "rsp",
+            "offset": "+0x10",
+            "valReg": "rbx",
+            "valTag": "rbx",
+            "raw": "mov [rsp+ 0x10], rbx"
+          },
+          {
+            "insOff": "0x4b65",
+            "baseReg": "rsp",
+            "baseTag": "rsp",
+            "offset": "+0x18",
+            "valReg": "rbp",
+            "valTag": "rbp",
+            "raw": "mov [rsp+ 0x18], rbp"
+          },
+          {
+            "insOff": "0x4b6a",
+            "baseReg": "rsp",
+            "baseTag": "rsp",
+            "offset": "+0x20",
+            "valReg": "rdi",
+            "valTag": "rdi",
+            "raw": "mov [rsp+ 0x20], rdi"
+          },
+          {
+            "insOff": "0x4b97",
+            "baseReg": "rcx",
+            "baseTag": "rcx",
+            "offset": "+0x10",
+            "valReg": "rbx",
+            "valTag": "rbx",
+            "raw": "mov [rcx+ 0x10], rbx"
+          },
+          {
+            "insOff": "0x4b9b",
+            "baseReg": "rcx",
+            "baseTag": "rcx",
+            "offset": "+0x18",
+            "valReg": "0xf",
+            "valTag": "0xf",
+            "raw": "mov [rcx+ 0x18], 0xf"
+          },
+          {
+            "insOff": "0x4bb5",
+            "baseReg": "rsp",
+            "baseTag": "rsp",
+            "offset": "+0x30",
+            "valReg": "rsi",
+            "valTag": "rsi",
+            "raw": "mov [rsp+ 0x30], rsi"
+          },
+          {
+            "insOff": "0x4c2e",
+            "baseReg": "r14",
+            "baseTag": "r14",
+            "offset": "+0x0",
+            "valReg": "rsi",
+            "valTag": "rsi",
+            "raw": "mov [r14+0x0], rsi"
+          },
+          {
+            "insOff": "0x4c34",
+            "baseReg": "r14",
+            "baseTag": "r14",
+            "offset": "+0x10",
+            "valReg": "rbx",
+            "valTag": "rbx",
+            "raw": "mov [r14+ 0x10], rbx"
+          },
+          {
+            "insOff": "0x4c3b",
+            "baseReg": "r14",
+            "baseTag": "r14",
+            "offset": "+0x18",
+            "valReg": "rdi",
+            "valTag": "rdi",
+            "raw": "mov [r14+ 0x18], rdi"
+          }
+        ],
+        "insns": 67
+      },
+      {
+        "name": "registerPushCb_callee_0x4640",
+        "rva": "0x4640",
+        "stores": [
+          {
+            "insOff": "0x4645",
+            "baseReg": "rsp",
+            "baseTag": "rsp",
+            "offset": "+0x10",
+            "valReg": "rsi",
+            "valTag": "rsi",
+            "raw": "mov [rsp+ 0x10], rsi"
+          },
+          {
+            "insOff": "0x464a",
+            "baseReg": "rsp",
+            "baseTag": "rsp",
+            "offset": "+0x18",
+            "valReg": "rdi",
+            "valTag": "rdi",
+            "raw": "mov [rsp+ 0x18], rdi"
+          },
+          {
+            "insOff": "0x465d",
+            "baseReg": "rcx",
+            "baseTag": "rcx",
+            "offset": "+0x10",
+            "valReg": "rax",
+            "valTag": "rax",
+            "raw": "mov [rcx+ 0x10], rax"
+          },
+          {
+            "insOff": "0x4664",
+            "baseReg": "rcx",
+            "baseTag": "rcx",
+            "offset": "+0x18",
+            "valReg": "rax",
+            "valTag": "rax",
+            "raw": "mov [rcx+ 0x18], rax"
+          },
+          {
+            "insOff": "0x4692",
+            "baseReg": "rcx",
+            "baseTag": "rcx",
+            "offset": "+0x10",
+            "valReg": "rsi",
+            "valTag": "rsi",
+            "raw": "mov [rcx+ 0x10], rsi"
+          },
+          {
+            "insOff": "0x4696",
+            "baseReg": "rcx",
+            "baseTag": "rcx",
+            "offset": "+0x18",
+            "valReg": "0xf",
+            "valTag": "0xf",
+            "raw": "mov [rcx+ 0x18], 0xf"
+          },
+          {
+            "insOff": "0x471e",
+            "baseReg": "rdi",
+            "baseTag": "rdi",
+            "offset": "+0x0",
+            "valReg": "rax",
+            "valTag": "rax",
+            "raw": "mov [rdi+0x0], rax"
+          },
+          {
+            "insOff": "0x4724",
+            "baseReg": "rdi",
+            "baseTag": "rdi",
+            "offset": "+0x10",
+            "valReg": "rsi",
+            "valTag": "rsi",
+            "raw": "mov [rdi+ 0x10], rsi"
+          },
+          {
+            "insOff": "0x472b",
+            "baseReg": "rdi",
+            "baseTag": "rdi",
+            "offset": "+0x18",
+            "valReg": "rbx",
+            "valTag": "rbx",
+            "raw": "mov [rdi+ 0x18], rbx"
+          }
+        ],
+        "insns": 71
+      },
+      {
+        "name": "registerPushCb_callee_0x50d0",
+        "rva": "0x50d0",
+        "stores": [
+          {
+            "insOff": "0x50d0",
+            "baseReg": "rsp",
+            "baseTag": "rsp",
+            "offset": "+0x20",
+            "valReg": "r9",
+            "valTag": "r9",
+            "raw": "mov [rsp+ 0x20], r9"
+          },
+          {
+            "insOff": "0x50d5",
+            "baseReg": "rsp",
+            "baseTag": "rsp",
+            "offset": "+0x18",
+            "valReg": "r8",
+            "valTag": "r8",
+            "raw": "mov [rsp+ 0x18], r8"
+          },
+          {
+            "insOff": "0x50da",
+            "baseReg": "rsp",
+            "baseTag": "rsp",
+            "offset": "+0x10",
+            "valReg": "dl",
+            "valTag": "dl",
+            "raw": "mov [rsp+ 0x10], dl"
+          },
+          {
+            "insOff": "0x50fe",
+            "baseReg": "rbp",
+            "baseTag": "rbp",
+            "offset": "-0x38",
+            "valReg": "rsi",
+            "valTag": "rsi",
+            "raw": "mov [rbp- 0x38], rsi"
+          },
+          {
+            "insOff": "0x514c",
+            "baseReg": "rbp",
+            "baseTag": "rbp",
+            "offset": "-0x30",
+            "valReg": "rdx",
+            "valTag": "rdx",
+            "raw": "mov [rbp- 0x30], rdx"
+          },
+          {
+            "insOff": "0x5150",
+            "baseReg": "rbp",
+            "baseTag": "rbp",
+            "offset": "+0x80",
+            "valReg": "0",
+            "valTag": "0",
+            "raw": "mov [rbp+ 0x80], 0"
+          },
+          {
+            "insOff": "0x515d",
+            "baseReg": "rbp",
+            "baseTag": "rbp",
+            "offset": "-0x28",
+            "valReg": "0",
+            "valTag": "0",
+            "raw": "mov [rbp- 0x28], 0"
+          },
+          {
+            "insOff": "0x5165",
+            "baseReg": "rbp",
+            "baseTag": "rbp",
+            "offset": "-0x20",
+            "valReg": "0",
+            "valTag": "0",
+            "raw": "mov [rbp- 0x20], 0"
+          }
+        ],
+        "insns": 80
+      },
+      {
+        "name": "registerPushCb_callee_0x2a894",
+        "rva": "0x2a894",
+        "stores": [
+          {
+            "insOff": "0x2a8ac",
+            "baseReg": "rcx",
+            "baseTag": "rcx",
+            "offset": "+0x0",
+            "valReg": "rax",
+            "valTag": "rax",
+            "raw": "mov [rcx+0x0], rax"
+          }
+        ],
+        "insns": 17
+      },
+      {
+        "name": "registerPushCb_callee_0x114c0",
+        "rva": "0x114c0",
+        "stores": [
+          {
+            "insOff": "0x114d9",
+            "baseReg": "rsp",
+            "baseTag": "rsp",
+            "offset": "+0x830",
+            "valReg": "rax",
+            "valTag": "rax",
+            "raw": "mov [rsp+ 0x830], rax"
+          },
+          {
+            "insOff": "0x1152c",
+            "baseReg": "rsp",
+            "baseTag": "rsp",
+            "offset": "+0x28",
+            "valReg": "r15",
+            "valTag": "r15",
+            "raw": "mov [rsp+ 0x28], r15"
+          },
+          {
+            "insOff": "0x11531",
+            "baseReg": "rsp",
+            "baseTag": "rsp",
+            "offset": "+0x20",
+            "valReg": "0",
+            "valTag": "0",
+            "raw": "mov [rsp+ 0x20], 0"
+          },
+          {
+            "insOff": "0x1158c",
+            "baseReg": "rsp",
+            "baseTag": "rsp",
+            "offset": "+0x28",
+            "valReg": "rdx",
+            "valTag": "rdx",
+            "raw": "mov [rsp+ 0x28], rdx"
+          },
+          {
+            "insOff": "0x11591",
+            "baseReg": "rsp",
+            "baseTag": "rsp",
+            "offset": "+0x20",
+            "valReg": "r14d",
+            "valTag": "r14d",
+            "raw": "mov [rsp+ 0x20], r14d"
+          }
+        ],
+        "insns": 64
+      },
+      {
+        "name": "registerPushCb_callee_0x2a4c0",
+        "rva": "0x2a4c0",
+        "stores": [],
+        "insns": 6
+      }
+    ]
+  },
+  "registerConnectCb": {
+    "rva": "0x2af0",
+    "insns": 12,
+    "stores": [
+      {
+        "insOff": "0x2b0f",
+        "baseReg": "rsp",
+        "baseTag": "rsp",
+        "offset": "+0x20",
+        "valReg": "rax",
+        "valTag": "rax",
+        "raw": "mov [rsp+ 0x20], rax"
+      }
+    ],
+    "callTargets": [
+      "0x114c0"
+    ],
+    "followedCallees": [
+      {
+        "name": "registerConnectCb_callee_0x114c0",
+        "rva": "0x114c0",
+        "stores": [
+          {
+            "insOff": "0x114d9",
+            "baseReg": "rsp",
+            "baseTag": "rsp",
+            "offset": "+0x830",
+            "valReg": "rax",
+            "valTag": "rax",
+            "raw": "mov [rsp+ 0x830], rax"
+          },
+          {
+            "insOff": "0x1152c",
+            "baseReg": "rsp",
+            "baseTag": "rsp",
+            "offset": "+0x28",
+            "valReg": "r15",
+            "valTag": "r15",
+            "raw": "mov [rsp+ 0x28], r15"
+          },
+          {
+            "insOff": "0x11531",
+            "baseReg": "rsp",
+            "baseTag": "rsp",
+            "offset": "+0x20",
+            "valReg": "0",
+            "valTag": "0",
+            "raw": "mov [rsp+ 0x20], 0"
+          },
+          {
+            "insOff": "0x1158c",
+            "baseReg": "rsp",
+            "baseTag": "rsp",
+            "offset": "+0x28",
+            "valReg": "rdx",
+            "valTag": "rdx",
+            "raw": "mov [rsp+ 0x28], rdx"
+          },
+          {
+            "insOff": "0x11591",
+            "baseReg": "rsp",
+            "baseTag": "rsp",
+            "offset": "+0x20",
+            "valReg": "r14d",
+            "valTag": "r14d",
+            "raw": "mov [rsp+ 0x20], r14d"
+          }
+        ],
+        "insns": 64
+      }
+    ]
+  },
+  "bindApp": {
+    "rva": "0x2b40",
+    "insns": 172,
+    "stores": [
+      {
+        "insOff": "0x2b40",
+        "baseReg": "rsp",
+        "baseTag": "rsp",
+        "offset": "+0x18",
+        "valReg": "rbx",
+        "valTag": "rbx",
+        "raw": "mov [rsp+ 0x18], rbx"
+      },
+      {
+        "insOff": "0x2b45",
+        "baseReg": "rsp",
+        "baseTag": "rsp",
+        "offset": "+0x20",
+        "valReg": "rsi",
+        "valTag": "this",
+        "raw": "mov [rsp+ 0x20], rsi"
+      },
+      {
+        "insOff": "0x2b59",
+        "baseReg": "rsp",
+        "baseTag": "rsp",
+        "offset": "+0x58",
+        "valReg": "rax",
+        "valTag": "cb*",
+        "raw": "mov [rsp+ 0x58], rax"
+      },
+      {
+        "insOff": "0x2b61",
+        "baseReg": "rip",
+        "baseTag": "rip",
+        "offset": "+0x3b678",
+        "valReg": "rdx",
+        "valTag": "cb*",
+        "raw": "mov [rip+ 0x3b678], rdx"
+      },
+      {
+        "insOff": "0x2b8a",
+        "baseReg": "rsp",
+        "baseTag": "rsp",
+        "offset": "+0x28",
+        "valReg": "rax",
+        "valTag": "cb*",
+        "raw": "mov [rsp+ 0x28], rax"
+      },
+      {
+        "insOff": "0x2b96",
+        "baseReg": "rsp",
+        "baseTag": "rsp",
+        "offset": "+0x20",
+        "valReg": "rax",
+        "valTag": "cb*",
+        "raw": "mov [rsp+ 0x20], rax"
+      },
+      {
+        "insOff": "0x2bc3",
+        "baseReg": "rsp",
+        "baseTag": "rsp",
+        "offset": "+0x30",
+        "valReg": "rax",
+        "valTag": "cb*",
+        "raw": "mov [rsp+ 0x30], rax"
+      },
+      {
+        "insOff": "0x2c58",
+        "baseReg": "rdi",
+        "baseTag": "rdi",
+        "offset": "+0x0",
+        "valReg": "1",
+        "valTag": "1",
+        "raw": "mov [rdi+0x0], 1"
+      },
+      {
+        "insOff": "0x2c64",
+        "baseReg": "rdi",
+        "baseTag": "rdi",
+        "offset": "+0x100",
+        "valReg": "3",
+        "valTag": "3",
+        "raw": "mov [rdi+ 0x100], 3"
+      },
+      {
+        "insOff": "0x2cdd",
+        "baseReg": "rdi",
+        "baseTag": "rdi",
+        "offset": "+0xb8",
+        "valReg": "1",
+        "valTag": "1",
+        "raw": "mov [rdi+ 0xb8], 1"
+      },
+      {
+        "insOff": "0x2ce7",
+        "baseReg": "rdi",
+        "baseTag": "rdi",
+        "offset": "+0x148",
+        "valReg": "0xe3",
+        "valTag": "0xe3",
+        "raw": "mov [rdi+ 0x148], 0xe3"
+      },
+      {
+        "insOff": "0x2d60",
+        "baseReg": "rdi",
+        "baseTag": "rdi",
+        "offset": "+0x1d8",
+        "valReg": "0",
+        "valTag": "0",
+        "raw": "mov [rdi+ 0x1d8], 0"
+      },
+      {
+        "insOff": "0x2d82",
+        "baseReg": "rsp",
+        "baseTag": "rsp",
+        "offset": "+0x20",
+        "valReg": "rax",
+        "valTag": "cb*",
+        "raw": "mov [rsp+ 0x20], rax"
+      }
+    ],
+    "callTargets": [
+      "0x114c0",
+      "0x2a4e0",
+      "0x1c740",
+      "0x5f10",
+      "0x47f0",
+      "0x47f0",
+      "0x12a80",
+      "0x45b0",
+      "0x2a894",
+      "0x47f0",
+      "0x12890",
+      "0x45b0",
+      "0x2a894",
+      "0x47f0",
+      "0x1ef10",
+      "0x114c0",
+      "0x12270",
+      "0x2a894",
+      "0x2a4c0"
+    ],
+    "followedCallees": []
+  },
+  "bindUser": {
+    "rva": "0x2e40",
+    "insns": 156,
+    "stores": [
+      {
+        "insOff": "0x2e40",
+        "baseReg": "rsp",
+        "baseTag": "rsp",
+        "offset": "+0x18",
+        "valReg": "rbx",
+        "valTag": "rbx",
+        "raw": "mov [rsp+ 0x18], rbx"
+      },
+      {
+        "insOff": "0x2e57",
+        "baseReg": "rsp",
+        "baseTag": "rsp",
+        "offset": "+0x58",
+        "valReg": "rax",
+        "valTag": "cb*",
+        "raw": "mov [rsp+ 0x58], rax"
+      },
+      {
+        "insOff": "0x2ea4",
+        "baseReg": "rsp",
+        "baseTag": "rsp",
+        "offset": "+0x28",
+        "valReg": "rdi",
+        "valTag": "cb*",
+        "raw": "mov [rsp+ 0x28], rdi"
+      },
+      {
+        "insOff": "0x2eb0",
+        "baseReg": "rsp",
+        "baseTag": "rsp",
+        "offset": "+0x20",
+        "valReg": "rax",
+        "valTag": "cb*",
+        "raw": "mov [rsp+ 0x20], rax"
+      },
+      {
+        "insOff": "0x2edd",
+        "baseReg": "rsp",
+        "baseTag": "rsp",
+        "offset": "+0x30",
+        "valReg": "rax",
+        "valTag": "cb*",
+        "raw": "mov [rsp+ 0x30], rax"
+      },
+      {
+        "insOff": "0x2f25",
+        "baseReg": "rsi",
+        "baseTag": "rsi",
+        "offset": "+0x0",
+        "valReg": "1",
+        "valTag": "1",
+        "raw": "mov [rsi+0x0], 1"
+      },
+      {
+        "insOff": "0x2f39",
+        "baseReg": "rsp",
+        "baseTag": "rsp",
+        "offset": "+0x48",
+        "valReg": "0",
+        "valTag": "0",
+        "raw": "mov [rsp+ 0x48], 0"
+      },
+      {
+        "insOff": "0x2f42",
+        "baseReg": "rsp",
+        "baseTag": "rsp",
+        "offset": "+0x50",
+        "valReg": "0",
+        "valTag": "0",
+        "raw": "mov [rsp+ 0x50], 0"
+      },
+      {
+        "insOff": "0x2fcb",
+        "baseReg": "rsi",
+        "baseTag": "rsi",
+        "offset": "+0xb8",
+        "valReg": "3",
+        "valTag": "3",
+        "raw": "mov [rsi+ 0xb8], 3"
+      },
+      {
+        "insOff": "0x2fd5",
+        "baseReg": "rsi",
+        "baseTag": "rsi",
+        "offset": "+0x148",
+        "valReg": "0xe3",
+        "valTag": "0xe3",
+        "raw": "mov [rsi+ 0x148], 0xe3"
+      },
+      {
+        "insOff": "0x3071",
+        "baseReg": "rsi",
+        "baseTag": "rsi",
+        "offset": "+0x1d8",
+        "valReg": "0",
+        "valTag": "0",
+        "raw": "mov [rsi+ 0x1d8], 0"
+      },
+      {
+        "insOff": "0x30a5",
+        "baseReg": "rsp",
+        "baseTag": "rsp",
+        "offset": "+0x20",
+        "valReg": "rax",
+        "valTag": "cb*",
+        "raw": "mov [rsp+ 0x20], rax"
+      }
+    ],
+    "callTargets": [
+      "0x114c0",
+      "0x2a4e0",
+      "0x1c740",
+      "0x5f10",
+      "0x4b60",
+      "0x45b0",
+      "0x2a894",
+      "0x47f0",
+      "0x47f0",
+      "0x47f0",
+      "0x12890",
+      "0x45b0",
+      "0x2a894",
+      "0x1ef10",
+      "0x114c0",
+      "0x2a4c0"
+    ],
+    "followedCallees": []
+  }
+}
+
+========== summary: cb-store candidates ==========
+[★] 找到 30 个 cb 候选 store(包括子函数):
+  [registerPushCb]  0x2750  [rsp+0x18] ← cb*  (raw: mov [rsp+ 0x18], rbx)
+  [registerPushCb.registerPushCb_callee_0x4b60]  0x4b60  [rsp+0x10] ← rbx  (raw: mov [rsp+ 0x10], rbx)
+  [registerPushCb.registerPushCb_callee_0x4b60]  0x4b6a  [rsp+0x20] ← rdi  (raw: mov [rsp+ 0x20], rdi)
+  [registerPushCb.registerPushCb_callee_0x4b60]  0x4b97  [rcx+0x10] ← rbx  (raw: mov [rcx+ 0x10], rbx)
+  [registerPushCb.registerPushCb_callee_0x4b60]  0x4bb5  [rsp+0x30] ← rsi  (raw: mov [rsp+ 0x30], rsi)
+  [registerPushCb.registerPushCb_callee_0x4b60]  0x4c2e  [r14+0x0] ← rsi  (raw: mov [r14+0x0], rsi)
+  [registerPushCb.registerPushCb_callee_0x4b60]  0x4c34  [r14+0x10] ← rbx  (raw: mov [r14+ 0x10], rbx)
+  [registerPushCb.registerPushCb_callee_0x4b60]  0x4c3b  [r14+0x18] ← rdi  (raw: mov [r14+ 0x18], rdi)
+  [registerPushCb.registerPushCb_callee_0x4640]  0x4645  [rsp+0x10] ← rsi  (raw: mov [rsp+ 0x10], rsi)
+  [registerPushCb.registerPushCb_callee_0x4640]  0x464a  [rsp+0x18] ← rdi  (raw: mov [rsp+ 0x18], rdi)
+  [registerPushCb.registerPushCb_callee_0x4640]  0x4692  [rcx+0x10] ← rsi  (raw: mov [rcx+ 0x10], rsi)
+  [registerPushCb.registerPushCb_callee_0x4640]  0x4724  [rdi+0x10] ← rsi  (raw: mov [rdi+ 0x10], rsi)
+  [registerPushCb.registerPushCb_callee_0x4640]  0x472b  [rdi+0x18] ← rbx  (raw: mov [rdi+ 0x18], rbx)
+  [registerPushCb.registerPushCb_callee_0x50d0]  0x50fe  [rbp-0x38] ← rsi  (raw: mov [rbp- 0x38], rsi)
+  [registerPushCb.registerPushCb_callee_0x50d0]  0x514c  [rbp-0x30] ← rdx  (raw: mov [rbp- 0x30], rdx)
+  [registerPushCb.registerPushCb_callee_0x114c0]  0x1152c  [rsp+0x28] ← r15  (raw: mov [rsp+ 0x28], r15)
+  [registerPushCb.registerPushCb_callee_0x114c0]  0x1158c  [rsp+0x28] ← rdx  (raw: mov [rsp+ 0x28], rdx)
+  [registerConnectCb.registerConnectCb_callee_0x114c0]  0x1152c  [rsp+0x28] ← r15  (raw: mov [rsp+ 0x28], r15)
+  [registerConnectCb.registerConnectCb_callee_0x114c0]  0x1158c  [rsp+0x28] ← rdx  (raw: mov [rsp+ 0x28], rdx)
+  [bindApp]  0x2b59  [rsp+0x58] ← cb*  (raw: mov [rsp+ 0x58], rax)
+  [bindApp]  0x2b61  [rip+0x3b678] ← cb*  (raw: mov [rip+ 0x3b678], rdx)
+  [bindApp]  0x2b8a  [rsp+0x28] ← cb*  (raw: mov [rsp+ 0x28], rax)
+  [bindApp]  0x2b96  [rsp+0x20] ← cb*  (raw: mov [rsp+ 0x20], rax)
+  [bindApp]  0x2bc3  [rsp+0x30] ← cb*  (raw: mov [rsp+ 0x30], rax)
+  [bindApp]  0x2d82  [rsp+0x20] ← cb*  (raw: mov [rsp+ 0x20], rax)
+  [bindUser]  0x2e57  [rsp+0x58] ← cb*  (raw: mov [rsp+ 0x58], rax)
+  [bindUser]  0x2ea4  [rsp+0x28] ← cb*  (raw: mov [rsp+ 0x28], rdi)
+  [bindUser]  0x2eb0  [rsp+0x20] ← cb*  (raw: mov [rsp+ 0x20], rax)
+  [bindUser]  0x2edd  [rsp+0x30] ← cb*  (raw: mov [rsp+ 0x30], rax)
+  [bindUser]  0x30a5  [rsp+0x20] ← cb*  (raw: mov [rsp+ 0x20], rax)
+
+[*] log saved: c:\Users\li\Desktop\curosr\qianiu\tools\out\disasm_deep_49964_v32_1777425530.log

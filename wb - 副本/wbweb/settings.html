@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      try {
+        if (window.self !== window.top) document.documentElement.classList.add("wb-in-iframe");
+      } catch (e) {}
+    </script>
+    <script src="js/session.js?v=ls-3-wb-http"></script>
+    <script src="js/auth-guard.js?v=8-top-only-embed"></script>
+    <title>全局设置 - WB 采集台</title>
+    <link rel="stylesheet" href="css/wb-theme.css?v=1" />
+    <link rel="stylesheet" href="css/collected-products.css?v=embed-web-topbar-7-shop-wide" />
+    <link rel="stylesheet" href="css/wb-bootstrap-shim.css" />
+    <link rel="stylesheet" href="css/wb-app-shell.css?v=3-narrow-180" />
+    <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="vendor/font-awesome/css/font-awesome.min.css" />
+  </head>
+  <body class="wb-app-body">
+    <div class="wb-app d-flex min-vh-100">
+      <aside class="wb-sidebar border-end bg-white d-flex flex-column" aria-label="主导航">
+        <div id="wb-sidebar-nav-mount"></div>
+        <div class="wb-sidebar-auth border-top px-2 py-3 mt-auto small" id="wb-nav-auth-host"></div>
+      </aside>
+
+      <main class="wb-main flex-grow-1 min-vw-0">
+        <div class="container-fluid py-4 px-4" style="max-width: 920px">
+          <h1 class="h4 mb-4">全局设置</h1>
+
+          <fieldset class="wb-settings-user-fieldset border rounded-3 px-3 pb-3 pt-2 mb-4" style="background-color: #faf9ff;">
+            <legend class="float-none w-auto px-1 fs-6 fw-normal text-secondary mb-0">
+              用户信息管理（与网页登录同步）
+            </legend>
+            <p class="small text-muted mb-2 mt-2" id="wb-settings-user-lead">加载中…</p>
+            <div class="small mb-3" id="wb-settings-user-details">
+              <div class="mb-1">
+                <span class="text-muted">用户ID：</span><span id="wb-settings-user-id">—</span>
+              </div>
+              <div class="mb-1">
+                <span class="text-muted">用户名：</span><span id="wb-settings-username">—</span>
+              </div>
+              <div class="mb-1">
+                <span class="text-muted">昵称：</span><span id="wb-settings-display-name">—</span>
+              </div>
+              <div class="mb-0">
+                <span class="text-muted">邮箱：</span><span id="wb-settings-email">—</span>
+              </div>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+              <button type="button" class="btn btn-sm btn-outline-secondary" id="wb-settings-btn-switch-account">
+                切换登录账号
+              </button>
+              <button type="button" class="btn btn-sm btn-outline-secondary" id="wb-settings-btn-logout">退出登录</button>
+            </div>
+          </fieldset>
+
+          <section class="card border shadow-sm mb-4">
+            <div class="card-header py-3">
+              <h2 class="h6 mb-0 text-dark">
+                <i class="fa fa-link me-2" style="color: var(--wb-purple, #7b61ff) !important" aria-hidden="true"></i>我的店铺（已绑定）
+              </h2>
+              <p class="small text-muted mb-0 mt-2">
+                每个 WB 密钥对应一间店铺；这里展示已保存的关联记录。列表仅显示 Token 尾部掩码，不显示完整密钥。
+              </p>
+              <div class="mt-2 d-flex flex-wrap align-items-center gap-2">
+                <button type="button" class="btn btn-sm btn-outline-primary" id="wb-btn-sync-shop-warehouses">
+                  <span class="spinner-border spinner-border-sm wb-btn-spinner d-none me-1" role="status" aria-hidden="true"></span>
+                  同步店铺仓库信息
+                </button>
+                <span class="small text-muted">同步仓库缓存，并重新拉取 seller-info 写入数据库（含注册公司主体）；发布/编辑页仓库下拉读库内缓存。</span>
+              </div>
+            </div>
+            <div class="card-body p-0">
+              <div id="wb-sync-warehouses-msg" class="alert alert-info m-3 mb-0 d-none small" role="alert"></div>
+              <div id="wb-my-shops-empty" class="wb-empty-state wb-empty-state-shop">暂无配置店铺</div>
+              <div class="table-responsive d-none" id="wb-my-shops-wrap">
+                <table class="table table-sm table-hover mb-0">
+                  <thead class="table-light">
+                    <tr>
+                      <th>店铺名称</th>
+                      <th>注册公司主体</th>
+                      <th>店铺ID <span class="text-muted fw-normal small">(sid)</span></th>
+                      <th>Token 掩码</th>
+                      <th>绑定时间</th>
+                    </tr>
+                  </thead>
+                  <tbody id="wb-my-shops-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <section class="card border shadow-sm mb-4">
+            <div class="card-header py-3">
+              <h2 class="h6 mb-0 text-dark">
+                <i class="fa fa-plus-circle me-2" style="color: var(--wb-purple, #7b61ff) !important" aria-hidden="true"></i>添加店铺
+              </h2>
+              <p class="small text-muted mb-0 mt-2">
+                粘贴 <strong>WB API Token</strong> 后点击「提交 wb密钥」：会拉取并保存店铺信息，并自动同步该店铺仓库信息到数据库。后续发布/编辑页仓库下拉直接读取数据库缓存。
+              </p>
+            </div>
+            <div class="card-body">
+              <label for="wb-token-input" class="form-label">WB API Token（密钥）</label>
+              <textarea
+                id="wb-token-input"
+                class="form-control font-monospace small"
+                rows="4"
+                placeholder="粘贴 Token，例如 eyJhbGciOiJFUzI1NiIs... 或 ApiKey..."
+                autocomplete="off"
+                spellcheck="false"
+              ></textarea>
+
+              <div class="d-flex flex-wrap align-items-center gap-2 mt-3">
+                <button type="button" id="wb-btn-fetch-seller" class="btn btn-sm btn-outline-primary">
+                  <span class="spinner-border spinner-border-sm wb-btn-spinner d-none me-1" role="status" aria-hidden="true"></span>
+                  提交 wb密钥
+                </button>
+                <button type="button" id="wb-btn-save-shop" class="btn btn-sm btn-outline-success d-none" disabled>重新保存到数据库</button>
+                <a href="login.html?next=settings.html" class="btn btn-outline-secondary btn-sm" id="wb-link-login-save">请先登录</a>
+                <a href="collected-products.html" class="btn btn-outline-secondary btn-sm">返回采集管理</a>
+              </div>
+
+              <div id="wb-seller-error" class="alert alert-danger mt-3 mb-0 d-none small" role="alert"></div>
+              <div id="wb-save-shop-msg" class="alert alert-success mt-3 mb-0 d-none small" role="alert"></div>
+            </div>
+          </section>
+
+          <div id="wb-seller-result-card" class="card border shadow-sm d-none mb-4">
+            <div class="card-header py-3">
+              <h2 class="h6 mb-0">店铺信息（预览）</h2>
+              <p class="small text-muted mb-0 mt-1">
+                Wildberries <code>seller-info</code> 返回中的 <strong>sid</strong> 即店铺唯一 ID（UUID）；下方会单独展示。
+              </p>
+            </div>
+            <div class="card-body" id="wb-seller-result-body"></div>
+          </div>
+
+          <section class="card border shadow-sm mb-4" id="wb-wh-fetch-test-section" aria-label="仓库 API 测试">
+            <div class="card-header py-3">
+              <h2 class="h6 mb-0 text-dark">
+                <i class="fa fa-flask me-2" style="color: var(--wb-purple, #7b61ff) !important" aria-hidden="true"></i>
+                仓库 API 测试
+              </h2>
+              <p class="small text-muted mb-0 mt-2">
+                <strong>已绑定仓：</strong><code>GET /api/v3/warehouses</code> → 写入 <code>wb_warehouse_catalog</code>（商品里的 <code>wh</code> 多为<strong>卖家仓库 id</strong>，与 offices 列表不是同一套 id）。<strong>备选网点：</strong><code>GET /api/v3/offices</code> → <code>wb_office_catalog</code>。点「拉取备选 office」时会<strong>同时</strong>拉 warehouses 并写两张表；单独点「拉取已绑定仓库」也会写 <code>wb_warehouse_catalog</code>。列表可能较大，请稍等。
+              </p>
+            </div>
+            <div class="card-body">
+              <label for="wb-wh-test-sid" class="form-label small mb-1">店铺</label>
+              <select id="wb-wh-test-sid" class="form-select form-select-sm mb-3" disabled>
+                <option value="">加载中…</option>
+              </select>
+              <div class="row g-2 mb-3 small">
+                <div class="col-auto">
+                  <label for="wb-offices-cargo-type" class="form-label small mb-0">offices 筛选 cargoType（可选）</label>
+                  <input type="number" class="form-control form-control-sm" id="wb-offices-cargo-type" placeholder="空=不传" style="width: 7rem" />
+                </div>
+                <div class="col-auto">
+                  <label for="wb-offices-delivery-type" class="form-label small mb-0">deliveryType（可选）</label>
+                  <input type="number" class="form-control form-control-sm" id="wb-offices-delivery-type" placeholder="空=不传" style="width: 7rem" />
+                </div>
+              </div>
+              <div class="d-flex flex-wrap align-items-center gap-2">
+                <button type="button" class="btn btn-sm btn-outline-secondary" id="wb-btn-wh-fetch-test" disabled>
+                  <span class="spinner-border spinner-border-sm wb-btn-spinner d-none me-1" role="status" aria-hidden="true"></span>
+                  拉取已绑定仓库
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-primary" id="wb-btn-offices-fetch-test" disabled>
+                  <span class="spinner-border spinner-border-sm wb-btn-spinner d-none me-1" role="status" aria-hidden="true"></span>
+                  拉取备选 office 目录
+                </button>
+                <span class="small text-muted">需已登录且店铺已配置 Token；选「全部」时对每间店各请求一次。</span>
+              </div>
+              <pre
+                id="wb-wh-fetch-test-out"
+                class="font-monospace small bg-light border rounded p-2 mt-3 mb-0 d-none text-start"
+                style="max-height: 480px; overflow: auto; white-space: pre-wrap; word-break: break-word"
+              ></pre>
+            </div>
+          </section>
+
+          <section class="card border shadow-sm mb-4" id="wb-fe-wbapi-test-section" aria-label="纯前端 WB API 测试">
+            <div class="card-header py-3">
+              <h2 class="h6 mb-0 text-dark">
+                <i class="fa fa-plug me-2" style="color: var(--wb-purple, #7b61ff) !important" aria-hidden="true"></i>
+                纯前端 WB API 连通测试
+              </h2>
+              <p class="small text-muted mb-0 mt-2">
+                使用下方按钮时，请求由<strong>当前浏览器页面脚本</strong>直接发往
+                <code>*.wildberries.ru</code>，<strong>不经过本采集台服务器</strong>。用于判断「仅 Web
+                页面能否直连 WB」：若控制台或下方结果出现 <strong>CORS</strong> 相关报错，则本站无法在前端完成发布调
+                WB，需走服务端或浏览器扩展。
+              </p>
+              <p class="small text-muted mb-0 mt-2">
+                <strong>为何有时要粘贴？</strong>浏览器里的页面脚本<strong>读不到服务器数据库</strong>，只能读当前页上的输入框，或通过你们自己的
+                API 把密钥取到内存。下面两种二选一即可。
+              </p>
+              <p class="small text-danger mb-0 mt-2">
+                勿在公用电脑使用；从库拉 Token 会经过一次本机登录会话请求（<code>GET /api/chajian/wb-token</code>），发往 WB 的三条
+                <code>fetch</code> 仍不经采集台业务接口。
+              </p>
+            </div>
+            <div class="card-body">
+              <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                <button type="button" class="btn btn-sm btn-primary" id="wb-btn-fe-wbapi-test-from-db">
+                  <span class="spinner-border spinner-border-sm wb-btn-spinner d-none me-1" role="status" aria-hidden="true"></span>
+                  用「仓库 API 测试」里选的店铺从库拉 Token 并测试
+                </button>
+                <span class="small text-muted">先在上一节店铺下拉里选<strong>单店</strong>（勿选「全部…」）。</span>
+              </div>
+              <div class="d-flex flex-wrap align-items-center gap-2">
+                <button type="button" class="btn btn-sm btn-outline-primary" id="wb-btn-fe-wbapi-test">
+                  <span class="spinner-border spinner-border-sm wb-btn-spinner d-none me-1" role="status" aria-hidden="true"></span>
+                  用上方「添加店铺」文本框里的 Token 运行三项测试
+                </button>
+                <span class="small text-muted">与扩展内「WB 直连三项」同一组 URL，便于对比 CORS。</span>
+              </div>
+              <pre
+                id="wb-fe-wbapi-test-out"
+                class="font-monospace small bg-light border rounded p-2 mt-3 mb-0 text-start"
+                style="max-height: 420px; overflow: auto; white-space: pre-wrap; word-break: break-word"
+              >（点击按钮后显示结果）</pre>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="js/wb-sidebar-deps-bundle.js?v=3-shop-hid-sync"></script>
+    <script src="js/app-sidebar.js?v=13-impersonate-slot"></script>
+    <script src="js/nav-auth.js?v=8-iframe-dedupe"></script>
+    <script src="js/admin-impersonate.js?v=4-sidebar"></script>
+    <script src="js/settings.js?v=fe-wbapi-test-2"></script>
+  </body>
+</html>

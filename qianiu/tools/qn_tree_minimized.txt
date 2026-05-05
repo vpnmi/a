@@ -1,0 +1,35 @@
+=== Qianniu UI tree dump @ 21:45:46 ===
+Qianniu PIDs: {64856, 51396, 35272, 9676, 51532, 44728, 61420, 17076, 26996, 53140, 19672, 52280, 58456, 53400}
+Top-level windows: 2
+
+--- Window 0 ---
+  Pane  name='悬浮条'  cls='Qt5152QWindowToolSaveBits'  rect=555x191@(2603,30)
+  highlights:
+    tb_ids: []
+    unread items: 0
+    chat-related: 0
+    edit boxes: 0
+
+  [tree]
+        Pane  name='悬浮条'  cls='Qt5152QWindowToolSaveBits'  rect=555x191@(2603,30)
+
+--- Window 1 ---
+  Window  name='tb423108116229:乔峰-千牛工作台'  cls='Qt5152QWindowIcon'  rect=2160x1200@(1084,507)
+  highlights:
+    tb_ids: ['tb423108116229']
+    unread items: 0
+    chat-related: 0
+    edit boxes: 0
+
+  [tree]
+    ★[TB_ID] Window  name='tb423108116229:乔峰-千牛工作台'  cls='Qt5152QWindowIcon'  rect=2160x1200@(1084,507)
+          Pane  name='千牛工作台'  cls='Qt5152QWindowIcon'  rect=1998x1062@(1240,639)
+            Pane  cls='CefBrowserWindow'  rect=1998x1062@(1240,639)
+              Pane  cls='Chrome_WidgetWin_0'  rect=1998x1062@(1240,639)
+                Document  name='千牛商家工作台'  aid='410112'  cls='Chrome_RenderWidgetHostHWND'  rect=1998x1062@(1240,639)
+                  Group  rect=1998x1062@(1239,639)
+                    Group  aid='icestark-container'  rect=1998x1062@(1239,639)
+                      Group  rect=1998x1062@(1239,639)
+                      Group  aid='qn-worbench-container'  rect=1998x1062@(1239,639)
+                Pane  rect=1998x1062@(1239,639)
+

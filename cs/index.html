@@ -1,0 +1,186 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>中转 API 聊天测试</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #0f1218;
+        --panel: #171b24;
+        --border: #2a3142;
+        --text: #e8eaef;
+        --muted: #8b93a7;
+        --accent: #3b82f6;
+        --user: #1e3a5f;
+        --bot: #1a222e;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+        background: var(--bg);
+        color: var(--text);
+      }
+      #app {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+      }
+      h1 {
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin: 0 0 12px;
+        color: var(--muted);
+      }
+      .toolbar {
+        display: grid;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+      @media (min-width: 640px) {
+        .toolbar {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      label {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        font-size: 0.75rem;
+        color: var(--muted);
+      }
+      input[type='text'],
+      input[type='password'] {
+        width: 100%;
+        padding: 8px 10px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--panel);
+        color: var(--text);
+        font-size: 0.9rem;
+      }
+      input:focus {
+        outline: 2px solid var(--accent);
+        outline-offset: 0;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .row label {
+        flex-direction: row;
+        align-items: center;
+        font-size: 0.85rem;
+      }
+      .messages {
+        flex: 1;
+        overflow-y: auto;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: var(--panel);
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .bubble {
+        max-width: 92%;
+        padding: 10px 12px;
+        border-radius: 12px;
+        line-height: 1.5;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+      .bubble.user {
+        align-self: flex-end;
+        background: var(--user);
+        border: 1px solid #2d4a73;
+      }
+      .bubble.assistant {
+        align-self: flex-start;
+        background: var(--bot);
+        border: 1px solid var(--border);
+      }
+      .bubble.system {
+        align-self: center;
+        background: #2a2218;
+        border: 1px solid #4a3d28;
+        color: #f0d9a8;
+        font-size: 0.85rem;
+      }
+      .composer {
+        display: flex;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      textarea {
+        flex: 1;
+        min-height: 52px;
+        max-height: 160px;
+        resize: vertical;
+        padding: 10px 12px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: var(--panel);
+        color: var(--text);
+        font-size: 0.95rem;
+        font-family: inherit;
+      }
+      button {
+        padding: 0 18px;
+        border-radius: 10px;
+        border: none;
+        background: var(--accent);
+        color: #fff;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      button:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+      .hint {
+        font-size: 0.75rem;
+        color: var(--muted);
+        margin-top: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <h1>中转 Grok / OpenAI 兼容 - 聊天测试</h1>
+      <div class="toolbar">
+        <label>
+          模型 ID（与中转后台一致）
+          <input type="text" id="model" placeholder="例如 grok-3、grok-2-1212" autocomplete="off" />
+        </label>
+        <label>
+          API Key（Bearer，不会写入仓库）
+          <input type="password" id="apiKey" placeholder="sk-..." autocomplete="off" />
+        </label>
+      </div>
+      <div class="row">
+        <label><input type="checkbox" id="rememberKey" /> 在本浏览器记住密钥（仅本机学习用）</label>
+      </div>
+      <div class="messages" id="messages" aria-live="polite"></div>
+      <div class="composer">
+        <textarea id="input" rows="2" placeholder="输入消息后按发送"></textarea>
+        <button type="button" id="send">发送</button>
+      </div>
+      <p class="hint">
+        开发时通过 Vite 代理访问 <code>/v1</code> -> <code>http://81.68.81.201:3000</code>，避免浏览器跨域。运行：<code>npm install</code> 和 <code>npm run dev</code>。
+      </p>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

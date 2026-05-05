@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      try {
+        if (window.self !== window.top) document.documentElement.classList.add("wb-in-iframe");
+      } catch (e) {}
+    </script>
+    <script src="js/session.js?v=ls-3-wb-http"></script>
+    <script src="js/auth-guard.js?v=8-top-only-embed"></script>
+    <title>选品市场 - WB 采集台</title>
+    <link rel="stylesheet" href="css/wb-theme.css?v=1" />
+    <link rel="stylesheet" href="css/wb-state.css?v=1" />
+    <link rel="stylesheet" href="css/collected-products.css?v=embed-web-topbar-7-shop-wide" />
+    <link rel="stylesheet" href="css/wb-bootstrap-shim.css" />
+    <link rel="stylesheet" href="css/wb-app-shell.css?v=3-narrow-180" />
+    <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="vendor/font-awesome/css/font-awesome.min.css" />
+    <link rel="stylesheet" href="css/selection-market.css?v=sf-weight-kg-1" />
+  </head>
+  <body class="wb-app-body">
+    <div class="wb-app d-flex min-vh-100">
+      <aside class="wb-sidebar border-end bg-white d-flex flex-column" aria-label="主导航">
+        <div id="wb-sidebar-nav-mount"></div>
+        <div class="wb-sidebar-auth border-top px-2 py-3 mt-auto small" id="wb-nav-auth-host"></div>
+      </aside>
+      <main class="wb-main flex-grow-1 min-vw-0">
+        <div class="container-fluid py-4 px-4">
+          <h1 class="h4 mb-2">选品市场</h1>
+          <div class="wb-sm-main-tabs d-flex gap-1 border-bottom mb-3" role="tablist" aria-label="选品市场视图">
+            <button
+              type="button"
+              class="wb-sm-main-tab active"
+              id="sm-tab-market"
+              data-sm-main-tab="market"
+              role="tab"
+              aria-selected="true"
+              aria-controls="sm-panel-market"
+            >
+              精选市场
+            </button>
+            <button
+              type="button"
+              class="wb-sm-main-tab"
+              id="sm-tab-seerfar"
+              data-sm-main-tab="seerfar"
+              role="tab"
+              aria-selected="false"
+              aria-controls="sm-panel-seerfar"
+            >
+              第三方选品
+            </button>
+          </div>
+
+          <div id="sm-panel-market" role="tabpanel" aria-labelledby="sm-tab-market">
+          <div class="mb-2">
+            <div class="sm-cat-chips" id="sm-cat-chips" aria-live="polite"></div>
+          </div>
+
+          <!-- 工具栏：筛选 + 操作 + 分页 同一行（窄屏自动换行）；类目按钮紧跟「筛选」 -->
+          <div class="wb-toolbar-grouped mb-3">
+            <div class="wb-toolbar-row">
+              <div class="wb-toolbar-group">
+                <span class="wb-toolbar-group-label">筛选</span>
+                <div class="sm-cat-filter-wrap sm-cat-filter-wrap--toolbar-inline" id="sm-cat-filter-wrap">
+                  <div class="sm-cat-toolbar">
+                    <button type="button" class="btn btn-sm btn-sm-cat-primary" id="sm-cat-toggle">
+                      按类目筛选
+                    </button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" id="sm-cat-clear" type="button">
+                      清除类目
+                    </button>
+                  </div>
+                  <div id="sm-cat-panel" class="sm-cat-panel d-none" role="dialog" aria-label="类目多选">
+                    <div class="sm-cat-bc" id="sm-cat-bc"></div>
+                    <div class="sm-cat-panel-inner">
+                      <div class="sm-cat-col">
+                        <div id="sm-cat-left"></div>
+                      </div>
+                      <div class="sm-cat-col">
+                        <div id="sm-cat-right"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="sm-wh-filter-wrap">
+                  <button
+                    type="button"
+                    class="btn btn-sm btn-sm-cat-primary"
+                    id="sm-wh-toggle"
+                    aria-expanded="false"
+                    aria-controls="sm-wh-panel"
+                  >
+                    按发货仓查询
+                  </button>
+                  <button type="button" class="btn btn-sm btn-outline-secondary" id="sm-wh-clear">
+                    清除仓库
+                  </button>
+                  <span class="small text-muted d-none" id="sm-wh-chip" title="当前筛选的发货仓"></span>
+                  <div id="sm-wh-panel" class="sm-cat-panel sm-wh-panel d-none" role="dialog" aria-label="按发货仓筛选">
+                    <div class="sm-cat-search sm-wh-search-top">
+                      <div class="sm-cat-search-row">
+                        <input
+                          type="text"
+                          class="sm-cat-search-input"
+                          id="sm-wh-search-input"
+                          placeholder="搜索地址关键字"
+                          autocomplete="off"
+                        />
+                      </div>
+                    </div>
+                    <div class="sm-wh-list" id="sm-wh-list">
+                      <div class="sm-cat-empty">打开后加载仓库列表…</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-check mb-0">
+                  <input class="form-check-input" type="checkbox" id="sm-hide-imported" />
+                  <label class="form-check-label small" for="sm-hide-imported" title="隐藏已采用 + 总表我的采集">过滤已归集</label>
+                </div>
+              </div>
+              <div class="wb-toolbar-group">
+                <button class="btn btn-sm btn-outline-primary" id="sm-refresh" type="button">刷新</button>
+                <button class="btn btn-sm btn-primary" id="sm-batch-import" type="button" disabled>批量认领</button>
+              </div>
+              <div class="wb-pagination-container wb-toolbar-pagination">
+                <label class="col-form-label mb-0 small">每页</label>
+                <input type="hidden" id="sm-page-size" value="20" />
+                <div class="wb-simple-select" style="width: 80px">
+                  <button
+                    type="button"
+                    id="sm-page-size-btn"
+                    class="btn btn-sm w-100 text-start"
+                    aria-expanded="false"
+                  >
+                    20
+                  </button>
+                  <ul id="sm-page-size-menu" class="wb-simple-select-menu d-none">
+                    <li><button type="button" class="wb-simple-option" data-value="20" data-label="20">20</button></li>
+                    <li><button type="button" class="wb-simple-option" data-value="50" data-label="50">50</button></li>
+                    <li><button type="button" class="wb-simple-option" data-value="100" data-label="100">100</button></li>
+                  </ul>
+                </div>
+                <div class="btn-group btn-group-sm" role="group" aria-label="分页">
+                  <button class="btn btn-outline-secondary" id="sm-prev" type="button">上一页</button>
+                  <button class="btn btn-outline-secondary" id="sm-next" type="button">下一页</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-responsive border rounded">
+            <table class="table table-hover table-sm mb-0 table-vcenter" id="sm-table">
+              <thead class="table-light">
+                <tr>
+                  <th scope="col" style="width: 2.5rem" class="text-center align-middle" title="全选本页可认领">
+                    <label class="mb-0 user-select-none d-inline-flex align-items-center justify-content-center">
+                      <input
+                        type="checkbox"
+                        id="sm-select-all"
+                        class="sm-table-native-cb"
+                        aria-label="全选本页可认领"
+                      />
+                    </label>
+                  </th>
+                  <th class="text-start sm-th-product" style="min-width: 280px">
+                    <div class="d-flex align-items-center flex-wrap gap-2">
+                      <span>商品信息</span>
+                      <button
+                        type="button"
+                        class="btn btn-sm btn-outline-secondary py-0 px-2 text-nowrap"
+                        id="sm-frontend-merge-imt-btn"
+                        disabled
+                        aria-pressed="false"
+                        title="数据已从本页加载；点击后仅在本页内按相同上家 imt 折叠重复行，不请求服务器"
+                      >
+                        合并同类SKU
+                      </button>
+                    </div>
+                  </th>
+                  <th>类目</th>
+                  <th>发货仓</th>
+                  <th>来源</th>
+                  <th>采集价格</th>
+                  <th scope="col" class="text-nowrap align-middle sm-th-collect-time">
+                    <div class="d-inline-flex align-items-center gap-1 flex-wrap">
+                      <span>采集时间</span>
+                      <span
+                        class="sm-sort-arrows d-inline-flex flex-column align-items-stretch"
+                        role="group"
+                        aria-label="采集时间排序，默认按入库顺序"
+                      >
+                        <button
+                          type="button"
+                          class="sm-sort-btn"
+                          id="sm-sort-time-asc"
+                          title="按采集时间升序（再点恢复默认顺序）"
+                          aria-pressed="false"
+                        >
+                          ▲
+                        </button>
+                        <button
+                          type="button"
+                          class="sm-sort-btn"
+                          id="sm-sort-time-desc"
+                          title="按采集时间降序（再点恢复默认顺序）"
+                          aria-pressed="false"
+                        >
+                          ▼
+                        </button>
+                      </span>
+                    </div>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="sm-tbody">
+                <tr>
+                  <td colspan="7" class="p-0">
+                    <div class="wb-state wb-state--loading">
+                      <div class="wb-state__icon" aria-hidden="true"></div>
+                      <div class="wb-state__title">正在加载数据</div>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="mt-3">
+            <div class="small text-muted" id="sm-page-info">-</div>
+          </div>
+          </div>
+
+          <div id="sm-panel-seerfar" class="d-none" role="tabpanel" aria-labelledby="sm-tab-seerfar">
+            <!-- ── 认证区：登录 + Token 合并为一个紧凑卡片 ── -->
+            <div class="sf-auth-card border rounded mb-2">
+              <div class="sf-auth-grid">
+                <div class="sf-auth-field">
+                  <label class="sf-label" for="sf-email">邮箱</label>
+                  <input type="email" class="form-control form-control-sm" id="sf-email" autocomplete="username" placeholder="Seerfar 登录邮箱" />
+                </div>
+                <div class="sf-auth-field">
+                  <label class="sf-label" for="sf-password">密码</label>
+                  <input type="password" class="form-control form-control-sm" id="sf-password" autocomplete="current-password" placeholder="密码" />
+                </div>
+                <div class="sf-auth-field sf-auth-btn-cell d-flex flex-row flex-nowrap gap-1 align-items-stretch">
+                  <button type="button" class="btn btn-sm btn-primary sf-search-primary flex-grow-1" id="sf-login-btn">登录获取 Token</button>
+                  <button type="button" class="btn btn-sm btn-outline-secondary flex-grow-1" id="sf-save-creds-btn">保存凭据到数据库</button>
+                </div>
+                <div class="sf-auth-field sf-auth-token-cell">
+                  <label class="sf-label" for="sf-bearer">Bearer Token</label>
+                  <input type="password" class="form-control form-control-sm" id="sf-bearer" autocomplete="off" placeholder="登录自动填入或手动粘贴" />
+                </div>
+                <div class="sf-auth-field">
+                  <label class="sf-label" for="sf-visitor">visitorId <span class="text-muted fw-normal">(可选)</span></label>
+                  <input type="text" class="form-control form-control-sm" id="sf-visitor" autocomplete="off" placeholder="请求头 visitorId" />
+                </div>
+              </div>
+              <details class="sf-auth-help">
+                <summary>使用说明</summary>
+                <p class="mb-0">
+                  与 <strong>seerfar.cn</strong> 登录页相同：用<strong>邮箱 + 密码</strong>换取 Token 后调用热卖搜索。已登录采集台时，账号、密码、Token、visitorId 可按
+                  <strong>当前网页登录用户</strong>保存到 MySQL 表 <code>wb_user_seerfar_prefs</code>（与店铺 API Token 同级敏感，请保护好数据库与账号密码）。
+                  刷新页面后会自动从数据库恢复；也可点「保存凭据到数据库」手动写入。浏览器仍会额外把 Token 缓存在
+                  <code>sessionStorage</code> 作未登录时的补充。若登录后出现 <strong>404</strong>，多为本机
+                  <strong>8765</strong> 上仍是旧版 Web，请重启桌面程序。自检：
+                  <a href="/api/seerfar/meta" target="_blank" rel="noopener">/api/seerfar/meta</a>（应含
+                  <code>seerfar_proxy</code>）。若触发滑动验证（官网 4042），请官网登录后手动粘贴 Token。
+                </p>
+              </details>
+            </div>
+
+            <!-- ── 筛选条件区 ── -->
+            <form id="sf-filters" class="sf-filter-card border rounded mb-2 bg-white" action="javascript:void(0)" novalidate>
+              <div class="sf-filter-grid">
+                <!-- 第一行：售价 | 毛利率 | 重量(g) -->
+                <div class="sf-fg-item">
+                  <label class="sf-label">售价（戈比）</label>
+                  <div class="sf-range-inline">
+                    <input type="number" class="form-control form-control-sm" id="sf-price-min" placeholder="最小" aria-label="售价最小" />
+                    <span class="sf-range-sep">—</span>
+                    <input type="number" class="form-control form-control-sm" id="sf-price-max" placeholder="最大" aria-label="售价最大" />
+                  </div>
+                </div>
+                <div class="sf-fg-item">
+                  <label class="sf-label">毛利率（%）</label>
+                  <div class="sf-range-inline">
+                    <input type="number" class="form-control form-control-sm" id="sf-margin-min" step="0.1" placeholder="最小" aria-label="毛利率最小" />
+                    <span class="sf-range-sep">—</span>
+                    <input type="number" class="form-control form-control-sm" id="sf-margin-max" step="0.1" placeholder="最大" aria-label="毛利率最大" />
+                  </div>
+                </div>
+                <div class="sf-fg-item">
+                  <label class="sf-label">
+                    重量
+                    <span
+                      class="sf-form-help"
+                      title="单位为千克(kg)，与 Seerfar 请求体 weight.min / weight.max 一致。"
+                      tabindex="0"
+                      role="img"
+                      aria-label="重量说明"
+                      >?</span>
+                  </label>
+                  <div class="sf-range-inline sf-weight-kg-range">
+                    <div class="input-group input-group-sm">
+                      <input
+                        type="number"
+                        class="form-control form-control-sm"
+                        id="sf-weight-min"
+                        placeholder="最小值"
+                        step="0.001"
+                        min="0"
+                        inputmode="decimal"
+                        aria-label="重量最小 kg"
+                      />
+                      <span class="input-group-text">kg</span>
+                    </div>
+                    <span class="sf-range-sep">—</span>
+                    <div class="input-group input-group-sm">
+                      <input
+                        type="number"
+                        class="form-control form-control-sm"
+                        id="sf-weight-max"
+                        placeholder="最大值"
+                        step="0.001"
+                        min="0"
+                        inputmode="decimal"
+                        aria-label="重量最大 kg"
+                      />
+                      <span class="input-group-text">kg</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 第二行：日期范围（categoryIds 由「按类目筛选」写入隐藏域，不在页面展示） -->
+                <div class="sf-fg-item d-none" aria-hidden="true">
+                  <label class="sf-label" for="sf-category-ids">categoryIds</label>
+                  <input type="text" class="form-control form-control-sm font-monospace sf-category-ids-input" id="sf-category-ids" placeholder='["1590","811"] 一维 id' autocomplete="off" tabindex="-1" />
+                </div>
+                <div class="sf-fg-item">
+                  <label
+                    class="sf-label"
+                    for="sf-search-date"
+                    title="自然月列表由当前日期自动算最近 12 个月（含本月）；文案为统计月 YYYY-MM，值为下月1日写入 searchDate。近30天/近7天为滚动窗口。"
+                    >日期范围</label
+                  >
+                  <select class="form-select form-select-sm" id="sf-search-date" aria-label="日期范围 searchDate">
+                    <optgroup label="自然月（整月统计）" id="sf-search-date-months-og"></optgroup>
+                    <optgroup label="滚动区间（按天，非整月）">
+                      <option value="" selected>近30天</option>
+                      <option value="seven_day_report_query">近7天</option>
+                    </optgroup>
+                  </select>
+                </div>
+
+                <!-- 第三行：店铺 | 品牌 | SKU -->
+                <div class="sf-fg-item">
+                  <label class="sf-label" for="sf-seller-names">店铺</label>
+                  <input type="text" class="form-control form-control-sm" id="sf-seller-names" placeholder="sellerName，逗号分隔" autocomplete="off" />
+                </div>
+                <div class="sf-fg-item">
+                  <label class="sf-label" for="sf-brand-type">品牌</label>
+                  <div class="input-group input-group-sm">
+                    <select class="form-select form-select-sm" id="sf-brand-type" style="max-width: 5rem">
+                      <option value="0" selected>包含</option>
+                      <option value="1">排除</option>
+                      <option value="2">无品牌</option>
+                    </select>
+                    <input type="text" class="form-control form-control-sm" id="sf-brands" placeholder="品牌名，逗号分隔" autocomplete="off" />
+                  </div>
+                </div>
+                <div class="sf-fg-item">
+                  <label class="sf-label" for="sf-skus">SKU（nmId）</label>
+                  <input type="text" class="form-control form-control-sm" id="sf-skus" placeholder="逗号或空格分隔" autocomplete="off" />
+                </div>
+
+                <!-- 第四行：标题热词 | 排除词 -->
+                <div class="sf-fg-item">
+                  <label class="sf-label" for="sf-title-kw">标题热词</label>
+                  <input type="text" class="form-control form-control-sm" id="sf-title-kw" placeholder="titleKeywords，逗号分隔" autocomplete="off" />
+                </div>
+                <div class="sf-fg-item">
+                  <label class="sf-label" for="sf-exclude-kw">排除词</label>
+                  <input type="text" class="form-control form-control-sm" id="sf-exclude-kw" placeholder="excludeTitleKeywords" autocomplete="off" />
+                </div>
+                <!-- 第五行：类目 + 卖家类型 + 配送方式（同一整行，类目在最前） -->
+                <div class="sf-fg-item sf-fg-span-row sf-fg-seller-ful-row">
+                  <div class="sf-seller-ful-inner">
+                    <div class="sf-sfu-part sf-sfu-part--cat sf-fg-cat">
+                      <label class="sf-label">类目</label>
+                      <div class="sm-cat-filter-wrap" id="sf-cat-filter-wrap">
+                        <div class="d-flex align-items-center gap-1 flex-wrap">
+                          <div class="sm-cat-toolbar mb-0 flex-shrink-0">
+                            <button type="button" class="btn btn-sm btn-sm-cat-primary" id="sf-cat-toggle" aria-expanded="false" aria-controls="sf-cat-panel">按类目筛选</button>
+                            <button type="button" class="btn btn-sm btn-outline-secondary" id="sf-cat-clear">清除</button>
+                          </div>
+                        </div>
+                        <div class="sm-cat-chips mt-1" id="sf-cat-chips" aria-live="polite"></div>
+                        <div id="sf-cat-panel" class="sm-cat-panel d-none" role="dialog" aria-label="类目多选">
+                          <div class="sm-cat-bc" id="sf-cat-bc"></div>
+                          <div class="sm-cat-panel-inner">
+                            <div class="sm-cat-col"><div id="sf-cat-left"></div></div>
+                            <div class="sm-cat-col"><div id="sf-cat-right"></div></div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="sf-sfu-part">
+                      <label class="sf-label" for="sf-seller-type">卖家类型</label>
+                      <select class="form-select form-select-sm" id="sf-seller-type">
+                        <option value="all" selected>全部</option>
+                        <option value="crossBorder">跨境卖家</option>
+                        <option value="local">本土卖家</option>
+                      </select>
+                    </div>
+                    <div class="sf-sfu-part sf-sfu-part--ful">
+                      <label class="sf-label">配送方式</label>
+                      <div class="sf-ful-inline" role="group" aria-label="配送方式">
+                        <label class="sf-ful-tag" data-sf-ful-for="both"
+                          ><input class="form-check-input sf-ful-cb" type="checkbox" id="sf-ful-fbs" value="FBS" checked /> FBS</label
+                        >
+                        <label class="sf-ful-tag" data-sf-ful-for="crossBorder"
+                          ><input class="form-check-input sf-ful-cb" type="checkbox" id="sf-ful-fbs-cn" value="FBS(国内直发)" />
+                          FBS(国内直发)</label
+                        >
+                        <label class="sf-ful-tag" data-sf-ful-for="crossBorder"
+                          ><input class="form-check-input sf-ful-cb" type="checkbox" id="sf-ful-fbs-hw" value="FBS(海外仓)" />
+                          FBS(海外仓)</label
+                        >
+                        <label class="sf-ful-tag" data-sf-ful-for="local"
+                          ><input class="form-check-input sf-ful-cb" type="checkbox" id="sf-ful-fbw" value="FBW" /> FBW</label
+                        >
+                        <label class="sf-ful-tag" data-sf-ful-for="local"
+                          ><input class="form-check-input sf-ful-cb" type="checkbox" id="sf-ful-wb" value="WB" /> WB</label
+                        >
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 底栏操作 -->
+              <div class="sf-filter-actions">
+                <div class="d-flex align-items-center gap-1">
+                  <label class="sf-label mb-0" for="sf-page-size">每页</label>
+                  <select class="form-select form-select-sm sf-select-compact" id="sf-page-size">
+                    <option value="20">20</option>
+                    <option value="50">50</option>
+                  </select>
+                </div>
+                <div class="d-flex align-items-center gap-1">
+                  <label class="sf-label mb-0" for="sf-sort-dir">方向</label>
+                  <select class="form-select form-select-sm sf-select-compact" id="sf-sort-dir">
+                    <option value="DESC">DESC</option>
+                    <option value="ASC">ASC</option>
+                  </select>
+                </div>
+                <div class="d-flex align-items-center gap-1 flex-grow-1" style="min-width: 10rem">
+                  <label class="sf-label mb-0" for="sf-sort-field">排序</label>
+                  <select class="form-select form-select-sm flex-grow-1" id="sf-sort-field">
+                    <option value="revenue">revenue 销售额</option>
+                    <option value="sales">sales 销量</option>
+                    <option value="price">price 售价</option>
+                    <option value="grossMargin">grossMargin 毛利率</option>
+                  </select>
+                </div>
+                <button type="button" class="btn btn-sm btn-primary px-4 sf-search-primary" id="sf-search-btn">搜 索</button>
+                <button type="button" class="btn btn-sm btn-outline-primary px-3 text-nowrap" id="sf-enqueue-collect-btn">
+                  加入采集列队
+                </button>
+              </div>
+            </form>
+
+            <div class="small text-muted mb-2 sf-status-line" id="sf-status">填写 Token 后点「搜索」。</div>
+
+            <!-- ── 结果表格 ── -->
+            <div class="card border-0 shadow-none">
+              <div class="card-body bs-table-result sf-bs-result p-0" style="border: none">
+                <div class="bootstrap-table bootstrap5">
+                  <div class="fixed-table-toolbar"></div>
+                  <div class="fixed-table-container sf-fixed-table-container">
+                    <div id="sf-loading" class="fixed-table-loading table table-center table-vcenter sf-fixed-loading d-none" aria-hidden="true">
+                      <span class="loading-wrap">
+                        <span class="loading-text" style="font-size: 16px">正在努力地加载数据中，请稍候</span>
+                        <span class="animation-wrap"><span class="animation-dot"></span></span>
+                      </span>
+                    </div>
+                    <div class="fixed-table-body sf-fixed-table-body">
+                      <table id="sf-product-table" class="table table-center table-vcenter table-hover table-sm mb-0 sf-product-table">
+                        <thead class="table-light sticky-top sf-thead-sticky">
+                          <tr>
+                            <th class="bs-checkbox text-lowercase" style="width: 36px">
+                              <div class="th-inner">
+                                <label><input id="sf-select-all" name="btSelectAll" type="checkbox" /><span></span></label>
+                              </div>
+                            </th>
+                            <th class="p-0 text-lowercase"><div class="th-inner">排名</div></th>
+                            <th class="text-center text-lowercase"><div class="th-inner">产品信息<br />(SKU | 品牌)</div></th>
+                            <th class="text-start ps-2 text-lowercase"><div class="th-inner">类目</div></th>
+                            <th class="text-nowrap text-end text-lowercase"><div class="th-inner">售价</div></th>
+                            <th class="text-end text-lowercase"><div class="th-inner">销量</div></th>
+                            <th class="text-nowrap text-end text-lowercase"><div class="th-inner">销售额</div></th>
+                            <th class="text-nowrap text-end text-lowercase"><div class="th-inner">毛利率</div></th>
+                            <th class="text-end text-lowercase"><div class="th-inner">变体数</div></th>
+                            <th class="text-end text-lowercase"><div class="th-inner">评论数</div></th>
+                            <th class="text-end text-lowercase"><div class="th-inner">评分</div></th>
+                            <th class="text-nowrap text-end text-lowercase"><div class="th-inner">上架时间</div></th>
+                            <th class="text-nowrap text-end text-lowercase"><div class="th-inner">重量</div></th>
+                            <th class="text-nowrap text-end text-lowercase"><div class="th-inner">体积</div></th>
+                            <th class="text-start text-lowercase"><div class="th-inner">店铺</div></th>
+                            <th class="text-start text-lowercase"><div class="th-inner">卖家类型</div></th>
+                            <th class="text-start text-lowercase"><div class="th-inner">配送方式</div></th>
+                            <th class="text-end text-uppercase text-lowercase"><div class="th-inner">Q&amp;A</div></th>
+                            <th class="text-nowrap text-lowercase" style="min-width: 6rem"><div class="th-inner">操作</div></th>
+                          </tr>
+                        </thead>
+                        <tbody id="sf-tbody">
+                          <tr>
+                            <td colspan="19" class="text-center p-0">
+                              <div class="wb-empty-state">尚无数据</div>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <div class="fixed-table-footer"></div>
+                  </div>
+                  <div class="fixed-table-pagination sf-fixed-pagination border-top bg-body">
+                    <div class="float-start pagination-detail px-2 py-2 small">
+                      <span id="sf-pagination-info" class="pagination-info text-muted">共 0 条记录</span>
+                      <span class="ms-2 text-muted">每页 <span id="sf-pagination-size-label">20</span> 条</span>
+                    </div>
+                    <div class="float-end pagination px-2 py-2 d-flex flex-wrap align-items-center gap-2">
+                      <ul class="pagination pagination-sm mb-0">
+                        <li class="page-item" id="sf-page-prev-li">
+                          <a class="page-link" href="javascript:void(0)" id="sf-page-prev" aria-label="上一页">&lt;</a>
+                        </li>
+                        <li class="page-item disabled"><span class="page-link" id="sf-page-current-label">1</span></li>
+                        <li class="page-item" id="sf-page-next-li">
+                          <a class="page-link" href="javascript:void(0)" id="sf-page-next" aria-label="下一页">&gt;</a>
+                        </li>
+                      </ul>
+                      <div class="d-flex align-items-center gap-1 small">
+                        <span class="text-muted">跳转</span>
+                        <input type="text" class="form-control form-control-sm sf-page-input text-center" id="sf-page-input" value="1" inputmode="numeric" style="width: 3.5rem" />
+                        <button type="button" class="btn btn-sm btn-outline-secondary" id="sf-page-jump">确定</button>
+                      </div>
+                    </div>
+                    <div class="clearfix"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="js/wb-sidebar-deps-bundle.js?v=3-shop-hid-sync"></script>
+    <script src="js/wb-product-thumb-hover.js?v=2-wb-basket-hover"></script>
+    <script src="js/app-sidebar.js?v=13-impersonate-slot"></script>
+    <script src="js/nav-auth.js?v=8-iframe-dedupe"></script>
+    <script src="js/admin-impersonate.js?v=4-sidebar"></script>
+    <script src="js/sm-category-filter.js?v=2-prefix-mount"></script>
+    <script src="js/sm-warehouse-filter.js?v=4-address-only"></script>
+    <script src="js/selection-market.js?v=31-sm-main-tab-persist"></script>
+    <script src="js/selection-market-seerfar.js?v=25-sf-weight-kg-ui"></script>
+  </body>
+</html>

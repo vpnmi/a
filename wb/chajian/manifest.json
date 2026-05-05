@@ -1,0 +1,54 @@
+{
+  "manifest_version": 3,
+  "name": "WB 采集发布助手",
+  "version": "0.1.0",
+  "description": "浏览器内采集 card 入库、触发服务端发布；管理请在采集台 Web 完成。",
+  "action": {
+    "default_title": "WB 采集发布",
+    "default_popup": "popup.html"
+  },
+  "options_page": "options.html",
+  "background": {
+    "service_worker": "service_worker.js",
+    "type": "module"
+  },
+  "permissions": ["storage", "alarms", "declarativeNetRequestWithHostAccess"],
+  "host_permissions": [
+    "https://*.wildberries.ru/*",
+    "https://common-api.wildberries.ru/*",
+    "https://content-api.wildberries.ru/*",
+    "https://discounts-prices-api.wildberries.ru/*",
+    "https://*.wb.ru/*",
+    "https://*.wbbasket.ru/*",
+    "https://*.wbcontent.net/*",
+    "https://*.seerfar.cn/*",
+    "https://seerfar.cn/*",
+    "http://81.68.81.201:8765/*",
+    "http://127.0.0.1/*",
+    "http://localhost/*"
+  ],
+  "optional_host_permissions": ["http://*/*", "https://*/*"],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.wildberries.ru/*",
+        "https://wildberries.ru/*"
+      ],
+      "js": ["content_scripts/wb_header_inject.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "popup.html",
+        "popup.js",
+        "options.html",
+        "options.js",
+        "lib/api.js",
+        "lib/wb_card_fetch.js"
+      ],
+      "matches": ["https://*.wildberries.ru/*", "https://wildberries.ru/*"]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "Bash(npm --version)",
+      "Bash(docker --version)",
+      "Bash(redis-cli --version)",
+      "Bash(node -e \"console.log\\('JWT_SECRET='+require\\('crypto'\\).randomBytes\\(32\\).toString\\('hex'\\)\\);console.log\\('ENCRYPTION_KEY='+require\\('crypto'\\).randomBytes\\(16\\).toString\\('hex'\\)\\)\")",
+      "Bash(docker pull *)",
+      "Bash(docker compose *)",
+      "Bash(curl -s http://localhost:3020/health)",
+      "Bash(curl -s -o /dev/null -w \"admin-next status: %{http_code}\\\\n\" http://localhost:3020/admin-next/)",
+      "Bash(mkdir -p \"/c/Users/li/Desktop/curosr/cs2/claudefandai/aizhenghe/mysql-init\")",
+      "Bash(node -e ' *)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" http://localhost:5211/)",
+      "Bash(curl -s http://localhost:3021/health)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" http://localhost:3080/api/status)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" http://localhost:8094/)",
+      "Bash(docker exec *)",
+      "Bash(docker restart *)",
+      "Bash(curl -s -o /dev/null -w \"chatnio http: %{http_code}\\\\n\" http://localhost:8094/)",
+      "PowerShell(Get-Command ssh,plink,putty -ErrorAction SilentlyContinue)",
+      "PowerShell($tools = @\\('ssh','plink','putty','sshpass'\\); foreach \\($t in $tools\\) { $c = Get-Command $t -ErrorAction SilentlyContinue; if \\($c\\) { \"{0}: {1}\" -f $t, $c.Source } else { \"{0}: NOT FOUND\" -f $t } })",
+      "PowerShell(ssh -i \"$HOME\\\\.ssh\\\\bt_server\" -o BatchMode=yes -o StrictHostKeyChecking=no root@130.94.30.195 \"echo SSH_OK && hostname && bt default 2>/dev/null | head -20\")",
+      "PowerShell(ssh -i \"$HOME\\\\.ssh\\\\bt_server\" -o BatchMode=yes root@130.94.30.195 \"ls /www/server/panel/install/install_soft.sh 2>&1; ls /www/server/panel/install/ | head -30; echo '---'; which nginx php 2>&1; echo '---'; /etc/init.d/bt status 2>&1 | head -5\")",
+      "PowerShell(ssh -i \"$HOME\\\\.ssh\\\\bt_server\" -o BatchMode=yes -o ConnectTimeout=15 root@130.94.30.195 \"echo OK\")",
+      "PowerShell(ssh -i \"$HOME\\\\.ssh\\\\bt_server\" -o BatchMode=yes -o ConnectTimeout=15 root@130.94.30.195 \"ls /www/server/panel/install/install_soft.sh 2>&1; echo '---INSTALL DIR---'; ls /www/server/panel/install/ | head -40; echo '---WHICH---'; which nginx php 2>&1; echo '---STACK---'; ls /www/server/ 2>&1\")",
+      "PowerShell(ssh -i \"$HOME\\\\.ssh\\\\bt_server\" -o BatchMode=yes -o ConnectTimeout=15 root@130.94.30.195 \"echo '---PHP VERS---'; ls /www/server/php/ 2>&1; echo '---PHPMYADMIN---'; ls /www/server/phpmyadmin/ 2>&1 | head; echo '---NGINX---'; ls /www/server/nginx/ 2>&1; echo '---APACHE BIN---'; ls /www/server/apache/bin/ 2>&1 | head; echo '---INSTALL_SOFT USAGE---'; head -30 /www/server/panel/install/install_soft.sh; echo '---PHP.SH HEAD---'; head -20 /www/server/panel/install/php.sh\")",
+      "PowerShell(ssh -i \"$HOME\\\\.ssh\\\\bt_server\" -o BatchMode=yes -o ConnectTimeout=15 root@130.94.30.195 \"echo '---SERVICES---'; systemctl is-active httpd apache2 nginx php-fpm-82 mysqld 2>&1; echo '---BT SOFT LIST---'; cat /www/server/panel/data/softList.conf 2>&1 | head -100; echo '---PHP82 STATUS---'; /etc/init.d/php-fpm-82 status 2>&1 | head -5; echo '---APACHE STATUS---'; /etc/init.d/httpd status 2>&1 | head -5\")",
+      "Bash(ssh root@130.94.30.195:*)",
+      "Bash(ssh -o * root@130.94.30.195:*)",
+      "Bash(scp root@130.94.30.195:*)",
+      "Bash(scp * root@130.94.30.195:*)",
+      "Bash(scp -r root@130.94.30.195:*)",
+      "Bash(scp -r * root@130.94.30.195:*)"
+    ]
+  }
+}

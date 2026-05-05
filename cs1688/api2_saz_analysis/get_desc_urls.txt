@@ -1,0 +1,10 @@
+=== GET 且 URL 含 desc/detail/content ===
+
+015 GET https://o.alicdn.com/innovateHub/pcUserVistals/cps.js?ver=detail-td HTTP/1.1
+025 GET https://wp-frontend.cn-hangzhou.log.aliyuncs.com/logstores/shop-new-pc/track?APIVersion=0.6.0&client=pc&env=online&ua=Mozilla%2F5.0%20(Windows%20NT%2010.0%3B%20Win64%3B%20x64)%20AppleWebKit%2F537.36%20(KHTML%2C%20like%20Gecko)%20Chrome%2F146.0.0.0%20Safari%2F537.36&shopId=b2b-33920615339c894&topicKey=htmlPerformance&log=%22%7B%5C%22connectStart%5C%22%3A1773781303270%2C%5C%22secureConnectionSta
+054 GET https://gm.mmstat.com/item.od.expose?gmkey=EXP&gokey=name%3Dmodule-desc%26offerId%3D603250434320%26uidaplus%3D2220818564667%26td_page_id%3Dfx-pc%26ipvid%3Dundefined%26plugin%3D0%26jsver%3Daplus_std%26lver%3D8.15.25%26pver%3D0.7.12%26cache%3D8046e80%26page_cna%3DhtpaIN5DfVUCAXJcYBWPg%2B5e%26_slog%3D0&cna=htpaIN5DfVUCAXJcYBWPg%2B5e&_p_url=https%3A%2F%2Fdetail.1688.com%2Foffer%2F603250434320.html
+066 GET https://wp-frontend.cn-hangzhou.log.aliyuncs.com/logstores/shop-new-pc/track?APIVersion=0.6.0&client=pc&env=online&ua=Mozilla%2F5.0%20(Windows%20NT%2010.0%3B%20Win64%3B%20x64)%20AppleWebKit%2F537.36%20(KHTML%2C%20like%20Gecko)%20Chrome%2F146.0.0.0%20Safari%2F537.36&shopId=b2b-33920615339c894&topicKey=htmlPerformance&log=%22%7B%5C%22connectStart%5C%22%3A1773781303270%2C%5C%22secureConnectionSta
+096 GET https://h5api.m.1688.com/h5/com.alibaba.china.buy.service.favorite.mtopfavoriteservice.queryfavoritestatus/1.0/?jsv=2.7.4&appKey=12574478&t=1773781305034&sign=eed6ccec5a9d202b20be8e830d869335&api=com.alibaba.china.buy.service.favorite.MtopFavoriteService.queryFavoriteStatus&v=1.0&type=jsonp&isSec=0&timeout=20000&dataType=jsonp&callback=mtopjsonp12&data=%7B%22contentId%22%3A603250434320%2C%22cl
+118 GET https://log.mmstat.com/6.gif?logtype=0&title=&pre=https%3A%2F%2Fdetail.1688.com%2F&scr=2560x1440&_p_url=https%3A%2F%2Fair.1688.com%2Fkapp%2F1688-pc-materials%2Fflow-assets%2Fflow-connect.html%3F%26_dynamicDebug_%3D&cna=htpaIN5DfVUCAXJcYBWPg+5e&spm-cnt=0.0.0.0.5e8ciDQliDQlbN&category=&aplus&asid=ATsGGhOOpbJp1uwNMAAAAAB+h+cA58wm9Q==&aat=c%5fmid%3db2b%2d2220818564667f461a%7cc%5flid%3d%25E5%25AD%2
+
+共 6 条

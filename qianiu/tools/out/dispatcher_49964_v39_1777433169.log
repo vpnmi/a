@@ -1,0 +1,451 @@
+[*] attach pid=49964
+[*] log=c:\Users\li\Desktop\curosr\qianiu\tools\out\dispatcher_49964_v39_1777433169.log
+
+>>>> phase: idle  (15s)
+     啥也不做
+     [idle] 10s elapsed...
+     [idle] 15s elapsed...
+<<<< phase done: idle  fire counts: {"sendRequest": 6, "dispatcher": 11}
+
+>>>> phase: send-out  (25s)
+     店铺号给客户发 1-2 条任意消息(sanity)
+     [send-out] 10s elapsed...
+     [send-out] 20s elapsed...
+     [send-out] 25s elapsed...
+<<<< phase done: send-out  fire counts: {"sendRequest": 23, "dispatcher": 45}
+
+>>>> phase: recv-in  (60s)
+     ★ 第二个号给店铺发 1-2 条任意消息(关键 — 看 dispatcher fire + cb_table[5])
+     [recv-in] 10s elapsed...
+     [recv-in] 20s elapsed...
+     [recv-in] 30s elapsed...
+     [recv-in] 40s elapsed...
+     [recv-in] 50s elapsed...
+     [recv-in] 60s elapsed...
+<<<< phase done: recv-in  fire counts: {"dispatcher": 62, "sendRequest": 32}
+
+========== final snapshot ==========
+{
+  "stats": {
+    "sendRequest": {
+      "count": 62
+    },
+    "dispatcher": {
+      "count": 120,
+      "samples_count": 12
+    }
+  },
+  "labelCounts": {
+    "idle": {
+      "sendRequest": 6,
+      "dispatcher": 11
+    },
+    "send-out": {
+      "sendRequest": 23,
+      "dispatcher": 45
+    },
+    "recv-in": {
+      "dispatcher": 62,
+      "sendRequest": 32
+    }
+  },
+  "cbTables": [
+    {
+      "ptr": "0x7ffa928243f0",
+      "cls": "libaccs.dll+0x143f0",
+      "count": 12,
+      "slots": [
+        {
+          "idx": 0,
+          "ptr": "0x22029ffae60",
+          "cls": "heap?"
+        },
+        {
+          "idx": 1,
+          "ptr": "0x7ffa92824230",
+          "cls": "libaccs.dll+0x14230"
+        },
+        {
+          "idx": 2,
+          "ptr": "0x7ffa92824370",
+          "cls": "libaccs.dll+0x14370"
+        },
+        {
+          "idx": 3,
+          "ptr": "0x7ffa928245e0",
+          "cls": "libaccs.dll+0x145e0"
+        },
+        {
+          "idx": 4,
+          "ptr": "0x7ffa928242e0",
+          "cls": "libaccs.dll+0x142e0"
+        },
+        {
+          "idx": 5,
+          "ptr": "0x7ffa928243f0",
+          "cls": "libaccs.dll+0x143f0"
+        },
+        {
+          "idx": 6,
+          "ptr": "0x7ffa928244e0",
+          "cls": "libaccs.dll+0x144e0"
+        },
+        {
+          "idx": 7,
+          "ptr": "0x7ffa928245a0",
+          "cls": "libaccs.dll+0x145a0"
+        }
+      ]
+    }
+  ]
+}
+
+========== samples ==========
+total: 12
+{
+  "hit": 1,
+  "ts": "03:26:10.577",
+  "sess": "0x2202ce3c938",
+  "a2": "0xc8",
+  "a3": "0x0",
+  "a4": "0xc6",
+  "a5": "0x2202ce3ca31",
+  "sess_ctx": "0x22029e862a0",
+  "sess7": "0xff",
+  "cb_table_ptr": "0x22029eaff98",
+  "cb_table_slots": [
+    {
+      "idx": 0,
+      "ptr": "0x22029ffae60",
+      "cls": "heap?"
+    },
+    {
+      "idx": 1,
+      "ptr": "0x7ffa92824230",
+      "cls": "libaccs.dll+0x14230"
+    },
+    {
+      "idx": 2,
+      "ptr": "0x7ffa92824370",
+      "cls": "libaccs.dll+0x14370"
+    },
+    {
+      "idx": 3,
+      "ptr": "0x7ffa928245e0",
+      "cls": "libaccs.dll+0x145e0"
+    },
+    {
+      "idx": 4,
+      "ptr": "0x7ffa928242e0",
+      "cls": "libaccs.dll+0x142e0"
+    },
+    {
+      "idx": 5,
+      "ptr": "0x7ffa928243f0",
+      "cls": "libaccs.dll+0x143f0"
+    },
+    {
+      "idx": 6,
+      "ptr": "0x7ffa928244e0",
+      "cls": "libaccs.dll+0x144e0"
+    },
+    {
+      "idx": 7,
+      "ptr": "0x7ffa928245a0",
+      "cls": "libaccs.dll+0x145a0"
+    }
+  ]
+}
+{
+  "hit": 2,
+  "ts": "03:26:10.577",
+  "sess": "0x2202ce3c938",
+  "a2": "0xc8",
+  "a3": "0x0",
+  "a4": "0x151",
+  "a5": "0x2202ce3cb00",
+  "sess_ctx": "0x22029e862a0",
+  "sess7": "0xff",
+  "cb_table_ptr": "0x22029eaff98",
+  "cb_table_slots": [
+    {
+      "idx": 0,
+      "ptr": "0x22029ffae60",
+      "cls": "heap?"
+    },
+    {
+      "idx": 1,
+      "ptr": "0x7ffa92824230",
+      "cls": "libaccs.dll+0x14230"
+    },
+    {
+      "idx": 2,
+      "ptr": "0x7ffa92824370",
+      "cls": "libaccs.dll+0x14370"
+    },
+    {
+      "idx": 3,
+      "ptr": "0x7ffa928245e0",
+      "cls": "libaccs.dll+0x145e0"
+    },
+    {
+      "idx": 4,
+      "ptr": "0x7ffa928242e0",
+      "cls": "libaccs.dll+0x142e0"
+    },
+    {
+      "idx": 5,
+      "ptr": "0x7ffa928243f0",
+      "cls": "libaccs.dll+0x143f0"
+    },
+    {
+      "idx": 6,
+      "ptr": "0x7ffa928244e0",
+      "cls": "libaccs.dll+0x144e0"
+    },
+    {
+      "idx": 7,
+      "ptr": "0x7ffa928245a0",
+      "cls": "libaccs.dll+0x145a0"
+    }
+  ]
+}
+{
+  "hit": 3,
+  "ts": "03:26:16.072",
+  "sess": "0x2202ce3c938",
+  "a2": "0xc8",
+  "a3": "0x0",
+  "a4": "0xc6",
+  "a5": "0x2202ce3ca31",
+  "sess_ctx": "0x22029e862a0",
+  "sess7": "0xff",
+  "cb_table_ptr": "0x22029eaff98",
+  "cb_table_slots": [
+    {
+      "idx": 0,
+      "ptr": "0x22029ffae60",
+      "cls": "heap?"
+    },
+    {
+      "idx": 1,
+      "ptr": "0x7ffa92824230",
+      "cls": "libaccs.dll+0x14230"
+    },
+    {
+      "idx": 2,
+      "ptr": "0x7ffa92824370",
+      "cls": "libaccs.dll+0x14370"
+    },
+    {
+      "idx": 3,
+      "ptr": "0x7ffa928245e0",
+      "cls": "libaccs.dll+0x145e0"
+    },
+    {
+      "idx": 4,
+      "ptr": "0x7ffa928242e0",
+      "cls": "libaccs.dll+0x142e0"
+    },
+    {
+      "idx": 5,
+      "ptr": "0x7ffa928243f0",
+      "cls": "libaccs.dll+0x143f0"
+    },
+    {
+      "idx": 6,
+      "ptr": "0x7ffa928244e0",
+      "cls": "libaccs.dll+0x144e0"
+    },
+    {
+      "idx": 7,
+      "ptr": "0x7ffa928245a0",
+      "cls": "libaccs.dll+0x145a0"
+    }
+  ]
+}
+{
+  "hit": 4,
+  "ts": "03:26:16.112",
+  "sess": "0x2202ce3c938",
+  "a2": "0xc8",
+  "a3": "0x0",
+  "a4": "0x139",
+  "a5": "0x2202ce3ca31",
+  "sess_ctx": "0x22029e862a0",
+  "sess7": "0xff",
+  "cb_table_ptr": "0x22029eaff98",
+  "cb_table_slots": [
+    {
+      "idx": 0,
+      "ptr": "0x22029ffae60",
+      "cls": "heap?"
+    },
+    {
+      "idx": 1,
+      "ptr": "0x7ffa92824230",
+      "cls": "libaccs.dll+0x14230"
+    },
+    {
+      "idx": 2,
+      "ptr": "0x7ffa92824370",
+      "cls": "libaccs.dll+0x14370"
+    },
+    {
+      "idx": 3,
+      "ptr": "0x7ffa928245e0",
+      "cls": "libaccs.dll+0x145e0"
+    },
+    {
+      "idx": 4,
+      "ptr": "0x7ffa928242e0",
+      "cls": "libaccs.dll+0x142e0"
+    },
+    {
+      "idx": 5,
+      "ptr": "0x7ffa928243f0",
+      "cls": "libaccs.dll+0x143f0"
+    },
+    {
+      "idx": 6,
+      "ptr": "0x7ffa928244e0",
+      "cls": "libaccs.dll+0x144e0"
+    },
+    {
+      "idx": 7,
+      "ptr": "0x7ffa928245a0",
+      "cls": "libaccs.dll+0x145a0"
+    }
+  ]
+}
+{
+  "hit": 5,
+  "ts": "03:26:24.726",
+  "sess": "0x2202d2afd68",
+  "a2": "0xc8",
+  "a3": "0x0",
+  "a4": "0xc6",
+  "a5": "0x2202d2afe61",
+  "sess_ctx": "0x22029e862a0",
+  "sess7": "0xff",
+  "cb_table_ptr": "0x22029eaff98",
+  "cb_table_slots": [
+    {
+      "idx": 0,
+      "ptr": "0x22029ffae60",
+      "cls": "heap?"
+    },
+    {
+      "idx": 1,
+      "ptr": "0x7ffa92824230",
+      "cls": "libaccs.dll+0x14230"
+    },
+    {
+      "idx": 2,
+      "ptr": "0x7ffa92824370",
+      "cls": "libaccs.dll+0x14370"
+    },
+    {
+      "idx": 3,
+      "ptr": "0x7ffa928245e0",
+      "cls": "libaccs.dll+0x145e0"
+    },
+    {
+      "idx": 4,
+      "ptr": "0x7ffa928242e0",
+      "cls": "libaccs.dll+0x142e0"
+    },
+    {
+      "idx": 5,
+      "ptr": "0x7ffa928243f0",
+      "cls": "libaccs.dll+0x143f0"
+    },
+    {
+      "idx": 6,
+      "ptr": "0x7ffa928244e0",
+      "cls": "libaccs.dll+0x144e0"
+    },
+    {
+      "idx": 7,
+      "ptr": "0x7ffa928245a0",
+      "cls": "libaccs.dll+0x145a0"
+    }
+  ]
+}
+{
+  "hit": 6,
+  "ts": "03:26:24.799",
+  "sess": "0x2202d2afd68",
+  "a2": "0xc8",
+  "a3": "0x0",
+  "a4": "0x2b3",
+  "a5": "0x2202d2afe61",
+  "sess_ctx": "0x22029e862a0",
+  "sess7": "0xff",
+  "cb_table_ptr": "0x22029eaff98",
+  "cb_table_slots": [
+    {
+      "idx": 0,
+      "ptr": "0x22029ffae60",
+      "cls": "heap?"
+    },
+    {
+      "idx": 1,
+      "ptr": "0x7ffa92824230",
+      "cls": "libaccs.dll+0x14230"
+    },
+    {
+      "idx": 2,
+      "ptr": "0x7ffa92824370",
+      "cls": "libaccs.dll+0x14370"
+    },
+    {
+      "idx": 3,
+      "ptr": "0x7ffa928245e0",
+      "cls": "libaccs.dll+0x145e0"
+    },
+    {
+      "idx": 4,
+      "ptr": "0x7ffa928242e0",
+      "cls": "libaccs.dll+0x142e0"
+    },
+    {
+      "idx": 5,
+      "ptr": "0x7ffa928243f0",
+      "cls": "libaccs.dll+0x143f0"
+    },
+    {
+      "idx": 6,
+      "ptr": "0x7ffa928244e0",
+      "cls": "libaccs.dll+0x144e0"
+    },
+    {
+      "idx": 7,
+      "ptr": "0x7ffa928245a0",
+      "cls": "libaccs.dll+0x145a0"
+    }
+  ]
+}
+
+========== verdict ==========
+sendRequest fire = 62
+dispatcher fire = 120
+unique cb_table[5] candidates: 1
+
+[★★★] cb_table[5] 候选(就是上层入站 push handler):
+  fire=12  slot5=0x7ffa928243f0  (libaccs.dll+0x143f0)
+  full table:
+    [0] 0x22029ffae60  heap?
+    [1] 0x7ffa92824230  libaccs.dll+0x14230
+    [2] 0x7ffa92824370  libaccs.dll+0x14370
+    [3] 0x7ffa928245e0  libaccs.dll+0x145e0
+    [4] 0x7ffa928242e0  libaccs.dll+0x142e0
+    [5] 0x7ffa928243f0  libaccs.dll+0x143f0 ★
+    [6] 0x7ffa928244e0  libaccs.dll+0x144e0
+    [7] 0x7ffa928245a0  libaccs.dll+0x145a0
+
+[*] dispatcher Δ(recv-idle) = 51
+    [★] dispatcher 在 recv 显著独涨 — cb_table[5] 极可能就是入站咽喉
+    [*] v40:hook 上面 cb_table[5] 真函数,onEnter dump args 拿入站 LWP 文本
+
+[*] log saved: c:\Users\li\Desktop\curosr\qianiu\tools\out\dispatcher_49964_v39_1777433169.log

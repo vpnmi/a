@@ -1,0 +1,69 @@
+{
+  "api": "mtop.alibaba.cbu.distribute.proxyadvice.query",
+  "data": {
+    "bizSuccess": true,
+    "data": {
+      "adviseList": [
+        {
+          "name": "近30天代发数量",
+          "value": "100以内",
+          "key": "orderCnt30d"
+        },
+        {
+          "name": "48h揽收率",
+          "value": "0.00%",
+          "key": "offerDelivery48hRate"
+        },
+        {
+          "name": "近7天代发数量",
+          "value": "100以内",
+          "key": "orderCnt7d"
+        },
+        {
+          "name": "24h揽收率",
+          "value": "0.00%",
+          "key": "offerDelivery24hRate"
+        },
+        {
+          "name": "下游铺货数",
+          "value": "100以内",
+          "key": "outDistributeCnt"
+        },
+        {
+          "name": "铺货分销商数",
+          "value": "3000+",
+          "key": "distributorCnt"
+        },
+        {
+          "name": "商品发布时间",
+          "value": "2025年7月",
+          "key": "offerPublishDate"
+        }
+      ],
+      "offSiteOfferAdviceList": [
+        {
+          "name": "发布时间",
+          "value": "2026-03-08 05:11:06",
+          "key": "publishDate"
+        },
+        {
+          "name": "密文面单",
+          "value": [],
+          "key": "cipherTextChannelList"
+        },
+        {
+          "name": "类目",
+          "value": "家装建材 > 客厅家具 > 布艺沙发",
+          "key": "category"
+        }
+      ],
+      "supportList": []
+    },
+    "errorCode": "0"
+  },
+  "ret": [
+    "SUCCESS::调用成功"
+  ],
+  "traceId": "213e022717737742669428194e2377",
+  "v": "1.0"
+}

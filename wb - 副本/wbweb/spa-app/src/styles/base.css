@@ -1,0 +1,83 @@
+/* =============================================================
+ * Base / Reset — SPA 根节点作用域
+ * ============================================================= */
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-size: var(--wb2-fs-base, 14px);
+  color: var(--wb2-text-1, #111827);
+  background: var(--wb2-bg-app, #f4f5f9);
+}
+
+.wb-spa *,
+.wb-spa *::before,
+.wb-spa *::after {
+  box-sizing: border-box;
+}
+
+.wb-spa a {
+  color: var(--wb2-brand);
+  text-decoration: none;
+  transition: color var(--wb2-trans-fast);
+}
+.wb-spa a:hover {
+  color: var(--wb2-brand-hover);
+}
+
+.wb-spa button {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* 统一滚动条 */
+.wb-spa ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.wb-spa ::-webkit-scrollbar-thumb {
+  background: rgba(17, 24, 39, 0.15);
+  border-radius: 999px;
+}
+.wb-spa ::-webkit-scrollbar-thumb:hover {
+  background: rgba(17, 24, 39, 0.25);
+}
+.wb-spa ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* 字重 */
+.wb-spa .fw-500 { font-weight: 500; }
+.wb-spa .fw-600 { font-weight: 600; }
+.wb-spa .fw-700 { font-weight: 700; }
+
+/* 文本辅助 */
+.wb-spa .text-muted { color: var(--wb2-text-3); }
+.wb-spa .text-faint { color: var(--wb2-text-4); }
+.wb-spa .text-brand { color: var(--wb2-brand); }
+.wb-spa .text-success { color: var(--wb2-success); }
+.wb-spa .text-warning { color: var(--wb2-warning); }
+.wb-spa .text-danger { color: var(--wb2-danger); }
+
+/* 单双行省略 */
+.wb-spa .text-ellipsis {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wb-spa .text-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

@@ -1,0 +1,978 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bridge Admin · 浏览器管理</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; }
+body { background: #f5f6fa; color: #1f2937; min-height: 100vh; }
+header { background: #1f2937; color: #fff; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; }
+header h1 { font-size: 18px; font-weight: 600; }
+header .right { font-size: 13px; opacity: .9; display: flex; gap: 14px; align-items: center; }
+header a { color: #fff; cursor: pointer; opacity: .8; text-decoration: none; }
+header a:hover { opacity: 1; }
+main { padding: 24px; max-width: 1400px; margin: 0 auto; }
+.card { background: #fff; border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,.06); padding: 20px; margin-bottom: 16px; }
+.card h2 { font-size: 16px; margin-bottom: 14px; }
+.row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+.row > * { flex: 1; min-width: 0; }
+.row > .auto { flex: 0 0 auto; }
+.row > .narrow { flex: 0 0 140px; }
+button.btn { padding: 8px 16px; background: #4f46e5; color: #fff; border: none; border-radius: 6px; font-size: 13px; cursor: pointer; }
+button.btn:hover { background: #4338ca; }
+button.btn:disabled { background: #aaa; cursor: not-allowed; }
+button.btn.sm { padding: 4px 10px; font-size: 12px; }
+button.btn.danger { background: #ef4444; }
+button.btn.danger:hover { background: #dc2626; }
+button.btn.ghost { background: transparent; color: #4f46e5; border: 1px solid #4f46e5; }
+button.btn.ghost:hover { background: #4f46e5; color: #fff; }
+button.btn.success { background: #10b981; }
+button.btn.success:hover { background: #059669; }
+input.form, select.form, textarea.form { padding: 8px 10px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 13px; width: 100%; }
+input.form:focus, select.form:focus, textarea.form:focus { outline: none; border-color: #4f46e5; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #f3f4f6; vertical-align: middle; }
+th { background: #f9fafb; font-weight: 600; color: #4b5563; font-size: 12px; }
+tr:hover td { background: #fafafa; }
+.tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 500; }
+.tag.active { background: #d1fae5; color: #065f46; }
+.tag.login_required { background: #fef3c7; color: #92400e; }
+.tag.login_failed { background: #fee2e2; color: #991b1b; }
+.tag.unconfigured, .tag.unknown { background: #f3f4f6; color: #6b7280; }
+.platform { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 500; }
+.platform.gemini { background: #dbeafe; color: #1e40af; }
+.platform.claude { background: #ede9fe; color: #5b21b6; }
+.platform.chatgpt { background: #d1fae5; color: #065f46; }
+.proxy-badge { display: inline-block; width: 22px; height: 22px; border-radius: 4px; color: #fff; font-size: 11px; font-weight: 700; text-align: center; line-height: 22px; vertical-align: middle; margin-right: 6px; }
+.proxy-badge.s { background: #f97316; }   /* SOCKS5 */
+.proxy-badge.h { background: #3b82f6; }   /* HTTP */
+.proxy-badge.x { background: #6b7280; }   /* SSH */
+.proxy-badge.n { background: #9ca3af; }   /* 直连 */
+.country-flag { font-size: 11px; color: #6b7280; }
+.tag-chip { display: inline-block; padding: 1px 6px; margin: 1px 2px; background: #fef3c7; color: #92400e; border-radius: 3px; font-size: 11px; }
+.config-icon { display: inline-block; padding: 2px 6px; background: #e0f2fe; color: #075985; border-radius: 3px; font-size: 10px; font-weight: 600; }
+.mon-active   { background: #d1fae5; color: #065f46; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 500; }
+.mon-cooling  { background: #fef3c7; color: #92400e; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 500; }
+.mon-broken   { background: #fee2e2; color: #991b1b; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 500; }
+.mon-manual   { background: #1f2937; color: #fff; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 500; }
+.mon-healing  { background: #dbeafe; color: #1e40af; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 500; animation: pulse 1.2s ease-in-out infinite; }
+.mon-idle     { background: #f3f4f6; color: #6b7280; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 500; }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .55; } }
+.log-row { display: grid; grid-template-columns: 130px 80px 1fr; gap: 8px; padding: 6px 8px; font-size: 11px; border-bottom: 1px dashed #f3f4f6; }
+.log-row.success { background: #f0fdf4; }
+.log-row.failed  { background: #fef2f2; }
+.log-row .ts { color: #6b7280; font-family: ui-monospace, monospace; }
+.log-row .err-type { font-weight: 600; }
+.log-row .err-type.quota_exceeded { color: #b91c1c; }
+.log-row .err-type.auth_lost      { color: #6d28d9; }
+.log-row .err-type.network        { color: #2563eb; }
+.log-row .err-type.unknown        { color: #6b7280; }
+.log-row .err-type.success        { color: #059669; }
+.toolbar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding: 12px; background: #f9fafb; border-radius: 8px; margin-bottom: 14px; }
+.toolbar input.form, .toolbar select.form { max-width: 220px; }
+.stat-pill { padding: 6px 12px; background: #fff; border: 1px solid #e5e7eb; border-radius: 6px; font-size: 12px; }
+.stat-pill b { color: #4f46e5; }
+.action-btn { padding: 4px 10px; font-size: 11px; }
+table.bit-list th, table.bit-list td { padding: 8px 10px; font-size: 12px; }
+table.bit-list { font-size: 12px; }
+.modal { position: fixed; inset: 0; background: rgba(0,0,0,.5); display: none; align-items: center; justify-content: center; z-index: 100; }
+.modal.open { display: flex; }
+.modal-card { background: #fff; border-radius: 10px; padding: 24px; width: 540px; max-width: 92vw; max-height: 92vh; overflow-y: auto; }
+.modal-card h3 { margin-bottom: 14px; font-size: 16px; }
+.modal-actions { margin-top: 16px; display: flex; gap: 8px; justify-content: flex-end; }
+.field { margin-bottom: 12px; }
+.field label { font-size: 12px; color: #4b5563; margin-bottom: 4px; display: block; font-weight: 500; }
+.field .hint { font-size: 11px; color: #888; margin-top: 4px; }
+.toast { position: fixed; top: 20px; right: 20px; padding: 12px 18px; border-radius: 6px; color: #fff; z-index: 200; box-shadow: 0 4px 12px rgba(0,0,0,.2); font-size: 13px; }
+.toast.success { background: #10b981; }
+.toast.error { background: #ef4444; }
+.empty { text-align: center; padding: 40px 20px; color: #9ca3af; font-size: 14px; }
+.actions { display: flex; gap: 4px; flex-wrap: wrap; }
+.muted { color: #9ca3af; font-size: 11px; }
+.copy { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 11px; }
+.status-row td { background: #fff7f7; padding: 7px 12px; }
+.status-inline { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; font-size: 12px; line-height: 1.5; }
+.status-inline .k { color: #ef4444; font-weight: 600; }
+.status-inline .v { color: #374151; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🌉 Bridge Admin · 比特浏览器管理</h1>
+  <div class="right">
+    <a onclick="document.getElementById('apikey-card').scrollIntoView({behavior:'smooth'})" style="cursor:pointer;">调用地址 · API Key</a>
+    <a href="/__dump/gemini-models" target="_blank" rel="noopener" title="从 page 内挖 Gemini 网页所有 model id (定位新模型)">挖模型</a>
+    <a href="/health" target="_blank" rel="noopener">/health</a>
+    <a href="/pool" target="_blank" rel="noopener">/pool</a>
+    <a href="https://dash.tejiaapi.com/" target="_blank" rel="noopener">导航</a>
+    <form method="POST" action="/admin/logout" style="margin:0;display:inline;">
+      <button type="submit" style="background:none;border:none;color:#fff;cursor:pointer;font-size:13px;opacity:.8;">退出</button>
+    </form>
+  </div>
+</header>
+
+<main>
+  <!-- ============ 调用地址 / API Key 卡 (跳 newapi 直连 bridge 用) ============ -->
+  <div class="card" id="apikey-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <h2 style="margin:0;">🔑 调用地址 / API Key — 客户端直连</h2>
+      <button class="btn" onclick="createApiKey()">+ 生成新 Key</button>
+    </div>
+    <div style="font-size:12px;color:#374151;background:#fef3c7;border-left:3px solid #f59e0b;padding:8px 10px;border-radius:4px;margin-bottom:12px;line-height:1.6;">
+      💡 <b>给自家 chat 客户端用</b>: 跳过 newapi/OpenWebUI, 直接连 bridge, 路径短 ~1.5s. <b>风险</b>: 没有 newapi 的计费/限额/多渠道路由, 谁有 key 谁随便调.
+      没有任何 key (也没配 env <code>BRIDGE_API_KEYS</code>) 时 <b>/v1/* 公开</b> (向后兼容 newapi 模式).
+    </div>
+
+    <div class="row" style="gap:8px;align-items:stretch;margin-bottom:12px;">
+      <div style="flex:1;">
+        <label class="muted" style="font-size:12px;">Base URL (OpenAI 兼容)</label>
+        <div style="display:flex;gap:6px;">
+          <input id="api_base_url" class="form" readonly style="font-family:ui-monospace,monospace;flex:1;">
+          <button class="btn ghost sm" onclick="copyText('api_base_url')">复制</button>
+        </div>
+      </div>
+    </div>
+
+    <table id="api_keys_table" style="margin-bottom:12px;">
+      <thead><tr><th>名称</th><th>Key</th><th>创建</th><th>最后使用</th><th>调用次数</th><th>操作</th></tr></thead>
+      <tbody id="api_keys_tbody"><tr><td colspan="6" class="muted">加载中...</td></tr></tbody>
+    </table>
+
+    <details style="margin-top:12px;">
+      <summary style="cursor:pointer;color:#4f46e5;font-size:13px;font-weight:500;">📋 客户端配置示例 (curl / Python / OpenWebUI)</summary>
+      <pre id="api_examples" style="background:#1f2937;color:#d1d5db;padding:12px;border-radius:6px;font-size:11px;overflow-x:auto;margin-top:8px;line-height:1.5;"></pre>
+    </details>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <h2 style="margin:0;">浏览器窗口列表</h2>
+      <div>
+        <button class="btn ghost" onclick="loadBrowsers()">🔄 刷新</button>
+        <button class="btn" onclick="openCreate()">+ 新建窗口</button>
+      </div>
+    </div>
+
+    <div style="font-size:11px;color:#6b7280;background:#f0fdf4;border-left:3px solid #10b981;padding:8px 10px;border-radius:4px;margin-bottom:10px;line-height:1.5;">
+      💡 <b>事件驱动监控</b>: 状态徽章由"上游真实调用"自动更新 (成功/失败/cooling/heal). 不做后台轮询, 避免浪费.
+      手动看最新状态点 <b>刷新</b> 按钮即可. 实在想让后台自动刷新 ↑ 勾上面的复选框 (开后每 15s 增量 poll 一次).
+    </div>
+
+    <!-- 顶部工具栏: 统计 + 分组筛选 + 名称搜索 -->
+    <div class="toolbar">
+      <div class="stat-pill">总数 <b id="statTotal">-</b></div>
+      <div class="stat-pill">本页 <b id="statPage">-</b></div>
+      <select id="groupFilter" class="form" onchange="onFilterChange()" title="按分组筛选">
+        <option value="">所有分组</option>
+      </select>
+      <input id="nameFilter" class="form" placeholder="窗口名称模糊搜索" oninput="onFilterChangeDebounced()">
+      <select id="platformFilter" class="form" onchange="onFilterChange()" title="按绑定平台筛选 (只看我们 DB 已配的)">
+        <option value="">所有平台</option>
+      </select>
+      <select id="pageSizeSel" class="form" onchange="onFilterChange()" title="每页条数">
+        <option value="50">50/页</option>
+        <option value="100">100/页</option>
+        <option value="200">200/页</option>
+      </select>
+      <label style="display:flex;align-items:center;gap:4px;font-size:12px;color:#374151;cursor:pointer;" title="默认关 — 状态由"上游真实调用"事件驱动更新, 不浪费 Bit API. 勾上才会每 15s poll 已开窗口.">
+        <input type="checkbox" id="autoRefreshChk" onchange="toggleAutoRefresh()">
+        自动刷新 <span id="autoRefreshTick" class="muted" style="font-size:11px;">(关)</span>
+      </label>
+      <div style="margin-left:auto;display:flex;gap:6px;align-items:center;">
+        <button class="btn ghost sm" onclick="prevPage()">上一页</button>
+        <span id="pageLabel" style="font-size:12px;color:#6b7280;">第 1 页</span>
+        <button class="btn ghost sm" onclick="nextPage()">下一页</button>
+      </div>
+    </div>
+
+    <div id="browsersTable">加载中...</div>
+  </div>
+</main>
+
+<div class="modal" id="modal"><div class="modal-card" id="modalCard"></div></div>
+
+<script>
+function escapeHtml(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function toast(msg, type='success') {
+  const t = document.createElement('div');
+  t.className = 'toast ' + type;
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 3500);
+}
+async function api(method, url, body) {
+  const opt = { method, credentials: 'same-origin', headers: {} };
+  if (body !== undefined) {
+    opt.headers['Content-Type'] = 'application/json';
+    opt.body = JSON.stringify(body);
+  }
+  const r = await fetch(url, opt);
+  if (r.status === 401) { location.href = '/admin/login'; return; }
+  const text = await r.text();
+  let d; try { d = JSON.parse(text); } catch { d = { error: text }; }
+  if (!r.ok) throw new Error(d.error || d.detail || `HTTP ${r.status}`);
+  return d;
+}
+function showModal(html) {
+  document.getElementById('modalCard').innerHTML = html;
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal() { document.getElementById('modal').classList.remove('open'); }
+// 点击 modal 背景不关闭 — 只能点"取消"按钮主动关闭, 防止误点丢编辑内容
+
+let _browsers = [];
+let _page = 0;
+let _total = 0;
+let _filterTimer = null;
+
+// 代理类型 → 角标 (跟 Bit 官方颜色对齐: socks=橙, http=蓝)
+function proxyBadge(type) {
+  if (!type || type === 'noproxy') return '<span class="proxy-badge n" title="直连">-</span>';
+  const t = String(type).toLowerCase();
+  if (t.includes('socks')) return '<span class="proxy-badge s" title="SOCKS5">S</span>';
+  if (t.includes('http'))  return '<span class="proxy-badge h" title="HTTP">H</span>';
+  if (t.includes('ssh'))   return '<span class="proxy-badge x" title="SSH">X</span>';
+  return `<span class="proxy-badge n" title="${escapeHtml(t)}">?</span>`;
+}
+
+function fmtTime(ts) {
+  if (!ts) return '<span class="muted">-</span>';
+  // Bit 返 "2026-04-23 16:25:09" 已经是本地化 string
+  const m = String(ts).match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/);
+  if (!m) return escapeHtml(ts);
+  const today = new Date();
+  const sameYear = parseInt(m[1]) === today.getFullYear();
+  return sameYear
+    ? `${parseInt(m[2])}月${parseInt(m[3])}日 ${m[4]}:${m[5]}`
+    : `${m[1]}-${m[2]}-${m[3]} ${m[4]}:${m[5]}`;
+}
+
+async function loadBrowsers() {
+  const wrap = document.getElementById('browsersTable');
+  wrap.innerHTML = '加载中...';
+  try {
+    const params = new URLSearchParams();
+    params.set('page', _page);
+    params.set('pageSize', document.getElementById('pageSizeSel')?.value || '50');
+    const gid = document.getElementById('groupFilter')?.value;
+    const name = document.getElementById('nameFilter')?.value?.trim();
+    const platform = document.getElementById('platformFilter')?.value;
+    if (gid) params.set('groupId', gid);
+    if (name) params.set('name', name);
+    if (platform) params.set('platform', platform);
+
+    const d = await api('GET', '/admin/api/browsers?' + params);
+    _browsers = d.list || [];
+    _total = d.total || 0;
+
+    document.getElementById('statTotal').textContent = _total;
+    document.getElementById('statPage').textContent = _browsers.length;
+    const ps = parseInt(d.pageSize || 50, 10);
+    const totalPages = Math.max(1, Math.ceil(_total / ps));
+    document.getElementById('pageLabel').textContent = `第 ${_page + 1} / ${totalPages} 页`;
+
+    drawBrowsersTable();
+  } catch (e) {
+    wrap.innerHTML = `<div class="empty" style="color:#ef4444;">加载失败: ${escapeHtml(e.message)}</div>`;
+  }
+}
+
+function drawBrowsersTable() {
+  const wrap = document.getElementById('browsersTable');
+  if (!wrap) return;
+  if (!_browsers.length) {
+    wrap.innerHTML = '<div class="empty">没找到匹配的浏览器窗口</div>';
+    return;
+  }
+  wrap.innerHTML = `
+    <table class="bit-list">
+      <thead><tr>
+        <th style="width:60px;">序号</th>
+        <th style="width:120px;">分组</th>
+        <th style="min-width:160px;">窗口名称</th>
+        <th style="width:170px;">代理 IP</th>
+        <th style="width:120px;">标签 / 平台</th>
+        <th style="min-width:220px;">备注 / 账号</th>
+        <th style="width:130px;">创建时间</th>
+        <th style="width:90px;">配置</th>
+        <th style="min-width:300px;">操作</th>
+      </tr></thead>
+      <tbody>${_browsers.map(renderRow).join('')}</tbody>
+    </table>
+  `;
+}
+
+function renderRow(b) {
+  const ipText = b.last_ip
+    ? `${escapeHtml(b.last_ip)}<br><span class="country-flag">${escapeHtml(b.last_country || '')}</span>`
+    : '<span class="muted">-</span>';
+  const tagsHtml = (b.tags && b.tags.length)
+    ? b.tags.map(t => `<span class="tag-chip">${escapeHtml(t)}</span>`).join('')
+    : '';
+  const platHtml = b.platform
+    ? `<span class="platform ${b.platform}">${b.platform}</span>`
+    : '';
+  const remarkHtml = b.remark
+    ? `<div>${escapeHtml(b.remark)}</div>`
+    : '';
+  const emailHtml = b.email
+    ? `<div class="muted" style="font-size:11px;">${escapeHtml(b.email)}</div>`
+    : '';
+  const credIcons = [
+    b.has_password || b.bit_has_password ? '<span title="已存密码" style="color:#10b981;">🔑</span>' : '',
+    b.has_totp || b.bit_has_2fa ? '<span title="已存 2FA" style="color:#10b981;">🔐</span>' : '',
+  ].filter(Boolean).join(' ');
+  return `
+    <tr>
+      <td class="copy" title="${escapeHtml(b.id)}">${b.seq || '-'}</td>
+      <td>${b.group_name ? escapeHtml(b.group_name) : '<span class="muted">未分组</span>'}</td>
+      <td>
+        <div style="font-weight:500;">
+          <span title="${b.is_open ? '浏览器已启动' : '浏览器未启动'}" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${b.is_open ? '#10b981' : '#9ca3af'};margin-right:6px;vertical-align:middle;"></span>
+          ${escapeHtml(b.name || '(无名)')}
+        </div>
+        <div class="copy muted">${escapeHtml(b.id.slice(0, 8))}…</div>
+      </td>
+      <td>${proxyBadge(b.proxy_type)}<span style="font-size:11px;">${ipText}</span></td>
+      <td>${tagsHtml}${platHtml}</td>
+      <td>
+        ${remarkHtml}
+        ${emailHtml}
+        ${credIcons ? `<div>${credIcons}</div>` : ''}
+      </td>
+      <td><span class="muted">${fmtTime(b.created_time)}</span></td>
+      <td><span class="config-icon" title="${escapeHtml((b.core_product || '') + ' ' + (b.core_version || ''))}">${escapeHtml(b.os || '?')}</span></td>
+      <td><div class="actions">
+        <button class="btn sm action-btn" onclick="actOpen('${b.id}')" title="启动浏览器 + 乐观清 broken">启动</button>
+        <button class="btn sm action-btn" onclick="actOpenHeadless('${b.id}')" style="background:#475569;" title="无窗口后台启动 (Bit --headless=new), 适合长期挂机">无头启动</button>
+        <button class="btn sm action-btn success" onclick="actAutoLogin('${b.id}')" ${(b.has_password || b.bit_has_password) ? '' : 'disabled title="先填密码"'}>自动登录</button>
+        <button class="btn sm action-btn" onclick="actProbe('${b.id}')" style="background:#8b5cf6;" title="启动 + Playwright 检查 Gemini 登录态 (15s)">测试</button>
+        <button class="btn sm action-btn ghost" onclick="actDetail('${b.id}')">详情</button>
+        <button class="btn sm action-btn" onclick="actHeal('${b.id}')" style="background:#0ea5e9;" title="后台修复 (启动浏览器+自动登录+探活)">修复</button>
+        <button class="btn sm action-btn ghost" onclick="actEdit('${b.id}')">编辑</button>
+        <button class="btn sm action-btn" style="background:#6b7280" onclick="actClose('${b.id}')">关闭</button>
+        <button class="btn sm action-btn danger" onclick="actDelete('${b.id}')">删</button>
+      </div></td>
+    </tr>
+    <tr class="status-row">
+      <td colspan="9">${monDetailRow(b)}</td>
+    </tr>
+  `;
+}
+
+// 错误类型汉化 (来自 monitor.js classifyError)
+const ERR_LABEL = {
+  auth_lost: '未登录',
+  quota_exceeded: '限额',
+  model_limit: '模型限额',
+  network: '网络',
+  unknown: '未知',
+};
+function errLabel(t) { return ERR_LABEL[t] || t || '未知'; }
+
+function monStateBadge(m) {
+  let badge = '';
+  if (m.healing) badge = `<span class="mon-healing" title="后台修复中">🔄 修复中</span>`;
+  else if (m.needs_manual) badge = `<span class="mon-manual" title="${escapeHtml(m.last_error_msg || '')}">🔒 需人工 · ${escapeHtml(errLabel(m.last_error_type))} (×${m.consecutive_failures||0})</span>`;
+  else if (m.broken) {
+    if (m.cooldown_until) {
+      const ms = new Date(m.cooldown_until) - new Date();
+      if (ms > 0) {
+        const mins = Math.ceil(ms / 60000);
+        const txt = mins < 60 ? `${mins}m` : `${Math.ceil(mins/60)}h`;
+        badge = `<span class="mon-cooling" title="${escapeHtml(m.last_error_type||'')}: ${escapeHtml(m.last_error_msg||'')}">❄ 冷却 ${txt} · ${escapeHtml(errLabel(m.last_error_type))}</span>`;
+      }
+    }
+    if (!badge) badge = `<span class="mon-broken" title="${escapeHtml(m.last_error_type||'')}: ${escapeHtml(m.last_error_msg||'')}">⚠ 故障 · ${escapeHtml(errLabel(m.last_error_type))}</span>`;
+  }
+  else if ((m.total_requests || 0) > 0) badge = `<span class="mon-active" title="累计 成功 ${(m.total_requests||0) - (m.total_errors||0)} / 失败 ${m.total_errors||0}">✓ 活跃 ${m.total_requests||0}调用</span>`;
+  else badge = `<span class="mon-idle">- 空闲</span>`;
+  return badge;
+}
+
+// 监控状态徽章 + 当日调用计数小行 + 故障明细行
+function monBadge(b) {
+  const m = b.mon || {};
+  const t = b.today || {};
+  const badge = monStateBadge(m);
+  // 故障明细行: 错误类型 + 消息摘要 (在徽章下方多展示一行, 不只在 hover tooltip)
+  let errorLine = '';
+  const buildErrorLine = (color) => {
+    const type = m.last_error_type;
+    const msg = (m.last_error_msg || '').replace(/\s+/g, ' ').trim();
+    if (!type && !msg) return '';
+    const msgShort = msg.length > 120 ? msg.slice(0, 120) + '…' : msg;
+    return `<div title="${escapeHtml(msg)}" style="font-size:10px;color:${color};margin-top:3px;line-height:1.3;max-width:320px;word-break:break-all;">
+      ${type ? `<b>${escapeHtml(errLabel(type))}</b>` : ''}${msgShort ? ` · ${escapeHtml(msgShort)}` : ''}
+    </div>`;
+  };
+  if (m.needs_manual || m.broken) {
+    errorLine = buildErrorLine('#991b1b');
+  }
+
+  // 今日统计行: 文本X 图Y 视Z
+  const todayHasData = (t.total || 0) > 0;
+  const todayLine = todayHasData
+    ? `<div style="font-size:10px;color:#6b7280;margin-top:2px;line-height:1.4;">今日 ${t.total}次 ${t.failed ? `<span style="color:#dc2626;">✗${t.failed}</span>` : ''}<br>📝${t.by_type?.text || 0} 🖼️${t.by_type?.image_gen || 0} 🎬${t.by_type?.video_gen || 0}${(t.by_type?.vision_in||0) ? ` 👁️${t.by_type.vision_in}` : ''}</div>`
+    : '';
+  return badge + errorLine + todayLine;
+}
+
+function monDetailRow(b) {
+  const m = b.mon || {};
+  const t = b.today || {};
+  const total = m.total_requests || 0;
+  const failed = m.total_errors || 0;
+  const textN = t.by_type?.text || 0;
+  const imageN = t.by_type?.image_gen || 0;
+  const videoN = t.by_type?.video_gen || 0;
+  const visionN = t.by_type?.vision_in || 0;
+  const state = monStateBadge(m);
+  const err = m.last_error_type
+    ? `<span><span class="k">错误</span> <span class="v">${escapeHtml(errLabel(m.last_error_type))}${m.last_error_msg ? ` · ${escapeHtml((m.last_error_msg || '').replace(/\s+/g, ' ').slice(0, 120))}` : ''}</span></span>`
+    : '';
+  return `
+    <div class="status-inline">
+      <span><span class="k">状态</span> <span class="v">${state}</span></span>
+      <span><span class="k">调用</span> <span class="v">${total}次${failed ? ` (失败 ${failed})` : ''}</span></span>
+      <span><span class="k">今天</span> <span class="v">文本 ${textN} · 图 ${imageN} · 视频 ${videoN}${visionN ? ` · 识图 ${visionN}` : ''}</span></span>
+      ${err}
+    </div>
+  `;
+}
+
+function onFilterChange() { _page = 0; loadBrowsers(); }
+function onFilterChangeDebounced() {
+  clearTimeout(_filterTimer);
+  _filterTimer = setTimeout(onFilterChange, 350);
+}
+function prevPage() { if (_page > 0) { _page--; loadBrowsers(); } }
+function nextPage() {
+  const ps = parseInt(document.getElementById('pageSizeSel').value, 10);
+  if ((_page + 1) * ps < _total) { _page++; loadBrowsers(); }
+}
+
+async function loadGroups() {
+  try {
+    const d = await api('GET', '/admin/api/groups');
+    const sel = document.getElementById('groupFilter');
+    (d.list || []).forEach(g => {
+      const opt = document.createElement('option');
+      opt.value = g.id || g.groupId || '';
+      opt.textContent = g.groupName || g.name || g.id;
+      sel.appendChild(opt);
+    });
+  } catch (_) { /* group/list 接口部分版本没有, 忽略 */ }
+}
+
+async function loadPlatformsInUse() {
+  try {
+    const d = await api('GET', '/admin/api/platforms-in-use');
+    const sel = document.getElementById('platformFilter');
+    (d.platforms || []).forEach(p => {
+      const opt = document.createElement('option');
+      opt.value = p.code;
+      opt.textContent = `${p.code} (${p.count})`;
+      sel.appendChild(opt);
+    });
+  } catch (_) {}
+}
+
+function openCreate() {
+  showModal(`
+    <h3>新建浏览器窗口</h3>
+    <div class="field">
+      <label>窗口名称 *</label>
+      <input id="f_name" class="form" placeholder="例: gemini-1">
+    </div>
+    <div class="field">
+      <label>备注 (Bit 浏览器看到的)</label>
+      <input id="f_remark" class="form" placeholder="例: 主账号 a@gmail.com">
+    </div>
+    <div class="row" style="gap:8px;">
+      <div style="flex:1;">
+        <label class="muted" style="font-size:12px;display:block;margin-bottom:4px;">平台</label>
+        <select id="f_platform" class="form">
+          <option value="gemini">Gemini</option>
+          <option value="claude">Claude</option>
+          <option value="chatgpt">ChatGPT</option>
+        </select>
+      </div>
+      <div style="flex:2;">
+        <label class="muted" style="font-size:12px;display:block;margin-bottom:4px;">账号邮箱</label>
+        <input id="f_email" class="form" placeholder="a@gmail.com">
+      </div>
+    </div>
+    <div class="row" style="gap:8px;">
+      <div style="flex:1;">
+        <label class="muted" style="font-size:12px;display:block;margin-bottom:4px;">密码</label>
+        <input id="f_password" class="form" type="password">
+      </div>
+      <div style="flex:1;">
+        <label class="muted" style="font-size:12px;display:block;margin-bottom:4px;">2FA secret (TOTP)</label>
+        <input id="f_totp" class="form" placeholder="JBSWY3DP... (可选)">
+      </div>
+    </div>
+    <div class="field">
+      <label>备注</label>
+      <textarea id="f_notes" class="form" rows="2" placeholder="给自己看的笔记"></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="btn ghost" onclick="closeModal()">取消</button>
+      <button class="btn" onclick="doCreate()">创建</button>
+    </div>
+  `);
+}
+
+async function doCreate() {
+  const body = {
+    name: document.getElementById('f_name').value.trim(),
+    remark: document.getElementById('f_remark').value.trim(),
+    platform: document.getElementById('f_platform').value,
+    email: document.getElementById('f_email').value.trim(),
+    password: document.getElementById('f_password').value,
+    totp_secret: document.getElementById('f_totp').value.trim(),
+    notes: document.getElementById('f_notes').value,
+  };
+  if (!body.name) { toast('窗口名称必填', 'error'); return; }
+  try {
+    await api('POST', '/admin/api/browsers', body);
+    toast('已创建');
+    closeModal();
+    loadBrowsers();
+  } catch (e) { toast('创建失败: ' + e.message, 'error'); }
+}
+
+async function actEdit(id) {
+  const b = _browsers.find(x => x.id === id);
+  if (!b) return;
+  // 列表只返 has_password/has_totp 布尔, 单独拉明文用于预填编辑框
+  let creds = { email: '', password: '', totp_secret: '' };
+  try { creds = await api('GET', '/admin/api/browsers/' + id + '/credentials'); } catch {}
+  const eyeBtn = (target) => `<button type="button" class="btn ghost" style="padding:0 8px;font-size:14px;" onclick="(function(b){var i=document.getElementById('${target}');i.type=i.type==='password'?'text':'password';b.textContent=i.type==='password'?'👁':'🙈'})(this)">👁</button>`;
+  showModal(`
+    <h3>编辑账号信息</h3>
+    <div class="muted copy" style="margin-bottom:12px;">${escapeHtml(id)}</div>
+    <div class="field">
+      <label>名称</label>
+      <input id="f_name" class="form" value="${escapeHtml(b.name || '')}">
+    </div>
+    <div class="field">
+      <label>备注</label>
+      <input id="f_remark" class="form" value="${escapeHtml(b.remark || '')}">
+    </div>
+    <div class="row" style="gap:8px;">
+      <div style="flex:1;">
+        <label class="muted" style="font-size:12px;display:block;margin-bottom:4px;">平台</label>
+        <select id="f_platform" class="form" onchange="onPlatformChange('${b.platform || 'gemini'}')">
+          <option value="gemini" ${b.platform==='gemini'?'selected':''}>Gemini</option>
+          <option value="claude" ${b.platform==='claude'?'selected':''}>Claude</option>
+          <option value="chatgpt" ${b.platform==='chatgpt'?'selected':''}>ChatGPT</option>
+        </select>
+      </div>
+      <div style="flex:2;">
+        <label class="muted" style="font-size:12px;display:block;margin-bottom:4px;">账号邮箱</label>
+        <input id="f_email" class="form" value="${escapeHtml(creds.email || b.email || '')}">
+      </div>
+    </div>
+    <div class="row" style="gap:8px;">
+      <div style="flex:1;">
+        <label class="muted" style="font-size:12px;display:block;margin-bottom:4px;">密码</label>
+        <div style="display:flex;gap:4px;">
+          <input id="f_password" class="form" type="password" value="${escapeHtml(creds.password || '')}" style="flex:1;">
+          ${eyeBtn('f_password')}
+        </div>
+      </div>
+      <div style="flex:1;">
+        <label class="muted" style="font-size:12px;display:block;margin-bottom:4px;">2FA secret</label>
+        <div style="display:flex;gap:4px;">
+          <input id="f_totp" class="form" type="password" value="${escapeHtml(creds.totp_secret || '')}" style="flex:1;">
+          ${eyeBtn('f_totp')}
+        </div>
+      </div>
+    </div>
+    <div id="f_google_login_box" style="margin-top:10px;${b.platform==='gemini' ? 'display:none;' : ''}">
+      <div class="muted" style="font-size:12px;margin-bottom:6px;">已在浏览器登录 Google? 一键 OAuth (无需密码/2FA)</div>
+      <button type="button" class="btn" style="background:#4285F4;color:#fff;width:100%;" onclick="actGoogleLogin('${id}')">
+        🔓 用 Google 一键授权登录
+      </button>
+    </div>
+    <div class="modal-actions">
+      <button class="btn ghost" onclick="closeModal()">取消</button>
+      <button class="btn" onclick="doEdit('${id}')">保存</button>
+    </div>
+  `);
+}
+
+// 切平台 → 凭据是绑平台的, 切走时清空老凭据避免误存; 切回原平台不自动恢复
+// (用户重新打开弹窗会从后端拉回来).
+function onPlatformChange(originalPlatform) {
+  const newPlat = document.getElementById('f_platform').value;
+  if (newPlat !== originalPlatform) {
+    document.getElementById('f_email').value = '';
+    document.getElementById('f_password').value = '';
+    document.getElementById('f_totp').value = '';
+  }
+  // gemini 走 Google SSO (用 Bit 浏览器内置 Google 登录态), 没有"用 Google 登录"按钮
+  // 其他平台 (chatgpt/claude) 显 Google OAuth 按钮
+  const box = document.getElementById('f_google_login_box');
+  if (box) box.style.display = (newPlat === 'gemini') ? 'none' : '';
+}
+
+async function actGoogleLogin(id) {
+  const platform = document.getElementById('f_platform').value;
+  if (platform === 'gemini') return toast('Gemini 走 Google 原生登录, 用"自动登录"或在 Bit 浏览器手动登', 'error');
+  if (!confirm(`将打开 Bit 浏览器到 ${platform} 登录页, 自动点 "Continue with Google" 并选已登录账号. 继续?`)) return;
+  // 先把当前编辑里改的 platform 持久化, 避免后端用到旧 platform
+  try {
+    await api('PUT', '/admin/api/browsers/' + id, { platform });
+  } catch (e) { return toast('保存平台失败: ' + e.message, 'error'); }
+  toast('Google 授权登录中, 请稍候 (打开浏览器 → 选账号 → 等跳转)...');
+  try {
+    const r = await api('POST', '/admin/api/browsers/' + id + '/google-login', { platform });
+    toast(r.alreadyLoggedIn ? '已是登录状态' : '授权登录成功');
+    closeModal();
+    loadBrowsers();
+  } catch (e) {
+    toast('Google 登录失败: ' + e.message, 'error');
+  }
+}
+
+async function doEdit(id) {
+  const body = {
+    name: document.getElementById('f_name').value.trim(),
+    remark: document.getElementById('f_remark').value.trim(),
+    platform: document.getElementById('f_platform').value,
+    email: document.getElementById('f_email').value.trim(),
+  };
+  // 编辑框现在预填明文凭据 → 总是按当前值保存 (空 = 清空, 跟"不改"语义不冲突,
+  // 因为用户看到的就是当前值, 没动就一致, 动了就生效).
+  body.password = document.getElementById('f_password').value;
+  body.totp_secret = document.getElementById('f_totp').value.trim();
+  try {
+    await api('PUT', '/admin/api/browsers/' + id, body);
+    toast('已保存');
+    closeModal();
+    loadBrowsers();
+  } catch (e) { toast('保存失败: ' + e.message, 'error'); }
+}
+
+async function actDelete(id) {
+  if (!confirm(`确认删除浏览器窗口 ${id.slice(0,8)}…?\n这会同时删除 Bit Browser 里的 profile 和我们的账号元数据.`)) return;
+  try {
+    await api('DELETE', '/admin/api/browsers/' + id);
+    toast('已删除');
+    loadBrowsers();
+  } catch (e) { toast('删除失败: ' + e.message, 'error'); }
+}
+
+async function actOpen(id) {
+  toast('启动浏览器中...');
+  try {
+    await api('POST', '/admin/api/browsers/' + id + '/open');
+    toast('已启动 — broken 状态已乐观清除 (下次失败会重新标)');
+    loadBrowsers();
+  } catch (e) { toast('启动失败: ' + e.message, 'error'); }
+}
+
+async function actOpenHeadless(id) {
+  toast('无头启动中... (后台无窗口)');
+  try {
+    await api('POST', '/admin/api/browsers/' + id + '/open-headless');
+    toast('已无头启动 — broken 状态已乐观清除');
+    loadBrowsers();
+  } catch (e) { toast('无头启动失败: ' + e.message, 'error'); }
+}
+
+async function actProbe(id) {
+  toast('测试登录态... (15-25 秒, Playwright 实际访问 Gemini)');
+  try {
+    const r = await api('POST', '/admin/api/browsers/' + id + '/probe');
+    if (r.login_ok) toast('✓ 已登录, 状态已清');
+    else toast('未登录: ' + (r.error || '未知'), 'error');
+    loadBrowsers();
+  } catch (e) { toast('测试失败: ' + e.message, 'error'); loadBrowsers(); }
+}
+
+async function actClose(id) {
+  try {
+    await api('POST', '/admin/api/browsers/' + id + '/close');
+    toast('已关闭');
+  } catch (e) { toast('关闭失败: ' + e.message, 'error'); }
+}
+
+async function actAutoLogin(id) {
+  if (!confirm('自动登录会用保存的邮箱+密码+2FA 自动填表. 反 bot 风险自负 (建议第一次手动登).')) return;
+  toast('登录中... (可能要 30 秒)');
+  try {
+    const r = await api('POST', '/admin/api/browsers/' + id + '/auto-login');
+    if (r.alreadyLoggedIn) toast('已经在登录态, 跳过');
+    else toast('登录成功!');
+    loadBrowsers();
+  } catch (e) { toast('登录失败: ' + e.message, 'error'); }
+}
+
+async function actHeal(id) {
+  toast('heal 已触发, 后台执行中...');
+  try {
+    await api('POST', '/admin/api/browsers/' + id + '/heal');
+    setTimeout(loadBrowsers, 2000);
+  } catch (e) { toast('heal 触发失败: ' + e.message, 'error'); }
+}
+
+async function actClearBroken(id) {
+  if (!confirm('清除 broken 标记, profile 立刻回到轮询池. 下次失败仍会自动标 broken.')) return;
+  try {
+    await api('POST', '/admin/api/browsers/' + id + '/clear-broken');
+    toast('已清 broken');
+    loadBrowsers();
+  } catch (e) { toast(e.message, 'error'); }
+}
+
+async function actDetail(id) {
+  const b = _browsers.find(x => x.id === id);
+  if (!b) return;
+  const m = b.mon || {};
+  const t = b.today || {};
+  const modelsList = Object.entries(t.by_model || {}).sort((a,b)=>b[1]-a[1]).slice(0,8)
+    .map(([k,v]) => `<span style="display:inline-block;padding:2px 8px;background:#fff;border:1px solid #e5e7eb;border-radius:4px;font-size:11px;margin:1px 2px;font-family:ui-monospace,monospace;">${escapeHtml(k)} <b>${v}</b></span>`).join('');
+  const errsList = Object.entries(t.by_error_type || {}).map(([k,v]) =>
+    `<span class="err-type ${k}" style="margin-right:8px;">${k}: <b>${v}</b></span>`).join('');
+  showModal(`<h3>状态详情 · ${escapeHtml(b.name || '(无名)')}</h3>
+    <div class="muted copy" style="margin-bottom:10px;">${escapeHtml(id)}</div>
+
+    <h4 style="margin-bottom:6px;font-size:13px;">📊 今日统计 (${escapeHtml(t.date || '今天')})</h4>
+    <div style="background:linear-gradient(135deg,#f0f9ff,#eff6ff);border-radius:6px;padding:12px;margin-bottom:14px;">
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;font-size:12px;text-align:center;">
+        <div><div style="font-size:22px;font-weight:700;color:#1f2937;">${t.total || 0}</div><div class="muted" style="font-size:11px;">总调用</div></div>
+        <div><div style="font-size:22px;font-weight:700;color:#10b981;">${t.success || 0}</div><div class="muted" style="font-size:11px;">成功</div></div>
+        <div><div style="font-size:22px;font-weight:700;color:#ef4444;">${t.failed || 0}</div><div class="muted" style="font-size:11px;">失败</div></div>
+        <div><div style="font-size:22px;font-weight:700;color:#6366f1;">${(t.out_text_chars||0).toLocaleString()}</div><div class="muted" style="font-size:11px;">输出字符</div></div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px;font-size:12px;text-align:center;border-top:1px dashed #c7d2fe;padding-top:10px;">
+        <div><div style="font-size:18px;font-weight:600;">📝 ${t.by_type?.text || 0}</div><div class="muted" style="font-size:11px;">文本</div></div>
+        <div><div style="font-size:18px;font-weight:600;">🖼️ ${t.by_type?.image_gen || 0}</div><div class="muted" style="font-size:11px;">画图 (输出 ${t.out_images || 0} 张)</div></div>
+        <div><div style="font-size:18px;font-weight:600;">🎬 ${t.by_type?.video_gen || 0}</div><div class="muted" style="font-size:11px;">视频 (输出 ${t.out_videos || 0} 个)</div></div>
+        <div><div style="font-size:18px;font-weight:600;">👁️ ${t.by_type?.vision_in || 0}</div><div class="muted" style="font-size:11px;">识图</div></div>
+      </div>
+      ${modelsList ? `<div style="margin-top:10px;border-top:1px dashed #c7d2fe;padding-top:8px;"><div class="muted" style="font-size:11px;margin-bottom:4px;">按模型:</div>${modelsList}</div>` : ''}
+      ${errsList ? `<div style="margin-top:8px;font-size:11px;">${errsList}</div>` : ''}
+    </div>
+
+    <h4 style="margin-bottom:6px;font-size:13px;">⚙️ 监控状态 (累计)</h4>
+    <div style="background:#f9fafb;border-radius:6px;padding:10px;font-size:12px;line-height:1.7;margin-bottom:14px;">
+      <div><b>当前:</b> ${monBadge(b)}</div>
+      <div><b>累计请求:</b> ${m.total_requests||0} (失败 ${m.total_errors||0})</div>
+      <div><b>连续失败:</b> ${m.consecutive_failures||0}</div>
+      <div><b>最后成功:</b> <span class="muted">${m.last_success_at ? fmtTime(m.last_success_at.replace('T',' ').slice(0,19)) : '-'}</span></div>
+      <div><b>最后错误:</b> <span class="muted">${m.last_error_at ? fmtTime(m.last_error_at.replace('T',' ').slice(0,19)) : '-'}</span> ${m.last_error_type ? `<span class="err-type ${m.last_error_type}">${m.last_error_type}</span>` : ''}</div>
+      ${m.last_error_msg ? `<div style="margin-top:4px;color:#991b1b;word-break:break-all;font-size:11px;">${escapeHtml(m.last_error_msg)}</div>` : ''}
+      ${m.cooldown_until ? `<div><b>冷却到:</b> ${escapeHtml(m.cooldown_until.replace('T',' ').slice(0,19))}</div>` : ''}
+      ${m.heal_attempts ? `<div><b>修复次数:</b> ${m.heal_attempts}${m.last_heal_error ? ` <span style="color:#b91c1c;">最后错: ${escapeHtml(m.last_heal_error)}</span>` : ''}</div>` : ''}
+    </div>
+    <h4 style="margin-bottom:8px;font-size:13px;">最近请求日志</h4>
+    <div id="logsBox" style="max-height:380px;overflow-y:auto;border:1px solid #e5e7eb;border-radius:6px;background:#fafafa;">加载中...</div>
+    <div class="modal-actions">
+      ${m.broken || m.needs_manual ? `<button class="btn ghost" onclick="actClearBroken('${id}')">清 broken</button>` : ''}
+      <button class="btn ghost" onclick="actHeal('${id}'); closeModal();">立即修复</button>
+      <button class="btn" onclick="closeModal()">关闭</button>
+    </div>`);
+  // 异步拉日志
+  try {
+    const r = await api('GET', '/admin/api/request-log?profile_id=' + encodeURIComponent(id) + '&limit=100');
+    const logs = r.logs || [];
+    document.getElementById('logsBox').innerHTML = logs.length ? logs.map(l => `
+      <div class="log-row ${l.status}">
+        <span class="ts">${new Date(l.ts).toLocaleString('zh-CN')}</span>
+        <span class="err-type ${l.error_type || l.status}">${escapeHtml(l.error_type || l.status)}</span>
+        <span>${escapeHtml(l.model || '-')} ${l.latency_ms ? `<span class="muted">${l.latency_ms}ms</span>` : ''} ${l.error_msg ? `<div class="muted">${escapeHtml(l.error_msg)}</div>` : ''}</span>
+      </div>
+    `).join('') : '<div class="empty" style="padding:20px;font-size:12px;">暂无日志</div>';
+  } catch (e) {
+    document.getElementById('logsBox').innerHTML = `<div class="empty" style="color:#ef4444;padding:20px;font-size:12px;">${escapeHtml(e.message)}</div>`;
+  }
+}
+
+loadGroups();
+loadPlatformsInUse();
+loadBrowsers();
+
+// ============================================================
+// 自动刷新 — 默认 15 秒
+// 优化: 只 poll 当前页**已打开**的 profile (调 /poll-status) — 没几个 ID 也不浪费.
+//       每 4 个周期 (60s) 做一次完整 loadBrowsers (捕捉新打开的窗口/分页变化).
+// 暂停条件: 1) 关了开关 2) tab 不可见 3) modal 打开
+// ============================================================
+const AUTO_REFRESH_MS = 15000;
+let _refreshTimer = null;
+let _refreshCountdown = AUTO_REFRESH_MS / 1000;
+let _refreshCycleCount = 0;
+const FULL_REFRESH_EVERY = 4;   // 每 4 次轻量轮询做 1 次全刷
+
+function isModalOpen() {
+  return document.getElementById('modal').classList.contains('open');
+}
+
+async function lightweightPoll() {
+  const openIds = (_browsers || []).filter(b => b.is_open).map(b => b.id);
+  if (openIds.length === 0) {
+    // 当前页没已开窗口 — 直接全刷一次 (轻成本, 因为分页限制最多 50/100/200)
+    return loadBrowsers();
+  }
+  try {
+    const r = await api('POST', '/admin/api/browsers/poll-status', { ids: openIds });
+    let dirty = false;
+    for (const upd of r.list || []) {
+      const idx = _browsers.findIndex(b => b.id === upd.id);
+      if (idx < 0) continue;
+      const old = _browsers[idx];
+      if (old.is_open !== upd.is_open) dirty = true;
+      old.is_open = upd.is_open;
+      old.mon = upd.mon;
+      if (upd.last_open_time) old.last_open_time = upd.last_open_time;
+      if (upd.close_time) old.close_time = upd.close_time;
+    }
+    if (dirty) drawBrowsersTable();
+    else {
+      // 即使 is_open 没变, 状态徽章 (mon) 可能更新了 — 重画一次
+      drawBrowsersTable();
+    }
+  } catch (e) {
+    console.warn('poll-status fail', e);
+  }
+}
+
+function tickRefresh() {
+  const enabled = document.getElementById('autoRefreshChk')?.checked;
+  const visible = !document.hidden;
+  if (!enabled || !visible || isModalOpen()) {
+    _refreshCountdown = AUTO_REFRESH_MS / 1000;
+    document.getElementById('autoRefreshTick').textContent = enabled ? '(暂停)' : '(关)';
+    return;
+  }
+  _refreshCountdown--;
+  if (_refreshCountdown <= 0) {
+    _refreshCycleCount++;
+    if (_refreshCycleCount % FULL_REFRESH_EVERY === 0) {
+      loadBrowsers();
+      loadPlatformsInUse();
+    } else {
+      lightweightPoll();
+    }
+    _refreshCountdown = AUTO_REFRESH_MS / 1000;
+  }
+  const tickLabel = _refreshCycleCount % FULL_REFRESH_EVERY === FULL_REFRESH_EVERY - 1 ? '↻全刷' : '↺增量';
+  document.getElementById('autoRefreshTick').textContent = `(${_refreshCountdown}s ${tickLabel})`;
+}
+
+function toggleAutoRefresh() {
+  _refreshCountdown = AUTO_REFRESH_MS / 1000;
+  if (!document.getElementById('autoRefreshChk').checked) {
+    document.getElementById('autoRefreshTick').textContent = '(关)';
+  }
+}
+
+_refreshTimer = setInterval(tickRefresh, 1000);
+document.addEventListener('visibilitychange', () => { _refreshCountdown = AUTO_REFRESH_MS / 1000; });
+
+// ============ API Key 管理 ============
+let _apiBaseUrl = '';
+async function loadApiKeys() {
+  try {
+    const r = await api('GET', '/admin/api/keys');
+    _apiBaseUrl = (r.base_url || '') + '/v1';
+    document.getElementById('api_base_url').value = _apiBaseUrl;
+    const tbody = document.getElementById('api_keys_tbody');
+    if (!r.keys || r.keys.length === 0) {
+      const envHint = r.env_keys_count > 0
+        ? `<tr><td colspan="6" class="muted">没有动态 key. env <code>BRIDGE_API_KEYS</code> 已配 ${r.env_keys_count} 个 (env 优先, 不显示在这里).</td></tr>`
+        : `<tr><td colspan="6" class="muted">还没有 API key — /v1/* 当前 <b>公开</b> (向后兼容 newapi 模式). 生成一个 key 后会强制鉴权.</td></tr>`;
+      tbody.innerHTML = envHint;
+    } else {
+      tbody.innerHTML = r.keys.map(k => `
+        <tr>
+          <td>${escapeHtml(k.name)}</td>
+          <td>
+            <code style="font-size:11px;">${escapeHtml(k.key_masked)}</code>
+            <button class="btn ghost sm" onclick="copyKey('${escapeHtml(k.key)}')" title="复制完整 key">📋</button>
+          </td>
+          <td class="muted" style="font-size:11px;">${k.created_at ? fmtTime(k.created_at.replace('T',' ').slice(0,19)) : '-'}</td>
+          <td class="muted" style="font-size:11px;">${k.last_used_at ? fmtTime(k.last_used_at.replace('T',' ').slice(0,19)) : '从未'}</td>
+          <td>${k.use_count || 0}</td>
+          <td><button class="btn ghost sm" style="color:#dc2626;" onclick="deleteApiKey('${escapeHtml(k.key)}','${escapeHtml(k.name)}')">删除</button></td>
+        </tr>
+      `).join('');
+    }
+    updateApiExamples(r.keys && r.keys[0] ? r.keys[0].key : 'sk-bridge-YOUR_KEY_HERE');
+  } catch (e) {
+    document.getElementById('api_keys_tbody').innerHTML = `<tr><td colspan="6" style="color:#dc2626;">加载失败: ${escapeHtml(e.message)}</td></tr>`;
+  }
+}
+
+function updateApiExamples(sampleKey) {
+  const url = _apiBaseUrl;
+  const exampleKey = sampleKey || 'sk-bridge-YOUR_KEY';
+  document.getElementById('api_examples').textContent = `# curl (流式)
+curl ${url}/chat/completions \\
+  -H "Authorization: Bearer ${exampleKey}" \\
+  -H "Content-Type: application/json" \\
+  -d '{"model":"gemini","messages":[{"role":"user","content":"你好"}],"stream":true}'
+
+# Python OpenAI SDK
+from openai import OpenAI
+client = OpenAI(base_url="${url}", api_key="${exampleKey}")
+resp = client.chat.completions.create(
+    model="gemini",   # 自动路由 (画图意图 → image-preview, 否则 2.5-flash)
+    messages=[{"role":"user","content":"你好"}],
+    stream=True,
+)
+for chunk in resp: print(chunk.choices[0].delta.content or "", end="")
+
+# OpenWebUI 添加自定义 OpenAI 连接
+# 设置 → 外部连接 → OpenAI API
+#   Base URL: ${url}
+#   API Key:  ${exampleKey}
+# 模型选 "gemini" 即可 (无需选具体模型, bridge 自动判断画图/视频/识图意图)`;
+}
+
+async function createApiKey() {
+  const name = prompt('给这个 API Key 起个名字 (比如 "我的 chat 客户端"):');
+  if (!name) return;
+  try {
+    const r = await api('POST', '/admin/api/keys', { name });
+    toast('已生成: ' + r.key.slice(0, 16) + '... (完整 key 已显示在表格里)');
+    loadApiKeys();
+  } catch (e) { toast('创建失败: ' + e.message, 'error'); }
+}
+
+async function deleteApiKey(key, name) {
+  if (!confirm(`删除 API Key "${name}"? 已经在用这个 key 的客户端会立即失效.`)) return;
+  try {
+    await api('DELETE', '/admin/api/keys/' + encodeURIComponent(key));
+    toast('已删除');
+    loadApiKeys();
+  } catch (e) { toast('删除失败: ' + e.message, 'error'); }
+}
+
+function copyKey(key) {
+  navigator.clipboard.writeText(key).then(
+    () => toast('完整 key 已复制到剪贴板'),
+    () => toast('复制失败, 手动选中: ' + key.slice(0, 30) + '...', 'error')
+  );
+}
+
+function copyText(elemId) {
+  const el = document.getElementById(elemId);
+  navigator.clipboard.writeText(el.value).then(
+    () => toast('已复制'),
+    () => { el.select(); document.execCommand('copy'); toast('已复制 (兼容模式)'); }
+  );
+}
+
+loadApiKeys();
+</script>
+</body>
+</html>

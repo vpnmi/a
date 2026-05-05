@@ -1,0 +1,79 @@
+[*] attach pid=49964
+[*] log=c:\Users\li\Desktop\curosr\qianiu\tools\out\focused_49964_v33_1777425741.log
+
+========== cbCandidates ==========
+[
+  {
+    "cbObjOff": "0x150",
+    "cbObj": "0x2202a005690",
+    "vptr": "0x7ffa7b7a6900",
+    "vtable": "syncsdkbiz.dll+0xd6900",
+    "slots": [
+      "syncsdkbiz.dll+0x1adc",
+      "syncsdkbiz.dll+0x37e7",
+      "syncsdkbiz.dll+0x17e9",
+      "syncsdkbiz.dll+0x2298"
+    ]
+  },
+  {
+    "cbObjOff": "0x170",
+    "cbObj": "0x2202a0043d0",
+    "vptr": "0x7ffa7b7a6900",
+    "vtable": "syncsdkbiz.dll+0xd6900",
+    "slots": [
+      "syncsdkbiz.dll+0x1adc",
+      "syncsdkbiz.dll+0x37e7",
+      "syncsdkbiz.dll+0x17e9",
+      "syncsdkbiz.dll+0x2298"
+    ]
+  }
+]
+
+========== disasmResults summary ==========
+
+--- callee_0x4640 (libaccs+0x4640) ---
+  reg-map: {"rcx": "a0", "rdx": "a1", "r8": "a2", "r9": "a3", "r14": "a1", "rdi": "a0", "rbx": "a0", "rax": "a0"}
+  stores (9):
+    0x4645  [rsp+0x10] ← rsi    (mov [rsp+ 0x10], rsi)
+    0x464a  [rsp+0x18] ← a0    (mov [rsp+ 0x18], rdi)
+    0x465d  [a0+0x10] ← a0    (mov [rcx+ 0x10], rax)
+    0x4664  [a0+0x18] ← a0    (mov [rcx+ 0x18], rax)
+    0x4692  [a0+0x10] ← rsi    (mov [rcx+ 0x10], rsi)
+    0x4696  [a0+0x18] ← 0xf    (mov [rcx+ 0x18], 0xf)
+    0x471e  [a0+0x0] ← a0    (mov [rdi+0x0], rax)
+    0x4724  [a0+0x10] ← rsi    (mov [rdi+ 0x10], rsi)
+    0x472b  [a0+0x18] ← a0    (mov [rdi+ 0x18], rbx)
+
+--- callee_0x4b60 (libaccs+0x4b60) ---
+  reg-map: {"rcx": "a2", "rdx": "a1", "r8": "a2", "r9": "a3", "rbx": "a2", "rbp": "a1", "r14": "a0", "rax": "a2", "rdi": "a2", "rsi": "a2"}
+  stores (9):
+    0x4b60  [rsp+0x10] ← a2    (mov [rsp+ 0x10], rbx)
+    0x4b65  [rsp+0x18] ← a1    (mov [rsp+ 0x18], rbp)
+    0x4b6a  [rsp+0x20] ← a2    (mov [rsp+ 0x20], rdi)
+    0x4b97  [a2+0x10] ← a2    (mov [rcx+ 0x10], rbx)
+    0x4b9b  [a2+0x18] ← 0xf    (mov [rcx+ 0x18], 0xf)
+    0x4bb5  [rsp+0x30] ← a2    (mov [rsp+ 0x30], rsi)
+    0x4c2e  [a0+0x0] ← a2    (mov [r14+0x0], rsi)
+    0x4c34  [a0+0x10] ← a2    (mov [r14+ 0x10], rbx)
+    0x4c3b  [a0+0x18] ← a2    (mov [r14+ 0x18], rdi)
+
+--- internal_0x2ada0 (libaccs+0x2ada0) ---
+  reg-map: {"rcx": "a1", "rdx": "a3", "r8": "a2", "r9": "a3", "rdi": "a2", "rsi": "a0"}
+  stores (1):
+    0x2ada5  [rsp+0x10] ← a0    (mov [rsp+ 0x10], rsi)
+
+--- internal_0x50d0 (libaccs+0x50d0) ---
+  reg-map: {"rcx": "a2", "rdx": "a2", "r8": "a0", "r9": "a3", "r14": "a2", "rbx": "a0", "r10": "a2"}
+  stores (10):
+    0x50d0  [rsp+0x20] ← a3    (mov [rsp+ 0x20], r9)
+    0x50d5  [rsp+0x18] ← a0    (mov [rsp+ 0x18], r8)
+    0x50da  [rsp+0x10] ← dl    (mov [rsp+ 0x10], dl)
+    0x50fe  [rbp-0x38] ← rsi    (mov [rbp- 0x38], rsi)
+    0x514c  [rbp-0x30] ← a2    (mov [rbp- 0x30], rdx)
+    0x5150  [rbp+0x80] ← 0    (mov [rbp+ 0x80], 0)
+    0x515d  [rbp-0x28] ← 0    (mov [rbp- 0x28], 0)
+    0x5165  [rbp-0x20] ← 0    (mov [rbp- 0x20], 0)
+    0x51f9  [rbp-0x38] ← rax    (mov [rbp- 0x38], rax)
+    0x5207  [rbp-0x20] ← 1    (mov [rbp- 0x20], 1)
+
+[*] log saved: c:\Users\li\Desktop\curosr\qianiu\tools\out\focused_49964_v33_1777425741.log

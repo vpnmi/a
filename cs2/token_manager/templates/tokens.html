@@ -1,0 +1,721 @@
+{% extends "base.html" %}
+{% block title %}Token 管理{% endblock %}
+{% block topbar_title %}Token 管理{% endblock %}
+
+{% block content %}
+
+<!-- API 接出 (OpenAI 兼容入口) -->
+<div style="background:#fff;border:1px solid var(--border);border-radius:8px;padding:14px 16px;margin-bottom:16px;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;">
+    <div>
+      <div style="font-weight:600;font-size:14px;">API 接出 (OpenAI 兼容入口)</div>
+      <div style="font-size:11px;color:var(--text-muted);">外部应用拿 sk-webapi-xxx + Base URL 调用, 自动转 GPT token 池, 走 per-token 代理出去</div>
+    </div>
+    <button class="btn btn-primary btn-sm" onclick="openCreateKey()">+ 新建 Key</button>
+  </div>
+  <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;">
+    <label style="font-size:12px;color:var(--text-muted);min-width:60px;">Base URL</label>
+    <input type="text" class="form-control" id="apiBaseUrl" readonly style="font-family:ui-monospace,monospace;font-size:12px;background:#f9fafb;">
+    <button class="btn btn-ghost btn-sm" onclick="copyText(document.getElementById('apiBaseUrl').value)">复制</button>
+  </div>
+  <table style="width:100%;font-size:12px;">
+    <thead style="text-align:left;color:var(--text-muted);background:#f9fafb;">
+      <tr><th style="padding:6px 8px;">名称</th><th style="padding:6px 8px;">Key</th><th style="padding:6px 8px;">创建</th><th style="padding:6px 8px;">最后使用</th><th style="padding:6px 8px;">调用次数</th><th style="padding:6px 8px;">操作</th></tr>
+    </thead>
+    <tbody id="apiKeysTbody">
+      <tr><td colspan="6" style="padding:12px;color:var(--text-muted);text-align:center;">加载中...</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- Tab Bar -->
+<div class="tab-bar">
+  <div class="tab active" data-status="all" onclick="switchTab(this,'all')">全部 <span class="count" id="cnt-all">-</span></div>
+  <div class="tab" data-status="active" onclick="switchTab(this,'active')">活跃 <span class="count" id="cnt-active">-</span></div>
+  <div class="tab" data-status="dead" onclick="switchTab(this,'dead')">失效 <span class="count" id="cnt-dead">-</span></div>
+  <div class="tab" data-status="cooldown" onclick="switchTab(this,'cooldown')">冷却 <span class="count" id="cnt-cooldown">-</span></div>
+  <div class="tab" data-status="disabled" onclick="switchTab(this,'disabled')">禁用 <span class="count" id="cnt-disabled">-</span></div>
+</div>
+
+<!-- Toolbar -->
+<div class="toolbar">
+  <div class="toolbar-left">
+    <input type="text" class="form-control search-input" placeholder="搜索 token..." id="searchInput" oninput="debounceSearch()">
+    <select class="form-control" style="width:120px;" id="filterProvider" onchange="loadTokens()">
+      <option value="">全部供应商</option>
+      <option value="gpt">GPT</option>
+      <option value="gemini">Gemini</option>
+      <option value="claude">Claude</option>
+    </select>
+    <select class="form-control" style="width:120px;" id="filterGroup" onchange="loadTokens()">
+      <option value="">全部分组</option>
+    </select>
+  </div>
+  <div class="toolbar-right">
+    <button class="btn btn-ghost btn-sm" onclick="syncFiles()">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+      从文件同步    </button>
+    <button class="btn btn-ghost btn-sm" onclick="exportTokens()">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+      导出
+    </button>
+    <button class="btn btn-primary btn-sm" onclick="openAddModal()">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 4v16m8-8H4"/></svg>
+      添加 Token
+    </button>
+  </div>
+</div>
+
+<!-- Batch bar -->
+<div id="batchBar" style="display:none;background:#ede9fe;border:1px solid #c4b5fd;border-radius:8px;padding:8px 14px;margin-bottom:12px;display:none;align-items:center;gap:10px;font-size:13px;">
+  <span id="selectedCount">0</span> 个已选  <button class="btn btn-success btn-sm" onclick="batchAction('enable')">批量启用</button>
+  <button class="btn btn-ghost btn-sm" onclick="batchAction('disable')">批量禁用</button>
+  <button class="btn btn-danger btn-sm" onclick="batchAction('delete')">批量删除</button>
+  <button class="btn btn-ghost btn-sm" onclick="exportSelected()">导出选中</button>
+</div>
+
+<!-- Table -->
+<div class="card">
+  <div class="card-body" style="padding:0;">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="check-col"><input type="checkbox" id="checkAll" onchange="toggleAll(this)"></th>
+            <th>Token</th>
+            <th>账号 / 邮箱</th>
+            <th>供应商</th>
+            <th>分组</th>
+            <th>状态</th>
+            <th>代理</th>
+            <th>权重</th>
+            <th>失败次数</th>
+            <th>今日画图</th>
+            <th>今日视频</th>
+            <th>最近错误</th>
+            <th>最后检测</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody id="tokenTable"></tbody>
+      </table>
+    </div>
+    <div class="pagination" id="pagination"></div>
+  </div>
+</div>
+
+<!-- Add Token Modal -->
+<div class="modal-overlay" id="addModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>添加 Token</h3>
+      <button class="modal-close" onclick="closeModal('addModal')">&times;</button>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Token 列表（每行一个）</label>
+      <textarea class="form-control" id="addTokens" placeholder="粘贴 AccessToken 或 RefreshToken，每行一个..."></textarea>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div class="form-group">
+        <label class="form-label">供应商</label>
+        <select class="form-control" id="addProvider">
+          <option value="gpt">GPT</option>
+          <option value="gemini">Gemini</option>
+          <option value="claude">Claude</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">分组</label>
+        <input type="text" class="form-control" id="addGroup" value="default" placeholder="default">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">代理（可选，每 token 独立；4 项全留空 = 走全局默认）</label>
+      <div style="display:grid;grid-template-columns:1fr 90px;gap:8px;margin-bottom:8px;">
+        <input type="text" class="form-control" id="addProxyHost" placeholder="代理主机, 如 82.22.69.218">
+        <input type="text" class="form-control" id="addProxyPort" placeholder="端口" inputmode="numeric">
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <input type="text" class="form-control" id="addProxyUser" placeholder="账号 (可选)" autocomplete="off">
+        <input type="text" class="form-control" id="addProxyPass" placeholder="密码 (可选)" autocomplete="off">
+      </div>
+      <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">
+        协议默认 http://; 需要 socks5 在主机前手动加 <code>socks5://</code>
+      </div>
+    </div>
+    <div class="form-group" style="display:flex;align-items:center;gap:10px;">
+      <label class="toggle">
+        <input type="checkbox" id="addGrayMode">
+        <span class="toggle-slider"></span>
+      </label>
+      <div>
+        <div class="form-label" style="margin:0;">灰度验证模式</div>
+        <div style="font-size:12px;color:var(--text-muted);">开启后 token 先单独测试通过后才加入主池</div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('addModal')">取消</button>
+      <button class="btn btn-primary" onclick="submitAdd()">确认添加</button>
+    </div>
+  </div>
+</div>
+
+<!-- Import File Modal -->
+<div class="modal-overlay" id="importModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>文件导入</h3>
+      <button class="modal-close" onclick="closeModal('importModal')">&times;</button>
+    </div>
+    <div class="form-group">
+      <label class="form-label">选择 .txt 文件（每行一个 token）</label>
+      <input type="file" class="form-control" id="importFile" accept=".txt">
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div class="form-group">
+        <label class="form-label">供应商</label>
+        <select class="form-control" id="importProvider"><option value="gpt">GPT</option></select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">分组</label>
+        <input type="text" class="form-control" id="importGroup" value="default">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('importModal')">取消</button>
+      <button class="btn btn-primary" onclick="submitImport()">导入</button>
+    </div>
+  </div>
+</div>
+
+<!-- Test Token Modal -->
+<div class="modal-overlay" id="testModal">
+  <div class="modal" style="width:400px;">
+    <div class="modal-header">
+      <h3>健康检测</h3>
+      <button class="modal-close" onclick="closeModal('testModal')">&times;</button>
+    </div>
+    <div style="margin-bottom:12px;color:var(--text-muted);font-size:13px;">Token: <span id="testTokenDisplay" style="font-family:monospace;color:var(--text);"></span></div>
+    <div class="form-group">
+      <label class="form-label">测试模型</label>
+      <select class="form-control" id="testModel">
+        <option value="gpt-4o-mini">gpt-4o-mini</option>
+        <option value="gpt-4o">gpt-4o</option>
+        <option value="gpt-3.5-turbo">gpt-3.5-turbo</option>
+        <option value="o1-mini">o1-mini</option>
+        <option value="o3-mini">o3-mini</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">检测模式</label>
+      <select class="form-control" id="testMode">
+        <option value="quick">快速（推荐，单次探测，通常 10-30 秒）</option>
+        <option value="full">完整（真实对话链路，更慢）</option>
+      </select>
+    </div>
+    <div id="testResult" style="display:none;padding:12px;border-radius:8px;font-size:13px;margin-top:8px;"></div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('testModal')">关闭</button>
+      <button class="btn btn-primary" id="testRunBtn" onclick="runTest()">开始检测</button>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Token Modal -->
+<div class="modal-overlay" id="editModal">
+  <div class="modal" style="width:420px;">
+    <div class="modal-header">
+      <h3>编辑 Token</h3>
+      <button class="modal-close" onclick="closeModal('editModal')">&times;</button>
+    </div>
+    <input type="hidden" id="editId">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div class="form-group">
+        <label class="form-label">供应商</label>
+        <select class="form-control" id="editProvider">
+          <option value="gpt">GPT</option>
+          <option value="gemini">Gemini</option>
+          <option value="claude">Claude</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">分组</label>
+        <input type="text" class="form-control" id="editGroup">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">代理（4 项全留空 = 走全局默认）</label>
+      <div style="display:grid;grid-template-columns:1fr 90px;gap:8px;margin-bottom:8px;">
+        <input type="text" class="form-control" id="editProxyHost" placeholder="代理主机">
+        <input type="text" class="form-control" id="editProxyPort" placeholder="端口" inputmode="numeric">
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <input type="text" class="form-control" id="editProxyUser" placeholder="账号 (可选)" autocomplete="off">
+        <input type="text" class="form-control" id="editProxyPass" placeholder="密码 (可选)" autocomplete="off">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">权重</label>
+      <input type="number" class="form-control" id="editWeight" min="1" max="100">
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('editModal')">取消</button>
+      <button class="btn btn-primary" onclick="submitEdit()">保存</button>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+let currentStatus = 'all', currentPage = 1, totalPages = 1;
+let selectedIds = new Set();
+let searchTimer;
+let currentTestId = null;
+let tokenDisplayMap = {};
+
+function switchTab(el, status) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  currentStatus = status;
+  currentPage = 1;
+  selectedIds.clear();
+  loadTokens();
+}
+
+function debounceSearch() {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => { currentPage = 1; loadTokens(); }, 300);
+}
+
+let quotaMap = {};
+async function loadQuota() {
+  try {
+    const items = await api('GET', '/proxy/api/quota/today');
+    quotaMap = {};
+    items.forEach(q => { quotaMap[`${q.token_id}_${q.feature}`] = q; });
+  } catch(e) {}
+}
+
+async function loadTokens() {
+  const q = document.getElementById('searchInput').value;
+  const provider = document.getElementById('filterProvider').value;
+  const group = document.getElementById('filterGroup').value;
+  const params = new URLSearchParams({ status: currentStatus, page: currentPage, page_size: 20 });
+  if (q) params.set('q', q);
+  if (provider) params.set('provider', provider);
+  if (group) params.set('group_name', group);
+  await loadQuota();
+  const d = await api('GET', `/api/tokens?${params}`);
+  renderTable(d.items);
+  totalPages = Math.ceil(d.total / 20);
+  renderPagination(d.total);
+  loadStats();
+}
+
+async function loadStats() {
+  const d = await api('GET', '/api/tokens/stats');
+  document.getElementById('cnt-all').textContent = d.total;
+  document.getElementById('cnt-active').textContent = d.active;
+  document.getElementById('cnt-dead').textContent = d.dead;
+  document.getElementById('cnt-cooldown').textContent = d.cooldown;
+  document.getElementById('cnt-disabled').textContent = d.disabled;
+}
+
+async function loadGroups() {
+  const groups = await api('GET', '/api/tokens/groups');
+  const sel = document.getElementById('filterGroup');
+  groups.forEach(g => {
+    const opt = document.createElement('option');
+    opt.value = g; opt.textContent = g;
+    sel.appendChild(opt);
+  });
+}
+
+function renderTable(items) {
+  const tbody = document.getElementById('tokenTable');
+  tokenDisplayMap = Object.fromEntries((items || []).map(t => [t.id, t.display_token || '']));
+  if (!items.length) {
+    tbody.innerHTML = '<tr><td colspan="13"><div class="empty-state"><p>暂无数据</p></div></td></tr>';
+    return;
+  }
+  tbody.innerHTML = items.map(t => `
+    <tr>
+      <td><input type="checkbox" class="row-check" value="${t.id}" ${selectedIds.has(t.id)?'checked':''} onchange="toggleRow(this, ${t.id})"></td>
+      <td><span class="token-code">${t.display_token}</span></td>
+      <td>${accountCell(t)}</td>
+      <td><span class="badge badge-${t.provider}">${t.provider.toUpperCase()}</span></td>
+      <td><span style="font-size:12px;color:var(--text-muted);">${t.group_name||'-'}</span></td>
+      <td><span class="badge badge-${t.status}">${statusLabel(t.status)}</span></td>
+      <td style="font-size:12px;color:var(--text-muted);">${t.proxy_url ? '<span title="'+t.proxy_url+'">'+t.proxy_url.replace(/^https?:\/\//,'').split(':')[0]+'</span>' : '-'}</td>
+      <td style="text-align:center;">${t.weight}</td>
+      <td style="text-align:center;color:${t.fail_count>0?'var(--danger)':'inherit'};font-weight:${t.fail_count>0?'600':'400'};">${t.fail_count}</td>
+      <td style="text-align:center;">${quotaCell(t.id,'gpt_image')}</td>
+      <td style="text-align:center;">${quotaCell(t.id,'gemini_video')}</td>
+      <td style="font-size:11px;color:var(--text-muted);max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${t.last_error||''}">${t.last_error||'-'}</td>
+      <td style="font-size:11px;color:var(--text-muted);">${t.last_tested_at ? fmtTime(t.last_tested_at) : '-'}</td>
+      <td>
+        <div style="display:flex;gap:4px;">
+          <button class="btn-icon" title="健康检测" onclick="openTest(${t.id})">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </button>
+          <button class="btn-icon" title="编辑" onclick="openEdit(${t.id},'${t.group_name}','${t.proxy_url||''}',${t.weight},'${t.provider}')">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+          </button>
+          ${t.status === 'active' || t.status === 'cooldown'
+            ? `<button class="btn-icon" title="禁用" onclick="setStatus(${t.id},'disabled')"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/></svg></button>`
+            : `<button class="btn-icon" title="启用" onclick="setStatus(${t.id},'active')"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></button>`
+          }
+          <button class="btn-icon" title="删除" style="color:var(--danger);" onclick="deleteToken(${t.id})">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+          </button>
+        </div>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function accountCell(t) {
+  const name = t.account_name || '';
+  const meta = t.meta || {};
+  if (!name) {
+    return '<span style="font-size:12px;color:var(--text-muted);">-</span>';
+  }
+  let planBadge = '';
+  if (meta.plan) {
+    const p = String(meta.plan).toLowerCase();
+    const color = p === 'plus' || p === 'pro' || p === 'team' ? 'var(--success)' : 'var(--text-muted)';
+    planBadge = `<span style="font-size:10px;font-weight:600;color:${color};border:1px solid ${color};border-radius:3px;padding:1px 4px;margin-left:6px;">${meta.plan.toUpperCase()}</span>`;
+  }
+  const tip = meta.expires_at ? `到期: ${fmtTime(meta.expires_at)}` : '';
+  return `<span style="font-size:12px;" title="${tip}">${escapeHtml(name)}</span>${planBadge}`;
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function quotaCell(tokenId, feature) {
+  const q = quotaMap[`${tokenId}_${feature}`];
+  if (!q) return '<span style="color:var(--text-muted);font-size:11px;">-</span>';
+  const color = q.exhausted ? 'var(--danger)' : q.remaining <= 1 ? 'var(--warning)' : 'var(--success)';
+  const label = q.exhausted ? '已耗尽' : `${q.used}/${q.limit}`;
+  return `<span style="font-size:11px;font-weight:600;color:${color};">${label}</span>`;
+}
+
+function statusLabel(s) {
+  return { active:'活跃', dead:'失效', cooldown:'冷却', disabled:'禁用' }[s] || s;
+}
+
+function fmtTime(iso) {
+  if (!iso) return '-';
+  const d = new Date(iso + (iso.endsWith('Z')?'':'Z'));
+  const now = new Date();
+  const diff = Math.floor((now - d) / 1000);
+  if (diff < 60) return diff + '秒前';
+  if (diff < 3600) return Math.floor(diff/60) + '分前';
+  if (diff < 86400) return Math.floor(diff/3600) + '小时前';
+  return d.toLocaleDateString('zh-CN');
+}
+
+function renderPagination(total) {
+  const pg = document.getElementById('pagination');
+  const pages = Math.ceil(total / 20);
+  if (pages <= 1) { pg.innerHTML = ''; return; }
+  let html = `<span class="page-info">共 ${total} 条</span>`;
+  html += `<button class="page-btn" onclick="goPage(${currentPage-1})" ${currentPage<=1?'disabled':''}>上一页</button>`;
+  for (let i = Math.max(1, currentPage-2); i <= Math.min(pages, currentPage+2); i++) {
+    html += `<button class="page-btn ${i===currentPage?'active':''}" onclick="goPage(${i})">${i}</button>`;
+  }
+  html += `<button class="page-btn" onclick="goPage(${currentPage+1})" ${currentPage>=pages?'disabled':''}>下一页</button>`;
+  pg.innerHTML = html;
+}
+
+function goPage(p) { currentPage = p; loadTokens(); }
+
+function toggleAll(cb) {
+  document.querySelectorAll('.row-check').forEach(c => {
+    c.checked = cb.checked;
+    const id = parseInt(c.value);
+    cb.checked ? selectedIds.add(id) : selectedIds.delete(id);
+  });
+  updateBatchBar();
+}
+
+function toggleRow(cb, id) {
+  cb.checked ? selectedIds.add(id) : selectedIds.delete(id);
+  updateBatchBar();
+}
+
+function updateBatchBar() {
+  const bar = document.getElementById('batchBar');
+  document.getElementById('selectedCount').textContent = selectedIds.size;
+  bar.style.display = selectedIds.size > 0 ? 'flex' : 'none';
+}
+
+async function batchAction(action) {
+  if (!selectedIds.size) return;
+  if (action === 'delete' && !confirm(`确认删除 ${selectedIds.size} 个 token?`)) return;
+  await api('POST', '/api/tokens/batch', { ids: [...selectedIds], action });
+  showToast(`批量${action}成功`, 'success');
+  selectedIds.clear();
+  updateBatchBar();
+  loadTokens();
+}
+
+async function setStatus(id, status) {
+  await api('PATCH', `/api/tokens/${id}/status`, { status });
+  showToast('状态已更新', 'success');
+  loadTokens();
+}
+
+async function deleteToken(id) {
+  if (!confirm('确认删除此 token?')) return;
+  await api('DELETE', `/api/tokens/${id}`);
+  showToast('已删除', 'success');
+  loadTokens();
+}
+
+function openAddModal() {
+  document.getElementById('addTokens').value = '';
+  document.getElementById('addModal').classList.add('open');
+}
+
+// 把 4 字段 (host/port/user/pass) 拼成完整 URL. host 留空 → null (走全局默认).
+// host 已带 schema (如 socks5://1.2.3.4) 则保留, 否则补 http://.
+function composeProxyUrl(host, port, user, pass) {
+  host = (host || '').trim(); port = (port || '').trim();
+  user = (user || '').trim(); pass = (pass || '').trim();
+  if (!host && !port && !user && !pass) return null;
+  if (!host) return null;  // 4 项之一 host 是必填
+  let schema = 'http://';
+  let h = host;
+  const m = host.match(/^(\w+):\/\/(.+)$/);
+  if (m) { schema = m[1] + '://'; h = m[2]; }
+  const auth = (user || pass) ? `${encodeURIComponent(user)}:${encodeURIComponent(pass)}@` : '';
+  const portPart = port ? `:${port}` : '';
+  return `${schema}${auth}${h}${portPart}`;
+}
+
+// 反向: URL → {host, port, user, pass}. db 里旧的字符串解析回 4 字段填到编辑框.
+function parseProxyUrl(url) {
+  const empty = { host: '', port: '', user: '', pass: '' };
+  if (!url) return empty;
+  try {
+    // URL 不识别 socks5://, 替换成 http:// 让它解析, schema 单独保留
+    let raw = url.trim(); let schema = '';
+    const sm = raw.match(/^(\w+):\/\//);
+    if (sm) { schema = sm[1]; if (schema !== 'http' && schema !== 'https') raw = 'http://' + raw.slice(sm[0].length); }
+    else { raw = 'http://' + raw; }
+    const u = new URL(raw);
+    return {
+      host: (schema && schema !== 'http' ? schema + '://' : '') + u.hostname,
+      port: u.port || '',
+      user: u.username ? decodeURIComponent(u.username) : '',
+      pass: u.password ? decodeURIComponent(u.password) : '',
+    };
+  } catch (_) { return empty; }
+}
+
+async function submitAdd() {
+  const tokens = document.getElementById('addTokens').value;
+  if (!tokens.trim()) { showToast('请输入 token', 'error'); return; }
+  const proxy_url = composeProxyUrl(
+    document.getElementById('addProxyHost').value,
+    document.getElementById('addProxyPort').value,
+    document.getElementById('addProxyUser').value,
+    document.getElementById('addProxyPass').value,
+  );
+  const r = await api('POST', '/api/tokens', {
+    tokens,
+    provider: document.getElementById('addProvider').value,
+    group_name: document.getElementById('addGroup').value || 'default',
+    proxy_url,
+    gray_mode: document.getElementById('addGrayMode').checked,
+  });
+  showToast(`添加 ${r.added} 个，跳过 ${r.skipped} 个重复`, 'success');
+  closeModal('addModal');
+  loadTokens();
+}
+
+async function submitImport() {
+  const file = document.getElementById('importFile').files[0];
+  if (!file) { showToast('请选择文件', 'error'); return; }
+  const fd = new FormData();
+  fd.append('file', file);
+  fd.append('provider', document.getElementById('importProvider').value);
+  fd.append('group_name', document.getElementById('importGroup').value);
+  const r = await fetch('/api/tokens/import', { method: 'POST', body: fd });
+  const d = await r.json();
+  showToast(`导入 ${d.added} 个，跳过 ${d.skipped} 个`, 'success');
+  closeModal('importModal');
+  loadTokens();
+}
+
+function openTest(id) {
+  currentTestId = id;
+  document.getElementById('testTokenDisplay').textContent = tokenDisplayMap[id] || '';
+  document.getElementById('testMode').value = 'quick';
+  document.getElementById('testResult').style.display = 'none';
+  document.getElementById('testModal').classList.add('open');
+}
+
+async function runTest() {
+  const model = document.getElementById('testModel').value;
+  const mode = document.getElementById('testMode').value;
+  const btn = document.getElementById('testRunBtn');
+  const el = document.getElementById('testResult');
+  const timeoutMs = mode === 'full' ? 90000 : 35000;
+
+  btn.textContent = mode === 'full' ? '完整检测中...' : '快速检测中...';
+  btn.disabled = true;
+  el.style.display = 'none';
+
+  try {
+    const res = await api('POST', `/api/tokens/${currentTestId}/test`, { model, mode }, timeoutMs);
+    const modeLabel = (res.mode || mode) === 'full' ? '完整' : '快速';
+    el.style.display = 'block';
+    if (res.success) {
+      el.style.background = '#f0fdf4';
+      el.style.color = '#166534';
+      el.innerHTML = `✓ 成功 | 模式: ${modeLabel} | 状态码: ${res.status_code} | 延迟: ${res.latency_ms}ms`;
+    } else {
+      el.style.background = '#fef2f2';
+      el.style.color = '#991b1b';
+      el.innerHTML = `✗ 失败 | 模式: ${modeLabel} | 状态码: ${res.status_code} | ${res.error_msg || ''}`;
+    }
+  } catch (e) {
+    el.style.display = 'block';
+    el.style.background = '#fef2f2';
+    el.style.color = '#991b1b';
+    el.textContent = `✗ 请求失败 | ${e?.message || '未知错误'}`;
+  } finally {
+    btn.textContent = '重新检测';
+    btn.disabled = false;
+    loadTokens();
+  }
+}
+
+function openEdit(id, group, proxy, weight, provider) {
+  document.getElementById('editId').value = id;
+  document.getElementById('editGroup').value = group;
+  // 把旧的 URL 字符串拆成 4 字段填回去 (向后兼容已存在的 token)
+  const p = parseProxyUrl(proxy);
+  document.getElementById('editProxyHost').value = p.host;
+  document.getElementById('editProxyPort').value = p.port;
+  document.getElementById('editProxyUser').value = p.user;
+  document.getElementById('editProxyPass').value = p.pass;
+  document.getElementById('editWeight').value = weight;
+  document.getElementById('editProvider').value = provider;
+  document.getElementById('editModal').classList.add('open');
+}
+
+async function submitEdit() {
+  const id = document.getElementById('editId').value;
+  const proxy_url = composeProxyUrl(
+    document.getElementById('editProxyHost').value,
+    document.getElementById('editProxyPort').value,
+    document.getElementById('editProxyUser').value,
+    document.getElementById('editProxyPass').value,
+  );
+  await api('PATCH', `/api/tokens/${id}`, {
+    group_name: document.getElementById('editGroup').value,
+    proxy_url,
+    weight: parseInt(document.getElementById('editWeight').value),
+    provider: document.getElementById('editProvider').value,
+  });
+  showToast('已保存', 'success');
+  closeModal('editModal');
+  loadTokens();
+}
+
+async function syncFiles() {
+  const r = await fetch('/api/tokens/import', {method:'POST', body: (() => { const fd = new FormData(); return fd; })()});
+  // Use dedicated sync endpoint
+  await api('POST', '/api/tokens/sync-files', {});
+  showToast('已从文件同步', 'success');
+  loadTokens();
+}
+
+function exportTokens() {
+  window.open(`/api/tokens/export?status=${currentStatus}`, '_blank');
+}
+
+function exportSelected() {
+  if (!selectedIds.size) return;
+  // Not yet supported - show info
+  showToast('请使用导出按钮导出当前状态的所有 token', 'info');
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+
+document.querySelectorAll('.modal-overlay').forEach(m => {
+  m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); });
+});
+
+// ========== API 接出 (sk-webapi-xxx) ==========
+function copyText(t) {
+  navigator.clipboard.writeText(t).then(() => showToast('已复制', 'success'),
+    () => { const el=document.createElement('textarea'); el.value=t; document.body.appendChild(el); el.select(); document.execCommand('copy'); document.body.removeChild(el); showToast('已复制','success'); });
+}
+function fmtDt(s) {
+  if (!s) return '-';
+  const d = new Date(s); if (isNaN(d)) return s;
+  return `${d.getMonth()+1}月${d.getDate()}日 ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+}
+function maskKey(k) { return k.length > 12 ? `${k.slice(0,7)}...${k.slice(-4)}` : k; }
+async function loadApiKeys() {
+  try {
+    const r = await api('GET', '/api/keys');
+    document.getElementById('apiBaseUrl').value = r.base_url || '';
+    const tbody = document.getElementById('apiKeysTbody');
+    if (!r.keys || !r.keys.length) {
+      tbody.innerHTML = `<tr><td colspan="6" style="padding:14px;color:var(--text-muted);text-align:center;">还没有 Key, 点右上角"+ 新建 Key"创建一个</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = r.keys.map(k => `
+      <tr style="border-top:1px solid var(--border);">
+        <td style="padding:8px;">${k.name || '-'}</td>
+        <td style="padding:8px;font-family:ui-monospace,monospace;">
+          <span title="${k.key}">${maskKey(k.key)}</span>
+          <button class="btn-icon" title="复制完整 Key" onclick="copyText('${k.key}')">
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+          </button>
+        </td>
+        <td style="padding:8px;color:var(--text-muted);">${fmtDt(k.created_at)}</td>
+        <td style="padding:8px;color:var(--text-muted);">${fmtDt(k.last_used_at)}</td>
+        <td style="padding:8px;">${k.use_count}</td>
+        <td style="padding:8px;"><button class="btn-icon" style="color:var(--danger);" onclick="deleteApiKey(${k.id})" title="删除">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+        </button></td>
+      </tr>`).join('');
+  } catch (e) {
+    document.getElementById('apiKeysTbody').innerHTML = `<tr><td colspan="6" style="padding:12px;color:#dc2626;">加载失败: ${e.message}</td></tr>`;
+  }
+}
+async function openCreateKey() {
+  const name = prompt('给这个 Key 起个名字 (比如: 我自己用 / 张三的应用):', 'Untitled');
+  if (name === null) return;
+  try {
+    const r = await api('POST', '/api/keys', { name: name || 'Untitled' });
+    showToast(`已创建: ${maskKey(r.key)}`, 'success');
+    loadApiKeys();
+  } catch (e) { showToast('创建失败: ' + e.message, 'error'); }
+}
+async function deleteApiKey(id) {
+  if (!confirm('确认删除这个 Key? 删除后用它的应用会立刻 401.')) return;
+  try {
+    await api('DELETE', `/api/keys/${id}`);
+    showToast('已删除', 'success');
+    loadApiKeys();
+  } catch (e) { showToast('删除失败: ' + e.message, 'error'); }
+}
+
+loadTokens();
+loadGroups();
+loadApiKeys();
+</script>
+{% endblock %}
+

@@ -1,0 +1,9 @@
+{
+    "localBridge.baseUrl": "http://127.0.0.1:8765",
+    "localBridge.token": "dev-bridge-token",
+    "localBridge.enableWrites": true,
+    "localBridge.allowedWriteRoots": [
+      "C:/Users/li/Desktop/curosr/cs"
+    ]
+  }
+  

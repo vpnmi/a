@@ -1,0 +1,59 @@
+[*] attach pid=65480 marker='QNRECON-V19-MARKER-XYZ789'
+[*] log=c:\Users\li\Desktop\curosr\qianiu\tools\out\run_65480_v19_marker_1777414775.log
+
+========== rw_summary() ==========
+{
+  "all": {
+    "ranges": 797,
+    "bytes": 137408512,
+    "mb": "131.0"
+  },
+  "modules": {
+    "ranges": 115,
+    "bytes": 5566464,
+    "mb": "5.3"
+  },
+  "heap": {
+    "ranges": 682,
+    "bytes": 131842048,
+    "mb": "125.7"
+  }
+}
+
+========== marker step ==========
+[*] 用第二个号给店铺发这条消息(逐字复制): QNRECON-V19-MARKER-XYZ789
+[*] 消息出现在千牛聊天窗后,触发 scan
+[*] 等待 trigger 文件出现(统一模式):
+        c:\Users\li\Desktop\curosr\qianiu\tools\out\scan_trigger.flag
+[*] 在另一个 shell 创建该文件触发 scan(选一种):
+        PowerShell:  New-Item -ItemType File "c:\Users\li\Desktop\curosr\qianiu\tools\out\scan_trigger.flag" -Force
+        cmd:         echo. > "c:\Users\li\Desktop\curosr\qianiu\tools\out\scan_trigger.flag"
+[*] (10 分钟超时,超时后自动 scan)
+[*] still waiting... (30s elapsed)
+[*] still waiting... (60s elapsed)
+[*] still waiting... (90s elapsed)
+[*] trigger received, 开始 scan
+
+========== scan_heap() ==========
+[!] scan_heap failed: TypeError: not a function
+    at dumpContext (/script1.js:209)
+    at scanForMarker (/script1.js:250)
+    at scanHeap (/script1.js:306)
+    at call (native)
+    at handleRpcMessage (/frida/runtime/message-dispatcher.js:39)
+    at handleMessage (/frida/runtime/message-dispatcher.js:25)
+
+========== scan_quick() (modules-only) ==========
+[*] module hits: 0
+
+========== scan() (full RW, slow) ==========
+[!] scan failed: TypeError: not a function
+    at dumpContext (/script1.js:209)
+    at scanForMarker (/script1.js:250)
+    at scan (/script1.js:298)
+    at call (native)
+    at handleRpcMessage (/frida/runtime/message-dispatcher.js:39)
+    at handleMessage (/frida/runtime/message-dispatcher.js:25)
+
+[*] done. total hits=0
+[*] log saved: c:\Users\li\Desktop\curosr\qianiu\tools\out\run_65480_v19_marker_1777414775.log

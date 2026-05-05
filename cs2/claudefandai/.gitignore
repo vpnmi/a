@@ -1,0 +1,4 @@
+# Local secrets — never commit
+local-codex.env
+*.local.env
+.env.local

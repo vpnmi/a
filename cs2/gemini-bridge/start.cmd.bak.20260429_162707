@@ -1,0 +1,5 @@
+@echo off
+cd /d "%~dp0"
+echo === GeminiBridge task starting at %DATE% %TIME% === >> bridge.log
+node bridge.js >> bridge.log 2>> bridge.err.log
+echo === GeminiBridge task exited with code %ERRORLEVEL% at %DATE% %TIME% === >> bridge.log

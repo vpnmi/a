@@ -1,0 +1,6 @@
+[*] attach pid=49964  marker='QNRECON-V35-XREFMARKER-13579'
+[*] log=c:\Users\li\Desktop\curosr\qianiu\tools\out\xref_49964_v35_1777426477.log
+[!] set_marker failed: unable to find method 'setMarker'
+
+>>>> phase: idle  (15s)
+     啥也不做

@@ -1,0 +1,134 @@
+{
+  "accounts": {
+    "90982f471a544b0192d79c227a4dd093": {
+      "platform": "gemini",
+      "email": "simonmutisyas4848@gmail.com",
+      "password": "&B901$0atq644-",
+      "totp_secret": "7xbin3mcngc5c5iygxjzderzkmj73rmp",
+      "notes": "",
+      "status": "login_failed",
+      "last_error": "locator.waitFor: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('input[type=email], input#identifierId').first() to be visible\u001b[22m\n"
+    },
+    "f9e44d899f614992bc84445a734e2457": {
+      "platform": "gemini",
+      "email": "ThomassonRosario410@gmail.com",
+      "password": "1vkbuibzlo",
+      "totp_secret": "3yk5rxu23ngrrsvn3djahrpwbndmomjh",
+      "notes": "",
+      "status": "login_required"
+    }
+  },
+  "sessions": {
+    "9ad8e6cc52ae9b47023b9f0cb22ba4e9be236b0cedf71f7e05eba54d0cd9e756": {
+      "createdAt": 1777547547417,
+      "expiresAt": 1777633947417
+    }
+  },
+  "profile_status": {
+    "90982f471a544b0192d79c227a4dd093": {
+      "broken": true,
+      "cooldown_until": null,
+      "consecutive_failures": 1,
+      "total_requests": 197,
+      "total_errors": 5,
+      "needs_manual": true,
+      "heal_attempts": 4,
+      "last_success_at": "2026-04-30T02:18:45.949Z",
+      "last_error_at": "2026-04-30T11:23:04.664Z",
+      "last_error_type": "auth_lost",
+      "last_error_msg": "profile 90982f471a544b0192d79c227a4dd093 slot 1: WIZ_global_data.SNlM0e 未就绪",
+      "last_heal_at": "2026-04-30T11:23:04.665Z",
+      "last_heal_error": "Bit profile 不存在"
+    },
+    "f9e44d899f614992bc84445a734e2457": {
+      "broken": true,
+      "cooldown_until": "2026-05-01T07:08:23.761Z",
+      "consecutive_failures": 2,
+      "total_requests": 18,
+      "total_errors": 3,
+      "needs_manual": true,
+      "heal_attempts": 3,
+      "last_success_at": "2026-04-30T11:24:27.989Z",
+      "last_error_at": "2026-05-01T07:03:23.761Z",
+      "last_error_type": "unknown",
+      "last_error_msg": "fetch failed",
+      "last_heal_at": "2026-05-01T07:03:23.762Z",
+      "last_heal_error": "fetch failed"
+    },
+    "969b44452045489a8e28dc0e964b9e84": {
+      "broken": false,
+      "cooldown_until": null,
+      "consecutive_failures": 0,
+      "total_requests": 0,
+      "total_errors": 0,
+      "needs_manual": false,
+      "heal_attempts": 0,
+      "last_success_at": null,
+      "last_error_at": null,
+      "last_error_type": null,
+      "last_error_msg": null
+    },
+    "0bd1755239f24d41bfeb3939950979f9": {
+      "broken": false,
+      "cooldown_until": null,
+      "consecutive_failures": 0,
+      "total_requests": 0,
+      "total_errors": 0,
+      "needs_manual": false,
+      "heal_attempts": 0,
+      "last_success_at": null,
+      "last_error_at": null,
+      "last_error_type": null,
+      "last_error_msg": null
+    },
+    "3f2bbbaa2d284285b5a8ddc5d6dc6222": {
+      "broken": false,
+      "cooldown_until": null,
+      "consecutive_failures": 0,
+      "total_requests": 0,
+      "total_errors": 0,
+      "needs_manual": false,
+      "heal_attempts": 0,
+      "last_success_at": null,
+      "last_error_at": null,
+      "last_error_type": null,
+      "last_error_msg": null
+    },
+    "24de74ed9da34a649e8930a5250e6f2b": {
+      "broken": false,
+      "cooldown_until": null,
+      "consecutive_failures": 0,
+      "total_requests": 0,
+      "total_errors": 0,
+      "needs_manual": false,
+      "heal_attempts": 0,
+      "last_success_at": null,
+      "last_error_at": null,
+      "last_error_type": null,
+      "last_error_msg": null
+    },
+    "a52943241afd4d8aadd53cfb064bddf2": {
+      "broken": false,
+      "cooldown_until": null,
+      "consecutive_failures": 0,
+      "total_requests": 0,
+      "total_errors": 0,
+      "needs_manual": false,
+      "heal_attempts": 0,
+      "last_success_at": null,
+      "last_error_at": null,
+      "last_error_type": null,
+      "last_error_msg": null
+    }
+  },
+  "api_keys": [
+    {
+      "key": "sk-bridge-a1ae434c57fa9f265debd700349af5da904eaa2711e7fc5c66c353b87fe18069",
+      "name": "自己用的",
+      "created_at": "2026-04-27T00:10:48.374Z",
+      "last_used_at": "2026-05-01T07:04:25.584Z",
+      "use_count": 730,
+      "__lastWriteAt": 1777619065584
+    }
+  ]
+}

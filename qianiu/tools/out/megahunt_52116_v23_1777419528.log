@@ -1,0 +1,2133 @@
+[*] attach pid=52116
+[*] log=c:\Users\li\Desktop\curosr\qianiu\tools\out\megahunt_52116_v23_1777419528.log
+[*] script.load()...
+[*] script loaded ok
+
+[*] 触发 vtable scan(RPC)...
+    vtable: {"cached": false, "count": 1477, "durationMs": 6067}
+
+[*] 触发 heap fn-ptr scan(50MB,RPC)...
+    heap:   {"cached": false, "count": 6, "durationMs": 12912, "scannedMB": "50.0", "totalRanges": 1000}
+
+>>>> phase: idle  (20s)
+     什么都不做,看 5 个 hook 在静止时的基线 fire 频次
+     [idle] 10s elapsed...
+     [idle] 20s elapsed...
+<<<< phase done: idle  hook fire counts: {}
+
+>>>> phase: disconnect  (60s)
+     请关 Wi-Fi 5 秒 → 重新连网。期望 register/bind 类 hook fire
+     [disconnect] 10s elapsed...
+     [disconnect] 20s elapsed...
+     [disconnect] 30s elapsed...
+     [disconnect] 40s elapsed...
+     [disconnect] 50s elapsed...
+     [disconnect] 60s elapsed...
+<<<< phase done: disconnect  hook fire counts: {}
+
+>>>> phase: send-out  (30s)
+     请在千牛里店铺号给客户发 2 条任意消息(确认 sendRequest 能 fire = PID 正确)
+     [send-out] 10s elapsed...
+     [send-out] 20s elapsed...
+     [send-out] 30s elapsed...
+<<<< phase done: send-out  hook fire counts: {}
+
+>>>> phase: recv-in  (45s)
+     请用第二个号 / 客户号给店铺发 2 条消息。这是关键,看哪个 hook 在入站时 fire + ACCS 字段
+     [recv-in] 10s elapsed...
+     [recv-in] 20s elapsed...
+     [recv-in] 30s elapsed...
+     [recv-in] 40s elapsed...
+     [recv-in] 45s elapsed...
+<<<< phase done: recv-in  hook fire counts: {}
+
+========== final snapshot ==========
+{
+  "hookStats": {
+    "registerPushCb": {
+      "count": 0,
+      "samples": [],
+      "accsHits": 0
+    },
+    "registerConnectCb": {
+      "count": 0,
+      "samples": [],
+      "accsHits": 0
+    },
+    "bindApp": {
+      "count": 0,
+      "samples": [],
+      "accsHits": 0
+    },
+    "bindUser": {
+      "count": 0,
+      "samples": [],
+      "accsHits": 0
+    },
+    "sendRequest": {
+      "count": 0,
+      "samples": [],
+      "accsHits": 0
+    }
+  },
+  "labelHookCounts": {
+    "idle": {},
+    "disconnect": {},
+    "send-out": {},
+    "recv-in": {}
+  },
+  "vtableCandidates": [
+    {
+      "mod": "aim.dll",
+      "vtableAt": "0x7ffa2a6c7f58",
+      "vtableRva": "0x567f58",
+      "slotCount": 12,
+      "firstSlots": [
+        {
+          "rva": "0x16e0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x1730",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x1980",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x1bc0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x1e00",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x24f0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x4860",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x7420",
+          "prolKind": "push rXX REX"
+        },
+        {
+          "rva": "0x9eb0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0xc830",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0xcaf0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0xcdb0",
+          "prolKind": "mov[rsp+x]"
+        }
+      ]
+    },
+    {
+      "mod": "aim.dll",
+      "vtableAt": "0x7ffa2a6c8108",
+      "vtableRva": "0x568108",
+      "slotCount": 4,
+      "firstSlots": [
+        {
+          "rva": "0x119f0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x11a50",
+          "prolKind": "push rXX REX"
+        },
+        {
+          "rva": "0x142b0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x16af0",
+          "prolKind": "mov[rsp+x]"
+        }
+      ]
+    },
+    {
+      "mod": "aim.dll",
+      "vtableAt": "0x7ffa2a6c87c0",
+      "vtableRva": "0x5687c0",
+      "slotCount": 5,
+      "firstSlots": [
+        {
+          "rva": "0x1a560",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x1cc40",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x1ccd0",
+          "prolKind": "push rXX REX"
+        },
+        {
+          "rva": "0x1fea0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x1ffc0",
+          "prolKind": "push rXX REX"
+        }
+      ]
+    },
+    {
+      "mod": "aim.dll",
+      "vtableAt": "0x7ffa2a6c8cb0",
+      "vtableRva": "0x568cb0",
+      "slotCount": 22,
+      "firstSlots": [
+        {
+          "rva": "0x2fd40",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x2fd70",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x2fde0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x2fef0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x305e0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x307a0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x30830",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x308c0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x30950",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x309e0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x30a70",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x30b90",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x30b00",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x30ca0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x31310",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x313a0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x31420",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x314a0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x31510",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x31590",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x316b0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x31720",
+          "prolKind": "mov[rsp+x]"
+        }
+      ]
+    },
+    {
+      "mod": "aim.dll",
+      "vtableAt": "0x7ffa2a6c9018",
+      "vtableRva": "0x569018",
+      "slotCount": 4,
+      "firstSlots": [
+        {
+          "rva": "0x34570",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x506646",
+          "prolKind": "jmp [iat]"
+        },
+        {
+          "rva": "0x50664c",
+          "prolKind": "jmp [iat]"
+        },
+        {
+          "rva": "0x340f0",
+          "prolKind": "mov[rsp+x]"
+        }
+      ]
+    },
+    {
+      "mod": "aim.dll",
+      "vtableAt": "0x7ffa2a6c9050",
+      "vtableRva": "0x569050",
+      "slotCount": 8,
+      "firstSlots": [
+        {
+          "rva": "0x506658",
+          "prolKind": "jmp [iat]"
+        },
+        {
+          "rva": "0x50665e",
+          "prolKind": "jmp [iat]"
+        },
+        {
+          "rva": "0x506664",
+          "prolKind": "jmp [iat]"
+        },
+        {
+          "rva": "0x33e90",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x33d60",
+          "prolKind": "push rXX REX"
+        },
+        {
+          "rva": "0x50666a",
+          "prolKind": "jmp [iat]"
+        },
+        {
+          "rva": "0x506670",
+          "prolKind": "jmp [iat]"
+        },
+        {
+          "rva": "0x506676",
+          "prolKind": "jmp [iat]"
+        }
+      ]
+    },
+    {
+      "mod": "aim.dll",
+      "vtableAt": "0x7ffa2a6c9200",
+      "vtableRva": "0x569200",
+      "slotCount": 24,
+      "firstSlots": [
+        {
+          "rva": "0x35a50",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x35ae0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x35b70",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x35c90",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x35e40",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x35c00",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x35d20",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x35db0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x36350",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x365b0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x36810",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x36cd0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x37650",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x36a70",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x378b0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x37fd0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x36f30",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x37b10",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x37190",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x373f0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x360f0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x37d70",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x38870",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x38af0",
+          "prolKind": "mov[rsp+x]"
+        }
+      ]
+    },
+    {
+      "mod": "aim.dll",
+      "vtableAt": "0x7ffa2a6c9c98",
+      "vtableRva": "0x569c98",
+      "slotCount": 9,
+      "firstSlots": [
+        {
+          "rva": "0x42d40",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x43760",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x43ae0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x43e90",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x44770",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x44e40",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x454a0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x455a0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x45810",
+          "prolKind": "push rXX REX"
+        }
+      ]
+    },
+    {
+      "mod": "aim.dll",
+      "vtableAt": "0x7ffa2a6c9e40",
+      "vtableRva": "0x569e40",
+      "slotCount": 5,
+      "firstSlots": [
+        {
+          "rva": "0x25d00",
+          "prolKind": "push rXX REX"
+        },
+        {
+          "rva": "0x5079a6",
+          "prolKind": "jmp [iat]"
+        },
+        {
+          "rva": "0x5079a6",
+          "prolKind": "jmp [iat]"
+        },
+        {
+          "rva": "0x5079a6",
+          "prolKind": "jmp [iat]"
+        },
+        {
+          "rva": "0x172160",
+          "prolKind": "mov[rsp+x]"
+        }
+      ]
+    },
+    {
+      "mod": "aim.dll",
+      "vtableAt": "0x7ffa2a6ca938",
+      "vtableRva": "0x56a938",
+      "slotCount": 46,
+      "firstSlots": [
+        {
+          "rva": "0x16e0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x46450",
+          "prolKind": "push rXX REX"
+        },
+        {
+          "rva": "0x48e60",
+          "prolKind": "push rXX REX"
+        },
+        {
+          "rva": "0x50340",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x4d420",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x53230",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x55ba0",
+          "prolKind": "push rXX REX"
+        },
+        {
+          "rva": "0x58550",
+          "prolKind": "push rXX REX"
+        },
+        {
+          "rva": "0x5ae70",
+          "prolKind": "push rXX REX"
+        },
+        {
+          "rva": "0x5d8c0",
+          "prolKind": "push rXX REX"
+        },
+        {
+          "rva": "0x90f80",
+          "prolKind": "push rXX REX"
+        },
+        {
+          "rva": "0x60320",
+          "prolKind": "push rXX REX"
+        },
+        {
+          "rva": "0x62c50",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x66100",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x68af0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x6b3f0",
+          "prolKind": "push rXX REX"
+        },
+        {
+          "rva": "0x6dd90",
+          "prolKind": "push rXX REX"
+        },
+        {
+          "rva": "0x70610",
+          "prolKind": "push rXX REX"
+        },
+        {
+          "rva": "0x72db0",
+          "prolKind": "push rXX REX"
+        },
+        {
+          "rva": "0x758d0",
+          "prolKind": "push rXX REX"
+        },
+        {
+          "rva": "0x78200",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x7ab70",
+          "prolKind": "push rXX REX"
+        },
+        {
+          "rva": "0x7d4d0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x7fe80",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x82650",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x87650",
+          "prolKind": "push rXX REX"
+        },
+        {
+          "rva": "0x8a950",
+          "prolKind": "push rXX REX"
+        },
+        {
+          "rva": "0x8e610",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x84d20",
+          "prolKind": "push rXX REX"
+        },
+        {
+          "rva": "0x8dc40",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x93b80",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x93ca0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x93dc0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x93ee0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x94000",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x940a0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x94350",
+          "prolKind": "push rXX REX"
+        },
+        {
+          "rva": "0x94140",
+          "prolKind": "push rXX REX"
+        },
+        {
+          "rva": "0x939d0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x96d10",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x97570",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x97f60",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x98fd0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x999b0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x9a380",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x9ad50",
+          "prolKind": "push rXX REX"
+        }
+      ]
+    },
+    {
+      "mod": "aim.dll",
+      "vtableAt": "0x7ffa2a6cbb10",
+      "vtableRva": "0x56bb10",
+      "slotCount": 30,
+      "firstSlots": [
+        {
+          "rva": "0xa98a0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0xa9900",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0xad680",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0xb0af0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0xb4920",
+          "prolKind": "push rXX REX"
+        },
+        {
+          "rva": "0xb9150",
+          "prolKind": "push rXX REX"
+        },
+        {
+          "rva": "0xbc500",
+          "prolKind": "push rXX REX"
+        },
+        {
+          "rva": "0xbedd0",
+          "prolKind": "push rXX REX"
+        },
+        {
+          "rva": "0xc16c0",
+          "prolKind": "push rXX REX"
+        },
+        {
+          "rva": "0xdd600",
+          "prolKind": "push rXX REX"
+        },
+        {
+          "rva": "0xc3fb0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0xc7d50",
+          "prolKind": "push rXX REX"
+        },
+        {
+          "rva": "0xca710",
+          "prolKind": "push rXX REX"
+        },
+        {
+          "rva": "0xcd000",
+          "prolKind": "push rXX REX"
+        },
+        {
+          "rva": "0xcf8f0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0xd05c0",
+          "prolKind": "push rXX REX"
+        },
+        {
+          "rva": "0xd2f50",
+          "prolKind": "push rXX REX"
+        },
+        {
+          "rva": "0xd5850",
+          "prolKind": "push rXX REX"
+        },
+        {
+          "rva": "0xd81e0",
+          "prolKind": "push rXX REX"
+        },
+        {
+          "rva": "0xdabe0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0xe0090",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0xe2a50",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0xe5480",
+          "prolKind": "push rXX REX"
+        },
+        {
+          "rva": "0xe7e00",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0xe82d0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0xe87a0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0xe8b80",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0xe9050",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0xe9520",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0xeb1c0",
+          "prolKind": "push rXX REX"
+        }
+      ]
+    },
+    {
+      "mod": "aim.dll",
+      "vtableAt": "0x7ffa2a6cccc8",
+      "vtableRva": "0x56ccc8",
+      "slotCount": 5,
+      "firstSlots": [
+        {
+          "rva": "0x10b8a0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x506794",
+          "prolKind": "jmp [iat]"
+        },
+        {
+          "rva": "0x50678e",
+          "prolKind": "jmp [iat]"
+        },
+        {
+          "rva": "0x10b520",
+          "prolKind": "push rXX REX"
+        },
+        {
+          "rva": "0x10b410",
+          "prolKind": "mov[rsp+x]"
+        }
+      ]
+    },
+    {
+      "mod": "aim.dll",
+      "vtableAt": "0x7ffa2a6cce00",
+      "vtableRva": "0x56ce00",
+      "slotCount": 5,
+      "firstSlots": [
+        {
+          "rva": "0x10b850",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x506794",
+          "prolKind": "jmp [iat]"
+        },
+        {
+          "rva": "0x50678e",
+          "prolKind": "jmp [iat]"
+        },
+        {
+          "rva": "0x10b380",
+          "prolKind": "push rXX REX"
+        },
+        {
+          "rva": "0x10b1d0",
+          "prolKind": "mov[rsp+x]"
+        }
+      ]
+    },
+    {
+      "mod": "aim.dll",
+      "vtableAt": "0x7ffa2a6cd7b8",
+      "vtableRva": "0x56d7b8",
+      "slotCount": 8,
+      "firstSlots": [
+        {
+          "rva": "0x16e0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x12d100",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x12d3b0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x12d660",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x129e20",
+          "prolKind": "push rXX REX"
+        },
+        {
+          "rva": "0x12aac0",
+          "prolKind": "push rXX REX"
+        },
+        {
+          "rva": "0x12b780",
+          "prolKind": "push rXX REX"
+        },
+        {
+          "rva": "0x12c440",
+          "prolKind": "push rXX REX"
+        }
+      ]
+    },
+    {
+      "mod": "aim.dll",
+      "vtableAt": "0x7ffa2a6cdf88",
+      "vtableRva": "0x56df88",
+      "slotCount": 5,
+      "firstSlots": [
+        {
+          "rva": "0x16e0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x13d430",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x140c00",
+          "prolKind": "push rXX REX"
+        },
+        {
+          "rva": "0x145050",
+          "prolKind": "push rXX REX"
+        },
+        {
+          "rva": "0x148810",
+          "prolKind": "push rXX REX"
+        }
+      ]
+    },
+    {
+      "mod": "aim.dll",
+      "vtableAt": "0x7ffa2a6ce4d8",
+      "vtableRva": "0x56e4d8",
+      "slotCount": 4,
+      "firstSlots": [
+        {
+          "rva": "0x1561a0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x5079a6",
+          "prolKind": "jmp [iat]"
+        },
+        {
+          "rva": "0x1b5270",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x1b5300",
+          "prolKind": "push rXX REX"
+        }
+      ]
+    },
+    {
+      "mod": "aim.dll",
+      "vtableAt": "0x7ffa2a6ce520",
+      "vtableRva": "0x56e520",
+      "slotCount": 4,
+      "firstSlots": [
+        {
+          "rva": "0x156200",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x156270",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x1b5270",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x1b5300",
+          "prolKind": "push rXX REX"
+        }
+      ]
+    },
+    {
+      "mod": "aim.dll",
+      "vtableAt": "0x7ffa2a6ceef8",
+      "vtableRva": "0x56eef8",
+      "slotCount": 4,
+      "firstSlots": [
+        {
+          "rva": "0x164cf0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x164f80",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x165a30",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x165cc0",
+          "prolKind": "mov[rsp+x]"
+        }
+      ]
+    },
+    {
+      "mod": "aim.dll",
+      "vtableAt": "0x7ffa2a6cf590",
+      "vtableRva": "0x56f590",
+      "slotCount": 5,
+      "firstSlots": [
+        {
+          "rva": "0x169450",
+          "prolKind": "sub rsp,X"
+        },
+        {
+          "rva": "0x169490",
+          "prolKind": "jmp rel32"
+        },
+        {
+          "rva": "0x169490",
+          "prolKind": "jmp rel32"
+        },
+        {
+          "rva": "0x169470",
+          "prolKind": "sub rsp,X"
+        },
+        {
+          "rva": "0x168e50",
+          "prolKind": "mov[rsp+x]"
+        }
+      ]
+    },
+    {
+      "mod": "aim.dll",
+      "vtableAt": "0x7ffa2a6cf5e8",
+      "vtableRva": "0x56f5e8",
+      "slotCount": 4,
+      "firstSlots": [
+        {
+          "rva": "0x5079a6",
+          "prolKind": "jmp [iat]"
+        },
+        {
+          "rva": "0x5079a6",
+          "prolKind": "jmp [iat]"
+        },
+        {
+          "rva": "0x5079a6",
+          "prolKind": "jmp [iat]"
+        },
+        {
+          "rva": "0x5079a6",
+          "prolKind": "jmp [iat]"
+        }
+      ]
+    },
+    {
+      "mod": "aim.dll",
+      "vtableAt": "0x7ffa2a6cf620",
+      "vtableRva": "0x56f620",
+      "slotCount": 6,
+      "firstSlots": [
+        {
+          "rva": "0x169430",
+          "prolKind": "sub rsp,X"
+        },
+        {
+          "rva": "0x169450",
+          "prolKind": "sub rsp,X"
+        },
+        {
+          "rva": "0x169490",
+          "prolKind": "jmp rel32"
+        },
+        {
+          "rva": "0x169490",
+          "prolKind": "jmp rel32"
+        },
+        {
+          "rva": "0x169470",
+          "prolKind": "sub rsp,X"
+        },
+        {
+          "rva": "0x168ad0",
+          "prolKind": "push rXX REX"
+        }
+      ]
+    },
+    {
+      "mod": "aim.dll",
+      "vtableAt": "0x7ffa2a6cf750",
+      "vtableRva": "0x56f750",
+      "slotCount": 4,
+      "firstSlots": [
+        {
+          "rva": "0x169430",
+          "prolKind": "sub rsp,X"
+        },
+        {
+          "rva": "0x169450",
+          "prolKind": "sub rsp,X"
+        },
+        {
+          "rva": "0x1694a0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x169490",
+          "prolKind": "jmp rel32"
+        }
+      ]
+    },
+    {
+      "mod": "aim.dll",
+      "vtableAt": "0x7ffa2a6cf7c0",
+      "vtableRva": "0x56f7c0",
+      "slotCount": 6,
+      "firstSlots": [
+        {
+          "rva": "0x169430",
+          "prolKind": "sub rsp,X"
+        },
+        {
+          "rva": "0x169450",
+          "prolKind": "sub rsp,X"
+        },
+        {
+          "rva": "0x169490",
+          "prolKind": "jmp rel32"
+        },
+        {
+          "rva": "0x169490",
+          "prolKind": "jmp rel32"
+        },
+        {
+          "rva": "0x169470",
+          "prolKind": "sub rsp,X"
+        },
+        {
+          "rva": "0x168f50",
+          "prolKind": "mov[rsp+x]"
+        }
+      ]
+    },
+    {
+      "mod": "aim.dll",
+      "vtableAt": "0x7ffa2a6cf880",
+      "vtableRva": "0x56f880",
+      "slotCount": 6,
+      "firstSlots": [
+        {
+          "rva": "0x169430",
+          "prolKind": "sub rsp,X"
+        },
+        {
+          "rva": "0x169450",
+          "prolKind": "sub rsp,X"
+        },
+        {
+          "rva": "0x169490",
+          "prolKind": "jmp rel32"
+        },
+        {
+          "rva": "0x169490",
+          "prolKind": "jmp rel32"
+        },
+        {
+          "rva": "0x169470",
+          "prolKind": "sub rsp,X"
+        },
+        {
+          "rva": "0x168e50",
+          "prolKind": "mov[rsp+x]"
+        }
+      ]
+    },
+    {
+      "mod": "aim.dll",
+      "vtableAt": "0x7ffa2a6cf918",
+      "vtableRva": "0x56f918",
+      "slotCount": 6,
+      "firstSlots": [
+        {
+          "rva": "0x169430",
+          "prolKind": "sub rsp,X"
+        },
+        {
+          "rva": "0x169450",
+          "prolKind": "sub rsp,X"
+        },
+        {
+          "rva": "0x169490",
+          "prolKind": "jmp rel32"
+        },
+        {
+          "rva": "0x169490",
+          "prolKind": "jmp rel32"
+        },
+        {
+          "rva": "0x169470",
+          "prolKind": "sub rsp,X"
+        },
+        {
+          "rva": "0x168ad0",
+          "prolKind": "push rXX REX"
+        }
+      ]
+    },
+    {
+      "mod": "aim.dll",
+      "vtableAt": "0x7ffa2a6cf9b0",
+      "vtableRva": "0x56f9b0",
+      "slotCount": 6,
+      "firstSlots": [
+        {
+          "rva": "0x169430",
+          "prolKind": "sub rsp,X"
+        },
+        {
+          "rva": "0x169450",
+          "prolKind": "sub rsp,X"
+        },
+        {
+          "rva": "0x169490",
+          "prolKind": "jmp rel32"
+        },
+        {
+          "rva": "0x169490",
+          "prolKind": "jmp rel32"
+        },
+        {
+          "rva": "0x169470",
+          "prolKind": "sub rsp,X"
+        },
+        {
+          "rva": "0x168ad0",
+          "prolKind": "push rXX REX"
+        }
+      ]
+    },
+    {
+      "mod": "aim.dll",
+      "vtableAt": "0x7ffa2a6cfa20",
+      "vtableRva": "0x56fa20",
+      "slotCount": 6,
+      "firstSlots": [
+        {
+          "rva": "0x169430",
+          "prolKind": "sub rsp,X"
+        },
+        {
+          "rva": "0x169450",
+          "prolKind": "sub rsp,X"
+        },
+        {
+          "rva": "0x169490",
+          "prolKind": "jmp rel32"
+        },
+        {
+          "rva": "0x169490",
+          "prolKind": "jmp rel32"
+        },
+        {
+          "rva": "0x169470",
+          "prolKind": "sub rsp,X"
+        },
+        {
+          "rva": "0x168e90",
+          "prolKind": "mov[rsp+x]"
+        }
+      ]
+    },
+    {
+      "mod": "aim.dll",
+      "vtableAt": "0x7ffa2a6cfa90",
+      "vtableRva": "0x56fa90",
+      "slotCount": 6,
+      "firstSlots": [
+        {
+          "rva": "0x169430",
+          "prolKind": "sub rsp,X"
+        },
+        {
+          "rva": "0x169450",
+          "prolKind": "sub rsp,X"
+        },
+        {
+          "rva": "0x169490",
+          "prolKind": "jmp rel32"
+        },
+        {
+          "rva": "0x169490",
+          "prolKind": "jmp rel32"
+        },
+        {
+          "rva": "0x169470",
+          "prolKind": "sub rsp,X"
+        },
+        {
+          "rva": "0x168ad0",
+          "prolKind": "push rXX REX"
+        }
+      ]
+    },
+    {
+      "mod": "aim.dll",
+      "vtableAt": "0x7ffa2a6cfb00",
+      "vtableRva": "0x56fb00",
+      "slotCount": 6,
+      "firstSlots": [
+        {
+          "rva": "0x169430",
+          "prolKind": "sub rsp,X"
+        },
+        {
+          "rva": "0x169450",
+          "prolKind": "sub rsp,X"
+        },
+        {
+          "rva": "0x169490",
+          "prolKind": "jmp rel32"
+        },
+        {
+          "rva": "0x169490",
+          "prolKind": "jmp rel32"
+        },
+        {
+          "rva": "0x169470",
+          "prolKind": "sub rsp,X"
+        },
+        {
+          "rva": "0x168ad0",
+          "prolKind": "push rXX REX"
+        }
+      ]
+    },
+    {
+      "mod": "aim.dll",
+      "vtableAt": "0x7ffa2a6d2820",
+      "vtableRva": "0x572820",
+      "slotCount": 6,
+      "firstSlots": [
+        {
+          "rva": "0x18d500",
+          "prolKind": "push rXX REX"
+        },
+        {
+          "rva": "0x5079a6",
+          "prolKind": "jmp [iat]"
+        },
+        {
+          "rva": "0x5079a6",
+          "prolKind": "jmp [iat]"
+        },
+        {
+          "rva": "0x5079a6",
+          "prolKind": "jmp [iat]"
+        },
+        {
+          "rva": "0x5079a6",
+          "prolKind": "jmp [iat]"
+        },
+        {
+          "rva": "0x5079a6",
+          "prolKind": "jmp [iat]"
+        }
+      ]
+    },
+    {
+      "mod": "aim.dll",
+      "vtableAt": "0x7ffa2a6d2880",
+      "vtableRva": "0x572880",
+      "slotCount": 6,
+      "firstSlots": [
+        {
+          "rva": "0x18dc40",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x1950d0",
+          "prolKind": "push rXX REX"
+        },
+        {
+          "rva": "0x1958a0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x195ee0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x1962b0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x1967a0",
+          "prolKind": "mov[rsp+x]"
+        }
+      ]
+    },
+    {
+      "mod": "aim.dll",
+      "vtableAt": "0x7ffa2a6d2b40",
+      "vtableRva": "0x572b40",
+      "slotCount": 4,
+      "firstSlots": [
+        {
+          "rva": "0x1990b0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x198fc0",
+          "prolKind": "mov[rsp],rXXr"
+        },
+        {
+          "rva": "0x18d460",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x198fc0",
+          "prolKind": "mov[rsp],rXXr"
+        }
+      ]
+    },
+    {
+      "mod": "aim.dll",
+      "vtableAt": "0x7ffa2a6d2bb0",
+      "vtableRva": "0x572bb0",
+      "slotCount": 4,
+      "firstSlots": [
+        {
+          "rva": "0x19ff00",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x19ee30",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x18d460",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x19e910",
+          "prolKind": "push rXX REX"
+        }
+      ]
+    },
+    {
+      "mod": "aim.dll",
+      "vtableAt": "0x7ffa2a6d2ce8",
+      "vtableRva": "0x572ce8",
+      "slotCount": 5,
+      "firstSlots": [
+        {
+          "rva": "0x18d460",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x18d460",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x18d460",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x1a0eb0",
+          "prolKind": "push rXX REX"
+        },
+        {
+          "rva": "0x1a0e50",
+          "prolKind": "mov[rsp+x]"
+        }
+      ]
+    },
+    {
+      "mod": "aim.dll",
+      "vtableAt": "0x7ffa2a6d3cf0",
+      "vtableRva": "0x573cf0",
+      "slotCount": 17,
+      "firstSlots": [
+        {
+          "rva": "0x1a6e10",
+          "prolKind": "push rXX REX"
+        },
+        {
+          "rva": "0x5079a6",
+          "prolKind": "jmp [iat]"
+        },
+        {
+          "rva": "0x5079a6",
+          "prolKind": "jmp [iat]"
+        },
+        {
+          "rva": "0x5079a6",
+          "prolKind": "jmp [iat]"
+        },
+        {
+          "rva": "0x5079a6",
+          "prolKind": "jmp [iat]"
+        },
+        {
+          "rva": "0x5079a6",
+          "prolKind": "jmp [iat]"
+        },
+        {
+          "rva": "0x5079a6",
+          "prolKind": "jmp [iat]"
+        },
+        {
+          "rva": "0x5079a6",
+          "prolKind": "jmp [iat]"
+        },
+        {
+          "rva": "0x5079a6",
+          "prolKind": "jmp [iat]"
+        },
+        {
+          "rva": "0x5079a6",
+          "prolKind": "jmp [iat]"
+        },
+        {
+          "rva": "0x5079a6",
+          "prolKind": "jmp [iat]"
+        },
+        {
+          "rva": "0x5079a6",
+          "prolKind": "jmp [iat]"
+        },
+        {
+          "rva": "0x5079a6",
+          "prolKind": "jmp [iat]"
+        },
+        {
+          "rva": "0x5079a6",
+          "prolKind": "jmp [iat]"
+        },
+        {
+          "rva": "0x5079a6",
+          "prolKind": "jmp [iat]"
+        },
+        {
+          "rva": "0x5079a6",
+          "prolKind": "jmp [iat]"
+        },
+        {
+          "rva": "0x5079a6",
+          "prolKind": "jmp [iat]"
+        }
+      ]
+    },
+    {
+      "mod": "aim.dll",
+      "vtableAt": "0x7ffa2a6d3db8",
+      "vtableRva": "0x573db8",
+      "slotCount": 6,
+      "firstSlots": [
+        {
+          "rva": "0x1a75f0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x1aa2b0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x1aaa20",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x1ab0a0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x1ab330",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x1abd60",
+          "prolKind": "mov[rsp+x]"
+        }
+      ]
+    },
+    {
+      "mod": "aim.dll",
+      "vtableAt": "0x7ffa2a6d3df8",
+      "vtableRva": "0x573df8",
+      "slotCount": 11,
+      "firstSlots": [
+        {
+          "rva": "0x1affc0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x1b17f0",
+          "prolKind": "push rXX REX"
+        },
+        {
+          "rva": "0x1abde0",
+          "prolKind": "push rXX REX"
+        },
+        {
+          "rva": "0x1b1590",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x1b12c0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x1acb80",
+          "prolKind": "mov[rsp],rXXr"
+        },
+        {
+          "rva": "0x1accb0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x1ad030",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x1ad2c0",
+          "prolKind": "push rXX REX"
+        },
+        {
+          "rva": "0x1ad550",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x1aeb60",
+          "prolKind": "mov[rsp+x]"
+        }
+      ]
+    },
+    {
+      "mod": "aim.dll",
+      "vtableAt": "0x7ffa2a6d3f38",
+      "vtableRva": "0x573f38",
+      "slotCount": 6,
+      "firstSlots": [
+        {
+          "rva": "0x1a6dd0",
+          "prolKind": "push rXX REX"
+        },
+        {
+          "rva": "0x5079a6",
+          "prolKind": "jmp [iat]"
+        },
+        {
+          "rva": "0x5079a6",
+          "prolKind": "jmp [iat]"
+        },
+        {
+          "rva": "0x5079a6",
+          "prolKind": "jmp [iat]"
+        },
+        {
+          "rva": "0x5079a6",
+          "prolKind": "jmp [iat]"
+        },
+        {
+          "rva": "0x5079a6",
+          "prolKind": "jmp [iat]"
+        }
+      ]
+    },
+    {
+      "mod": "aim.dll",
+      "vtableAt": "0x7ffa2a6d5158",
+      "vtableRva": "0x575158",
+      "slotCount": 5,
+      "firstSlots": [
+        {
+          "rva": "0x1bafb0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x1b29a0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x1bcc10",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x1bbb20",
+          "prolKind": "push rXX REX"
+        },
+        {
+          "rva": "0x1bb310",
+          "prolKind": "mov[rsp+x]"
+        }
+      ]
+    },
+    {
+      "mod": "aim.dll",
+      "vtableAt": "0x7ffa2a6d5c58",
+      "vtableRva": "0x575c58",
+      "slotCount": 11,
+      "firstSlots": [
+        {
+          "rva": "0x1c2da0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x1c1bb0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x1c7230",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x1c7310",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x1c7400",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x1c7760",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x1c74c0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x1c8b90",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x1c7a30",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x1c7cd0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x1c7f70",
+          "prolKind": "mov[rsp+x]"
+        }
+      ]
+    },
+    {
+      "mod": "aim.dll",
+      "vtableAt": "0x7ffa2a6d5cc0",
+      "vtableRva": "0x575cc0",
+      "slotCount": 10,
+      "firstSlots": [
+        {
+          "rva": "0x1c82f0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x1c8e30",
+          "prolKind": "push rXX REX"
+        },
+        {
+          "rva": "0x1c3980",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x1c43e0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x1c4f80",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x1c5820",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x1c5f40",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x1c5570",
+          "prolKind": "sub rsp,X"
+        },
+        {
+          "rva": "0x1c5590",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x1c9ad0",
+          "prolKind": "mov[rsp+x]"
+        }
+      ]
+    },
+    {
+      "mod": "aim.dll",
+      "vtableAt": "0x7ffa2a6d5d18",
+      "vtableRva": "0x575d18",
+      "slotCount": 4,
+      "firstSlots": [
+        {
+          "rva": "0x1c61d0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x1c36f0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x1c9e70",
+          "prolKind": "push rXX REX"
+        },
+        {
+          "rva": "0x1c9ed0",
+          "prolKind": "mov[rsp+x]"
+        }
+      ]
+    },
+    {
+      "mod": "aim.dll",
+      "vtableAt": "0x7ffa2a6d5d40",
+      "vtableRva": "0x575d40",
+      "slotCount": 5,
+      "firstSlots": [
+        {
+          "rva": "0x1c1970",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x1c8210",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x1c6530",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x1c32a0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x1c3320",
+          "prolKind": "mov[rsp+x]"
+        }
+      ]
+    },
+    {
+      "mod": "aim.dll",
+      "vtableAt": "0x7ffa2a6d5de8",
+      "vtableRva": "0x575de8",
+      "slotCount": 4,
+      "firstSlots": [
+        {
+          "rva": "0x1c1ec0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x18ab60",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x1d0990",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x1d0850",
+          "prolKind": "mov[rsp+x]"
+        }
+      ]
+    },
+    {
+      "mod": "aim.dll",
+      "vtableAt": "0x7ffa2a6d6088",
+      "vtableRva": "0x576088",
+      "slotCount": 4,
+      "firstSlots": [
+        {
+          "rva": "0x1c1ec0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x5079a6",
+          "prolKind": "jmp [iat]"
+        },
+        {
+          "rva": "0x1d0990",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x1d0850",
+          "prolKind": "mov[rsp+x]"
+        }
+      ]
+    },
+    {
+      "mod": "aim.dll",
+      "vtableAt": "0x7ffa2a6d60d8",
+      "vtableRva": "0x5760d8",
+      "slotCount": 4,
+      "firstSlots": [
+        {
+          "rva": "0x1c1930",
+          "prolKind": "push rXX REX"
+        },
+        {
+          "rva": "0x1c18c0",
+          "prolKind": "push rXX REX"
+        },
+        {
+          "rva": "0x15f450",
+          "prolKind": "sub rsp,X"
+        },
+        {
+          "rva": "0x1c18f0",
+          "prolKind": "push rXX REX"
+        }
+      ]
+    },
+    {
+      "mod": "aim.dll",
+      "vtableAt": "0x7ffa2a6d6110",
+      "vtableRva": "0x576110",
+      "slotCount": 4,
+      "firstSlots": [
+        {
+          "rva": "0x5079a6",
+          "prolKind": "jmp [iat]"
+        },
+        {
+          "rva": "0x5079a6",
+          "prolKind": "jmp [iat]"
+        },
+        {
+          "rva": "0x5079a6",
+          "prolKind": "jmp [iat]"
+        },
+        {
+          "rva": "0x5079a6",
+          "prolKind": "jmp [iat]"
+        }
+      ]
+    },
+    {
+      "mod": "aim.dll",
+      "vtableAt": "0x7ffa2a6d6478",
+      "vtableRva": "0x576478",
+      "slotCount": 4,
+      "firstSlots": [
+        {
+          "rva": "0x1cc1d0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x1cd450",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x1cc2e0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x1cc910",
+          "prolKind": "mov[rsp+x]"
+        }
+      ]
+    },
+    {
+      "mod": "aim.dll",
+      "vtableAt": "0x7ffa2a6d64d8",
+      "vtableRva": "0x5764d8",
+      "slotCount": 4,
+      "firstSlots": [
+        {
+          "rva": "0x1ce370",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x18d460",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x18d460",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x18d460",
+          "prolKind": "mov[rsp+x]"
+        }
+      ]
+    },
+    {
+      "mod": "aim.dll",
+      "vtableAt": "0x7ffa2a6d6550",
+      "vtableRva": "0x576550",
+      "slotCount": 8,
+      "firstSlots": [
+        {
+          "rva": "0x1ced50",
+          "prolKind": "push rXX REX"
+        },
+        {
+          "rva": "0x1cf9f0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x1cfa80",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x1cfb50",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x1cfbe0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x1cfc60",
+          "prolKind": "push rXX REX"
+        },
+        {
+          "rva": "0x1cfca0",
+          "prolKind": "mov[rsp+x]"
+        },
+        {
+          "rva": "0x1cfe80",
+          "prolKind": "mov[rsp+x]"
+        }
+      ]
+    }
+  ],
+  "vtableTotal": 1477,
+  "heapFnPtrCandidates": [
+    {
+      "storedAt": "0x26f18abfe38",
+      "target": "0x7ffa8c001104",
+      "targetMod": "syncsdkbiz.dll",
+      "targetRva": "0x1104",
+      "prolKind": "jmp rel32"
+    },
+    {
+      "storedAt": "0x26f18ac1878",
+      "target": "0x7ffa2a851587",
+      "targetMod": "MessageSDKBiz.dll",
+      "targetRva": "0x1587",
+      "prolKind": "jmp rel32"
+    },
+    {
+      "storedAt": "0x26f18ac6488",
+      "target": "0x7ffa2a667408",
+      "targetMod": "aim.dll",
+      "targetRva": "0x507408",
+      "prolKind": "mov[rsp+x]"
+    },
+    {
+      "storedAt": "0x26f18ac6848",
+      "target": "0x7ffa2b8b1488",
+      "targetMod": "MessageSDKModel.dll",
+      "targetRva": "0x1488",
+      "prolKind": "jmp rel32"
+    },
+    {
+      "storedAt": "0x26f18ac6e88",
+      "target": "0x7ffa9283ada0",
+      "targetMod": "libaccs.dll",
+      "targetRva": "0x2ada0",
+      "prolKind": "mov[rsp+x]"
+    },
+    {
+      "storedAt": "0x26f18b67240",
+      "target": "0x7ffa2bdf84e8",
+      "targetMod": "MessageSDKModel.dll",
+      "targetRva": "0x5484e8",
+      "prolKind": "push rXX"
+    }
+  ],
+  "heapFnPtrTotal": 6,
+  "heapScannedMB": "50.0"
+}
+
+========== diff analysis ==========
+hook                  idle        disconnect  send-out    recv-in     
+registerPushCb        0           0           0           0           
+registerConnectCb     0           0           0           0           
+bindApp               0           0           0           0           
+bindUser              0           0           0           0           
+sendRequest           0           0           0           0           
+
+[*] sendRequest 总 fire = 0
+    [!] sendRequest 0 fire = PID 错!这进程没承载消息流。换个加载 wtnet 的 PID
+
+[*] vtable 候选 = 1477, heap fn-ptr 候选 = 6
+    → P5(aim vtable)有候选,可下一轮挑 1-3 个 hook 看入站
+    → 堆上有跨模块 fn-ptr,这是 cb 注册槽 — 下一轮 hook 这些位置
+
+[*] log saved: c:\Users\li\Desktop\curosr\qianiu\tools\out\megahunt_52116_v23_1777419528.log

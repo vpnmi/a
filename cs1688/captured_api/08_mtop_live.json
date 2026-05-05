@@ -1,0 +1,32 @@
+{
+  "api": "mtop.alibaba.wireless.live.offer.getliveinfobyofferidwap",
+  "data": {
+    "trackInfo": {
+      "expoData": "liveType@living^liveId@11811846^feedId@556769019939^living@true^sellerUserId@2551014980^offerId@951787412622",
+      "vvArgs": {
+        "object_type": "live",
+        "object_id": "556769019939",
+        "selleruserid": 2551014980,
+        "live_status": 2
+      }
+    },
+    "living": true,
+    "coverImg": "https://cbu01.alicdn.com/img/ibank/O1CN01GLXox21Qj5bBR9mlA_!!6000000002011-0-cib.jpg",
+    "actualLiveId": 11811846,
+    "pcLinkUrl": "https://zb.1688.com/play.html?userId=2551014980&feedId=556769019939",
+    "hostId": 2551014980,
+    "type": "living",
+    "liveImg": "https://gw.alicdn.com/tfs/TB1.cApvG61gK0jSZFlXXXDKFXa-120-93.gif",
+    "liveId": "556769019939",
+    "wapLinkUrl": "https://view.1688.com/cms/mobile/live.html?userId=2551014980&feedId=556769019939",
+    "linkUrl": "http://live.m.1688.com/page/playview.html?hostId=2551014980&liveId=556769019939&offerId=951787412622",
+    "liveUrl": "https://1688live.alicdn.com/mediaplatform/eaeb43bd-c4a7-4a70-8b6b-8f121b3e9ea7.flv?auth_key=1776344342-0-0-7060591ec3334594d5b0a6ecca1c2ced",
+    "id": 11811846,
+    "liveUri": "https://1688live.alicdn.com/mediaplatform/eaeb43bd-c4a7-4a70-8b6b-8f121b3e9ea7.m3u8?auth_key=1776344342-0-0-54528444dec0080645530264413f6434"
+  },
+  "ret": [
+    "SUCCESS::调用成功"
+  ],
+  "traceId": "213e038917737742663021596e19cb",
+  "v": "1.0"
+}

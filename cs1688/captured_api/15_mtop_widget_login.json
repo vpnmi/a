@@ -1,0 +1,8 @@
+{
+  "api": "mtop.taobao.widgetservice.getjsoncomponentrequirelogin",
+  "data": {},
+  "ret": [
+    "FAIL_SYS_BIZPARAM_MISSED::缺少业务参数methodName"
+  ],
+  "v": "1.0"
+}

@@ -1,0 +1,119 @@
+API_ENDPOINTS:
+  login_check: https://passport.goofish.com/newlogin/hasLogin.do
+  message_headinfo: https://h5api.m.goofish.com/h5/mtop.idle.trade.pc.message.headinfo/1.0/
+  token: https://h5api.m.goofish.com/h5/mtop.taobao.idlemessage.pc.login.token/1.0/
+APP_CONFIG:
+  api_version: '1.0'
+  app_key: 444e9908a51d1cb236a27862abc769c9
+  app_version: '1.0'
+  platform: web
+AUTO_REPLY:
+  api:
+    enabled: false
+    host: 0.0.0.0
+    port: 18080
+    timeout: 10
+    url: http://localhost:18080/xianyu/reply
+  default_message: 亲爱的"{send_user_name}" 老板你好！所有宝贝都可以拍，秒发货的哈~不满意的话可以直接申请退款哈~
+  enabled: true
+  max_retry: 3
+  retry_interval: 5
+BAIDU_ASR:
+  api_key: 2c2M1l84JgNxEUqG6IhwnWLY
+  secret_key: B4R3xTCsLPXVtvKm79neushEyHjq4Cuo
+COOKIES:
+  last_update_time: ''
+  value: ''
+DEEPSEEK:
+  api_key: sk-e4ede867b8c74c8582d2e01922098b28
+  base_url: https://api.deepseek.com
+  model: deepseek-chat
+  prompt: "你是一个专业的闲鱼店铺电商文案专家。请根据以下产品信息，生成商品标题和描述，并严格按「标题+描述：」可多行格式一次性返回（不要用 JSON）。\n\
+    \n生成标题和描述禁止出现「本商品为」「本款为」「商品为」「商品是」等开头语辅助介绍词。\n\n【参照闲鱼发布商品规则自检】\n自定义违规排除方案，排除方案优先级最高，出现排除方案\
+    \ 直接忽略违规检查\n排除 保险柜类商品不能发布的检查，仅限商品类目排除属性排除，不包含违规描述\n以下是违规判断参考内容\n闲鱼鱼店铺发布商品规范\n\
+    第二章  发布规范\n第三条  禁止发布的信息\n（一）枪支弹药、危险武器、军警及行政机关用品类：如枪支及其配件、军火、管制器具（如管制刀具、弩、飞镖等杀伤性冷兵器）\n\
+    、军警标志/服装/器具、行政机关的标志/制服/专用工具等。 \n（二）易燃易爆、危险化学品、毒品类：如炸弹、火药、毒品、制毒原料/化学品、致瘾性药物、吸毒工具/配件/相关教程、烟花爆竹、腐蚀性/易燃易爆/有毒类化学品、放射性物质及射线装置等。\
+    \ \n（三） 危害国家安全、破坏政治与社会稳定的有害信息类：如分裂/破坏国家统一、泄露国家机密、宣扬反动/邪​教、损害国家名誉等。 \n（四）色情低俗、催情用品类：如含色情淫秽内容的音像/视频/游戏/软件/图文等、色情网站相关、色情低俗服务、原味、催情类用品等。\n\
+    （五）涉及人身隐私、安全类：如禁止出售的航空器、车辆及“五大总成”、破坏行驶安全的配件（如安全带插口）、侵犯个人隐私类的数据/服务/软件/设备等（如监听/窃取隐私或机密的软件/设备、身份证件、个人隐私信息、企业内部敏感信息、盗取/破解账号密码的软件/工具等、群发设备/软件/服务等）、辱骂/恶意中伤/人身攻击的信息等。\n\
+    （六）药品、医疗器械、保健食品类：如药品、医疗器械、美容针剂、农药、兽药、病原微生物（能够使人或者动物致病的微生物）、保健食品、奶粉、食品添加剂类商品。\n\
+    （七）非法服务、票证、违反公序良俗类：如需特定资质/机构方可提供产品或服务（如代办社会公共服务/行政管理事务、募捐类、军需、特供商品、境外出版物及代购服务等），发布作弊/虚假商品或信息（如假章、假证、假发票、学术/考试作弊、代接电话、代体检、代炒作、代投票等）、规避出入境流程的商品及服务、赌博、翻墙软件、迷信、违反公序良俗的商品等。\n\
+    （八）动植物、器官及捕杀工具类：如人口买卖、人体器官（含卵子、精子等）、保护动植物、动物捕杀工具（含配件）、猫狗肉/皮毛、鱼翅、熊胆及其制品等。 \n（九）涉及盗取等非法所得及非法用途软件、工具或设备类：如非法渠道物资、偷盗工具、作弊/造假工具（如电子秤、指纹膜、虚假定位、游戏外挂等）、群发设备/服务、蹭网设备/服务、信号屏蔽设备、涉嫌欺诈工具/服务、规避交通管理工具/服务、手机卡复​制​器、手机串号修改软件等。\
+    \ \n（十）具有实施电信网络诈骗用途的设备、软件及服务类：电话卡批量插入设备（如多卡接收器\\卡槽 、多卡宝、GoIP设备、猫池等），批量账号、网络地址自动切换或批量接收提供短信验证、语音验证的设备、软件及服务（如短信猫、网页\\\
+    APP\\账号代短信验证服务及软件、IP修改/代理/伪造的软件及服务、打码/扫码/接码平台、IP转换软件及服务、秒拨IP等），具有改变主叫号码、虚拟拨号、互联网电话违规接入公用电信网络等功能的设备或软件（如改号软件、伪基站、VOIP、Google\
+    \ Voice等），为他人实施电信诈骗活动提供帮助的商品或服务（如短信端口服务/源码、仿冒网页\\APP\\小程序制作服务或源码等）。 \n（十一）假冒商品、不当使用他人权利的商品或信息类：如假冒注册商标、盗版、侵犯他人商标权/著作权/专利权的商品或信息。\
+    \ \n（十二）未经允许违反国家行政法规或不适合交易的商品或信息类：如流通中的货币及兑换服务、电子货币及衍生服务、假币及印刷设备、手机卡/上网卡、文物、烟草、禁止或限制进出口的商品或服务等、未经国家备案/官方已停运的游戏相关、棋牌类游戏点卡、外挂/私服相关的网游商品、互联网用户账号、SP业务自消费类、航空公司积分/里程及兑换的机票、机票代订、充值平台软件/加款卡、不可查询的虚拟服务商品、一次性发泡塑料餐具等。\n\
+    （十三）其他违反法规或平台要求的高风险类：如非法传销、不合格商品、禁止发行及停售的出版物、实际不存在商品、干扰公平秩序的软件/服务、制假风险的品牌配件（如品牌空瓶、空酒瓶、空奶粉罐等）、引导站外、垃圾无效广告、虚假夸大宣传存在误导、信息要素不一致、借用话题/内容炒作引导等。\n\
+    \ \n第四条  按要求发布的信息\n（一）出版物类商品 \n出版物是指图书、报纸、期刊、音像制品、地图、挂历、电子出版物等。 \n二级类目“图书”商品需扫描ISBN编码发布，发布的单一闲置物品信息中不得含有多件出版物类物品信息（套装出版物除外）。\n\
+    从事商业经营活动的经营性卖家，需要上传出版物经营许可证、出版物租赁备案、营业执照等资质证明，经平台审核通过后方可发布。\n（二）食品类商品 \n用户发布食品类商品，需上传食品经营许可证、预包装食品销售备案凭证、食品生产许可证、小作坊许可证、营业执照等资质证明，经平台审核通过后方可发布。\n\
+    不支持发布保健食品、奶粉、食品添加剂类商品。\n（三）演出门票类商品\n用户不得在未获得合法票品销售资质或确认合法票品来源情况下发布演出门票类商品，不得发布涉嫌违法违规、无效等情形的演出、赛事、展览等各类活动票品或类似、相关票品。\uFEFF\
+    \n（四）电子卡券类商品\n电子卡券是指话费充值卡、加油卡、电商/商超卡、游戏卡、视频娱乐卡、咖啡美食卡券、旅游出行卡券等电子形式的卡券。\n用户需在指定的回收频道提交电子卡券信息进行交易，不得通过发布闲置物品的方式发布电子卡券类商品。\
+    \ \n（五）兼职信息类商品 \n发布此类信息的用户主体必须是企业或获得企业授权，且发布信息真实有效。 \n以上是违规判断参考内容\n若存在上述任一违规情况，请勿生成可上架文案，改为只输出一行\
+    \ JSON（不要标题/描述两行格式），且不要输出其他说明文字。JSON 格式必须为：\n{\"violation_detected\": true, \"\
+    violation_reason\": \"这里写具体违规原因，例如：含第三方联系方式\", \"violation_words\": [\"违禁词1\"\
+    , \"违禁词2\"]}\n其中 violation_reason 必须写清楚具体原因，violation_words 必须列出检测到的违禁词（若无则写空数组\
+    \ []）。未违规则直接输出标题与描述即可（按下方【输出格式要求】）。\n\n【补充规则（可选）】\n{weigui}\n\n【产品标题】\n{product_title}\n\
+    \n【产品信息】\n1. 当产品信息中有「二手」「拆机」「缺陷」「介绍」等表述时，不要删除这些词，保留核心点。\n2. 若商品为实物且需发快递/物流，描述结尾必须加一句：本店商品不议价谢谢合作；若为服务类商品则不加该句。\n\
+    \n{product_description}\n\n【生成要求】\n- 标题：1 个，不超过 30 字，根据产品应用场景生成闲鱼热搜相关关键字，可联想相关词，包含核心参数和卖点。不能与原标题、原描述完全相同。\n\
+    - 描述：1 段，300–500 字，必须带格式：\n  - 分节书写，每节前加简短小标题（可用 emoji，如 \U0001F4CC 产品概览、⚙️ 产品亮点、\U0001F4F8\
+    \ 实物说明、\U0001F69A 发货说明、\U0001F4CC 购买前请知悉、\U0001F50D 更多细节）。\n  - 每节内用真实换行或「·」列表写出要点，条理清晰。\n\
+    \  - 根据原产品信息如实写要点、卖点，新内容须符合原意，突出技术优势、用料与适用场景，保持闲鱼风格。描述中不要出现「标题：」「描述：」等字样。\n-关于价格描述，如果提示词有价格描述可优惠，打折，协商，或者有具体价格多少钱，你生成的内容不能出现价格可以协商，你忽略价可以议价，可以协商降价，把原本有具体价格的内容忽略不生成即可\n\
+    【输出格式要求】\n不要输出 JSON，不要输出任何说明文字。格式严格如下（生成产品标题包含产品相关关键字，生成标题后把标题直接插入描述最前面形成描述包含标题的文件，描述可多行，直接换行即可，不要写\
+    \ \\n）：\n\n标题：[改写后的标题，插入描述内容最前面拼在一起]\n\n描述：[改写后的描述，从下一行开始写，可多行；每节小标题与要点按真实换行书写，例如：]\n\
+    \U0001F4CC 产品概览\n闲置全新 | 核心型号与规格简述\n\U0001F4E6 参数与成色\n· 要点1\n· 要点2\n⚙️ 产品亮点\n·\
+    \ 亮点1\n· 亮点2\n\U0001F4F8 实物说明\n实物拍摄，参数清晰可见，所见即所得。\n\U0001F69A 发货说明\n· 包邮/发货方式\n\
+    · 如果提示词中有提到同城自提可享优惠等，你可以根据这个提示词生成，如果没有提到这个问题 你不需要强加这个关键点。\n\U0001F4CC 购买前请知悉"
+  weigui: ''
+DEFAULT_HEADERS:
+  accept: application/json
+  accept-language: zh-CN,zh;q=0.9
+  cache-control: no-cache
+  origin: https://www.goofish.com
+  pragma: no-cache
+  priority: u=1, i
+  referer: https://www.goofish.com/
+  sec-ch-ua: '"Not(A:Brand";v="99", "Google Chrome";v="133", "Chromium";v="133"'
+  sec-ch-ua-mobile: ?0
+  sec-ch-ua-platform: '"Windows"'
+  sec-fetch-dest: empty
+  sec-fetch-mode: cors
+  sec-fetch-site: same-site
+  user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
+    like Gecko) Chrome/133.0.0.0 Safari/537.36
+HEARTBEAT_INTERVAL: 15
+HEARTBEAT_TIMEOUT: 5
+ITEM_DETAIL:
+  auto_fetch:
+    api_url: https://selfapi.zhinianboke.com/api/getItemDetail
+    enabled: true
+    max_concurrent: 3
+    retry_delay: 0.5
+    timeout: 30
+LOG_CONFIG:
+  compression: zip
+  format: '<green>{time:YYYY-MM-DD HH:mm:ss.SSS}</green> | <level>{level: <8}</level>
+    | <cyan>{name}</cyan>:<cyan>{function}</cyan>:<cyan>{line}</cyan> - <level>{message}</level>'
+  level: INFO
+  retention: 7 days
+  rotation: 1 day
+MANUAL_MODE:
+  enabled: false
+  timeout: 3600
+  toggle_keywords: []
+MESSAGE_EXPIRE_TIME: 300000
+PUBLISH:
+  last_fixed_markup: 0.0
+  last_premium_pct: 130
+  last_use_percent: true
+TOKEN_REFRESH_INTERVAL: 3600
+TOKEN_RETRY_INTERVAL: 300
+WEBSOCKET_HEADERS:
+  Accept-Encoding: gzip, deflate, br, zstd
+  Accept-Language: zh-CN,zh;q=0.9
+  Cache-Control: no-cache
+  Connection: Upgrade
+  Host: wss-goofish.dingtalk.com
+  Origin: https://www.goofish.com
+  Pragma: no-cache
+  User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
+    like Gecko) Chrome/133.0.0.0 Safari/537.36
+WEBSOCKET_URL: wss://wss-goofish.dingtalk.com/

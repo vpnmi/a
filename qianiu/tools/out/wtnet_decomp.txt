@@ -1,0 +1,861 @@
+=== wtnet.dll decompiled (Ghidra) ===
+program: wtnet.dll
+base:    180000000
+targets: 6
+
+
+==============================================================================
+FUNCTION NAL_init_Tnet @ wtnet+0x12f8 (1800012f8)
+==============================================================================
+
+name:      NAL_init_Tnet
+signature: undefined8 __fastcall NAL_init_Tnet(undefined8 param_1, undefined8 param_2, undefined8 * param_3, undefined8 param_4)
+body:      5 addresses
+
+
+/* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined8
+NAL_init_Tnet(undefined8 param_1,undefined8 param_2,undefined8 *param_3,undefined8 param_4)
+
+{
+  byte bVar1;
+  int iVar2;
+  longlong *plVar3;
+  undefined8 uVar4;
+  undefined8 uVar5;
+  undefined8 uVar6;
+  undefined1 *puVar7;
+  bool bVar8;
+  undefined1 auStack_1d8 [32];
+  WSADATA WStack_1b8;
+  ulonglong uStack_18;
+  
+                    /* 0x12f8  4  NAL_init_Tnet */
+  uStack_18 = DAT_180061640 ^ (ulonglong)auStack_1d8;
+  uVar6 = 0;
+  LOCK();
+  iVar2 = DAT_180061d10 + 1;
+  UNLOCK();
+  bVar8 = DAT_180061d10 == 0;
+  DAT_180061d10 = iVar2;
+  if (bVar8) {
+    InitializeCriticalSection((LPCRITICAL_SECTION)&DAT_180061ce8);
+  }
+  if (DAT_180061ce0 == 1) {
+    return 0;
+  }
+  EnterCriticalSection((LPCRITICAL_SECTION)&DAT_180061ce8);
+  if (DAT_180061ce0 != 1) {
+    _tzset();
+    iVar2 = WSAStartup(0x202,&WStack_1b8);
+    if (iVar2 == 0) {
+      uVar4 = 1;
+      plVar3 = thunk_FUN_180007eb0((longlong *)&DAT_180061880,1,param_3,param_4);
+      if (plVar3 != (longlong *)0x0) {
+        thunk_FUN_180003070("easy_io_create ok.\n",uVar4,param_3,param_4);
+        DAT_180066158 = &LAB_180001c5d;
+        memset(&DAT_180065ba0,0,0xc0);
+        _DAT_180065c58 = 0x10000;
+        _DAT_180065c00 = &LAB_180001032;
+        uVar5 = 0x180000000;
+        _DAT_180065c10 = &LAB_180001195;
+        puVar7 = &LAB_180001aeb;
+        _DAT_180065bc8 = &LAB_180001aeb;
+        _DAT_180065c18 = &LAB_1800018ca;
+        _DAT_180065c08 = &LAB_18000185c;
+        _DAT_180065c20 = &LAB_180001465;
+        _DAT_180065c28 = &LAB_180001c3f;
+        _DAT_180065bc0 = &LAB_1800010eb;
+        _DAT_180065bb8 = &LAB_180001aff;
+        _DAT_180065a80 = _DAT_180065ba0;
+        uRam0000000180065a88 = uRam0000000180065ba8;
+        _DAT_180065a90 = _DAT_180065bb0;
+        puRam0000000180065a98 = &LAB_180001aff;
+        _DAT_180065aa0 = &LAB_1800010eb;
+        puRam0000000180065aa8 = &LAB_180001aeb;
+        _DAT_180065ab0 = _DAT_180065bd0;
+        uRam0000000180065ab8 = uRam0000000180065bd8;
+        _DAT_180065ac0 = _DAT_180065be0;
+        uRam0000000180065ac8 = uRam0000000180065be8;
+        _DAT_180065ad0 = _DAT_180065bf0;
+        uRam0000000180065ad8 = uRam0000000180065bf8;
+        _DAT_180065ae0 = &LAB_180001032;
+        puRam0000000180065ae8 = &LAB_18000185c;
+        _DAT_180065af0 = &LAB_180001195;
+        puRam0000000180065af8 = &LAB_1800018ca;
+        _DAT_180065b00 = &LAB_180001465;
+        puRam0000000180065b08 = &LAB_180001c3f;
+        _DAT_180065b10 = _DAT_180065c30;
+        uRam0000000180065b18 = uRam0000000180065c38;
+        _DAT_180065b20 = _DAT_180065c40;
+        uRam0000000180065b28 = uRam0000000180065c48;
+        _DAT_180065b30 = _DAT_180065c50;
+        _DAT_180061c20 = _DAT_180065ba0;
+        uRam0000000180061c28 = uRam0000000180065ba8;
+        _DAT_180061c30 = _DAT_180065bb0;
+        _DAT_180061c50 = _DAT_180065bd0;
+        _DAT_180061c60 = _DAT_180065be0;
+        uRam0000000180061c68 = uRam0000000180065be8;
+        _DAT_180061c70 = _DAT_180065bf0;
+        uRam0000000180061c78 = uRam0000000180065bf8;
+        _DAT_180061c80 = &LAB_180001032;
+        puRam0000000180061c88 = &LAB_18000185c;
+        _DAT_180061c90 = &LAB_180001195;
+        puRam0000000180061c98 = &LAB_1800018ca;
+        _DAT_180061ca0 = &LAB_180001465;
+        puRam0000000180061ca8 = &LAB_180001c3f;
+        _DAT_180061cb0 = _DAT_180065c30;
+        uRam0000000180061cb8 = uRam0000000180065c38;
+        _DAT_180061cc0 = _DAT_180065c40;
+        uRam0000000180061cc8 = uRam0000000180065c48;
+        _DAT_180061cd0 = _DAT_180065c50;
+        DAT_180061cdc = (byte)_DAT_180065c5c;
+        bVar1 = DAT_180061cdc;
+        uRam0000000180061cdd = (undefined3)(_DAT_180065c5c >> 8);
+        DAT_180061cdc = DAT_180061cdc | 0x10;
+        uRam0000000180061cd8 = CONCAT14(DAT_180061cdc,0x10000);
+        _DAT_180065c5c = _DAT_180065c5c | 4;
+        _uRam0000000180065b38 = CONCAT35(uRam0000000180061cdd,CONCAT14(bVar1 | 8,0x10000));
+        _DAT_180061c58 = &LAB_180001ad2;
+        _DAT_180061c40 = 0;
+        _DAT_180061c38 = 0;
+        _DAT_180061c48 = &LAB_180001aeb;
+        thunk_FUN_180009a40(0x180061880,0x180000000,&LAB_180001aeb,param_4);
+        *(undefined1 **)(DAT_1800618e0 + 8) = &LAB_180001dfc;
+        uVar4 = thunk_FUN_180008340((longlong *)&DAT_180061880);
+        if ((int)uVar4 == 0) {
+          thunk_FUN_180003070("easy_io_start ok.\n",uVar5,puVar7,param_4);
+          LOCK();
+          UNLOCK();
+          DAT_180061ce0 = 1;
+          thunk_FUN_180003070("NAL_init_Tnet ok.\n",uVar5,puVar7,param_4);
+        }
+        else {
+          thunk_FUN_180003070("easy_io_start error",uVar5,puVar7,param_4);
+          uVar6 = 0xffffffff;
+        }
+        goto LAB_18001d71e;
+      }
+      thunk_FUN_180003070("easy_io_init error.\n",uVar4,param_3,param_4);
+    }
+    uVar6 = 0xffffffff;
+  }
+LAB_18001d71e:
+  LeaveCriticalSection((LPCRITICAL_SECTION)&DAT_180061ce8);
+  return uVar6;
+}
+
+
+
+==============================================================================
+FUNCTION NAL_session_Create @ wtnet+0x1398 (180001398)
+==============================================================================
+
+name:      NAL_session_Create
+signature: undefined8 __fastcall NAL_session_Create(short * param_1, int param_2)
+body:      5 addresses
+
+
+/* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
+
+undefined8 NAL_session_Create(short *param_1,int param_2)
+
+{
+  ushort uVar1;
+  int iVar2;
+  undefined8 *puVar3;
+  undefined8 *puVar4;
+  char *pcVar5;
+  char *pcVar6;
+  undefined *puVar7;
+  undefined8 uVar8;
+  undefined1 auStackY_78 [32];
+  undefined8 uStack_48;
+  undefined8 uStack_40;
+  undefined8 uStack_38;
+  short sStack_28;
+  u_short uStack_26;
+  undefined4 uStack_24;
+  undefined4 uStack_20;
+  undefined4 uStack_1c;
+  undefined4 uStack_18;
+  undefined4 uStack_14;
+  ulonglong uStack_10;
+  
+                    /* 0x1398  10  NAL_session_Create */
+  uStack_10 = DAT_180061640 ^ (ulonglong)auStackY_78;
+  if (DAT_180061ce0 != 0) {
+    uStack_20 = 0;
+    uStack_1c = 0;
+    uStack_18 = 0;
+    if (*param_1 == 0x17) {
+      uStack_24 = *(undefined4 *)(param_1 + 4);
+      uStack_20 = *(undefined4 *)(param_1 + 6);
+      uStack_1c = *(undefined4 *)(param_1 + 8);
+      uStack_18 = *(undefined4 *)(param_1 + 10);
+      sStack_28 = 0x17;
+    }
+    else {
+      sStack_28 = 2;
+      uStack_24 = *(undefined4 *)(param_1 + 4);
+    }
+    uStack_26 = htons(param_1[1]);
+    uStack_14 = *(undefined4 *)(param_1 + 0x1c);
+    uVar1 = param_1[0x20];
+    if ((uVar1 & 8) == 0) {
+      if ((uVar1 & 2) == 0) {
+        puVar7 = &DAT_180061c20;
+        if ((uVar1 & 0x10) == 0) {
+          puVar7 = &DAT_180065a80;
+        }
+      }
+      else {
+        puVar7 = &DAT_180065ba0;
+      }
+    }
+    else {
+      puVar7 = &DAT_180065a80;
+    }
+    iVar2 = 5000;
+    if (0 < param_2) {
+      iVar2 = param_2;
+    }
+    puVar3 = thunk_FUN_180003950((undefined8 *)0x0,puVar7,iVar2,0,0,0);
+    if (*(longlong *)(param_1 + 0x58) != 0) {
+      *(undefined4 *)(*(longlong *)(param_1 + 0x58) + 0x14) = *(undefined4 *)(param_1 + 0x1c);
+      puVar3[2] = *(undefined8 *)(param_1 + 0x58);
+    }
+    puVar4 = thunk_FUN_18000f740(puVar3[1],0x60);
+    uVar8 = *(undefined8 *)(param_1 + 0x2c);
+    *puVar4 = *(undefined8 *)(param_1 + 0x28);
+    puVar4[1] = uVar8;
+    uVar8 = *(undefined8 *)(param_1 + 0x34);
+    puVar4[2] = *(undefined8 *)(param_1 + 0x30);
+    puVar4[3] = uVar8;
+    uVar8 = *(undefined8 *)(param_1 + 0x3c);
+    puVar4[4] = *(undefined8 *)(param_1 + 0x38);
+    puVar4[5] = uVar8;
+    uVar8 = *(undefined8 *)(param_1 + 0x44);
+    puVar4[6] = *(undefined8 *)(param_1 + 0x40);
+    puVar4[7] = uVar8;
+    uVar8 = *(undefined8 *)(param_1 + 0x4c);
+    puVar4[8] = *(undefined8 *)(param_1 + 0x48);
+    puVar4[9] = uVar8;
+    uVar8 = *(undefined8 *)(param_1 + 0x54);
+    puVar4[10] = *(undefined8 *)(param_1 + 0x50);
+    puVar4[0xb] = uVar8;
+    puVar3[0x30] = puVar4;
+    if (*(longlong *)(param_1 + 0x24) != 0) {
+      puVar3[0x22] = *(longlong *)(param_1 + 0x24);
+    }
+    FUN_18001ef10((longlong)param_1,(longlong)puVar3);
+    pcVar5 = thunk_FUN_1800102a0(&sStack_28,(byte *)0x0,0);
+    thunk_FUN_180003070("NAL_session_Create, proto=%d pubkey_seq=%d addr=%s s=%p mode=%d",
+                        (ulonglong)(ushort)param_1[0x20],(ulonglong)(ushort)param_1[0x21],pcVar5);
+    uStack_48 = CONCAT44(uStack_24,CONCAT22(uStack_26,sStack_28));
+    uStack_40 = CONCAT44(uStack_1c,uStack_20);
+    uStack_38 = CONCAT44(uStack_14,uStack_18);
+    iVar2 = thunk_FUN_1800038d0(0x180061880,(short *)&uStack_48,(longlong)puVar3,pcVar5);
+    if (iVar2 == 0) {
+      return 0;
+    }
+    uVar8 = 0;
+    pcVar6 = thunk_FUN_1800102a0(&sStack_28,(byte *)0x0,0);
+    thunk_FUN_180003070("Connection failure: %s\n",pcVar6,uVar8,pcVar5);
+  }
+  return 0xffffffff;
+}
+
+
+
+==============================================================================
+FUNCTION NAL_session_SendFrame @ wtnet+0x1113 (180001113)
+==============================================================================
+
+name:      NAL_session_SendFrame
+signature: int __fastcall NAL_session_SendFrame(short * param_1, uint param_2, ushort param_3, byte param_4, uint param_5, void * param_6)
+body:      5 addresses
+
+
+int NAL_session_SendFrame
+              (short *param_1,uint param_2,ushort param_3,byte param_4,uint param_5,void *param_6)
+
+{
+  undefined4 uVar1;
+  ulonglong uVar2;
+  u_short uVar3;
+  int iVar4;
+  uint uVar5;
+  longlong *plVar6;
+  undefined8 *puVar7;
+  longlong *plVar8;
+  ulonglong uVar9;
+  ulonglong uVar10;
+  undefined2 uStack_58;
+  undefined4 uStack_54;
+  undefined4 uStack_50;
+  undefined4 uStack_4c;
+  undefined4 uStack_48;
+  undefined8 uStack_38;
+  undefined8 uStack_30;
+  undefined8 uStack_28;
+  
+                    /* 0x1113  15  NAL_session_SendFrame */
+  uVar2 = (ulonglong)param_4;
+  uVar10 = (ulonglong)param_3;
+  if (DAT_180061ce0 == 0) {
+    return -1;
+  }
+  uStack_50 = 0;
+  uStack_4c = 0;
+  uStack_48 = 0;
+  plVar6 = thunk_FUN_180008f00(0);
+  if (*param_1 == 0x17) {
+    uStack_54 = *(undefined4 *)(param_1 + 4);
+    uStack_50 = *(undefined4 *)(param_1 + 6);
+    uStack_4c = *(undefined4 *)(param_1 + 8);
+    uStack_48 = *(undefined4 *)(param_1 + 10);
+    uStack_58 = 0x17;
+  }
+  else {
+    uStack_58 = 2;
+    uStack_54 = *(undefined4 *)(param_1 + 4);
+  }
+  uVar3 = htons(param_1[1]);
+  uVar1 = *(undefined4 *)(param_1 + 0x1c);
+  uVar9 = uVar10;
+  thunk_FUN_180003070("send custom frame, s=%p id=%d type %u, flags %u, length %d",param_1,
+                      (ulonglong)param_2,uVar10);
+  plVar6[2] = *(longlong *)(param_1 + 0x58);
+  if ((param_1[0x20] & 8U) == 0) {
+    if ((param_1[0x20] & 0x10U) == 0) {
+      uVar9 = (ulonglong)param_5;
+      puVar7 = thunk_FUN_18000d7c0((int *)plVar6[1],param_3,uVar2,uVar9,param_6);
+      goto LAB_18001e4ef;
+    }
+    if (0x100000 < (int)(*(int *)(param_1 + 0x1e) + param_5)) {
+      thunk_FUN_180003070("send custom proto data fail, bufferSize=%d length=%d",
+                          (ulonglong)*(uint *)(param_1 + 0x1e),(ulonglong)param_5,uVar9);
+      thunk_FUN_180008fc0(plVar6);
+      iVar4 = thunk_FUN_18001cff0(-0x30,0);
+      return iVar4;
+    }
+    uVar9 = (ulonglong)param_5;
+    puVar7 = thunk_FUN_18001c1a0((int *)plVar6[1],uVar10,uVar2,uVar9,param_6,0);
+    if (puVar7 == (undefined8 *)0x0) goto LAB_18001e55d;
+    LOCK();
+    *(uint *)(param_1 + 0x1e) = *(int *)(param_1 + 0x1e) + param_5;
+    UNLOCK();
+    *(uint *)(puVar7 + 2) = param_5;
+    thunk_FUN_18000f1f0((longlong)puVar7,&LAB_1800015cd,param_1,uVar9);
+  }
+  else {
+    uVar9 = (ulonglong)param_5;
+    puVar7 = thunk_FUN_180014380((int *)plVar6[1],(char)param_3,uVar2,uVar9,param_6);
+LAB_18001e4ef:
+    if (puVar7 == (undefined8 *)0x0) goto LAB_18001e55d;
+  }
+  uStack_38 = CONCAT44(uStack_54,CONCAT22(uVar3,uStack_58));
+  uStack_30 = CONCAT44(uStack_4c,uStack_50);
+  uStack_28 = CONCAT44(uVar1,uStack_48);
+  plVar6[0xb] = (longlong)(param_1 + 0x28);
+  plVar6[0xc] = (longlong)puVar7;
+  plVar6[0xd] = (longlong)&LAB_180001924;
+  plVar6[0xe] = (longlong)&LAB_180001de3;
+  *(uint *)(plVar6 + 10) = param_2;
+  *(undefined1 *)((longlong)plVar6 + 0x32) = 1;
+  plVar8 = plVar6;
+  uVar5 = thunk_FUN_1800030e0(0x180061880,(short *)&uStack_38,(longlong)plVar6,uVar9);
+  if (uVar5 == 0) {
+    return 0;
+  }
+  thunk_FUN_180003070("easy_task_dispatch error: %d\n",(ulonglong)uVar5,plVar8,uVar9);
+LAB_18001e55d:
+  thunk_FUN_180008fc0(plVar6);
+  return -1;
+}
+
+
+
+==============================================================================
+FUNCTION NAL_session_SendData @ wtnet+0x12e9 (1800012e9)
+==============================================================================
+
+name:      NAL_session_SendData
+signature: undefined8 __fastcall NAL_session_SendData(short * param_1, longlong param_2, undefined8 param_3, undefined8 param_4)
+body:      5 addresses
+
+
+/* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
+
+undefined8
+NAL_session_SendData(short *param_1,longlong param_2,undefined8 param_3,undefined8 param_4)
+
+{
+  uint uVar1;
+  undefined8 *puVar2;
+  undefined8 *puVar3;
+  void *pvVar4;
+  char *pcVar5;
+  undefined8 uVar6;
+  longlong *plVar7;
+  longlong lVar8;
+  ulonglong uVar9;
+  undefined1 auStack_78 [32];
+  undefined8 uStack_58;
+  undefined8 uStack_50;
+  undefined8 uStack_48;
+  short sStack_38;
+  u_short uStack_36;
+  undefined4 uStack_34;
+  undefined4 uStack_30;
+  undefined4 uStack_2c;
+  undefined4 uStack_28;
+  undefined4 uStack_24;
+  ulonglong uStack_20;
+  
+                    /* 0x12e9  14  NAL_session_SendData */
+  uStack_20 = DAT_180061640 ^ (ulonglong)auStack_78;
+  uStack_34 = 0;
+  uStack_30 = 0;
+  uStack_2c = 0;
+  uStack_28 = 0;
+  puVar2 = thunk_FUN_180008f00(0x60);
+  if (puVar2 != (undefined8 *)0x0) {
+    puVar3 = puVar2 + 0x1e;
+    *puVar3 = 0;
+    puVar2[0x1f] = 0;
+    puVar2[0x20] = 0;
+    puVar2[0x21] = 0;
+    puVar2[0x22] = 0;
+    puVar2[0x23] = 0;
+    puVar2[0x24] = 0;
+    puVar2[0x25] = 0;
+    puVar2[0x26] = 0;
+    puVar2[0x27] = 0;
+    puVar2[0x28] = 0;
+    puVar2[0x29] = 0;
+    puVar2[0x17] = puVar3;
+    *(undefined1 *)((longlong)puVar2 + 0x32) = 2;
+    if (puVar3 != (undefined8 *)0x0) {
+      if (*param_1 == 0x17) {
+        uStack_34 = *(undefined4 *)(param_1 + 4);
+        uStack_30 = *(undefined4 *)(param_1 + 6);
+        uStack_2c = *(undefined4 *)(param_1 + 8);
+        uStack_28 = *(undefined4 *)(param_1 + 10);
+        sStack_38 = 0x17;
+      }
+      else {
+        sStack_38 = 2;
+        uStack_34 = *(undefined4 *)(param_1 + 4);
+      }
+      uStack_36 = htons(param_1[1]);
+      uVar6 = 0x20;
+      uStack_24 = *(undefined4 *)(param_1 + 0x1c);
+      puVar2[2] = *(undefined8 *)(param_1 + 0x58);
+      puVar3 = thunk_FUN_18000f740(puVar2[1],0x20);
+      if (puVar3 == (undefined8 *)0x0) {
+        thunk_FUN_180003070("[NAL_session_SendData] - calloc failed.",uVar6,param_3,param_4);
+        return 0xfffff811;
+      }
+      uVar6 = *(undefined8 *)(param_2 + 0x50);
+      *puVar3 = *(undefined8 *)(param_2 + 0x48);
+      puVar3[1] = uVar6;
+      uVar6 = *(undefined8 *)(param_2 + 0x60);
+      puVar3[2] = *(undefined8 *)(param_2 + 0x58);
+      puVar3[3] = uVar6;
+      puVar2[0x19] = puVar3;
+      puVar2[0xd] = &LAB_18000134d;
+      if (*(char *)(param_2 + 0x40) != '\0') {
+        *(uint *)(puVar2 + 0x29) = *(uint *)(puVar2 + 0x29) | 1;
+      }
+      plVar7 = puVar2 + 0x26;
+      *plVar7 = (longlong)plVar7;
+      puVar2[0x27] = plVar7;
+      lVar8 = *(longlong *)(param_2 + 0x38);
+      if (lVar8 != 0) {
+        puVar3 = thunk_FUN_18000ee60((int *)puVar2[1],plVar7,(int)lVar8);
+        if (puVar3 == (undefined8 *)0x0) {
+          thunk_FUN_180003070("calloc memory fail!\n",plVar7,lVar8,param_4);
+          return 0xffffffff;
+        }
+        pvVar4 = memcpy((void *)puVar3[0xb],*(void **)(param_2 + 0x30),*(size_t *)(param_2 + 0x38));
+        if (pvVar4 != (void *)0x0) {
+          puVar3[0xb] = puVar3[0xb] + *(longlong *)(param_2 + 0x38);
+        }
+      }
+      puVar2[0x1b] = *(undefined8 *)(param_2 + 0x60);
+      uVar1 = *(uint *)(puVar2 + 0x29);
+      pcVar5 = thunk_FUN_1800102a0(&sStack_38,(byte *)0x0,0);
+      uVar9 = (ulonglong)(uVar1 & 1);
+      thunk_FUN_180003070("NAL_sendata, addr=%s len=%lld eof=%d",pcVar5,
+                          *(undefined8 *)(param_2 + 0x38),uVar9);
+      uStack_58 = CONCAT44(uStack_34,CONCAT22(uStack_36,sStack_38));
+      uStack_50 = CONCAT44(uStack_2c,uStack_30);
+      uStack_48 = CONCAT44(uStack_24,uStack_28);
+      puVar3 = puVar2;
+      uVar1 = thunk_FUN_1800030e0(0x180061880,(short *)&uStack_58,(longlong)puVar2,uVar9);
+      if (uVar1 == 0) {
+        return 0;
+      }
+      *(undefined1 *)((longlong)puVar2 + 0x33) = 1;
+      thunk_FUN_180003070("easy_session_dispatch: %d\n",(ulonglong)uVar1,puVar3,uVar9);
+    }
+  }
+  return 0xffffffff;
+}
+
+
+
+==============================================================================
+FUNCTION NAL_session_SubmitRequest @ wtnet+0x1bc7 (180001bc7)
+==============================================================================
+
+name:      NAL_session_SubmitRequest
+signature: undefined8 __fastcall NAL_session_SubmitRequest(short * param_1, undefined1 * param_2, char * param_3, undefined8 * param_4)
+body:      5 addresses
+
+
+/* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
+
+undefined8
+NAL_session_SubmitRequest(short *param_1,undefined1 *param_2,char *param_3,undefined8 *param_4)
+
+{
+  char cVar1;
+  undefined8 *puVar2;
+  longlong *plVar3;
+  undefined8 uVar4;
+  longlong lVar5;
+  int iVar6;
+  undefined8 *puVar7;
+  undefined8 *puVar8;
+  longlong lVar9;
+  undefined8 *puVar10;
+  char *pcVar11;
+  int *piVar12;
+  char *pcVar13;
+  longlong lVar14;
+  uint uVar15;
+  undefined8 *puVar16;
+  int iVar17;
+  char *pcVar18;
+  undefined8 *puVar19;
+  longlong *plVar20;
+  undefined1 auStack_e8 [32];
+  undefined8 *puStack_c8;
+  int iStack_b8;
+  int iStack_b4;
+  int iStack_b0;
+  undefined8 *puStack_a8;
+  undefined8 uStack_88;
+  undefined8 uStack_78;
+  undefined8 uStack_70;
+  undefined8 uStack_68;
+  short sStack_58;
+  u_short uStack_56;
+  undefined4 uStack_54;
+  undefined4 uStack_50;
+  undefined4 uStack_4c;
+  undefined4 uStack_48;
+  undefined4 uStack_44;
+  ulonglong uStack_40;
+  
+                    /* 0x1bc7  18  NAL_session_SubmitRequest */
+  uStack_40 = DAT_180061640 ^ (ulonglong)auStack_e8;
+  if (DAT_180061ce0 == 0) {
+    return 0xffffffff;
+  }
+  uStack_88 = *(undefined8 *)(param_2 + 0x18);
+  iVar6 = 0;
+  piVar12 = *(int **)(param_2 + 8);
+  if (0 < (int)uStack_88) {
+    do {
+      if (*piVar12 == 1) {
+        iStack_b4 = *(int *)(*(longlong *)(param_2 + 0x10) + (longlong)iVar6 * 4);
+        if ((iStack_b4 + 2U & 0xfffffffd) != 0) goto LAB_18001e84d;
+        break;
+      }
+      iVar6 = iVar6 + 1;
+      piVar12 = piVar12 + 1;
+    } while (iVar6 < (int)uStack_88);
+  }
+  iStack_b4 = 5000;
+LAB_18001e84d:
+  piVar12 = *(int **)(param_2 + 8);
+  iVar6 = 0;
+  if (0 < (int)uStack_88) {
+    do {
+      if (*piVar12 == 0) {
+        iStack_b0 = *(int *)(*(longlong *)(param_2 + 0x10) + (longlong)iVar6 * 4);
+        if ((iStack_b0 + 2U & 0xfffffffd) != 0) goto LAB_18001e89f;
+        break;
+      }
+      iVar6 = iVar6 + 1;
+      piVar12 = piVar12 + 1;
+    } while (iVar6 < (int)uStack_88);
+  }
+  iStack_b0 = 5000;
+LAB_18001e89f:
+  piVar12 = *(int **)(param_2 + 8);
+  iVar6 = 0;
+  if (0 < (int)uStack_88) {
+    do {
+      if (*piVar12 == 2) {
+        iVar6 = *(int *)(*(longlong *)(param_2 + 0x10) + (longlong)iVar6 * 4);
+        goto LAB_18001e8d4;
+      }
+      iVar6 = iVar6 + 1;
+      piVar12 = piVar12 + 1;
+    } while (iVar6 < (int)uStack_88);
+  }
+  iVar6 = -2;
+LAB_18001e8d4:
+  uStack_50 = 0;
+  uStack_4c = 0;
+  uStack_48 = 0;
+  iVar17 = 0;
+  if (iVar6 != -2) {
+    iVar17 = iVar6;
+  }
+  if (*param_1 == 0x17) {
+    sStack_58 = 0x17;
+    uStack_54 = (undefined4)*(undefined8 *)(param_1 + 4);
+    uStack_50 = (undefined4)((ulonglong)*(undefined8 *)(param_1 + 4) >> 0x20);
+    uStack_4c = (undefined4)*(undefined8 *)(param_1 + 8);
+    uStack_48 = (undefined4)((ulonglong)*(undefined8 *)(param_1 + 8) >> 0x20);
+  }
+  else {
+    sStack_58 = 2;
+    uStack_54 = *(undefined4 *)(param_1 + 4);
+  }
+  iStack_b8 = iVar17;
+  uStack_56 = htons(param_1[1]);
+  uStack_44 = *(undefined4 *)(param_1 + 0x1c);
+  puVar7 = thunk_FUN_180008ae0(0x60);
+  if (puVar7 == (undefined8 *)0x0) {
+    return 0xffffffff;
+  }
+  puVar19 = puVar7 + 0x34;
+  *puVar19 = 0;
+  puVar7[0x35] = 0;
+  puVar7[0x36] = 0;
+  puVar7[0x37] = 0;
+  puVar7[0x38] = 0;
+  puVar7[0x39] = 0;
+  puVar7[0x3a] = 0;
+  puVar7[0x3b] = 0;
+  puVar7[0x3c] = 0;
+  puVar7[0x3d] = 0;
+  puVar7[0x3e] = 0;
+  puVar7[0x3f] = 0;
+  puVar7[0x2f] = puVar19;
+  if (puVar19 == (undefined8 *)0x0) {
+    return 0xffffffff;
+  }
+  puVar16 = (undefined8 *)0x20;
+  puVar8 = thunk_FUN_18000f740(puVar7[1],0x20);
+  if (puVar8 == (undefined8 *)0x0) {
+LAB_18001e9d0:
+    thunk_FUN_18000f9f0((longlong *)puVar7[1]);
+  }
+  else {
+    uVar4 = *(undefined8 *)(param_2 + 0x50);
+    puVar16 = (undefined8 *)0x60;
+    *puVar8 = *(undefined8 *)(param_2 + 0x48);
+    puVar8[1] = uVar4;
+    uVar4 = *(undefined8 *)(param_2 + 0x60);
+    puVar8[2] = *(undefined8 *)(param_2 + 0x58);
+    puVar8[3] = uVar4;
+    puVar7[0x31] = puVar8;
+    puVar8 = thunk_FUN_18000f740(puVar7[1],0x60);
+    puStack_a8 = puVar8;
+    if (puVar8 != (undefined8 *)0x0) {
+      uVar4 = *(undefined8 *)(param_1 + 0x2c);
+      *puVar8 = *(undefined8 *)(param_1 + 0x28);
+      puVar8[1] = uVar4;
+      uVar4 = *(undefined8 *)(param_1 + 0x34);
+      puVar8[2] = *(undefined8 *)(param_1 + 0x30);
+      puVar8[3] = uVar4;
+      uVar4 = *(undefined8 *)(param_1 + 0x3c);
+      puVar8[4] = *(undefined8 *)(param_1 + 0x38);
+      puVar8[5] = uVar4;
+      uVar4 = *(undefined8 *)(param_1 + 0x44);
+      puVar8[6] = *(undefined8 *)(param_1 + 0x40);
+      puVar8[7] = uVar4;
+      uVar4 = *(undefined8 *)(param_1 + 0x4c);
+      puVar8[8] = *(undefined8 *)(param_1 + 0x48);
+      puVar8[9] = uVar4;
+      uVar4 = *(undefined8 *)(param_1 + 0x54);
+      puVar8[10] = *(undefined8 *)(param_1 + 0x50);
+      puVar8[0xb] = uVar4;
+      puVar7[0x30] = puVar8;
+      puVar7[2] = *(undefined8 *)(param_1 + 0x58);
+      puVar16 = thunk_FUN_18001f0c0(*(char **)(param_2 + 0x28),puVar7[1],(ulonglong)param_3,
+                                    (longlong)param_4);
+      if (puVar16 == (undefined8 *)0x0) {
+        pcVar13 = "[NAL_session_SubmitRequest] - invalid url or calloc failed.";
+        goto LAB_18001e9e0;
+      }
+      puVar7[0x37] = puVar16[4];
+      lVar9 = -1;
+      do {
+        lVar9 = lVar9 + 1;
+      } while (*(char *)(puVar16[4] + lVar9) != '\0');
+      *(int *)(puVar7 + 0x38) = (int)lVar9;
+      puVar7[0x39] = puVar16[1];
+      lVar9 = -1;
+      do {
+        lVar9 = lVar9 + 1;
+      } while (*(char *)(puVar16[1] + lVar9) != '\0');
+      *(int *)(puVar7 + 0x3a) = (int)lVar9;
+      lVar9 = thunk_FUN_180011a90(puVar7[1]);
+      puVar7[0x3b] = lVar9;
+      *(undefined1 *)((longlong)puVar7 + 0x1fc) = *param_2;
+      if (lVar9 != 0) {
+        puVar2 = *(undefined8 **)(param_2 + 0x20);
+        if (puVar2 != (undefined8 *)0x0) {
+          pcVar13 = (char *)*puVar2;
+          pcVar11 = (char *)puVar2[1];
+          puVar8 = puStack_a8;
+          while ((pcVar18 = pcVar11, puStack_a8 = puVar8, pcVar13 != (char *)0x0 &&
+                 (iVar17 = iStack_b8, pcVar18 != (char *)0x0))) {
+            lVar9 = -1;
+            do {
+              lVar9 = lVar9 + 1;
+            } while (pcVar13[lVar9] != '\0');
+            uVar15 = (int)lVar9 + 1;
+            puVar16 = (undefined8 *)(ulonglong)uVar15;
+            puVar8 = thunk_FUN_18000f740(puVar7[1],uVar15);
+            if (puVar8 == (undefined8 *)0x0) goto LAB_18001e9d9;
+            param_3 = (char *)((longlong)puVar8 - (longlong)pcVar13);
+            pcVar11 = pcVar13;
+            do {
+              cVar1 = *pcVar11;
+              pcVar11[(longlong)param_3] = cVar1;
+              pcVar11 = pcVar11 + 1;
+            } while (cVar1 != '\0');
+            lVar9 = -1;
+            do {
+              lVar9 = lVar9 + 1;
+            } while (pcVar18[lVar9] != '\0');
+            uVar15 = (int)lVar9 + 1;
+            puVar16 = (undefined8 *)(ulonglong)uVar15;
+            puVar10 = thunk_FUN_18000f740(puVar7[1],uVar15);
+            if (puVar10 == (undefined8 *)0x0) goto LAB_18001e9d9;
+            pcVar11 = pcVar18;
+            do {
+              cVar1 = *pcVar11;
+              pcVar11[(longlong)puVar10 - (longlong)pcVar18] = cVar1;
+              pcVar11 = pcVar11 + 1;
+            } while (cVar1 != '\0');
+            thunk_FUN_180011ac0(puVar7[1],(longlong *)puVar7[0x3b],(longlong)puVar8,
+                                (longlong)puVar10);
+            thunk_FUN_180003070("[NAL_session_SubmitRequest] - request head key:%s value:%s\n",
+                                pcVar13,pcVar18,puVar10);
+            pcVar13 = (char *)puVar2[2];
+            puVar8 = puVar2 + 3;
+            puVar2 = puVar2 + 2;
+            pcVar11 = (char *)*puVar8;
+            param_3 = pcVar18;
+            param_4 = puVar10;
+            puVar8 = puStack_a8;
+            iVar17 = iStack_b8;
+          }
+        }
+        puVar16 = puVar7 + 0x3c;
+        *puVar16 = puVar16;
+        puVar7[0x3d] = puVar16;
+        plVar3 = *(longlong **)(param_2 + 0x20);
+        if (plVar3 != (longlong *)0x0) {
+          uVar15 = 0;
+          lVar9 = *plVar3;
+          plVar20 = plVar3;
+          while (lVar9 != 0) {
+            plVar20 = plVar20 + 1;
+            if ((uVar15 & 1) == 0) {
+              lVar5 = 0;
+              while (lVar14 = lVar5, *(char *)(lVar9 + lVar14) == ":method"[lVar14]) {
+                lVar5 = lVar14 + 1;
+                if (lVar14 + 1 == 8) {
+                  pcVar13 = (char *)plVar3[(longlong)(int)uVar15 + 1];
+                  if ((pcVar13 == (char *)0x0) ||
+                     (iVar6 = strncmp(pcVar13,"POST",(ulonglong)((int)lVar14 - 3)), iVar6 != 0))
+                  goto LAB_18001ecbb;
+                  *(uint *)(puVar7 + 0x3f) =
+                       *(uint *)(puVar7 + 0x3f) ^
+                       ((uint)(byte)param_2[0x40] ^ *(uint *)(puVar7 + 0x3f)) & 1;
+                  goto LAB_18001ecc7;
+                }
+              }
+            }
+            uVar15 = uVar15 + 1;
+            lVar9 = *plVar20;
+          }
+        }
+LAB_18001ecbb:
+        *(uint *)(puVar7 + 0x3f) = *(uint *)(puVar7 + 0x3f) | 1;
+        pcVar13 = "GET";
+LAB_18001ecc7:
+        FUN_18001ef10((longlong)param_1,(longlong)puVar7);
+        puVar7[0x2f] = puVar19;
+        puVar7[0x30] = puVar8;
+        *(int *)((longlong)puVar7 + 100) = iStack_b0;
+        *(int *)(puVar7 + 0xc) = iVar17;
+        puVar7[10] = (double)iStack_b4;
+        puVar7[0x33] = *(undefined8 *)(param_2 + 0x60);
+        pcVar11 = thunk_FUN_1800102a0(&sStack_58,(byte *)0x0,0);
+        puStack_c8 = puVar7;
+        thunk_FUN_180003070("submit request,method:%s url=%s addr=%s s=%p\n",pcVar13,
+                            *(undefined8 *)(param_2 + 0x28),pcVar11);
+        uStack_78 = CONCAT44(uStack_54,CONCAT22(uStack_56,sStack_58));
+        uStack_70 = CONCAT44(uStack_4c,uStack_50);
+        uStack_68 = CONCAT44(uStack_44,uStack_48);
+        puVar19 = puVar7;
+        uVar15 = thunk_FUN_1800030e0(0x180061880,(short *)&uStack_78,(longlong)puVar7,pcVar11);
+        if (uVar15 == 0) {
+          return 0;
+        }
+        *(undefined1 *)((longlong)puVar7 + 0x33) = 1;
+        thunk_FUN_180003070("easy_session_dispatch: %d\n",(ulonglong)uVar15,puVar19,pcVar11);
+        return 0xffffffff;
+      }
+      goto LAB_18001e9d0;
+    }
+  }
+LAB_18001e9d9:
+  pcVar13 = "submit request fail for no mem";
+LAB_18001e9e0:
+  thunk_FUN_180003070(pcVar13,puVar16,param_3,param_4);
+  return 0xfffff811;
+}
+
+
+
+==============================================================================
+FUNCTION NAL_set_slightssl_get_publicKey_cb @ wtnet+0x1ccb (180001ccb)
+==============================================================================
+
+name:      NAL_set_slightssl_get_publicKey_cb
+signature: undefined __fastcall NAL_set_slightssl_get_publicKey_cb(undefined8 param_1, undefined8 param_2, undefined8 param_3, undefined8 param_4)
+body:      5 addresses
+
+
+void NAL_set_slightssl_get_publicKey_cb
+               (undefined8 param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4)
+
+{
+                    /* 0x1ccb  19  NAL_set_slightssl_get_publicKey_cb */
+  thunk_FUN_180003070("[NAL_set_slightssl_get_publicKey_cb] - set cb=%p",param_1,param_3,param_4);
+  DAT_180065c60 = param_1;
+  return;
+}
+
+
+
+==============================================================================
+SUMMARY
+==============================================================================
+decompiled OK: 6 / 6

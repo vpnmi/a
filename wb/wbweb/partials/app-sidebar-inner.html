@@ -1,0 +1,84 @@
+<!-- 与 js/app-sidebar.js 内 SIDEBAR_INNER_HTML 保持一致（运行时不再 fetch 本文件，仅作对照/文档）。app.html 壳内由脚本为导航 a 增加 target="wb-content"。 -->
+<div class="wb-sidebar-brand px-3 py-4 border-bottom">
+  <span class="fw-semibold text-dark">WB 采集台</span>
+</div>
+<div class="wb-sidebar-global-shop px-3 py-2 border-bottom">
+  <div class="wb-global-shop-field wb-sidebar-impersonate-field d-none" id="wb-sidebar-impersonate-field">
+    <div class="small text-muted mb-1">切换身份 <span class="wb-ai-admin-tag">超管</span></div>
+    <input type="hidden" id="wb-sidebar-impersonate-uid" value="" />
+    <div class="wb-simple-select" style="min-width: 0">
+      <button
+        type="button"
+        id="wb-sidebar-impersonate-btn"
+        class="btn btn-sm btn-outline-secondary w-100 text-start"
+        aria-expanded="false"
+      >
+        我自己（管理员本人）
+      </button>
+      <ul id="wb-sidebar-impersonate-menu" class="wb-simple-select-menu d-none">
+        <li>
+          <button type="button" class="wb-simple-option" data-value="0" data-label="我自己（管理员本人）">我自己（管理员本人）</button>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="wb-global-shop-field">
+    <div class="small text-muted mb-1">当前店铺</div>
+    <input type="hidden" id="wb-global-shop-sid" value="" />
+    <div class="wb-simple-select" style="min-width: 0">
+      <button
+        type="button"
+        id="wb-global-shop-btn"
+        class="btn btn-sm btn-outline-secondary w-100 text-start"
+        aria-expanded="false"
+      >
+        请选择店铺
+      </button>
+      <ul id="wb-global-shop-menu" class="wb-simple-select-menu d-none">
+        <li>
+          <button type="button" class="wb-simple-option" data-value="" data-label="请选择店铺">请选择店铺</button>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="wb-global-shop-field">
+    <div class="small text-muted mb-1">当前仓库</div>
+    <input type="hidden" id="wb-global-warehouse-id" value="" />
+    <div class="wb-simple-select" style="min-width: 0">
+      <button
+        type="button"
+        id="wb-global-warehouse-btn"
+        class="btn btn-sm btn-outline-secondary w-100 text-start"
+        aria-expanded="false"
+        disabled
+      >
+        请先选择店铺
+      </button>
+      <ul id="wb-global-warehouse-menu" class="wb-simple-select-menu d-none">
+        <li>
+          <button type="button" class="wb-simple-option" data-value="" data-label="未指定（发布时手动选择）">未指定（发布时手动选择）</button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+<nav class="wb-sidebar-page-nav nav flex-column py-3 px-2 flex-grow-1">
+  <a class="nav-link wb-nav-link" href="selection-market.html">
+    <i class="fa fa-shopping-bag me-2" aria-hidden="true"></i>选品市场
+  </a>
+  <a class="nav-link wb-nav-link" href="collected-products.html">
+    <i class="fa fa-cubes me-2" aria-hidden="true"></i>采集发布
+  </a>
+  <a class="nav-link wb-nav-link" href="dashboard.html">
+    <i class="fa fa-tachometer me-2" aria-hidden="true"></i>数据看板
+  </a>
+  <a class="nav-link wb-nav-link" href="all-products.html">
+    <i class="fa fa-th-list me-2" aria-hidden="true"></i>商品管理
+  </a>
+  <a class="nav-link wb-nav-link" href="fbs-orders.html">
+    <i class="fa fa-truck me-2" aria-hidden="true"></i>订单管理
+  </a>
+  <a class="nav-link wb-nav-link" href="settings.html">
+    <i class="fa fa-cog me-2" aria-hidden="true"></i>全局设置
+  </a>
+</nav>

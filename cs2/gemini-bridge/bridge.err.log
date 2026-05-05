@@ -1,0 +1,1593 @@
+[watchdog] check fail #1: status 530
+[watchdog] check fail #2: status 530
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: status 530
+[watchdog] check fail #2: status 530
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: status 502
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: fetch failed
+[watchdog] check fail #2: fetch failed
+[watchdog] skip restart (last attempt 52s ago)
+[watchdog] check fail #1: fetch failed
+[watchdog] check fail #2: fetch failed
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: fetch failed
+[watchdog] check fail #2: fetch failed
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: fetch failed
+[watchdog] check fail #2: fetch failed
+[watchdog] skip restart (last attempt 60s ago)
+[watchdog] check fail #1: fetch failed
+[watchdog] check fail #2: fetch failed
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: fetch failed
+[watchdog] check fail #2: fetch failed
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: fetch failed
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: fetch failed
+[watchdog] check fail #2: fetch failed
+[watchdog] skip restart (last attempt 52s ago)
+[watchdog] check fail #1: fetch failed
+[watchdog] check fail #2: fetch failed
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: fetch failed
+[watchdog] check fail #2: fetch failed
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: fetch failed
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: fetch failed
+[watchdog] check fail #2: fetch failed
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: status 502
+[watchdog] check fail #2: status 530
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: fetch failed
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: status 502
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2)
+    at JSON.parse (<anonymous>)
+    at parse (C:\Users\li\Desktop\curosr\cs2\gemini-bridge\node_modules\body-parser\lib\types\json.js:92:19)
+    at C:\Users\li\Desktop\curosr\cs2\gemini-bridge\node_modules\body-parser\lib\read.js:128:18
+    at AsyncResource.runInAsyncScope (node:async_hooks:228:14)
+    at invokeCallback (C:\Users\li\Desktop\curosr\cs2\gemini-bridge\node_modules\raw-body\index.js:238:16)
+    at done (C:\Users\li\Desktop\curosr\cs2\gemini-bridge\node_modules\raw-body\index.js:227:7)
+    at IncomingMessage.onEnd (C:\Users\li\Desktop\curosr\cs2\gemini-bridge\node_modules\raw-body\index.js:287:7)
+    at IncomingMessage.emit (node:events:508:28)
+    at endReadableNT (node:internal/streams/readable:1729:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2)
+    at JSON.parse (<anonymous>)
+    at parse (C:\Users\li\Desktop\curosr\cs2\gemini-bridge\node_modules\body-parser\lib\types\json.js:92:19)
+    at C:\Users\li\Desktop\curosr\cs2\gemini-bridge\node_modules\body-parser\lib\read.js:128:18
+    at AsyncResource.runInAsyncScope (node:async_hooks:228:14)
+    at invokeCallback (C:\Users\li\Desktop\curosr\cs2\gemini-bridge\node_modules\raw-body\index.js:238:16)
+    at done (C:\Users\li\Desktop\curosr\cs2\gemini-bridge\node_modules\raw-body\index.js:227:7)
+    at IncomingMessage.onEnd (C:\Users\li\Desktop\curosr\cs2\gemini-bridge\node_modules\raw-body\index.js:287:7)
+    at IncomingMessage.emit (node:events:508:28)
+    at endReadableNT (node:internal/streams/readable:1729:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: fetch failed
+[watchdog] check fail #2: fetch failed
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: fetch failed
+[watchdog] check fail #2: fetch failed
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: fetch failed
+[watchdog] check fail #2: fetch failed
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: fetch failed
+[watchdog] check fail #2: fetch failed
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: fetch failed
+[watchdog] check fail #2: fetch failed
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: fetch failed
+[watchdog] check fail #2: fetch failed
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: fetch failed
+[watchdog] check fail #2: fetch failed
+[watchdog] skip restart (last attempt 60s ago)
+[watchdog] check fail #1: fetch failed
+[watchdog] check fail #2: fetch failed
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: fetch failed
+[watchdog] check fail #2: fetch failed
+[watchdog] skip restart (last attempt 60s ago)
+[watchdog] check fail #1: fetch failed
+[watchdog] check fail #2: fetch failed
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[pool] borrow openProfile 90982f47 failed: profile 90982f471a544b0192d79c227a4dd093: WIZ_global_data.SNlM0e 未就绪, 账号可能没登录
+[chat] error Error: borrowPageLoose: no profile available (all broken or open failed)
+    at borrowPageLoose (file:///C:/Users/li/Desktop/curosr/cs2/gemini-bridge/bridge.js:648:9)
+    at async file:///C:/Users/li/Desktop/curosr/cs2/gemini-bridge/bridge.js:2292:18
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[pool] borrow openProfile 90982f47 failed: profile 90982f471a544b0192d79c227a4dd093: WIZ_global_data.SNlM0e 未就绪, 账号可能没登录
+[chat] error Error: borrowPageLoose: no profile available (all broken or open failed)
+    at borrowPageLoose (file:///C:/Users/li/Desktop/curosr/cs2/gemini-bridge/bridge.js:648:9)
+    at async file:///C:/Users/li/Desktop/curosr/cs2/gemini-bridge/bridge.js:2292:18
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[pool] borrow openProfile 90982f47 failed: profile 90982f471a544b0192d79c227a4dd093: WIZ_global_data.SNlM0e 未就绪, 账号可能没登录
+[heal] 90982f47 fail: Bit profile 不存在
+[heal] 90982f47 fail: Bit profile 不存在
+[watchdog] check fail #1: fetch failed
+[watchdog] check fail #2: fetch failed
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[pool] borrow openProfile 90982f47 failed: profile 90982f471a544b0192d79c227a4dd093: WIZ_global_data.SNlM0e 未就绪, 账号可能没登录
+[heal] 90982f47 fail: Bit profile 不存在
+[chat] attempt 1 fail (network): locator.waitFor: Timeout 20000ms exceeded.
+Call log:
+[2m  - waiting for locator('button.card-zero-state[aria-label*="制作图片"]').first() to be visible[22m
+ — try next profile
+[heal] f9e44d89 fail: page.goto: Frame has been detached.
+Call log:
+[2m  - navigating to "https://accounts.google.com/ServiceLogin?service=gemini&continue=https://gemini.google.com/", waiting until "load"[22m
+
+[watchdog] check fail #1: timeout 8s
+[chat] error locator.waitFor: Timeout 20000ms exceeded.
+Call log:
+[2m  - waiting for locator('button.card-zero-state[aria-label*="制作图片"]').first() to be visible[22m
+
+    at chatImageViaUI (C:\Users\li\Desktop\curosr\cs2\gemini-bridge\bridge.js:753:19)
+    at async chatViaPage (C:\Users\li\Desktop\curosr\cs2\gemini-bridge\bridge.js:1230:15)
+    at async file:///C:/Users/li/Desktop/curosr/cs2/gemini-bridge/bridge.js:2359:18 {
+  name: 'TimeoutError'
+}
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[pool] page externally closed f9e44d#1 — marking slot dead
+[bit] profile f9e44d89 CDP disconnected, evicting
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[video-poll] timeout after 300s, 13 polls, no real URL
+[chat] video poll timeout, 返占位符给用户 (让用户等会儿再问一次)
+[video-poll] timeout after 300s, 13 polls, no real URL
+[chat] video poll timeout, 返占位符给用户 (让用户等会儿再问一次)
+[watchdog] check fail #1: timeout 8s
+[video-poll] timeout after 300s, 13 polls, no real URL
+[chat] video poll timeout, 返占位符给用户 (让用户等会儿再问一次)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[video-poll] timeout after 300s, 13 polls, no real URL
+[chat] video poll timeout, 返占位符给用户 (让用户等会儿再问一次)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2)
+    at JSON.parse (<anonymous>)
+    at parse (C:\Users\li\Desktop\curosr\cs2\gemini-bridge\node_modules\body-parser\lib\types\json.js:92:19)
+    at C:\Users\li\Desktop\curosr\cs2\gemini-bridge\node_modules\body-parser\lib\read.js:128:18
+    at AsyncResource.runInAsyncScope (node:async_hooks:228:14)
+    at invokeCallback (C:\Users\li\Desktop\curosr\cs2\gemini-bridge\node_modules\raw-body\index.js:238:16)
+    at done (C:\Users\li\Desktop\curosr\cs2\gemini-bridge\node_modules\raw-body\index.js:227:7)
+    at IncomingMessage.onEnd (C:\Users\li\Desktop\curosr\cs2\gemini-bridge\node_modules\raw-body\index.js:287:7)
+    at IncomingMessage.emit (node:events:508:28)
+    at endReadableNT (node:internal/streams/readable:1729:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[tts] no audio in response. text head: 你好！收到你的测试信号。
+
+声音清晰，语调平稳，系统一切正常。
+
+我准备好为你提供帮助了，接下来有什么我可以做的吗？
+[tts] no audio in response. text head: 你好！收到你的测试信号。
+
+**语音播报测试确认：**
+* **状态：** 运行正常
+* **语速：** 适中
+* **清晰度：** 优良
+
+如果需要我用不同的语气（比如更活泼一点，或者更正式一点）读一段特定的文字，或者有其他想聊的，尽管告诉我！
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: status 502
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[pool] page externally closed 90982f#1 — marking slot dead
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[pool] detected dead page 90982f#0 — marking closed, will respawn
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[pool] page externally closed 90982f#1 — marking slot dead
+[bit] profile 90982f47 CDP disconnected, evicting
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[pool] page externally closed 90982f#0 — marking slot dead
+[pool] page externally closed 90982f#1 — marking slot dead
+[bit] profile 90982f47 CDP disconnected, evicting
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[tts] no audio in response. text head: 你好！很高兴见到你。既然你提到了技术和创作，那咱们今天可以聊的东西可就多了。
+
+作为一个“全能型”助手，我这儿正好有几样压箱底的本事，看看你对哪个感兴趣：
+
+* **多媒体创作**：如果你有画面感，我可以为你生成**图片**（甚至是极具风格化的设计）；如果你有旋律感，我可以创作一段**音乐**；如果你想看点动起来的，**视频**生成我也能搞定。
+* **技术钻研**：无论是关于 API 架构的奇思
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: fetch failed
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: status 502
+[watchdog] check fail #2: status 502
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[parse] card miss: placeholder present but no extractable strings
+[parse] card miss: placeholder present but no extractable strings
+[parse] card miss: placeholder present but no extractable strings
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+^C[watchdog] check fail #1: status 530
+[watchdog] check fail #2: status 530
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: status 502
+[watchdog] check fail #2: status 530
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: status 502
+[watchdog] check fail #2: status 530
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+^C[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[/v1/responses] error [TypeError: fetch failed] {
+  [cause]: ConnectTimeoutError: Connect Timeout Error (attempted address: api.deepseek.com:443, timeout: 10000ms)
+      at onConnectTimeout (node:internal/deps/undici/undici:1936:23)
+      at Immediate._onImmediate (node:internal/deps/undici/undici:1902:35)
+      at process.processImmediate (node:internal/timers:504:21) {
+    code: 'UND_ERR_CONNECT_TIMEOUT'
+  }
+}
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[/v1/responses] error [TypeError: fetch failed] {
+  [cause]: ConnectTimeoutError: Connect Timeout Error (attempted address: api.deepseek.com:443, timeout: 10000ms)
+      at onConnectTimeout (node:internal/deps/undici/undici:1936:23)
+      at Immediate._onImmediate (node:internal/deps/undici/undici:1902:35)
+      at process.processImmediate (node:internal/timers:504:21) {
+    code: 'UND_ERR_CONNECT_TIMEOUT'
+  }
+}
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[/v1/responses] error [TypeError: fetch failed] {
+  [cause]: ConnectTimeoutError: Connect Timeout Error (attempted address: api.deepseek.com:443, timeout: 10000ms)
+      at onConnectTimeout (node:internal/deps/undici/undici:1936:23)
+      at Immediate._onImmediate (node:internal/deps/undici/undici:1902:35)
+      at process.processImmediate (node:internal/timers:504:21) {
+    code: 'UND_ERR_CONNECT_TIMEOUT'
+  }
+}
+[/v1/responses] error [TypeError: fetch failed] {
+  [cause]: ConnectTimeoutError: Connect Timeout Error (attempted address: api.deepseek.com:443, timeout: 10000ms)
+      at onConnectTimeout (node:internal/deps/undici/undici:1936:23)
+      at Immediate._onImmediate (node:internal/deps/undici/undici:1902:35)
+      at process.processImmediate (node:internal/timers:504:21) {
+    code: 'UND_ERR_CONNECT_TIMEOUT'
+  }
+}
+[/v1/responses] error [TypeError: fetch failed] {
+  [cause]: ConnectTimeoutError: Connect Timeout Error (attempted address: api.deepseek.com:443, timeout: 10000ms)
+      at onConnectTimeout (node:internal/deps/undici/undici:1936:23)
+      at Immediate._onImmediate (node:internal/deps/undici/undici:1902:35)
+      at process.processImmediate (node:internal/timers:504:21) {
+    code: 'UND_ERR_CONNECT_TIMEOUT'
+  }
+}
+[/v1/responses] error [TypeError: fetch failed] {
+  [cause]: ConnectTimeoutError: Connect Timeout Error (attempted address: api.deepseek.com:443, timeout: 10000ms)
+      at onConnectTimeout (node:internal/deps/undici/undici:1936:23)
+      at Immediate._onImmediate (node:internal/deps/undici/undici:1902:35)
+      at process.processImmediate (node:internal/timers:504:21) {
+    code: 'UND_ERR_CONNECT_TIMEOUT'
+  }
+}
+[/v1/responses] error [TypeError: fetch failed] {
+  [cause]: ConnectTimeoutError: Connect Timeout Error (attempted address: api.deepseek.com:443, timeout: 10000ms)
+      at onConnectTimeout (node:internal/deps/undici/undici:1936:23)
+      at Immediate._onImmediate (node:internal/deps/undici/undici:1902:35)
+      at process.processImmediate (node:internal/timers:504:21) {
+    code: 'UND_ERR_CONNECT_TIMEOUT'
+  }
+}
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[/v1/responses] error [TypeError: fetch failed] {
+  [cause]: ConnectTimeoutError: Connect Timeout Error (attempted address: api.deepseek.com:443, timeout: 10000ms)
+      at onConnectTimeout (node:internal/deps/undici/undici:1936:23)
+      at Immediate._onImmediate (node:internal/deps/undici/undici:1902:35)
+      at process.processImmediate (node:internal/timers:504:21) {
+    code: 'UND_ERR_CONNECT_TIMEOUT'
+  }
+}
+[watchdog] check fail #1: timeout 8s
+[/v1/responses] error [TypeError: fetch failed] {
+  [cause]: ConnectTimeoutError: Connect Timeout Error (attempted address: api.deepseek.com:443, timeout: 10000ms)
+      at onConnectTimeout (node:internal/deps/undici/undici:1936:23)
+      at Immediate._onImmediate (node:internal/deps/undici/undici:1902:35)
+      at process.processImmediate (node:internal/timers:504:21) {
+    code: 'UND_ERR_CONNECT_TIMEOUT'
+  }
+}
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[/v1/responses] error [TypeError: fetch failed] {
+  [cause]: ConnectTimeoutError: Connect Timeout Error (attempted address: api.deepseek.com:443, timeout: 10000ms)
+      at onConnectTimeout (node:internal/deps/undici/undici:1936:23)
+      at Immediate._onImmediate (node:internal/deps/undici/undici:1902:35)
+      at process.processImmediate (node:internal/timers:504:21) {
+    code: 'UND_ERR_CONNECT_TIMEOUT'
+  }
+}
+[/v1/responses] error [TypeError: fetch failed] {
+  [cause]: ConnectTimeoutError: Connect Timeout Error (attempted address: api.deepseek.com:443, timeout: 10000ms)
+      at onConnectTimeout (node:internal/deps/undici/undici:1936:23)
+      at Immediate._onImmediate (node:internal/deps/undici/undici:1902:35)
+      at process.processImmediate (node:internal/timers:504:21) {
+    code: 'UND_ERR_CONNECT_TIMEOUT'
+  }
+}
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[/v1/responses] error [TypeError: fetch failed] {
+  [cause]: ConnectTimeoutError: Connect Timeout Error (attempted address: api.deepseek.com:443, timeout: 10000ms)
+      at onConnectTimeout (node:internal/deps/undici/undici:1936:23)
+      at Immediate._onImmediate (node:internal/deps/undici/undici:1902:35)
+      at process.processImmediate (node:internal/timers:504:21) {
+    code: 'UND_ERR_CONNECT_TIMEOUT'
+  }
+}
+[watchdog] check fail #1: timeout 8s
+[/v1/responses] error [TypeError: fetch failed] {
+  [cause]: ConnectTimeoutError: Connect Timeout Error (attempted address: api.deepseek.com:443, timeout: 10000ms)
+      at onConnectTimeout (node:internal/deps/undici/undici:1936:23)
+      at Immediate._onImmediate (node:internal/deps/undici/undici:1902:35)
+      at process.processImmediate (node:internal/timers:504:21) {
+    code: 'UND_ERR_CONNECT_TIMEOUT'
+  }
+}
+[/v1/responses] error [TypeError: fetch failed] {
+  [cause]: ConnectTimeoutError: Connect Timeout Error (attempted address: api.deepseek.com:443, timeout: 10000ms)
+      at onConnectTimeout (node:internal/deps/undici/undici:1936:23)
+      at Immediate._onImmediate (node:internal/deps/undici/undici:1902:35)
+      at process.processImmediate (node:internal/timers:504:21) {
+    code: 'UND_ERR_CONNECT_TIMEOUT'
+  }
+}
+[/v1/responses] error [TypeError: fetch failed] {
+  [cause]: ConnectTimeoutError: Connect Timeout Error (attempted address: api.deepseek.com:443, timeout: 10000ms)
+      at onConnectTimeout (node:internal/deps/undici/undici:1936:23)
+      at Immediate._onImmediate (node:internal/deps/undici/undici:1902:35)
+      at process.processImmediate (node:internal/timers:504:21) {
+    code: 'UND_ERR_CONNECT_TIMEOUT'
+  }
+}
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[/v1/responses] error [TypeError: fetch failed] {
+  [cause]: ConnectTimeoutError: Connect Timeout Error (attempted address: api.deepseek.com:443, timeout: 10000ms)
+      at onConnectTimeout (node:internal/deps/undici/undici:1936:23)
+      at Immediate._onImmediate (node:internal/deps/undici/undici:1902:35)
+      at process.processImmediate (node:internal/timers:504:21) {
+    code: 'UND_ERR_CONNECT_TIMEOUT'
+  }
+}
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: fetch failed
+[watchdog] check fail #1: timeout 8s
+^C[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: fetch failed
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: status 502
+[watchdog] check fail #2: status 502
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: fetch failed
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: fetch failed
+[watchdog] check fail #1: fetch failed
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: fetch failed
+[pool] page externally closed 90982f#1 — marking slot dead
+[bit] profile 90982f47 CDP disconnected, evicting
+[watchdog] check fail #1: timeout 8s
+[pool] borrow openProfile 90982f47 failed: profile 90982f471a544b0192d79c227a4dd093 slot 1: WIZ_global_data.SNlM0e 未就绪
+[heal] 90982f47 fail: Bit profile 不存在
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: status 502
+[watchdog] check fail #2: status 502
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: status 502
+[watchdog] check fail #2: status 502
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: status 530
+[watchdog] check fail #2: status 530
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: fetch failed
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: status 502
+[watchdog] skip restart (last attempt 54s ago)
+[watchdog] check fail #1: status 502
+[watchdog] check fail #2: status 530
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: fetch failed
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: fetch failed
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: fetch failed
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] skip restart (last attempt 60s ago)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: status 502
+[watchdog] skip restart (last attempt 53s ago)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: status 502
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: status 502
+[pool] borrow openProfile f9e44d89 failed: fetch failed
+[chat] error Error: borrowPageLoose: no profile available (all broken or open failed)
+    at borrowPageLoose (file:///C:/Users/li/Desktop/curosr/cs2/gemini-bridge/bridge.js:699:9)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async file:///C:/Users/li/Desktop/curosr/cs2/gemini-bridge/bridge.js:2851:18
+[heal] f9e44d89 fail: fetch failed
+[chat] error Error: borrowPageLoose: no profile available (all broken or open failed)
+    at borrowPageLoose (file:///C:/Users/li/Desktop/curosr/cs2/gemini-bridge/bridge.js:699:9)
+    at file:///C:/Users/li/Desktop/curosr/cs2/gemini-bridge/bridge.js:2851:24
+    at Layer.handle [as handle_request] (C:\Users\li\Desktop\curosr\cs2\gemini-bridge\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\li\Desktop\curosr\cs2\gemini-bridge\node_modules\express\lib\router\route.js:149:13)
+    at Route.dispatch (C:\Users\li\Desktop\curosr\cs2\gemini-bridge\node_modules\express\lib\router\route.js:119:3)
+    at Layer.handle [as handle_request] (C:\Users\li\Desktop\curosr\cs2\gemini-bridge\node_modules\express\lib\router\layer.js:95:5)
+    at C:\Users\li\Desktop\curosr\cs2\gemini-bridge\node_modules\express\lib\router\index.js:284:15
+    at router.process_params (C:\Users\li\Desktop\curosr\cs2\gemini-bridge\node_modules\express\lib\router\index.js:346:12)
+    at next (C:\Users\li\Desktop\curosr\cs2\gemini-bridge\node_modules\express\lib\router\index.js:280:10)
+    at __v1ApiKeyGate (file:///C:/Users/li/Desktop/curosr/cs2/gemini-bridge/bridge.js:1837:3)
+[watchdog] check fail #1: fetch failed
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: status 530
+[watchdog] skip restart (last attempt 56s ago)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: status 530
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: fetch failed
+[watchdog] skip restart (last attempt 55s ago)
+[watchdog] check fail #1: status 530
+[watchdog] check fail #2: status 530
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+^C[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: status 530
+[watchdog] skip restart (last attempt 55s ago)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: status 530
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: status 530
+[watchdog] skip restart (last attempt 56s ago)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: status 530
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: fetch failed
+[watchdog] check fail #2: status 530
+[watchdog] skip restart (last attempt 55s ago)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: status 530
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: status 530
+[watchdog] check fail #2: status 530
+[watchdog] skip restart (last attempt 57s ago)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] skip restart (last attempt 60s ago)
+[watchdog] check fail #1: status 530
+[watchdog] check fail #2: status 530
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[pool] borrow openProfile f9e44d89 failed: fetch failed
+[chat] error Error: borrowPageLoose: no profile available (all broken or open failed)
+    at borrowPageLoose (file:///C:/Users/li/Desktop/curosr/cs2/gemini-bridge/bridge.js:699:9)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async file:///C:/Users/li/Desktop/curosr/cs2/gemini-bridge/bridge.js:2851:18
+[heal] f9e44d89 fail: fetch failed
+[chat] error Error: borrowPageLoose: no profile available (all broken or open failed)
+    at borrowPageLoose (file:///C:/Users/li/Desktop/curosr/cs2/gemini-bridge/bridge.js:699:9)
+    at file:///C:/Users/li/Desktop/curosr/cs2/gemini-bridge/bridge.js:2851:24
+    at Layer.handle [as handle_request] (C:\Users\li\Desktop\curosr\cs2\gemini-bridge\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\li\Desktop\curosr\cs2\gemini-bridge\node_modules\express\lib\router\route.js:149:13)
+    at Route.dispatch (C:\Users\li\Desktop\curosr\cs2\gemini-bridge\node_modules\express\lib\router\route.js:119:3)
+    at Layer.handle [as handle_request] (C:\Users\li\Desktop\curosr\cs2\gemini-bridge\node_modules\express\lib\router\layer.js:95:5)
+    at C:\Users\li\Desktop\curosr\cs2\gemini-bridge\node_modules\express\lib\router\index.js:284:15
+    at router.process_params (C:\Users\li\Desktop\curosr\cs2\gemini-bridge\node_modules\express\lib\router\index.js:346:12)
+    at next (C:\Users\li\Desktop\curosr\cs2\gemini-bridge\node_modules\express\lib\router\index.js:280:10)
+    at __v1ApiKeyGate (file:///C:/Users/li/Desktop/curosr/cs2/gemini-bridge/bridge.js:1837:3)
+[chat] error Error: borrowPageLoose: no profile available (all broken or open failed)
+    at borrowPageLoose (file:///C:/Users/li/Desktop/curosr/cs2/gemini-bridge/bridge.js:699:9)
+    at file:///C:/Users/li/Desktop/curosr/cs2/gemini-bridge/bridge.js:2851:24
+    at Layer.handle [as handle_request] (C:\Users\li\Desktop\curosr\cs2\gemini-bridge\node_modules\express\lib\router\layer.js:95:5)
+    at next (C:\Users\li\Desktop\curosr\cs2\gemini-bridge\node_modules\express\lib\router\route.js:149:13)
+    at Route.dispatch (C:\Users\li\Desktop\curosr\cs2\gemini-bridge\node_modules\express\lib\router\route.js:119:3)
+    at Layer.handle [as handle_request] (C:\Users\li\Desktop\curosr\cs2\gemini-bridge\node_modules\express\lib\router\layer.js:95:5)
+    at C:\Users\li\Desktop\curosr\cs2\gemini-bridge\node_modules\express\lib\router\index.js:284:15
+    at router.process_params (C:\Users\li\Desktop\curosr\cs2\gemini-bridge\node_modules\express\lib\router\index.js:346:12)
+    at next (C:\Users\li\Desktop\curosr\cs2\gemini-bridge\node_modules\express\lib\router\index.js:280:10)
+    at __v1ApiKeyGate (file:///C:/Users/li/Desktop/curosr/cs2/gemini-bridge/bridge.js:1837:3)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: status 502
+[watchdog] skip restart (last attempt 53s ago)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: fetch failed
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: status 502
+[watchdog] check fail #1: status 502
+[watchdog] check fail #2: status 502
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: fetch failed
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: fetch failed
+[watchdog] skip restart (last attempt 55s ago)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: fetch failed
+[watchdog] skip restart (last attempt 55s ago)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: status 530
+[watchdog] skip restart (last attempt 53s ago)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: status 502
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: status 502
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: status 502
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: status 502
+[watchdog] skip restart (last attempt 53s ago)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #2: fetch failed
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: timeout 8s
+[watchdog] check fail #1: fetch failed
+[watchdog] check fail #2: timeout 8s
+[watchdog] RESTARTING cloudflared (gemini-bridge)
+[watchdog] check fail #1: fetch failed
+^C

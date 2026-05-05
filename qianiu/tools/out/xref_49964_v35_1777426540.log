@@ -1,0 +1,4 @@
+[*] attach pid=49964  marker='QNRECON-V35-XREFMARKER-13579'
+[*] log=c:\Users\li\Desktop\curosr\qianiu\tools\out\xref_49964_v35_1777426540.log
+[FATAL] probe 未就绪，无法调用 RPC snapshot: unable to find method 'snapshot'
+[*] log saved: c:\Users\li\Desktop\curosr\qianiu\tools\out\xref_49964_v35_1777426540.log

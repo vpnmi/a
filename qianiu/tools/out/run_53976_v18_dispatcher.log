@@ -1,0 +1,508 @@
+======================================================
+ Qianniu P0 Dispatcher Probe v18
+  pid=53976  Frida=17.9.1  BUILD=2026-04-28_p0-dispatcher_v18
+======================================================
+[+] libaccs.dll @ 0x7ffa92810000  size=0x43000
+[+] tracking 11 modules for ptr classification
+[+] dispatcher @ 0x7ffa92815f2c (libaccs+0x5f2c)
+[+] hooked dispatcher at libaccs+0x5f2c
+[+] rpc.exports ready: label(name) / unlabel() / snapshot() / dump_a3() / stat()
+
+======================================================
+[*] 等 10s 让 a4 桶分布稳定,然后开始打标实验:
+    %resume(如果是 spawn) 或直接进 frida REPL
+    > rpc.exports.snapshot()           # 看当前桶分布
+    > rpc.exports.label("send-test")   # 开始打标
+    > ... 在千牛里发一条 "RECON-ABC123" ...
+    > rpc.exports.unlabel()            # 看哪些桶涨了
+    > rpc.exports.label("recv-msg")
+    > ... 等一条客户消息 ...
+    > rpc.exports.unlabel()
+    > rpc.exports.label("idle-30s")
+    > ... 干脆什么都不做,等 30s ...
+    > rpc.exports.unlabel()            # 这是心跳/纯背景的桶
+======================================================
+[HOST] start
+
+========== [LABEL START] name="idle-baseline" ts=15:07:57.422 totalHits=0 ==========
+[*] 现在去千牛里做你要标定的动作(发消息/收消息/等心跳),完成后调 unlabel()
+[HOST] idle-baseline started: do nothing 30s
+[15:07:59.961] [NEW-A4 #1] 0x7ffa92813998 (libaccs.dll+0x3998) prologue=488bc848b8db34b6d782de1b4348f729
+[15:07:59.962] [A3-CHANGE #1] hash=0x670af49e
+  hex(0..64): 010000000000000029a872c3bd50b100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+  asc(0..128): ........).r..P..................................................................................................................
+[15:07:59.962] [LABEL=idle-baseline] a4=0x7ffa92813998(libaccs.dll+0x3998) bucket-inc=1 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:07:59.963] [NEW-A4 #2] 0x7ffa9282ef58 (libaccs.dll+0x1ef58) prologue=488bc80f57c048b8db34b6d782de1b43
+[15:07:59.963] [LABEL=idle-baseline] a4=0x7ffa9282ef58(libaccs.dll+0x1ef58) bucket-inc=1 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:07:59.964] [NEW-A4 #3] 0x7ffa92813da7 (libaccs.dll+0x3da7) prologue=488bc848b8db34b6d782de1b4348f729
+[15:07:59.964] [LABEL=idle-baseline] a4=0x7ffa92813da7(libaccs.dll+0x3da7) bucket-inc=1 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:07:59.965] [NEW-A4 #4] 0x7ffa9282f612 (libaccs.dll+0x1f612) prologue=488b08488bc348f7e948c1fa12488bc2
+[15:07:59.965] [LABEL=idle-baseline] a4=0x7ffa9282f612(libaccs.dll+0x1f612) bucket-inc=1 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:07:59.966] [NEW-A4 #5] 0x7ffa9282f64e (libaccs.dll+0x1f64e) prologue=488b08488bc348f7e948c1fa12488bca
+[15:07:59.966] [LABEL=idle-baseline] a4=0x7ffa9282f64e(libaccs.dll+0x1f64e) bucket-inc=1 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:07:59.967] [NEW-A4 #6] 0x7ffa9282f732 (libaccs.dll+0x1f732) prologue=488b0848b8db34b6d782de1b4348f7e9
+[15:07:59.967] [LABEL=idle-baseline] a4=0x7ffa9282f732(libaccs.dll+0x1f732) bucket-inc=1 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:07:59.970] [NEW-A4 #7] 0x7ffa9282f811 (libaccs.dll+0x1f811) prologue=4969d740420f0048031048895424784c
+[15:07:59.971] [LABEL=idle-baseline] a4=0x7ffa9282f811(libaccs.dll+0x1f811) bucket-inc=1 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:07:59.972] [NEW-A4 #8] 0x7ffa9281be91 (libaccs.dll+0xbe91) prologue=498b16488b5af04c8b6c2438488b4424
+[15:07:59.972] [LABEL=idle-baseline] a4=0x7ffa9281be91(libaccs.dll+0xbe91) bucket-inc=1 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:07:59.973] [NEW-A4 #9] 0x7ffa9281bedc (libaccs.dll+0xbedc) prologue=488b4c245048baffffffffffffff7f48
+[15:07:59.973] [LABEL=idle-baseline] a4=0x7ffa9281bedc(libaccs.dll+0xbedc) bucket-inc=1 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:07:59.974] [NEW-A4 #10] 0x7ffa9281bf2a (libaccs.dll+0xbf2a) prologue=488b442458483be87473b90100000041
+[15:07:59.974] [LABEL=idle-baseline] a4=0x7ffa9281bf2a(libaccs.dll+0xbf2a) bucket-inc=1 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:00.010] [NEW-A4 #11] 0x7ffa9282fd69 (libaccs.dll+0x1fd69) prologue=488bc848b8db34b6d782de1b4348f729
+[15:08:00.010] [LABEL=idle-baseline] a4=0x7ffa9282fd69(libaccs.dll+0x1fd69) bucket-inc=1 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:00.011] [NEW-A4 #12] 0x7ffa9282ff55 (libaccs.dll+0x1ff55) prologue=488bc848b8db34b6d782de1b4348f729
+[15:08:00.012] [LABEL=idle-baseline] a4=0x7ffa9282ff55(libaccs.dll+0x1ff55) bucket-inc=1 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:00.012] [NEW-A4 #13] 0x7ffa928323d2 (libaccs.dll+0x223d2) prologue=488b0848b8db34b6d782de1b4348f7e9
+[15:0
+[stat 15:08:13.720] total=86  a4-buckets=16  a3-versions=1  deviations=0
+  top a4 桶(按命中数):
+    0x7ffa9282ef58 (libaccs.dll+0x1ef58)  8 hits  15:07:17.870→15:08:08.876
+    0x7ffa9282f612 (libaccs.dll+0x1f612)  8 hits  15:07:17.871→15:08:08.877
+    0x7ffa9282f64e (libaccs.dll+0x1f64e)  8 hits  15:07:17.872→15:08:08.878
+    0x7ffa9282f732 (libaccs.dll+0x1f732)  8 hits  15:07:17.872→15:08:08.879
+    0x7ffa9282fd69 (libaccs.dll+0x1fd69)  8 hits  15:07:17.912→15:08:08.876
+    0x7ffa9281bf2a (libaccs.dll+0xbf2a)  7 hits  15:07:17.875→15:08:08.808
+    0x7ffa9281be91 (libaccs.dll+0xbe91)  5 hits  15:07:17.874→15:08:08.805
+    0x7ffa9281bedc (libaccs.dll+0xbedc)  5 hits  15:07:17.875→15:08:08.806
+
+[stat 15:08:28.729] total=98  a4-buckets=16  a3-versions=1  deviations=0
+  top a4 桶(按命中数):
+    0x7ffa9281bf2a (libaccs.dll+0xbf2a)  12 hits  15:07:17.875→15:08:23.815
+    0x7ffa9282ef58 (libaccs.dll+0x1ef58)  8 hits  15:07:17.870→15:08:08.876
+    0x7ffa9282f612 (libaccs.dll+0x1f612)  8 hits  15:07:17.871→15:08:08.877
+    0x7ffa9282f64e (libaccs.dll+0x1f64e)  8 hits  15:07:17.872→15:08:08.878
+    0x7ffa9282f732 (libaccs.dll+0x1f732)  8 hits  15:07:17.872→15:08:08.879
+    0x7ffa9282fd69 (libaccs.dll+0x1fd69)  8 hits  15:07:17.912→15:08:08.876
+    0x7ffa9281be91 (libaccs.dll+0xbe91)  7 hits  15:07:17.874→15:08:23.801
+    0x7ffa9281bedc (libaccs.dll+0xbedc)  7 hits  15:07:17.875→15:08:23.801
+
+[stat 15:08:43.736] total=118  a4-buckets=16  a3-versions=1  deviations=0
+  top a4 桶(按命中数):
+    0x7ffa9281bf2a (libaccs.dll+0xbf2a)  15 hits  15:07:17.875→15:08:40.300
+    0x7ffa9282ef58 (libaccs.dll+0x1ef58)  9 hits  15:07:17.870→15:08:32.256
+    0x7ffa9282f612 (libaccs.dll+0x1f612)  9 hits  15:07:17.871→15:08:32.257
+    0x7ffa9282f64e (libaccs.dll+0x1f64e)  9 hits  15:07:17.872→15:08:32.258
+    0x7ffa9282f732 (libaccs.dll+0x1f732)  9 hits  15:07:17.872→15:08:32.259
+    0x7ffa9281be91 (libaccs.dll+0xbe91)  9 hits  15:07:17.874→15:08:33.293
+    0x7ffa9281bedc (libaccs.dll+0xbedc)  9 hits  15:07:17.875→15:08:33.294
+    0x7ffa9282fd69 (libaccs.dll+0x1fd69)  9 hits  15:07:17.912→15:08:32.298
+
+[stat 15:08:58.747] total=243  a4-buckets=16  a3-versions=1  deviations=0
+  top a4 桶(按命中数):
+    0x7ffa9281bf2a (libaccs.dll+0xbf2a)  23 hits  15:07:17.875→15:08:57.252
+    0x7ffa9282ef58 (libaccs.dll+0x1ef58)  21 hits  15:07:17.870→15:08:57.309
+    0x7ffa9282f612 (libaccs.dll+0x1f612)  21 hits  15:07:17.871→15:08:57.309
+    0x7ffa9282f64e (libaccs.dll+0x1f64e)  21 hits  15:07:17.872→15:08:57.310
+    0x7ffa9282f732 (libaccs.dll+0x1f732)  21 hits  15:07:17.872→15:08:57.310
+    0x7ffa9282fd69 (libaccs.dll+0x1fd69)  21 hits  15:07:17.912→15:08:57.308
+    0x7ffa9281be91 (libaccs.dll+0xbe91)  16 hits  15:07:17.874→15:08:57.251
+    0x7ffa9281bedc (libaccs.dll+0xbedc)  16 hits  15:07:17.875→15:08:57.252
+
+[stat 15:09:13.757] total=400  a4-buckets=16  a3-versions=1  deviations=0
+  top a4 桶(按命中数):
+    0x7ffa9281bf2a (libaccs.dll+0xbf2a)  38 hits  15:07:17.875→15:09:12.616
+    0x7ffa9282ef58 (libaccs.dll+0x1ef58)  34 hits  15:07:17.870→15:09:12.659
+    0x7ffa9282f612 (libaccs.dll+0x1f612)  34 hits  15:07:17.871→15:09:12.660
+    0x7ffa9282f64e (libaccs.dll+0x1f64e)  34 hits  15:07:17.872→15:09:12.660
+    0x7ffa9282f732 (libaccs.dll+0x1f732)  34 hits  15:07:17.872→15:09:12.661
+    0x7ffa9282fd69 (libaccs.dll+0x1fd69)  34 hits  15:07:17.912→15:09:12.658
+    0x7ffa9281be91 (libaccs.dll+0xbe91)  29 hits  15:07:17.874→15:09:12.615
+    0x7ffa9281bedc (libaccs.dll+0xbedc)  27 hits  15:07:17.875→15:09:12.615
+000000000000000
+[15:08:08.796] [LABEL=idle-baseline] a4=0x7ffa92813da7(libaccs.dll+0x3da7) bucket-inc=3 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:08.797] [LABEL=idle-baseline] a4=0x7ffa9282f811(libaccs.dll+0x1f811) bucket-inc=2 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:08.798] [NEW-A4 #15] 0x7ffa9281bfcb (libaccs.dll+0xbfcb) prologue=41bcff000000483b5c2468740db90100
+[15:08:08.798] [LABEL=idle-baseline] a4=0x7ffa9281bfcb(libaccs.dll+0xbfcb) bucket-inc=1 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:08.799] [LABEL=idle-baseline] a4=0x7ffa9281be91(libaccs.dll+0xbe91) bucket-inc=2 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:08.800] [LABEL=idle-baseline] a4=0x7ffa9281bedc(libaccs.dll+0xbedc) bucket-inc=2 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:08.801] [LABEL=idle-baseline] a4=0x7ffa9281bf2a(libaccs.dll+0xbf2a) bucket-inc=2 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:08.803] [LABEL=idle-baseline] a4=0x7ffa9282f811(libaccs.dll+0x1f811) bucket-inc=3 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:08.804] [LABEL=idle-baseline] a4=0x7ffa9281bfcb(libaccs.dll+0xbfcb) bucket-inc=2 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:08.805] [LABEL=idle-baseline] a4=0x7ffa9281be91(libaccs.dll+0xbe91) bucket-inc=3 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:08.806] [LABEL=idle-baseline] a4=0x7ffa9281bedc(libaccs.dll+0xbedc) bucket-inc=3 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:08.807] [LABEL=idle-baseline] a4=0x7ffa9281bf2a(libaccs.dll+0xbf2a) bucket-inc=3 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:08.840] [LABEL=idle-baseline] a4=0x7ffa9282fd69(libaccs.dll+0x1fd69) bucket-inc=4 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:08.841] [LABEL=idle-baseline] a4=0x7ffa9282ff55(libaccs.dll+0x1ff55) bucket-inc=2 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:08.842] [LABEL=idle-baseline] a4=0x7ffa928323d2(libaccs.dll+0x223d2) bucket-inc=2 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:08.843] [LABEL=idle-baseline] a4=0x7ffa9283240a(libaccs.dll+0x2240a) bucket-inc=2 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:08.844] [LABEL=idle-baseline] a4=0x7ffa9282ff55(libaccs.dll+0x1ff55) bucket-inc=3 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:08.845] [LABEL=idle-baseline] a4=0x7ffa928323d2(libaccs.dll+0x223d2) bucket-inc=3 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:08.846] [LABEL=idle-baseline] a4=0x7ffa9283240a(libaccs.dll+0x2240a) bucket-inc=3 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+
+[stat 15:08:12.429] total=59  a4-buckets=15  a3-versions=1  deviations=0  LABELED=idle-baseline
+  top a4 桶(按命中数):
+    0x7ffa9282ef58 (libaccs.dll+0x1ef58)  6 hits  15:07:59.963→15:08:08.876
+    0x7ffa9282f612 (libaccs.dll+0x1f612)  6 hits  15:07:59.965→15:08:08.877
+    0x7ffa9282f64e (libaccs.dll+0x1f64e)  6 hits  15:07:59.966→15:08:08.877
+    0x7ffa9282f732 (libaccs.dll+0x1f732)  6 hits  15:07:59.967→15:08:08.878
+    0x7ffa9282fd69 (libaccs.dll+0x1fd69)  6 hits  15:08:00.010→15:08:08.875
+    0x7ffa92813998 (libaccs.dll+0x3998)  3 hits  15:07:59.961→15:08:08.794
+    0x7ffa92813da7 (libaccs.dll+0x3da7)  3 hits  15:07:59.964→15:08:08.796
+    0x7ffa9282f811 (libaccs.dll+0x1f811)  3 hits  15:07:59.970→15:08:08.803
+[15:08:14.982] [LABEL=idle-baseline] a4=0x7ffa9281bf2a(libaccs.dll+0xbf2a) bucket-inc=4 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:14.983] [LABEL=idle-baseline] a4=0x7ffa9281bfcb(libaccs.dll+0xbfcb) bucket-inc=3 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:14.983] [LABEL=idle-baseline] a4=0x7ffa9281be91(libaccs.dll+0xbe91) bucket-inc=4 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:14.984] [LABEL=idle-baseline] a4=0x7ffa9281bedc(libaccs.dll+0xbedc) bucket-inc=4 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:23.800] [LABEL=idle-baseline] a4=0x7ffa9281bfcb(libaccs.dll+0xbfcb) bucket-inc=4 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+
+========== [LABEL END] name="idle-baseline" duration=15:07:57.422→15:08:27.427 hits=71 ==========
+[*] 桶增量(高到低):
+    0x7ffa9281bf2a (libaccs.dll+0xbf2a)  +8 hits
+      sample[0] ts=15:07:59.974 asc="........).r..P.................................................."
+      sample[1] ts=15:08:08.801 asc="........).r..P.................................................."
+    0x7ffa9282ef58 (libaccs.dll+0x1ef58)  +6 hits
+      sample[0] ts=15:07:59.963 asc="........).r..P.................................................."
+      sample[1] ts=15:08:00.052 asc="........).r..P.................................................."
+    0x7ffa9282f612 (libaccs.dll+0x1f612)  +6 hits
+      sample[0] ts=15:07:59.965 asc="........).r..P.................................................."
+      sample[1] ts=15:08:00.053 asc="........).r..P.................................................."
+    0x7ffa9282f64e (libaccs.dll+0x1f64e)  +6 hits
+      sample[0] ts=15:07:59.966 asc="........).r..P.................................................."
+      sample[1] ts=15:08:00.054 asc="........).r..P.................................................."
+    0x7ffa9282f732 (libaccs.dll+0x1f732)  +6 hits
+      sample[0] ts=15:07:59.968 asc="........).r..P.................................................."
+      sample[1] ts=15:08:00.055 asc="........).r..P.................................................."
+    0x7ffa9282fd69 (libaccs.dll+0x1fd69)  +6 hits
+      sample[0] ts=15:08:00.011 asc="........).r..P.................................................."
+      sample[1] ts=15:08:00.051 asc="........).r..P.................................................."
+    0x7ffa9281be91 (libaccs.dll+0xbe91)  +5 hits
+      sample[0] ts=15:07:59.972 asc="........).r..P.................................................."
+      sample[1] ts=15:08:08.799 asc="........).r..P.................................................."
+    0x7ffa9281bedc (libaccs.dll+0xbedc)  +5 hits
+      sample[0] ts=15:07:59.973 asc="........).r..P.................................................."
+      sample[1] ts=15:08:08.800 asc="........).r..P.................................................."
+    0x7ffa9281bfcb (libaccs.dll+0xbfcb)  +5 hits
+      sample[0] ts=15:08:08.798 asc="........).r..P.................................................."
+      sample[1] ts=15:08:08.804 asc="........).r..P.................................................."
+    0x7ffa92813998 (libaccs.dll+0x3998)  +3 hits
+      sample[0] ts=15:07:59.962 asc="........).r..P.................................................."
+      sample[1] ts=15:08:08.789 asc="........).r..P.................................................."
+    0x7ffa92813da7 (libaccs.dll+0x3da7)  +3 hits
+      sample[0] ts=15:07:59.964 asc="........).r..P.................................................."
+      sample[1] ts=15:08:08.791 asc="........).r..P.................................................."
+    0x7ffa9282f811 (libaccs.dll+0x1f811)  +3 hits
+      sample[0] ts=15:07:59.971 asc="........).r..P.................................................."
+      sample[1] ts=15:08:08.797 asc="........).r..P.................................................."
+    0x7ffa9282ff55 (libaccs.dll+0x1ff55)  +3 hits
+      sample[0] ts=15:08:00.012 asc="........).r..P.................................................."
+      sample[1] ts=15:08:08.841 asc="........).r..P.................................................."
+    0x7ffa928323d2 (libaccs.dll+0x223d2)  +3 hits
+      sample[0] ts=15:08:00.013 asc="........).r..P.................................................."
+      sample[1] ts=15:08:08.842 asc="........).r..P.................................................."
+    0x7ffa9283240a (libaccs.dll+0x2240a)  +3 hits
+      sample[0] ts=15:08:00.014 asc="........).r..P.................................................."
+      sample[1] ts=15:08:08.843 asc="........).r..P.................................................."
+[HOST] idle-baseline unlabel done
+
+========== [LABEL START] name="send-out" ts=15:08:27.428 totalHits=71 ==========
+[*] 现在去千牛里做你要标定的动作(发消息/收消息/等心跳),完成后调 unlabel()
+[HOST] send-out started: SEND RECON-ABC123 now (30s window)
+
+[stat 15:08:27.442] total=71  a4-buckets=15  a3-versions=1  deviations=0  LABELED=send-out
+  top a4 桶(按命中数):
+    0x7ffa9281bf2a (libaccs.dll+0xbf2a)  8 hits  15:07:59.974→15:08:23.815
+    0x7ffa9282ef58 (libaccs.dll+0x1ef58)  6 hits  15:07:59.963→15:08:08.876
+    0x7ffa9282f612 (libaccs.dll+0x1f612)  6 hits  15:07:59.965→15:08:08.877
+    0x7ffa9282f64e (libaccs.dll+0x1f64e)  6 hits  15:07:59.966→15:08:08.877
+    0x7ffa9282f732 (libaccs.dll+0x1f732)  6 hits  15:07:59.967→15:08:08.878
+    0x7ffa9282fd69 (libaccs.dll+0x1fd69)  6 hits  15:08:00.010→15:08:08.875
+    0x7ffa9281be91 (libaccs.dll+0xbe91)  5 hits  15:07:59.972→15:08:23.800
+    0x7ffa9281bedc (libaccs.dll+0xbedc)  5 hits  15:07:59.973→15:08:23.801
+[15:08:32.254] [LABEL=send-out] a4=0x7ffa92813998(libaccs.dll+0x3998) bucket-inc=1 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:32.256] [LABEL=send-out] a4=0x7ffa9282ef58(libaccs.dll+0x1ef58) bucket-inc=1 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:32.256] [LABEL=send-out] a4=0x7ffa92813da7(libaccs.dll+0x3da7) bucket-inc=1 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:32.257] [LABEL=send-out] a4=0x7ffa9282f612(libaccs.dll+0x1f612) bucket-inc=1 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:32.258] [LABEL=send-out] a4=0x7ffa9282f64e(libaccs.dll+0x1f64e) bucket-inc=1 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:32.259] [LABEL=send-out] a4=0x7ffa9282f732(libaccs.dll+0x1f732) bucket-inc=1 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:32.261] [LABEL=send-out] a4=0x7ffa9282f811(libaccs.dll+0x1f811) bucket-inc=1 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:32.261] [LABEL=send-out] a4=0x7ffa9281be91(libaccs.dll+0xbe91) bucket-inc=1 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:32.262] [LABEL=send-out] a4=0x7ffa9281bedc(libaccs.dll+0xbedc) bucket-inc=1 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:32.263] [LABEL=send-out] a4=0x7ffa9281bf2a(libaccs.dll+0xbf2a) bucket-inc=1 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:32.297] [LABEL=send-out] a4=0x7ffa9282fd69(libaccs.dll+0x1fd69) bucket-inc=1 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:32.298] [LABEL=send-out] a4=0x7ffa9282ff55(libaccs.dll+0x1ff55) bucket-inc=1 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:32.299] [LABEL=send-out] a4=0x7ffa928323d2(libaccs.dll+0x223d2) bucket-inc=1 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:32.300] [LABEL=send-out] a4=0x7ffa9283240a(libaccs.dll+0x2240a) bucket-inc=1 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:33.291] [NEW-A4 #16] 0x7ffa9281a3bb (libaccs.dll+0xa3bb) prologue=4969cc40420f0048030848894db7488b
+[15:08:33.292] [LABEL=send-out] a4=0x7ffa9281a3bb(libaccs.dll+0xa3bb) bucket-inc=1 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:33.293] [LABEL=send-out] a4=0x7ffa9281be91(libaccs.dll+0xbe91) bucket-inc=2 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:33.294] [LABEL=send-out] a4=0x7ffa9281bedc(libaccs.dll+0xbedc) bucket-inc=2 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:33.295] [LABEL=send-out] a4=0x7ffa9281bf2a(libaccs.dll+0xbf2a) bucket-inc=2 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:40.299] [LABEL=send-out] a4=0x7ffa9281bf2a(libaccs.dll+0xbf2a) bucket-inc=3 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:40.300] [LABEL=send-out] a4=0x7ffa9281bfcb(libaccs.dll+0xbfcb) bucket-inc=1 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+
+[stat 15:08:42.455] total=91  a4-buckets=16  a3-versions=1  deviations=0  LABELED=send-out
+  top a4 桶(按命中数):
+    0x7ffa9281bf2a (libaccs.dll+0xbf2a)  11 hits  15:07:59.974→15:08:40.299
+    0x7ffa9282ef58 (libaccs.dll+0x1ef58)  7 hits  15:07:59.963→15:08:32.255
+    0x7ffa9282f612 (libaccs.dll+0x1f612)  7 hits  15:07:59.965→15:08:32.257
+    0x7ffa9282f64e (libaccs.dll+0x1f64e)  7 hits  15:07:59.966→15:08:32.258
+    0x7ffa9282f732 (libaccs.dll+0x1f732)  7 hits  15:07:59.967→15:08:32.259
+    0x7ffa9281be91 (libaccs.dll+0xbe91)  7 hits  15:07:59.972→15:08:33.292
+    0x7ffa9281bedc (libaccs.dll+0xbedc)  7 hits  15:07:59.973→15:08:33.293
+    0x7ffa9282fd69 (libaccs.dll+0x1fd69)  7 hits  15:08:00.010→15:08:32.297
+[15:08:50.898] [LABEL=send-out] a4=0x7ffa92813998(libaccs.dll+0x3998) bucket-inc=2 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:50.899] [LABEL=send-out] a4=0x7ffa9282ef58(libaccs.dll+0x1ef58) bucket-inc=2 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:50.900] [LABEL=send-out] a4=0x7ffa92813da7(libaccs.dll+0x3da7) bucket-inc=2 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:50.901] [LABEL=send-out] a4=0x7ffa9282f612(libaccs.dll+0x1f612) bucket-inc=2 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:50.902] [LABEL=send-out] a4=0x7ffa9282f64e(libaccs.dll+0x1f64e) bucket-inc=2 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:50.902] [LABEL=send-out] a4=0x7ffa9282f732(libaccs.dll+0x1f732) bucket-inc=2 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:50.904] [LABEL=send-out] a4=0x7ffa9282f811(libaccs.dll+0x1f811) bucket-inc=2 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:50.905] [LABEL=send-out] a4=0x7ffa9281bfcb(libaccs.dll+0xbfcb) bucket-inc=2 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:50.906] [LABEL=send-out] a4=0x7ffa9281be91(libaccs.dll+0xbe91) bucket-inc=3 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:50.907] [LABEL=send-out] a4=0x7ffa9281bedc(libaccs.dll+0xbedc) bucket-inc=3 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:50.908] [LABEL=send-out] a4=0x7ffa9281bf2a(libaccs.dll+0xbf2a) bucket-inc=4 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:50.941] [LABEL=send-out] a4=0x7ffa9282fd69(libaccs.dll+0x1fd69) bucket-inc=2 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:50.942] [LABEL=send-out] a4=0x7ffa9282ff55(libaccs.dll+0x1ff55) bucket-inc=2 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:50.943] [LABEL=send-out] a4=0x7ffa928323d2(libaccs.dll+0x223d2) bucket-inc=2 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:50.943] [LABEL=send-out] a4=0x7ffa9283240a(libaccs.dll+0x2240a) bucket-inc=2 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:50.944] [LABEL=send-out] a4=0x7ffa9282fd69(libaccs.dll+0x1fd69) bucket-inc=3 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:50.945] [LABEL=send-out] a4=0x7ffa9282ef58(libaccs.dll+0x1ef58) bucket-inc=3 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:50.946] [LABEL=send-out] a4=0x7ffa9282f612(libaccs.dll+0x1f612) bucket-inc=3 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:50.947] [LABEL=send-out] a4=0x7ffa9282f64e(libaccs.dll+0x1f64e) bucket-inc=3 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:50.948] [LABEL=send-out] a4=0x7ffa9282f732(libaccs.dll+0x1f732) bucket-inc=3 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:56.729] [LABEL=send-out] a4=0x7ffa9281bfcb(libaccs.dll+0xbfcb) bucket-inc=3 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:56.729] [LABEL=send-out] a4=0x7ffa9281be91(libaccs.dll+0xbe91) bucket-inc=4 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:56.730] [LABEL=send-out] a4=0x7ffa9281bedc(libaccs.dll+0xbedc) bucket-inc=4 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:57.178] [LABEL=send-out] a4=0x7ffa92813998(libaccs.dll+0x3998) bucket-inc=3 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:57.179] [LABEL=send-out] a4=0x7ffa9282ef58(libaccs.dll+0x1ef58) bucket-inc=4 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:57.180] [LABEL=send-out] a4=0x7ffa92813da7(libaccs.dll+0x3da7) bucket-inc=3 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:57.181] [LABEL=send-out] a4=0x7ffa9282f612(libaccs.dll+0x1f612) bucket-inc=4 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:57.182] [LABEL=send-out] a4=0x7ffa92813998(libaccs.dll+0x3998) bucket-inc=4 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:57.182] [LABEL=send-out] a4=0x7ffa9282f64e(libaccs.dll+0x1f64e) bucket-inc=4 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:57.184] [LABEL=send-out] a4=0x7ffa9282f732(libaccs.dll+0x1f732) bucket-inc=4 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:57.184] [LABEL=send-out] a4=0x7ffa92813da7(libaccs.dll+0x3da7) bucket-inc=4 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:57.189] [LABEL=send-out] a4=0x7ffa9282f811(libaccs.dll+0x1f811) bucket-inc=3 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:57.190] [LABEL=send-out] a4=0x7ffa9281bfcb(libaccs.dll+0xbfcb) bucket-inc=4 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:57.195] [LABEL=send-out] a4=0x7ffa9282f811(libaccs.dll+0x1f811) bucket-inc=4 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:57.227] [LABEL=send-out] a4=0x7ffa9282fd69(libaccs.dll+0x1fd69) bucket-inc=4 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:57.228] [LABEL=send-out] a4=0x7ffa9282ff55(libaccs.dll+0x1ff55) bucket-inc=3 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:57.230] [LABEL=send-out] a4=0x7ffa928323d2(libaccs.dll+0x223d2) bucket-inc=3 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:57.232] [LABEL=send-out] a4=0x7ffa9283240a(libaccs.dll+0x2240a) bucket-inc=3 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:57.234] [LABEL=send-out] a4=0x7ffa9282ff55(libaccs.dll+0x1ff55) bucket-inc=4 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:57.236] [LABEL=send-out] a4=0x7ffa928323d2(libaccs.dll+0x223d2) bucket-inc=4 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:57.237] [LABEL=send-out] a4=0x7ffa9283240a(libaccs.dll+0x2240a) bucket-inc=4 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+
+========== [LABEL END] name="send-out" duration=15:08:27.428→15:08:57.442 hits=145 ==========
+[*] 桶增量(高到低):
+    0x7ffa9282ef58 (libaccs.dll+0x1ef58)  +13 hits
+      sample[0] ts=15:08:32.256 asc="........).r..P.................................................."
+      sample[1] ts=15:08:50.899 asc="........).r..P.................................................."
+    0x7ffa9282f612 (libaccs.dll+0x1f612)  +13 hits
+      sample[0] ts=15:08:32.257 asc="........).r..P.................................................."
+      sample[1] ts=15:08:50.901 asc="........).r..P.................................................."
+    0x7ffa9282f64e (libaccs.dll+0x1f64e)  +13 hits
+      sample[0] ts=15:08:32.258 asc="........).r..P.................................................."
+      sample[1] ts=15:08:50.902 asc="........).r..P.................................................."
+    0x7ffa9282f732 (libaccs.dll+0x1f732)  +13 hits
+      sample[0] ts=15:08:32.259 asc="........).r..P.................................................."
+      sample[1] ts=15:08:50.903 asc="........).r..P.................................................."
+    0x7ffa9282fd69 (libaccs.dll+0x1fd69)  +13 hits
+      sample[0] ts=15:08:32.298 asc="........).r..P.................................................."
+      sample[1] ts=15:08:50.941 asc="........).r..P.................................................."
+    0x7ffa9281bf2a (libaccs.dll+0xbf2a)  +11 hits
+      sample[0] ts=15:08:32.263 asc="........).r..P.................................................."
+      sample[1] ts=15:08:33.295 asc="........).r..P.................................................."
+    0x7ffa9281be91 (libaccs.dll+0xbe91)  +9 hits
+      sample[0] ts=15:08:32.262 asc="........).r..P.................................................."
+      sample[1] ts=15:08:33.293 asc="........).r..P.................................................."
+    0x7ffa9281bedc (libaccs.dll+0xbedc)  +9 hits
+      sample[0] ts=15:08:32.263 asc="........).r..P.................................................."
+      sample[1] ts=15:08:33.294 asc="........).r..P.................................................."
+    0x7ffa9281bfcb (libaccs.dll+0xbfcb)  +8 hits
+      sample[0] ts=15:08:40.301 asc="........).r..P.................................................."
+      sample[1] ts=15:08:50.905 asc="........).r..P.................................................."
+    0x7ffa92813998 (libaccs.dll+0x3998)  +7 hits
+      sample[0] ts=15:08:32.254 asc="........).r..P.................................................."
+      sample[1] ts=15:08:50.899 asc="........).r..P.................................................."
+    0x7ffa92813da7 (libaccs.dll+0x3da7)  +7 hits
+      sample[0] ts=15:08:32.257 asc="........).r..P.................................................."
+      sample[1] ts=15:08:50.900 asc="........).r..P.................................................."
+    0x7ffa9282f811 (libaccs.dll+0x1f811)  +7 hits
+      sample[0] ts=15:08:32.261 asc="........).r..P.................................................."
+      sample[1] ts=15:08:50.905 asc="........).r..P.................................................."
+    0x7ffa9282ff55 (libaccs.dll+0x1ff55)  +7 hits
+      sample[0] ts=15:08:32.299 asc="........).r..P.................................................."
+      sample[1] ts=15:08:50.942 asc="........).r..P.................................................."
+    0x7ffa928323d2 (libaccs.dll+0x223d2)  +7 hits
+      sample[0] ts=15:08:32.299 asc="........).r..P.................................................."
+      sample[1] ts=15:08:50.943 asc="........).r..P.................................................."
+    0x7ffa9283240a (libaccs.dll+0x2240a)  +7 hits
+      sample[0] ts=15:08:32.300 asc="........).r..P.................................................."
+      sample[1] ts=15:08:50.944 asc="........).r..P.................................................."
+    0x7ffa9281a3bb (libaccs.dll+0xa3bb)  +1 hits
+      sample[0] ts=15:08:33.292 asc="........).r..P.................................................."
+[HOST] send-out unlabel done
+
+========== [LABEL START] name="recv-in" ts=15:08:57.443 totalHits=216 ==========
+[*] 现在去千牛里做你要标定的动作(发消息/收消息/等心跳),完成后调 unlabel()
+[HOST] recv-in started: RECV TEST-XYZ789 now (30s window)
+
+[stat 15:08:57.458] total=216  a4-buckets=16  a3-versions=1  deviations=0  LABELED=recv-in
+  top a4 桶(按命中数):
+    0x7ffa9282ef58 (libaccs.dll+0x1ef58)  19 hits  15:07:59.963→15:08:57.309
+    0x7ffa9282f612 (libaccs.dll+0x1f612)  19 hits  15:07:59.965→15:08:57.309
+    0x7ffa9282f64e (libaccs.dll+0x1f64e)  19 hits  15:07:59.966→15:08:57.310
+    0x7ffa9282f732 (libaccs.dll+0x1f732)  19 hits  15:07:59.967→15:08:57.310
+    0x7ffa9281bf2a (libaccs.dll+0xbf2a)  19 hits  15:07:59.974→15:08:57.252
+    0x7ffa9282fd69 (libaccs.dll+0x1fd69)  19 hits  15:08:00.010→15:08:57.308
+    0x7ffa9281be91 (libaccs.dll+0xbe91)  14 hits  15:07:59.972→15:08:57.251
+    0x7ffa9281bedc (libaccs.dll+0xbedc)  14 hits  15:07:59.973→15:08:57.251
+[15:08:58.876] [LABEL=recv-in] a4=0x7ffa92813998(libaccs.dll+0x3998) bucket-inc=1 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:58.877] [LABEL=recv-in] a4=0x7ffa9282ef58(libaccs.dll+0x1ef58) bucket-inc=1 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:58.878] [LABEL=recv-in] a4=0x7ffa92813da7(libaccs.dll+0x3da7) bucket-inc=1 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:58.878] [LABEL=recv-in] a4=0x7ffa9282f612(libaccs.dll+0x1f612) bucket-inc=1 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:58.879] [LABEL=recv-in] a4=0x7ffa9282f64e(libaccs.dll+0x1f64e) bucket-inc=1 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:58.880] [LABEL=recv-in] a4=0x7ffa9282f732(libaccs.dll+0x1f732) bucket-inc=1 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:58.882] [LABEL=recv-in] a4=0x7ffa9282f811(libaccs.dll+0x1f811) bucket-inc=1 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:58.883] [LABEL=recv-in] a4=0x7ffa9281bfcb(libaccs.dll+0xbfcb) bucket-inc=1 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:58.883] [LABEL=recv-in] a4=0x7ffa9281be91(libaccs.dll+0xbe91) bucket-inc=1 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:58.884] [LABEL=recv-in] a4=0x7ffa9281bedc(libaccs.dll+0xbedc) bucket-inc=1 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:58.885] [LABEL=recv-in] a4=0x7ffa9281bf2a(libaccs.dll+0xbf2a) bucket-inc=1 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:58.920] [LABEL=recv-in] a4=0x7ffa9282fd69(libaccs.dll+0x1fd69) bucket-inc=1 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:58.921] [LABEL=recv-in] a4=0x7ffa9282ff55(libaccs.dll+0x1ff55) bucket-inc=1 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:58.922] [LABEL=recv-in] a4=0x7ffa928323d2(libaccs.dll+0x223d2) bucket-inc=1 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:58.922] [LABEL=recv-in] a4=0x7ffa9283240a(libaccs.dll+0x2240a) bucket-inc=1 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:58.924] [LABEL=recv-in] a4=0x7ffa9282fd69(libaccs.dll+0x1fd69) bucket-inc=2 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:58.925] [LABEL=recv-in] a4=0x7ffa9282ef58(libaccs.dll+0x1ef58) bucket-inc=2 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:58.926] [LABEL=recv-in] a4=0x7ffa9282f612(libaccs.dll+0x1f612) bucket-inc=2 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:58.926] [LABEL=recv-in] a4=0x7ffa9282f64e(libaccs.dll+0x1f64e) bucket-inc=2 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:08:58.927] [LABEL=recv-in] a4=0x7ffa9282f732(libaccs.dll+0x1f732) bucket-inc=2 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:09:02.266] [LABEL=recv-in] a4=0x7ffa92813998(libaccs.dll+0x3998) bucket-inc=2 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:09:02.267] [LABEL=recv-in] a4=0x7ffa9282ef58(libaccs.dll+0x1ef58) bucket-inc=3 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:09:02.268] [LABEL=recv-in] a4=0x7ffa92813da7(libaccs.dll+0x3da7) bucket-inc=2 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:09:02.268] [LABEL=recv-in] a4=0x7ffa9282f612(libaccs.dll+0x1f612) bucket-inc=3 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:09:02.269] [LABEL=recv-in] a4=0x7ffa9282f64e(libaccs.dll+0x1f64e) bucket-inc=3 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:09:02.270] [LABEL=recv-in] a4=0x7ffa9282f732(libaccs.dll+0x1f732) bucket-inc=3 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:09:02.274] [LABEL=recv-in] a4=0x7ffa9282f811(libaccs.dll+0x1f811) bucket-inc=2 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:09:02.275] [LABEL=recv-in] a4=0x7ffa9281bfcb(libaccs.dll+0xbfcb) bucket-inc=2 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:09:02.276] [LABEL=recv-in] a4=0x7ffa9281be91(libaccs.dll+0xbe91) bucket-inc=2 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:09:02.276] [LABEL=recv-in] a4=0x7ffa9281bedc(libaccs.dll+0xbedc) bucket-inc=2 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:09:02.277] [LABEL=recv-in] a4=0x7ffa9281bf2a(libaccs.dll+0xbf2a) bucket-inc=2 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:09:02.311] [LABEL=recv-in] a4=0x7ffa9282fd69(libaccs.dll+0x1fd69) bucket-inc=3 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:09:02.311] [LABEL=recv-in] a4=0x7ffa9282ff55(libaccs.dll+0x1ff55) bucket-inc=2 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:09:02.312] [LABEL=recv-in] a4=0x7ffa928323d2(libaccs.dll+0x223d2) bucket-inc=2 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:09:02.313] [LABEL=recv-in] a4=0x7ffa9283240a(libaccs.dll+0x2240a) bucket-inc=2 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:09:03.884] [LABEL=recv-in] a4=0x7ffa92813998(libaccs.dll+0x3998) bucket-inc=3 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:09:03.885] [LABEL=recv-in] a4=0x7ffa9282ef58(libaccs.dll+0x1ef58) bucket-inc=4 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:09:03.886] [LABEL=recv-in] a4=0x7ffa92813da7(libaccs.dll+0x3da7) bucket-inc=3 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:09:03.886] [LABEL=recv-in] a4=0x7ffa9282f612(libaccs.dll+0x1f612) bucket-inc=4 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:09:03.888] [LABEL=recv-in] a4=0x7ffa9282f64e(libaccs.dll+0x1f64e) bucket-inc=4 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:09:03.889] [LABEL=recv-in] a4=0x7ffa9282f732(libaccs.dll+0x1f732) bucket-inc=4 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:09:03.892] [LABEL=recv-in] a4=0x7ffa9282f811(libaccs.dll+0x1f811) bucket-inc=3 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:09:03.892] [LABEL=recv-in] a4=0x7ffa9281bfcb(libaccs.dll+0xbfcb) bucket-inc=3 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:09:03.893] [LABEL=recv-in] a4=0x7ffa9281be91(libaccs.dll+0xbe91) bucket-inc=3 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:09:03.894] [LABEL=recv-in] a4=0x7ffa9281bedc(libaccs.dll+0xbedc) bucket-inc=3 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:09:03.895] [LABEL=recv-in] a4=0x7ffa9281bf2a(libaccs.dll+0xbf2a) bucket-inc=3 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:09:03.929] [LABEL=recv-in] a4=0x7ffa9282fd69(libaccs.dll+0x1fd69) bucket-inc=4 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:09:03.929] [LABEL=recv-in] a4=0x7ffa9282ff55(libaccs.dll+0x1ff55) bucket-inc=3 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:09:03.931] [LABEL=recv-in] a4=0x7ffa928323d2(libaccs.dll+0x223d2) bucket-inc=3 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:09:03.933] [LABEL=recv-in] a4=0x7ffa9283240a(libaccs.dll+0x2240a) bucket-inc=3 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:09:05.909] [LABEL=recv-in] a4=0x7ffa9281bf2a(libaccs.dll+0xbf2a) bucket-inc=4 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:09:05.910] [LABEL=recv-in] a4=0x7ffa9281bfcb(libaccs.dll+0xbfcb) bucket-inc=4 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:09:05.911] [LABEL=recv-in] a4=0x7ffa9281be91(libaccs.dll+0xbe91) bucket-inc=4 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:09:05.912] [LABEL=recv-in] a4=0x7ffa9281bedc(libaccs.dll+0xbedc) bucket-inc=4 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:09:07.600] [LABEL=recv-in] a4=0x7ffa92813998(libaccs.dll+0x3998) bucket-inc=4 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:09:07.602] [LABEL=recv-in] a4=0x7ffa92813da7(libaccs.dll+0x3da7) bucket-inc=4 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:09:07.605] [LABEL=recv-in] a4=0x7ffa9282f811(libaccs.dll+0x1f811) bucket-inc=4 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:09:07.642] [LABEL=recv-in] a4=0x7ffa9282ff55(libaccs.dll+0x1ff55) bucket-inc=4 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:09:07.643] [LABEL=recv-in] a4=0x7ffa928323d2(libaccs.dll+0x223d2) bucket-inc=4 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+[15:09:07.643] [LABEL=recv-in] a4=0x7ffa9283240a(libaccs.dll+0x2240a) bucket-inc=4 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+
+[stat 15:09:12.464] total=353  a4-buckets=16  a3-versions=1  deviations=0  LABELED=recv-in
+  top a4 桶(按命中数):
+    0x7ffa9281bf2a (libaccs.dll+0xbf2a)  33 hits  15:07:59.974→15:09:12.267
+    0x7ffa9282ef58 (libaccs.dll+0x1ef58)  30 hits  15:07:59.963→15:09:09.750
+    0x7ffa9282f612 (libaccs.dll+0x1f612)  30 hits  15:07:59.965→15:09:09.750
+    0x7ffa9282f64e (libaccs.dll+0x1f64e)  30 hits  15:07:59.966→15:09:09.751
+    0x7ffa9282f732 (libaccs.dll+0x1f732)  30 hits  15:07:59.967→15:09:09.751
+    0x7ffa9282fd69 (libaccs.dll+0x1fd69)  30 hits  15:08:00.010→15:09:09.822
+    0x7ffa9281be91 (libaccs.dll+0xbe91)  26 hits  15:07:59.972→15:09:12.265
+    0x7ffa9281bedc (libaccs.dll+0xbedc)  24 hits  15:07:59.973→15:09:12.266
+[15:09:18.309] [LABEL=recv-in] a4=0x7ffa9281a3bb(libaccs.dll+0xa3bb) bucket-inc=1 a3.asc="........).r..P.................." a3.hex=010000000000000029a872c3bd50b1000000000000000000
+
+========== [LABEL END] name="recv-in" duration=15:08:57.443→15:09:27.444 hits=181 ==========
+[*] 桶增量(高到低):
+    0x7ffa9281bf2a (libaccs.dll+0xbf2a)  +24 hits
+      sample[0] ts=15:08:58.885 asc="........).r..P.................................................."
+      sample[1] ts=15:09:02.277 asc="........).r..P.................................................."
+    0x7ffa9281be91 (libaccs.dll+0xbe91)  +18 hits
+      sample[0] ts=15:08:58.884 asc="........).r..P.................................................."
+      sample[1] ts=15:09:02.276 asc="........).r..P.................................................."
+    0x7ffa9281bedc (libaccs.dll+0xbedc)  +16 hits
+      sample[0] ts=15:08:58.884 asc="........).r..P.................................................."
+      sample[1] ts=15:09:02.277 asc="........).r..P.................................................."
+    0x7ffa9281bfcb (libaccs.dll+0xbfcb)  +15 hits
+      sample[0] ts=15:08:58.883 asc="........).r..P.................................................."
+      sample[1] ts=15:09:02.275 asc="........).r..P.................................................."
+    0x7ffa9282ef58 (libaccs.dll+0x1ef58)  +13 hits
+      sample[0] ts=15:08:58.877 asc="........).r..P.................................................."
+      sample[1] ts=15:08:58.925 asc="........).r..P.................................................."
+    0x7ffa9282f612 (libaccs.dll+0x1f612)  +13 hits
+      sample[0] ts=15:08:58.879 asc="........).r..P.................................................."
+      sample[1] ts=15:08:58.926 asc="........).r..P.................................................."
+    0x7ffa9282f64e (libaccs.dll+0x1f64e)  +13 hits
+      sample[0] ts=15:08:58.879 asc="........).r..P.................................................."
+      sample[1] ts=15:08:58.927 asc="........).r..P.................................................."
+    0x7ffa9282f732 (libaccs.dll+0x1f732)  +13 hits
+      sample[0] ts=15:08:58.880 asc="........).r..P.................................................."
+      sample[1] ts=15:08:58.927 asc="........).r..P.................................................."
+    0x7ffa9282fd69 (libaccs.dll+0x1fd69)  +13 hits
+      sample[0] ts=15:08:58.920 asc="........).r..P.................................................."
+      sample[1] ts=15:08:58.924 asc="........).r..P.................................................."
+    0x7ffa92813998 (libaccs.dll+0x3998)  +7 hits
+      sample[0] ts=15:08:58.877 asc="........).r..P.................................................."
+      sample[1] ts=15:09:02.266 asc="........).r..P.................................................."
+    0x7ffa92813da7 (libaccs.dll+0x3da7)  +7 hits
+      sample[0] ts=15:08:58.878 asc="........).r..P.................................................."
+      sample[1] ts=15:09:02.268 asc="........).r..P.................................................."
+    0x7ffa9282f811 (libaccs.dll+0x1f811)  +7 hits
+      sample[0] ts=15:08:58.882 asc="........).r..P.................................................."
+      sample[1] ts=15:09:02.274 asc="........).r..P.................................................."
+    0x7ffa9282ff55 (libaccs.dll+0x1ff55)  +7 hits
+      sample[0] ts=15:08:58.921 asc="........).r..P.................................................."
+      sample[1] ts=15:09:02.311 asc="........).r..P.................................................."
+    0x7ffa928323d2 (libaccs.dll+0x223d2)  +7 hits
+      sample[0] ts=15:08:58.922 asc="........).r..P.................................................."
+      sample[1] ts=15:09:02.312 asc="........).r..P.................................................."
+    0x7ffa9283240a (libaccs.dll+0x2240a)  +7 hits
+      sample[0] ts=15:08:58.923 asc="........).r..P.................................................."
+      sample[1] ts=15:09:02.313 asc="........).r..P.................................................."
+    0x7ffa9281a3bb (libaccs.dll+0xa3bb)  +1 hits
+      sample[0] ts=15:09:18.309 asc="........).r..P.................................................."
+[HOST] recv-in unlabel done
+[HOST] final snapshot done
+
+[stat 15:09:27.474] total=397  a4-buckets=16  a3-versions=1  deviations=0
+  top a4 桶(按命中数):
+    0x7ffa9281bf2a (libaccs.dll+0xbf2a)  43 hits  15:07:59.974→15:09:23.442
+    0x7ffa9282ef58 (libaccs.dll+0x1ef58)  32 hits  15:07:59.963→15:09:12.659
+    0x7ffa9282f612 (libaccs.dll+0x1f612)  32 hits  15:07:59.965→15:09:12.659
+    0x7ffa9282f64e (libaccs.dll+0x1f64e)  32 hits  15:07:59.966→15:09:12.660
+    0x7ffa9282f732 (libaccs.dll+0x1f732)  32 hits  15:07:59.967→15:09:12.660
+    0x7ffa9281be91 (libaccs.dll+0xbe91)  32 hits  15:07:59.972→15:09:23.441
+    0x7ffa9282fd69 (libaccs.dll+0x1fd69)  32 hits  15:08:00.010→15:09:12.658
+    0x7ffa9281bedc (libaccs.dll+0xbedc)  30 hits  15:07:59.973→15:09:23.441
+
+[stat 15:09:42.476] total=397  a4-buckets=16  a3-versions=1  deviations=0
+  top a4 桶(按命中数):
+    0x7ffa9281bf2a (libaccs.dll+0xbf2a)  43 hits  15:07:59.974→15:09:23.442
+    0x7ffa9282ef58 (libaccs.dll+0x1ef58)  32 hits  15:07:59.963→15:09:12.659
+    0x7ffa9282f612 (libaccs.dll+0x1f612)  32 hits  15:07:59.965→15:09:12.659
+    0x7ffa9282f64e (libaccs.dll+0x1f64e)  32 hits  15:07:59.966→15:09:12.660
+    0x7ffa9282f732 (libaccs.dll+0x1f732)  32 hits  15:07:59.967→15:09:12.660
+    0x7ffa9281be91 (libaccs.dll+0xbe91)  32 hits  15:07:59.972→15:09:23.441
+    0x7ffa9282fd69 (libaccs.dll+0x1fd69)  32 hits  15:08:00.010→15:09:12.658
+    0x7ffa9281bedc (libaccs.dll+0xbedc)  30 hits  15:07:59.973→15:09:23.441
+
+[stat 15:09:57.485] total=397  a4-buckets=16  a3-versions=1  deviations=0
+  top a4 桶(按命中数):
+    0x7ffa9281bf2a (libaccs.dll+0xbf2a)  43 hits  15:07:59.974→15:09:23.442
+    0x7ffa9282ef58 (libaccs.dll+0x1ef58)  32 hits  15:07:59.963→15:09:12.659
+    0x7ffa9282f612 (libaccs.dll+0x1f612)  32 hits  15:07:59.965→15:09:12.659
+    0x7ffa9282f64e (libaccs.dll+0x1f64e)  32 hits  15:07:59.966→15:09:12.660
+    0x7ffa9282f732 (libaccs.dll+0x1f732)  32 hits  15:07:59.967→15:09:12.660
+    0x7ffa9281be91 (libaccs.dll+0xbe91)  32 hits  15:07:59.972→15:09:23.441
+    0x7ffa9282fd69 (libaccs.dll+0x1fd69)  32 hits  15:08:00.010→15:09:12.658
+    0x7ffa9281bedc (libaccs.dll+0xbedc)  30 hits  15:07:59.973→15:09:23.441

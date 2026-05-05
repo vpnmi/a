@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seerfar 商品管理工具</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#f5f6fa;color:#2d3436;min-height:100vh}
+.header{background:linear-gradient(135deg,#6C5CE7,#A29BFE);color:#fff;padding:20px 32px;display:flex;align-items:center;gap:12px}
+.header h1{font-size:20px;font-weight:600}
+.header .badge{background:rgba(255,255,255,.2);padding:4px 12px;border-radius:20px;font-size:13px}
+.container{max-width:1180px;margin:24px auto;padding:0 16px}
+.pl-table-wrap{overflow-x:auto;margin-top:12px;border:1px solid #eee;border-radius:8px}
+.pl-table{width:100%;border-collapse:collapse;font-size:13px}
+.pl-table th,.pl-table td{padding:10px 8px;text-align:left;border-bottom:1px solid #f0f0f0;vertical-align:middle}
+.pl-table th{background:#f8f9fa;color:#636e72;font-weight:600;white-space:nowrap}
+.pl-table tr:hover td{background:#fafbff}
+.pl-thumb{width:44px;height:44px;object-fit:contain;border-radius:4px;background:#f5f5f5}
+.pl-title{max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+.pl-muted{color:#999;font-size:12px}
+.pl-pager{display:flex;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}
+.pl-filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:8px}
+.pl-filters input,.pl-filters select{border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px}
+.pl-filters input[type=text]{min-width:160px}
+.pl-num{width:72px}
+.card{background:#fff;border-radius:12px;padding:20px 24px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.card h3{font-size:15px;margin-bottom:12px;color:#636e72}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:16px}
+.stat{background:#f8f9fa;border-radius:8px;padding:14px;text-align:center}
+.stat .num{font-size:24px;font-weight:700;color:#6C5CE7}
+.stat .label{font-size:12px;color:#999;margin-top:4px}
+.actions{display:flex;flex-direction:column;gap:10px}
+.action-row{display:flex;align-items:center;gap:10px;padding:12px 16px;background:#f8f9fa;border-radius:8px}
+.action-row .desc{flex:1;font-size:13px}
+.action-row .count{color:#e17055;font-weight:600;font-size:14px;min-width:60px;text-align:right}
+.btn{border:none;padding:8px 16px;border-radius:6px;font-size:13px;cursor:pointer;font-weight:500;transition:all .15s}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn-primary{background:#6C5CE7;color:#fff}
+.btn-primary:hover:not(:disabled){background:#5a4bd1}
+.btn-danger{background:#ff7675;color:#fff}
+.btn-danger:hover:not(:disabled){background:#e66767}
+.btn-ghost{background:#eee;color:#333}
+.btn-ghost:hover:not(:disabled){background:#ddd}
+.btn-sm{padding:6px 12px;font-size:12px}
+input[type=number]{border:1px solid #ddd;border-radius:6px;padding:6px 10px;width:80px;font-size:13px}
+.result{margin-top:8px;padding:10px 14px;border-radius:6px;font-size:13px;display:none}
+.result.success{display:block;background:#d4edda;color:#155724}
+.result.error{display:block;background:#f8d7da;color:#721c24}
+.sf-detail-pre{margin-top:12px;padding:12px;background:#1e1e1e;color:#d4d4d4;border-radius:8px;font-size:12px;overflow:auto;max-height:480px;white-space:pre-wrap;word-break:break-all;font-family:ui-monospace,monospace;display:none}
+.login-box{max-width:360px;margin:80px auto;background:#fff;border-radius:12px;padding:32px;box-shadow:0 4px 12px rgba(0,0,0,.1)}
+.login-box h2{text-align:center;margin-bottom:20px;color:#6C5CE7}
+.login-box input{width:100%;border:1px solid #ddd;border-radius:8px;padding:10px 14px;font-size:14px;margin-bottom:12px}
+.login-box .btn{width:100%;padding:10px}
+.samples{margin-top:8px;font-size:12px;color:#888;max-height:120px;overflow:auto}
+.samples div{padding:2px 0;border-bottom:1px solid #f0f0f0}
+.spinner{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const API = location.origin;
+let token = localStorage.getItem('sf_admin_token') || '';
+
+async function api(path, opts = {}) {
+  const headers = { 'Content-Type': 'application/json' };
+  if (token) headers['Authorization'] = 'Bearer ' + token;
+  const res = await fetch(API + path, { ...opts, headers });
+  return res.json();
+}
+
+function renderLogin() {
+  document.getElementById('app').innerHTML = `
+    <div class="login-box">
+      <h2>Seerfar 管理工具</h2>
+      <input id="user" placeholder="用户名" value="admin">
+      <input id="pass" type="password" placeholder="密码">
+      <button class="btn btn-primary" onclick="doLogin()">登录</button>
+      <div id="login-err" class="result"></div>
+    </div>`;
+}
+
+function renderForbidden() {
+  document.getElementById('app').innerHTML = `
+    <div class="login-box">
+      <h2>Access denied</h2>
+      <p style="color:#666;line-height:1.6;margin-bottom:16px">This page is limited to admin accounts.</p>
+      <button class="btn btn-ghost" onclick="localStorage.removeItem('sf_admin_token');token='';renderLogin()">Back to login</button>
+    </div>`;
+}
+
+async function doLogin() {
+  const username = document.getElementById('user').value;
+  const password = document.getElementById('pass').value;
+  const res = await api('/api/auth/login', { method: 'POST', body: JSON.stringify({ username, password }) });
+  if (res.ok) {
+    token = res.data.token;
+    localStorage.setItem('sf_admin_token', token);
+    if (res.data.user?.role === 'admin') renderMain();
+    else renderForbidden();
+  } else {
+    const el = document.getElementById('login-err');
+    el.className = 'result error'; el.textContent = res.error || '登录失败';
+  }
+}
+
+async function renderMain() {
+  const statsRes = await api('/api/stats');
+  const diagRes = await api('/api/diag/categories');
+  const stats = statsRes?.data || {};
+  const diag = diagRes?.data || {};
+
+  document.getElementById('app').innerHTML = `
+    <div class="header">
+      <div style="width:28px;height:28px;border-radius:6px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-weight:700">S</div>
+      <h1>商品管理工具</h1>
+      <div class="badge">${stats.total?.toLocaleString() || 0} 条商品</div>
+      <div style="flex:1"></div>
+      <button class="btn btn-ghost btn-sm" onclick="localStorage.removeItem('sf_admin_token');token='';renderLogin()">退出</button>
+    </div>
+    <div class="container">
+      <div class="card">
+        <h3>数据概览</h3>
+        <div class="stats">
+          <div class="stat"><div class="num">${(stats.total || 0).toLocaleString()}</div><div class="label">商品总数</div></div>
+          <div class="stat"><div class="num">${diag.fillRate || '0%'}</div><div class="label">类目填充率</div></div>
+          <div class="stat"><div class="num">${(diag.withCnPath || 0).toLocaleString()}</div><div class="label">有中文类目</div></div>
+          <div class="stat"><div class="num">${(diag.withLeafId || 0).toLocaleString()}</div><div class="label">有叶子类目ID</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>拉取详情测试</h3>
+        <p class="pl-muted" style="margin-bottom:10px;line-height:1.5">
+          请求 <code style="font-size:12px">POST …/claimProduct/wb/details</code>，参数 <code>ids</code> 必须是 <b>认领记录 ID</b>（长数字），不是 WB nmID。nmID 请用下方「SKU 串联」。
+          请在浏览器登录 <b>seerfar.cn</b> 后复制请求头 <b>Authorization</b>。与「爬虫账号」无关。
+        </p>
+        <div style="display:flex;flex-direction:column;gap:10px;max-width:720px">
+          <input type="password" id="sf-erp-token" autocomplete="off" placeholder="Seerfar JWT" style="width:100%;border:1px solid #ddd;border-radius:8px;padding:10px 14px;font-size:13px;box-sizing:border-box">
+          <input type="text" id="sf-visitor-id" autocomplete="off" placeholder="visitorId（可选，与抓包一致时可填）" style="width:100%;border:1px solid #ddd;border-radius:8px;padding:10px 14px;font-size:13px;box-sizing:border-box">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <input type="text" id="sf-detail-id" placeholder="认领记录 ID（多个用逗号或空格分隔）" style="flex:1;min-width:200px;border:1px solid #ddd;border-radius:8px;padding:10px 14px;font-size:13px;box-sizing:border-box">
+            <button type="button" class="btn btn-primary" onclick="pullDetailsTest()">拉取</button>
+          </div>
+        </div>
+        <div id="sf-detail-result" class="result"></div>
+        <pre id="sf-detail-output" class="sf-detail-pre"></pre>
+      </div>
+
+      <div class="card">
+        <h3>SKU 串联：进采集箱 → 认领 → 详情</h3>
+        <p class="pl-muted" style="margin-bottom:10px;line-height:1.5">
+          使用上方同一套 <b>Seerfar JWT</b>。流程：<code>product/collect/wb/batch</code> → <code>collectBox/wb/list</code>（<code>status:0</code> 待认领，按 <code>sku</code> 匹配 <code>id</code>）→ <code>claimProduct/wb/claim</code> → <code>claimProduct/wb/details</code>。列表会分页查找（每页 50，最多约 40 页）。
+          店铺 / 仓库见 <code>wb/shop/list</code>、<code>warehouse/wb/shopWarehouses</code>。
+        </p>
+        <div style="display:flex;flex-direction:column;gap:10px;max-width:720px">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <input type="text" id="sf-pipeline-sku" placeholder="WB nmID，多个逗号/空格分隔" value="175849686" style="flex:1;min-width:180px;border:1px solid #ddd;border-radius:8px;padding:10px 14px;font-size:13px;box-sizing:border-box">
+            <label class="pl-muted" style="display:flex;align-items:center;gap:6px;white-space:nowrap">
+              <input type="checkbox" id="sf-pipeline-include-variant" checked> includeVariant
+            </label>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <span class="pl-muted">shopId</span>
+            <input type="number" id="sf-pipeline-shop-id" placeholder="店铺 ID" style="width:140px;border:1px solid #ddd;border-radius:8px;padding:8px 10px;font-size:13px;box-sizing:border-box">
+            <span class="pl-muted">warehouseId</span>
+            <input type="text" id="sf-pipeline-warehouse-ids" placeholder="仓库 ID，多个逗号分隔" style="flex:1;min-width:160px;border:1px solid #ddd;border-radius:8px;padding:8px 10px;font-size:13px;box-sizing:border-box">
+          </div>
+          <button type="button" class="btn btn-primary" onclick="runSkuPipelineToDetails()" id="sf-pipeline-btn">执行串联</button>
+        </div>
+        <div id="sf-pipeline-result" class="result"></div>
+        <pre id="sf-pipeline-output" class="sf-detail-pre"></pre>
+      </div>
+
+      <div class="card">
+        <h3>商品列表</h3>
+        <p class="pl-muted" style="margin-bottom:10px">搜索标题、品牌、中文类目路径或精确 SKU；支持按平台、类目 ID、销量筛选。</p>
+        <div class="pl-filters">
+          <input type="text" id="pl-keyword" placeholder="关键字 / SKU">
+          <input type="text" id="pl-category-id" placeholder="类目/叶子 ID" class="pl-num" style="min-width:100px">
+          <label class="pl-muted">平台</label>
+          <select id="pl-platform">
+            <option value="all">全部</option>
+            <option value="wb">WB</option>
+            <option value="ozon">Ozon</option>
+            <option value="yemeidata">yemeidata</option>
+          </select>
+          <label class="pl-muted">排序</label>
+          <select id="pl-sort">
+            <option value="sales">月销量</option>
+            <option value="revenue">销售额</option>
+            <option value="price">价格</option>
+            <option value="reviewRating">评分</option>
+            <option value="reviewCount">评论数</option>
+            <option value="grossMargin">毛利率</option>
+            <option value="upDays">上架天数</option>
+          </select>
+          <select id="pl-dir">
+            <option value="DESC">降序</option>
+            <option value="ASC">升序</option>
+          </select>
+          <label class="pl-muted">每页</label>
+          <select id="pl-size">
+            <option value="20">20</option>
+            <option value="50" selected>50</option>
+            <option value="100">100</option>
+          </select>
+          <span class="pl-muted">销量≥</span>
+          <input type="number" id="pl-sales-min" placeholder="可选" min="0" class="pl-num">
+          <button type="button" class="btn btn-primary btn-sm" onclick="loadProductsList(1)">搜索</button>
+        </div>
+        <div id="pl-loading" class="pl-muted" style="display:none">加载中…</div>
+        <div id="pl-error" class="result error" style="display:none"></div>
+        <div class="pl-table-wrap">
+          <table class="pl-table">
+            <thead>
+              <tr>
+                <th>图</th>
+                <th>SKU</th>
+                <th>标题</th>
+                <th>平台</th>
+                <th>价格</th>
+                <th>月销量</th>
+                <th>类目(中)</th>
+                <th>链接</th>
+              </tr>
+            </thead>
+            <tbody id="pl-tbody">
+              <tr><td colspan="8" class="pl-muted" style="padding:24px;text-align:center">点击「搜索」加载数据</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pl-pager">
+          <button type="button" class="btn btn-ghost btn-sm" id="pl-prev" onclick="loadProductsList(plListPage - 1)" disabled>上一页</button>
+          <span id="pl-page-info" class="pl-muted">第 1 页</span>
+          <button type="button" class="btn btn-ghost btn-sm" id="pl-next" onclick="loadProductsList(plListPage + 1)" disabled>下一页</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>采集 Seerfar 数据</h3>
+        <p style="font-size:13px;color:#636e72;margin-bottom:12px;line-height:1.5">
+          使用你在 <b>seerfar.cn</b> 后台的登录邮箱与密码。本机需已安装 <b>Chrome</b> 或 Edge。先保存账号，再点「开始同步」。
+        </p>
+        <div style="font-size:12px;color:#999;margin-bottom:10px">
+          爬虫状态：
+          <span id="crawl-status">${stats.crawlerConfigured ? '已配置账号' : '未配置账号'}</span>
+          ${stats.syncing ? ' · <b style="color:#6C5CE7">同步进行中</b>' : ''}
+        </div>
+        <div style="font-size:12px;color:#888;margin-bottom:12px;max-height:40px;overflow:auto" id="crawl-last-msg">${(stats.syncMessage || '暂无').replace(/</g, '&lt;')}</div>
+        <input id="sf-email" type="email" autocomplete="username" placeholder="Seerfar 登录邮箱" style="width:100%;border:1px solid #ddd;border-radius:8px;padding:10px 14px;font-size:14px;margin-bottom:10px;box-sizing:border-box">
+        <input id="sf-pass" type="password" autocomplete="current-password" placeholder="Seerfar 登录密码" style="width:100%;border:1px solid #ddd;border-radius:8px;padding:10px 14px;font-size:14px;margin-bottom:12px;box-sizing:border-box">
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px">
+          <button class="btn btn-primary" onclick="saveCrawlerCreds()">保存爬虫账号</button>
+          <label style="font-size:13px;color:#636e72">平台</label>
+          <select id="sf-platform" style="border:1px solid #ddd;border-radius:6px;padding:8px 10px;font-size:13px">
+            <option value="both">WB + Ozon</option>
+            <option value="wb">仅 Wildberries</option>
+            <option value="ozon">仅 Ozon</option>
+          </select>
+          <button class="btn btn-primary" onclick="startSync()" style="background:#00b894">开始同步采集</button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="stopSync()">停止采集</button>
+        </div>
+        <div id="crawl-result" class="result"></div>
+      </div>
+
+      <div class="card">
+        <h3>批量删除</h3>
+        <div class="actions">
+          <div class="action-row" id="row-no_category">
+            <div class="desc">删除 <b>无类目信息</b> 的商品（类目路径全部为空）</div>
+            <div class="count" id="cnt-no_category">-</div>
+            <button class="btn btn-ghost btn-sm" onclick="preview('no_category')">预览</button>
+            <button class="btn btn-danger btn-sm" onclick="doDelete('no_category')">删除</button>
+          </div>
+          <div class="action-row" id="row-no_image">
+            <div class="desc">删除 <b>无图片</b> 的商品</div>
+            <div class="count" id="cnt-no_image">-</div>
+            <button class="btn btn-ghost btn-sm" onclick="preview('no_image')">预览</button>
+            <button class="btn btn-danger btn-sm" onclick="doDelete('no_image')">删除</button>
+          </div>
+          <div class="action-row" id="row-no_price">
+            <div class="desc">删除 <b>无价格</b> 的商品（价格为 0 或空）</div>
+            <div class="count" id="cnt-no_price">-</div>
+            <button class="btn btn-ghost btn-sm" onclick="preview('no_price')">预览</button>
+            <button class="btn btn-danger btn-sm" onclick="doDelete('no_price')">删除</button>
+          </div>
+          <div class="action-row" id="row-low_sales">
+            <div class="desc">删除 <b>低销量</b> 商品（月销量 < <input type="number" id="low-sales-threshold" value="10" min="0" style="width:65px"> ）</div>
+            <div class="count" id="cnt-low_sales">-</div>
+            <button class="btn btn-ghost btn-sm" onclick="preview('low_sales')">预览</button>
+            <button class="btn btn-danger btn-sm" onclick="doDelete('low_sales')">删除</button>
+          </div>
+          <div class="action-row" id="row-duplicates">
+            <div class="desc">删除 <b>重复商品</b>（相同标题+价格，保留一条）</div>
+            <div class="count" id="cnt-duplicates">-</div>
+            <button class="btn btn-ghost btn-sm" onclick="preview('duplicates')">预览</button>
+            <button class="btn btn-danger btn-sm" onclick="doDelete('duplicates')">删除</button>
+          </div>
+        </div>
+        <div id="action-result" class="result"></div>
+        <div id="action-samples" class="samples"></div>
+      </div>
+
+      <div class="card">
+        <h3>按 SKU 删除</h3>
+        <div style="display:flex;gap:8px">
+          <textarea id="sku-input" rows="3" placeholder="输入 SKU，每行一个或逗号分隔" style="flex:1;border:1px solid #ddd;border-radius:6px;padding:8px;font-size:13px;resize:vertical"></textarea>
+          <button class="btn btn-danger" onclick="doDeleteBySkus()" style="align-self:flex-start">删除</button>
+        </div>
+        <div id="sku-result" class="result"></div>
+      </div>
+
+      <div class="card">
+        <h3>清空数据库</h3>
+        <p style="font-size:13px;color:#999;margin-bottom:10px">清空所有商品数据（不可恢复）</p>
+        <button class="btn btn-danger" onclick="if(confirm('确定清空全部商品数据？此操作不可恢复！'))doClearAll()">清空全部数据</button>
+        <div id="clear-result" class="result"></div>
+      </div>
+    </div>`;
+
+  const erpTok = localStorage.getItem('sf_seerfar_erp_token');
+  if (erpTok) {
+    const el = document.getElementById('sf-erp-token');
+    if (el) el.value = erpTok;
+  }
+  const erpVid = localStorage.getItem('sf_seerfar_visitor_id');
+  if (erpVid) {
+    const vel = document.getElementById('sf-visitor-id');
+    if (vel) vel.value = erpVid;
+  }
+  const pipeShop = localStorage.getItem('sf_pipeline_shop_id');
+  if (pipeShop) {
+    const sid = document.getElementById('sf-pipeline-shop-id');
+    if (sid) sid.value = pipeShop;
+  }
+  const pipeWh = localStorage.getItem('sf_pipeline_warehouse_ids');
+  if (pipeWh) {
+    const wid = document.getElementById('sf-pipeline-warehouse-ids');
+    if (wid) wid.value = pipeWh;
+  }
+
+  previewAll();
+  bindProductListKeys();
+  loadProductsList(1);
+}
+
+async function pullDetailsTest() {
+  const tokenSf = (document.getElementById('sf-erp-token')?.value || '').trim();
+  const vid = (document.getElementById('sf-visitor-id')?.value || '').trim();
+  const idRaw = (document.getElementById('sf-detail-id')?.value || '').trim();
+  const msgEl = document.getElementById('sf-detail-result');
+  const pre = document.getElementById('sf-detail-output');
+  if (!msgEl || !pre) return;
+
+  if (!tokenSf) {
+    msgEl.textContent = '请填写 Seerfar JWT（在已登录的 seerfar.cn 标签页从网络请求里复制 Authorization）';
+    msgEl.className = 'result error';
+    return;
+  }
+  if (!idRaw) {
+    msgEl.textContent = '请输入认领记录 ID';
+    msgEl.className = 'result error';
+    return;
+  }
+
+  const bearer = tokenSf.replace(/^Bearer\s+/i, '').trim();
+  localStorage.setItem('sf_seerfar_erp_token', bearer);
+  if (vid) localStorage.setItem('sf_seerfar_visitor_id', vid);
+  else localStorage.removeItem('sf_seerfar_visitor_id');
+
+  const ids = idRaw.split(/[\s,，;；]+/).map((s) => s.trim()).filter(Boolean).map(String);
+  const headers = {
+    Accept: 'application/json, text/plain, */*',
+    'Content-Type': 'application/json',
+    Authorization: 'Bearer ' + bearer,
+    'Client-Language': 'zh-CN',
+    Origin: 'https://seerfar.cn',
+    Referer: 'https://seerfar.cn/',
+  };
+  if (vid) headers['visitorId'] = vid;
+
+  msgEl.textContent = '请求中…';
+  msgEl.className = 'result success';
+  pre.style.display = 'none';
+  pre.textContent = '';
+
+  const proxyRes = await api('/api/seerfar-erp-proxy', {
+    method: 'POST',
+    body: JSON.stringify({
+      url: 'https://www.seerfar.cn/erp-web/claimProduct/wb/details',
+      method: 'POST',
+      headers,
+      body: { ids, platform: 'WB' },
+    }),
+  });
+
+  if (!proxyRes.ok) {
+    msgEl.textContent = proxyRes.error || '请求失败';
+    msgEl.className = 'result error';
+    return;
+  }
+
+  const st = Number(proxyRes.status) || 0;
+  msgEl.textContent = 'HTTP ' + st;
+  msgEl.className = st >= 200 && st < 300 ? 'result success' : 'result error';
+
+  let raw = proxyRes.data;
+  if (typeof raw !== 'string') raw = raw == null ? '' : String(raw);
+  let display = raw;
+  try {
+    display = JSON.stringify(JSON.parse(raw), null, 2);
+  } catch {
+    display = raw;
+  }
+  pre.textContent = display;
+  pre.style.display = 'block';
+}
+
+function formatSeerfarProxyBlock(proxyRes) {
+  if (!proxyRes.ok) return '本地代理失败: ' + (proxyRes.error || '?');
+  const st = Number(proxyRes.status) || 0;
+  let raw = proxyRes.data;
+  if (typeof raw !== 'string') raw = raw == null ? '' : String(raw);
+  let body = raw;
+  try {
+    body = JSON.stringify(JSON.parse(raw), null, 2);
+  } catch {
+    body = raw;
+  }
+  return 'HTTP ' + st + '\n' + body;
+}
+
+function parseSeerfarJsonFromProxy(proxyRes) {
+  if (!proxyRes.ok) return { err: proxyRes.error || 'proxy fail' };
+  let raw = proxyRes.data;
+  if (typeof raw !== 'string') raw = raw == null ? '' : String(raw);
+  try {
+    return { json: JSON.parse(raw) };
+  } catch (e) {
+    return { err: '响应不是 JSON: ' + e.message };
+  }
+}
+
+/** 认领用的 collectBoxId 多为十几位以上数字；53619 这类是子账号/用户 id，不能当 collectBoxId */
+function isLikelySeerfarCollectBoxSnowflake(v) {
+  const s = String(v).trim();
+  if (!/^\d+$/.test(s)) return false;
+  return s.length >= 15;
+}
+
+function extractCollectBoxIdsFromBatch(parsed) {
+  const out = [];
+  const add = (v) => {
+    if (v == null || v === '') return;
+    const s = String(v).trim();
+    if (s) out.push(s);
+  };
+  const addRowIds = (item) => {
+    if (!item || typeof item !== 'object') return;
+    add(item.collectBoxId);
+    add(item.collectId);
+    const rowId = item.id;
+    if (rowId == null) return;
+    if (isLikelySeerfarCollectBoxSnowflake(rowId)) add(rowId);
+    else if (item.sku != null || item.nmId != null || item.nmID != null || item.nmid != null) add(rowId);
+  };
+  if (!parsed || typeof parsed !== 'object') return out;
+  const d = parsed.data;
+  if (d == null) return out;
+  if (Array.isArray(d)) {
+    for (const item of d) {
+      if (item && typeof item === 'object') {
+        addRowIds(item);
+      } else if (item != null && isLikelySeerfarCollectBoxSnowflake(item)) add(item);
+    }
+  } else if (typeof d === 'object') {
+    const lists = [d.collectBoxIds, d.ids, d.collectIds, d.list, d.records];
+    for (const arr of lists) {
+      if (!Array.isArray(arr)) continue;
+      for (const item of arr) {
+        if (item && typeof item === 'object') {
+          addRowIds(item);
+        } else if (item != null && isLikelySeerfarCollectBoxSnowflake(item)) add(item);
+      }
+    }
+    add(d.collectBoxId);
+    if (isLikelySeerfarCollectBoxSnowflake(d.id)) add(d.id);
+  }
+  return [...new Set(out)];
+}
+
+/** 在 extractCollectBoxIdsFromBatch 基础上，支持 data 为数组（按 sku/nmId 匹配）或 { "nmID": "collectBoxId" } 映射 */
+function extractCollectBoxIdsForSkus(parsed, skus) {
+  if (!parsed || typeof parsed !== 'object') return [];
+  const skuNums = new Set(skus.map((n) => Number(n)));
+  const skuStrs = new Set(skus.map((n) => String(n)));
+  const d = parsed.data;
+
+  if (Array.isArray(d)) {
+    const out = [];
+    for (const item of d) {
+      if (!item || typeof item !== 'object') continue;
+      const sRaw = item.sku ?? item.nmId ?? item.nmID ?? item.nmid;
+      const s = Number(sRaw);
+      if (!Number.isFinite(s) || !skuNums.has(s)) continue;
+      const id = item.collectBoxId ?? item.collectBoxID ?? item.id ?? item.collectId;
+      if (id != null) out.push(String(id));
+    }
+    if (out.length) return [...new Set(out)];
+  }
+
+  let ids = extractCollectBoxIdsFromBatch(parsed);
+  if (ids.length) return ids;
+
+  if (d && typeof d === 'object' && !Array.isArray(d)) {
+    for (const key of Object.keys(d)) {
+      if (!skuStrs.has(String(key))) continue;
+      const v = d[key];
+      if (v == null) continue;
+      if (typeof v === 'object') {
+        const id = v.collectBoxId ?? v.id ?? v.collectId;
+        if (id != null && (isLikelySeerfarCollectBoxSnowflake(id) || v.sku != null || v.nmId != null)) ids.push(String(id));
+      } else if (isLikelySeerfarCollectBoxSnowflake(v)) {
+        ids.push(String(v));
+      }
+    }
+  }
+  return [...new Set(ids)];
+}
+
+function extractClaimRecordIdsFromClaimResponse(parsed) {
+  const out = [];
+  const add = (v) => {
+    if (v == null || v === '') return;
+    const s = String(v).trim();
+    if (s) out.push(s);
+  };
+  if (!parsed || typeof parsed !== 'object') return out;
+  const d = parsed.data;
+  if (d == null) return out;
+  if (Array.isArray(d)) {
+    for (const item of d) {
+      if (item && typeof item === 'object') {
+        add(item.id);
+        add(item.claimProductId);
+        add(item.claimId);
+      }
+    }
+  } else if (typeof d === 'object') {
+    for (const k of Object.keys(d)) {
+      if (/^\d{15,}$/.test(k)) add(k);
+    }
+    const lists = [d.claimProductIds, d.ids, d.list, d.records];
+    for (const arr of lists) {
+      if (!Array.isArray(arr)) continue;
+      for (const item of arr) {
+        if (item && typeof item === 'object') {
+          add(item.id);
+          add(item.claimProductId);
+        } else add(item);
+      }
+    }
+  }
+  return [...new Set(out)];
+}
+
+/** 列表接口按页返回账号下「全部」待认领，不是只含本次 batch；日志只写摘要避免刷屏 */
+function summarizeCollectBoxListPage(parsedJson, skus, pageIdx, totalPg, skuToBoxId) {
+  const want = new Set(skus.map((n) => String(n)));
+  if (!parsedJson || typeof parsedJson !== 'object') return '(无法解析 JSON)';
+  if (Number(parsedJson.code) !== 200) {
+    try {
+      return JSON.stringify(parsedJson, null, 2).slice(0, 2000);
+    } catch {
+      return String(parsedJson);
+    }
+  }
+  const d = parsedJson.data || {};
+  const recs = d.records || [];
+  const hits = [];
+  for (const r of recs) {
+    const sk = r.sku != null ? String(r.sku).trim() : '';
+    if (!want.has(sk)) continue;
+    hits.push(sk + ' → ' + String(r.id));
+  }
+  const lines = [
+    '本页 ' + recs.length + ' 条 · 待认领合计 total=' + (d.total ?? '?') + ' · 第 ' + pageIdx + '/' + totalPg + ' 页',
+    '（此为 Seerfar 队列里全部待认领商品，含历史进箱；不是「只采集了你填的那一个」）',
+  ];
+  if (hits.length) lines.push('本页命中你填的 nmID: ' + hits.join('；'));
+  const got = skus.filter((n) => skuToBoxId.has(String(n))).map((s) => String(s) + '→' + skuToBoxId.get(String(s)));
+  if (got.length) lines.push('已累计匹配: ' + got.join('；'));
+  return lines.join('\n');
+}
+
+/** 待认领列表：POST collectBox/wb/list，按 records[].sku 匹配 nmID，取 records[].id 作为 collectBoxId */
+async function fetchWbCollectBoxIdsFromPendingList(headers, skus, pushLog) {
+  const skuStrSet = new Set(skus.map((n) => String(n)));
+  const skuToBoxId = new Map();
+  let pageNumber = 1;
+  let totalPages = 1;
+  const pageSize = 50;
+  const maxPages = 40;
+
+  while (pageNumber <= totalPages && pageNumber <= maxPages && skuToBoxId.size < skuStrSet.size) {
+    const listBody = {
+      platform: 'WB',
+      status: 0,
+      page: {
+        pageNumber,
+        pageSize: String(pageSize),
+        orders: [{ field: 'createTime', direction: 'DESC' }],
+      },
+    };
+    const rList = await api('/api/seerfar-erp-proxy', {
+      method: 'POST',
+      body: JSON.stringify({
+        url: 'https://www.seerfar.cn/erp-web/collectBox/wb/list',
+        method: 'POST',
+        headers,
+        body: listBody,
+      }),
+    });
+    if (!rList.ok) {
+      pushLog('1L collectBox/wb/list 第 ' + pageNumber + ' 页（代理失败）', formatSeerfarProxyBlock(rList));
+      return { err: rList.error || 'list proxy fail', boxIds: [], missing: skus.map(String) };
+    }
+    const pl = parseSeerfarJsonFromProxy(rList);
+    if (pl.err) {
+      pushLog('1L 第 ' + pageNumber + ' 页（解析失败）', formatSeerfarProxyBlock(rList));
+      return { err: pl.err, boxIds: [], missing: skus.map(String) };
+    }
+    if (pl.json.code != null && Number(pl.json.code) !== 200) {
+      pushLog('1L 第 ' + pageNumber + ' 页（业务错误，附原文）', formatSeerfarProxyBlock(rList));
+      return {
+        err: 'list ' + pl.json.code + ' ' + (pl.json.msg || ''),
+        boxIds: [],
+        missing: skus.map(String),
+      };
+    }
+    const pdata = pl.json.data;
+    totalPages = Math.max(1, Number(pdata && pdata.totalPages) || 1);
+    const records = (pdata && pdata.records) || [];
+    for (const rec of records) {
+      const sk = rec.sku != null ? String(rec.sku).trim() : '';
+      if (!skuStrSet.has(sk)) continue;
+      const bid = rec.id != null ? String(rec.id).trim() : '';
+      if (bid) skuToBoxId.set(sk, bid);
+    }
+    pushLog(
+      '1L collectBox/wb/list 第 ' + pageNumber + '/' + totalPages + ' 页',
+      summarizeCollectBoxListPage(pl.json, skus, pageNumber, totalPages, skuToBoxId),
+    );
+    pageNumber += 1;
+  }
+
+  const missing = skus.filter((n) => !skuToBoxId.has(String(n))).map((n) => String(n));
+  const boxIds = skus.map((n) => skuToBoxId.get(String(n))).filter(Boolean);
+  return { err: null, boxIds, missing };
+}
+
+async function runSkuPipelineToDetails() {
+  const msgEl = document.getElementById('sf-pipeline-result');
+  const outPre = document.getElementById('sf-pipeline-output');
+  const btn = document.getElementById('sf-pipeline-btn');
+  if (!msgEl || !outPre) return;
+
+  const tokenSf = (document.getElementById('sf-erp-token')?.value || '').trim();
+  const vid = (document.getElementById('sf-visitor-id')?.value || '').trim();
+  const skuRaw = (document.getElementById('sf-pipeline-sku')?.value || '').trim();
+  const shopRaw = (document.getElementById('sf-pipeline-shop-id')?.value || '').trim();
+  const whRaw = (document.getElementById('sf-pipeline-warehouse-ids')?.value || '').trim();
+  const includeVariant = !!document.getElementById('sf-pipeline-include-variant')?.checked;
+
+  const logs = [];
+  const pushLog = (title, text) => {
+    logs.push('=== ' + title + ' ===\n' + text);
+    outPre.textContent = logs.join('\n\n');
+    outPre.style.display = 'block';
+  };
+
+  if (!tokenSf) {
+    msgEl.textContent = '请先在上方填写 Seerfar JWT';
+    msgEl.className = 'result error';
+    return;
+  }
+  const skus = skuRaw
+    .split(/[\s,，;；]+/)
+    .map((s) => Number(String(s).trim()))
+    .filter((n) => Number.isFinite(n) && n > 0);
+  if (!skus.length) {
+    msgEl.textContent = '请填写有效的 WB nmID（数字）';
+    msgEl.className = 'result error';
+    return;
+  }
+  const shopId = Number(shopRaw);
+  if (!Number.isFinite(shopId) || shopId <= 0) {
+    msgEl.textContent = '请填写 shopId（数字，可从认领请求抓包复制）';
+    msgEl.className = 'result error';
+    return;
+  }
+  const warehouseIds = whRaw
+    .split(/[\s,，;；]+/)
+    .map((s) => Number(String(s).trim()))
+    .filter((n) => Number.isFinite(n) && n > 0);
+  if (!warehouseIds.length) {
+    msgEl.textContent = '请填写至少一个 warehouseId（数字，可从认领抓包里 warehouseId 数组复制）';
+    msgEl.className = 'result error';
+    return;
+  }
+
+  const bearer = tokenSf.replace(/^Bearer\s+/i, '').trim();
+  localStorage.setItem('sf_seerfar_erp_token', bearer);
+  if (vid) localStorage.setItem('sf_seerfar_visitor_id', vid);
+  else localStorage.removeItem('sf_seerfar_visitor_id');
+  localStorage.setItem('sf_pipeline_shop_id', String(shopId));
+  localStorage.setItem('sf_pipeline_warehouse_ids', whRaw.trim());
+
+  const headers = {
+    Accept: 'application/json, text/plain, */*',
+    'Content-Type': 'application/json',
+    Authorization: 'Bearer ' + bearer,
+    'Client-Language': 'zh-CN',
+    Origin: 'https://seerfar.cn',
+    Referer: 'https://seerfar.cn/',
+  };
+  if (vid) headers['visitorId'] = vid;
+
+  msgEl.textContent = '执行中…';
+  msgEl.className = 'result success';
+  outPre.style.display = 'none';
+  outPre.textContent = '';
+  if (btn) btn.disabled = true;
+
+  try {
+    const r1 = await api('/api/seerfar-erp-proxy', {
+      method: 'POST',
+      body: JSON.stringify({
+        url: 'https://www.seerfar.cn/erp-web/product/collect/wb/batch',
+        method: 'POST',
+        headers,
+        body: { platform: 'WB', includeVariant, skus },
+      }),
+    });
+    pushLog('1 进采集箱 product/collect/wb/batch', formatSeerfarProxyBlock(r1));
+    const p1 = parseSeerfarJsonFromProxy(r1);
+    if (p1.err) {
+      msgEl.textContent = '第 1 步: ' + p1.err;
+      msgEl.className = 'result error';
+      return;
+    }
+    if (p1.json.code != null && Number(p1.json.code) !== 200) {
+      msgEl.textContent = '第 1 步业务失败 code=' + p1.json.code + ' ' + (p1.json.msg || '');
+      msgEl.className = 'result error';
+      return;
+    }
+
+    const listRes = await fetchWbCollectBoxIdsFromPendingList(headers, skus, pushLog);
+    if (listRes.err) {
+      msgEl.textContent = '待认领列表: ' + listRes.err;
+      msgEl.className = 'result error';
+      return;
+    }
+    if (listRes.missing.length) {
+      msgEl.textContent =
+        '在待认领列表（最多翻 ' +
+        40 +
+        ' 页）未找到 nmID: ' +
+        listRes.missing.join(', ') +
+        '。请确认已进箱，或增大后台每页条数后重试。';
+      msgEl.className = 'result error';
+      return;
+    }
+    const boxIds = listRes.boxIds;
+    pushLog('解析得到 collectBoxIds（来自 collectBox/wb/list）', JSON.stringify(boxIds, null, 2));
+
+    const r2 = await api('/api/seerfar-erp-proxy', {
+      method: 'POST',
+      body: JSON.stringify({
+        url: 'https://www.seerfar.cn/erp-web/claimProduct/wb/claim',
+        method: 'POST',
+        headers,
+        body: {
+          claimPlatform: 'WB',
+          collectBoxIds: boxIds,
+          stock: null,
+          shopWarehouses: [{ shopId, warehouseId: warehouseIds }],
+          platform: 'WB',
+        },
+      }),
+    });
+    pushLog('2 认领 claimProduct/wb/claim', formatSeerfarProxyBlock(r2));
+    const p2 = parseSeerfarJsonFromProxy(r2);
+    if (p2.err) {
+      msgEl.textContent = '第 2 步: ' + p2.err;
+      msgEl.className = 'result error';
+      return;
+    }
+    if (p2.json.code != null && Number(p2.json.code) !== 200) {
+      msgEl.textContent = '第 2 步业务失败 code=' + p2.json.code + ' ' + (p2.json.msg || '');
+      msgEl.className = 'result error';
+      return;
+    }
+    const claimIds = extractClaimRecordIdsFromClaimResponse(p2.json);
+    if (!claimIds.length) {
+      msgEl.textContent = '第 2 步成功但未解析出认领记录 ID，无法自动拉详情；请从下方「2 认领」JSON 中查找 id，再用「拉取详情测试」';
+      msgEl.className = 'result error';
+      return;
+    }
+    pushLog('解析得到认领记录 ids（供 details）', JSON.stringify(claimIds, null, 2));
+
+    const r3 = await api('/api/seerfar-erp-proxy', {
+      method: 'POST',
+      body: JSON.stringify({
+        url: 'https://www.seerfar.cn/erp-web/claimProduct/wb/details',
+        method: 'POST',
+        headers,
+        body: { ids: claimIds, platform: 'WB' },
+      }),
+    });
+    pushLog('3 详情 claimProduct/wb/details', formatSeerfarProxyBlock(r3));
+    const p3 = parseSeerfarJsonFromProxy(r3);
+    if (p3.err) {
+      msgEl.textContent = '第 3 步: ' + p3.err;
+      msgEl.className = 'result error';
+      return;
+    }
+    if (p3.json.code != null && Number(p3.json.code) !== 200) {
+      msgEl.textContent = '第 3 步业务失败 code=' + p3.json.code + ' ' + (p3.json.msg || '');
+      msgEl.className = 'result error';
+      return;
+    }
+    msgEl.textContent = '串联完成（见下方各步响应）';
+    msgEl.className = 'result success';
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
+function showCrawlResult(msg, ok) {
+  const el = document.getElementById('crawl-result');
+  if (!el) return;
+  el.textContent = msg;
+  el.className = 'result ' + (ok ? 'success' : 'error');
+  setTimeout(() => { el.className = 'result'; }, 12000);
+}
+
+async function saveCrawlerCreds() {
+  const email = (document.getElementById('sf-email')?.value || '').trim();
+  const password = document.getElementById('sf-pass')?.value || '';
+  if (!email || !password) {
+    showCrawlResult('请填写 Seerfar 邮箱和密码', false);
+    return;
+  }
+  showCrawlResult('正在验证并保存…', true);
+  const res = await api('/api/crawler/login', {
+    method: 'POST',
+    body: JSON.stringify({ email, password }),
+  });
+  if (res.ok) {
+    showCrawlResult('已保存，服务器将用该账号登录 Seerfar 后台。', true);
+    const st = document.getElementById('crawl-status');
+    if (st) st.textContent = '已配置账号';
+  } else {
+    showCrawlResult(res.error || '保存失败', false);
+  }
+}
+
+async function stopSync() {
+  const res = await api('/api/sync/stop', { method: 'POST', body: JSON.stringify({}) });
+  if (res.ok) {
+    showCrawlResult(res.message || '已请求停止', true);
+  } else {
+    showCrawlResult(res.error || '停止失败', false);
+  }
+}
+
+async function startSync() {
+  const platform = document.getElementById('sf-platform')?.value || 'both';
+  showCrawlResult('正在请求启动同步（后台会打开浏览器采集，请稍候）…', true);
+  const res = await api('/api/sync', {
+    method: 'POST',
+    body: JSON.stringify({ platform, source: 'seerfar' }),
+  });
+  if (res.ok) {
+    showCrawlResult(res.message || '同步已启动，请稍后刷新页面查看商品数。', true);
+  } else {
+    showCrawlResult(res.error || '启动失败（是否已保存爬虫账号？）', false);
+  }
+}
+
+async function previewAll() {
+  for (const w of ['no_category', 'no_image', 'no_price', 'low_sales', 'duplicates']) {
+    preview(w, true);
+  }
+}
+
+async function preview(where, silent) {
+  const threshold = document.getElementById('low-sales-threshold')?.value || 10;
+  const res = await api(`/api/products/preview-delete?where=${where}&threshold=${threshold}`);
+  if (res.ok) {
+    document.getElementById('cnt-' + where).textContent = res.data.count + ' 条';
+    if (!silent && res.data.samples?.length) {
+      document.getElementById('action-samples').innerHTML = res.data.samples.map(s =>
+        `<div>${s.sku} | ${s.title?.substring(0, 40)} | ₽${s.price} | 销${s.sales}</div>`
+      ).join('');
+    }
+  }
+}
+
+async function doDelete(where) {
+  const cnt = document.getElementById('cnt-' + where).textContent;
+  if (cnt === '0 条') { showResult('action-result', '没有可删除的商品', false); return; }
+  if (!confirm(`确定删除 ${cnt} 商品？`)) return;
+
+  const threshold = document.getElementById('low-sales-threshold')?.value || 10;
+  let res;
+  if (where === 'no_category') {
+    res = await api('/api/products/no-category', { method: 'DELETE' });
+  } else {
+    res = await api('/api/products/batch', {
+      method: 'DELETE',
+      body: JSON.stringify({ where, threshold: Number(threshold) }),
+    });
+  }
+  if (res.ok) {
+    showResult('action-result', `已删除 ${res.data.deleted} 条商品 (${res.data.before} → ${res.data.after})`, true);
+    previewAll();
+    updateHeader(res.data.after);
+    if (typeof loadProductsList === 'function') loadProductsList(plListPage);
+  } else {
+    showResult('action-result', res.error || '删除失败', false);
+  }
+}
+
+async function doDeleteBySkus() {
+  const raw = document.getElementById('sku-input').value;
+  const skus = raw.split(/[\n,;，；\s]+/).map(s => s.trim()).filter(Boolean);
+  if (!skus.length) { showResult('sku-result', '请输入 SKU', false); return; }
+  if (!confirm(`确定删除 ${skus.length} 个 SKU？`)) return;
+
+  const res = await api('/api/products/batch', {
+    method: 'DELETE',
+    body: JSON.stringify({ skus }),
+  });
+  if (res.ok) {
+    showResult('sku-result', `已删除 ${res.data.deleted} 条 (${res.data.before} → ${res.data.after})`, true);
+    document.getElementById('sku-input').value = '';
+    previewAll();
+    updateHeader(res.data.after);
+    if (typeof loadProductsList === 'function') loadProductsList(plListPage);
+  } else {
+    showResult('sku-result', res.error || '删除失败', false);
+  }
+}
+
+async function doClearAll() {
+  const res = await api('/api/products/batch', {
+    method: 'DELETE',
+    body: JSON.stringify({ where: 'all' }),
+  });
+  showResult('clear-result', '功能暂未开放（防误操作）', false);
+}
+
+function showResult(id, msg, ok) {
+  const el = document.getElementById(id);
+  el.textContent = msg;
+  el.className = 'result ' + (ok ? 'success' : 'error');
+  setTimeout(() => { el.className = 'result'; }, 8000);
+}
+
+function updateHeader(total) {
+  const badge = document.querySelector('.badge');
+  if (badge) badge.textContent = total.toLocaleString() + ' 条商品';
+}
+
+let plListPage = 1;
+
+function escPl(s) {
+  if (s == null || s === undefined) return '';
+  return String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+async function loadProductsList(page) {
+  const tbody = document.getElementById('pl-tbody');
+  const errEl = document.getElementById('pl-error');
+  const loadEl = document.getElementById('pl-loading');
+  if (!tbody) return;
+  const p = Math.max(1, Number(page) || 1);
+  plListPage = p;
+
+  const keyword = (document.getElementById('pl-keyword')?.value || '').trim();
+  const categoryId = (document.getElementById('pl-category-id')?.value || '').trim();
+  const platform = document.getElementById('pl-platform')?.value || 'all';
+  const sort = document.getElementById('pl-sort')?.value || 'sales';
+  const dir = document.getElementById('pl-dir')?.value || 'DESC';
+  const size = document.getElementById('pl-size')?.value || '50';
+  const salesMinRaw = document.getElementById('pl-sales-min')?.value;
+  const salesMin = salesMinRaw !== '' && salesMinRaw != null && String(salesMinRaw).trim() !== ''
+    ? Number(salesMinRaw)
+    : NaN;
+
+  const qs = new URLSearchParams();
+  qs.set('page', String(plListPage));
+  qs.set('size', String(size));
+  qs.set('sort', sort);
+  qs.set('dir', dir);
+  if (keyword) qs.set('keyword', keyword);
+  if (categoryId) qs.set('categoryId', categoryId);
+  if (platform && platform !== 'all') qs.set('platform', platform);
+  if (!Number.isNaN(salesMin)) qs.set('salesMin', String(salesMin));
+
+  if (loadEl) loadEl.style.display = 'block';
+  if (errEl) {
+    errEl.style.display = 'none';
+    errEl.textContent = '';
+  }
+
+  const res = await api('/api/products?' + qs.toString());
+  if (loadEl) loadEl.style.display = 'none';
+
+  if (!res.ok) {
+    if (errEl) {
+      errEl.textContent = res.error || '加载失败';
+      errEl.style.display = 'block';
+    }
+    tbody.innerHTML = '<tr><td colspan="8" class="pl-muted" style="padding:24px;text-align:center">加载失败（是否已重新登录？）</td></tr>';
+    return;
+  }
+
+  const data = res.data || {};
+  const records = data.records || [];
+  const total = Number(data.total || 0);
+  const sizeNum = Math.max(1, Number(data.size || size));
+  const totalPages = Math.max(1, Math.ceil(total / sizeNum));
+
+  if (plListPage > totalPages) {
+    plListPage = totalPages;
+    return loadProductsList(plListPage);
+  }
+
+  const info = document.getElementById('pl-page-info');
+  if (info) {
+    info.textContent = '第 ' + plListPage + ' / ' + totalPages + ' 页 · 共 ' + total.toLocaleString() + ' 条';
+  }
+  const prev = document.getElementById('pl-prev');
+  const next = document.getElementById('pl-next');
+  if (prev) prev.disabled = plListPage <= 1;
+  if (next) next.disabled = plListPage >= totalPages;
+
+  if (!records.length) {
+    tbody.innerHTML = '<tr><td colspan="8" class="pl-muted" style="padding:24px;text-align:center">无数据，可调整筛选条件</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = records.map((r) => {
+    const img = r.imageUrl
+      ? '<img class="pl-thumb" src="' + escPl(r.imageUrl) + '" alt="" loading="lazy" referrerpolicy="no-referrer">'
+      : '<span class="pl-muted">—</span>';
+    const title = escPl(r.title || '');
+    const sku = escPl(r.sku || '');
+    const plat = escPl(r.sourcePlatform || '');
+    const priceNum = r.price != null ? Number(r.price) : NaN;
+    const price = !Number.isNaN(priceNum) ? priceNum.toLocaleString('zh-CN', { maximumFractionDigits: 2 }) : '—';
+    const sales = r.sales != null ? escPl(String(r.sales)) : '—';
+    const cat = escPl((r.categoryInfo && r.categoryInfo.cnTitlePath) || '');
+    const url = r.productUrl || '';
+    const link = url
+      ? '<a href="' + escPl(url) + '" target="_blank" rel="noopener">打开</a>'
+      : '—';
+    return (
+      '<tr>' +
+      '<td>' + img + '</td>' +
+      '<td><code style="font-size:12px">' + sku + '</code></td>' +
+      '<td><span class="pl-title" title="' + title + '">' + (title || '—') + '</span></td>' +
+      '<td>' + (plat || '—') + '</td>' +
+      '<td>₽' + price + '</td>' +
+      '<td>' + sales + '</td>' +
+      '<td><span class="pl-title" style="max-width:160px" title="' + cat + '">' + (cat || '—') + '</span></td>' +
+      '<td>' + link + '</td>' +
+      '</tr>'
+    );
+  }).join('');
+}
+
+function bindProductListKeys() {
+  const go = (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      loadProductsList(1);
+    }
+  };
+  ['pl-keyword', 'pl-category-id', 'pl-sales-min'].forEach((id) => {
+    document.getElementById(id)?.addEventListener('keydown', go);
+  });
+}
+
+(async () => {
+  if (!token) return renderLogin();
+  const check = await api('/api/auth/me');
+  if (check.ok && check.data?.role === 'admin') renderMain();
+  else if (check.ok) renderForbidden();
+  else renderLogin();
+})();
+</script>
+</body>
+</html>

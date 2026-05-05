@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>登录 - 订单管理系统</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #f0f2f5; }
+    .login-box { width: 100%; max-width: 360px; padding: 32px; background: #fff; border-radius: 8px; box-shadow: 0 2px 12px rgba(0,0,0,.08); }
+    .login-box h1 { margin: 0 0 8px; font-size: 20px; color: #333; }
+    .login-box .tip { color: #666; font-size: 13px; margin-bottom: 20px; }
+    .login-box input { display: block; width: 100%; padding: 10px 12px; margin-bottom: 12px; border: 1px solid #ddd; border-radius: 4px; font-size: 14px; }
+    .login-box button { width: 100%; padding: 10px; background: #2196F3; color: #fff; border: none; border-radius: 4px; font-size: 14px; cursor: pointer; }
+    .login-box button:hover { background: #1976D2; }
+    .login-box .err { color: #c00; font-size: 12px; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="login-box">
+    <h1>订单管理系统</h1>
+    <p class="tip">与桌面端同一账号，请输入用户名和密码。</p>
+    <input type="text" id="username" placeholder="用户名" autocomplete="username">
+    <input type="password" id="password" placeholder="密码" autocomplete="current-password">
+    <button id="btnLogin">登录</button>
+    <p class="err" id="loginErr"></p>
+  </div>
+  <script>
+    var nextUrl = new URLSearchParams(window.location.search).get('next');
+    if (nextUrl) localStorage.setItem('redirectAfterLogin', nextUrl);
+
+    var token = localStorage.getItem('auth_token');
+    if (token) {
+      fetch('/verify', { headers: { 'Authorization': 'Bearer ' + token } })
+        .then(function(r) { return r.json(); })
+        .then(function(result) {
+          if (result && result.authenticated) {
+            var redirectUrl = localStorage.getItem('redirectAfterLogin');
+            if (redirectUrl) {
+              localStorage.removeItem('redirectAfterLogin');
+              window.location.href = redirectUrl;
+            } else {
+              window.location.href = '/orders';
+            }
+          }
+        })
+        .catch(function() { localStorage.removeItem('auth_token'); });
+    }
+
+    document.getElementById('btnLogin').onclick = function() {
+      var username = document.getElementById('username').value.trim();
+      var password = document.getElementById('password').value;
+      document.getElementById('loginErr').textContent = '';
+      if (!username) {
+        document.getElementById('loginErr').textContent = '请输入用户名';
+        return;
+      }
+      fetch('/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username: username, password: password })
+      })
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        if (data && data.success && data.token) {
+          localStorage.setItem('auth_token', data.token);
+          var redirectUrl = localStorage.getItem('redirectAfterLogin');
+          if (redirectUrl) {
+            localStorage.removeItem('redirectAfterLogin');
+            window.location.href = redirectUrl;
+          } else {
+            window.location.href = '/orders';
+          }
+        } else {
+          document.getElementById('loginErr').textContent = (data && data.message) || '登录失败';
+        }
+      })
+      .catch(function(e) {
+        document.getElementById('loginErr').textContent = '请求失败，请确认服务已启动';
+      });
+    };
+  </script>
+</body>
+</html>

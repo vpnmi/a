@@ -1,0 +1,86 @@
+=== URL substring hits (_c.txt) ===
+49	seller
+20	supplier
+12	basket
+10	catalog
+2	marketplace
+2	detail
+1	wbcontent
+
+=== Top host + path prefix ===
+50	www.wildberries.ru /seller/4491660
+7	a.wb.ru /e/performance
+4	a.wb.ru /e/ec
+3	a.wb.ru /e/Filter_S
+2	www.wildberries.ru /__internal/catalog/menu/v12/api
+2	www.wildberries.ru /catalog/387625439/detail.aspxhttps://seerfar.cn/
+2	www.wildberries.ru /favicon.ico�)https://www.wildberries.ru/seller/4491660� � � � ��dHpIXjyX0AhQs0qng0vUWNOPeo
+2	www.wildberries.ru /__internal/u-catalog/sellers/v8/filters
+2	www.wildberries.ru /__internal/u-catalog/sellers/v4/catalog
+1	a.wb.ru /e/user_id
+1	a.wb.ru /e/pageview
+1	static-basket-01.wbbasket.ru /vol0/data/prodversion-front-v2.json
+1	www.wildberries.ru /favicon.ico����:�)https://www.wildberries.ru/seller/4491660)https://www.wildberries.ru/sel
+1	www.wildberries.ru /seller/4491660� ����������Ϣ�W/EdTws2zGNAZczVJqyzOg==P��)https://www.wildberries.ru/sel
+1	www.wildberries.ru /seller/4491660� ����������΢�W/EdTws2zGNAZczVJqyzOg==���)https://www.wildberries.ru/se
+1	www.wildberries.ru /favicon.ico�)https://www.wildberries.ru/seller/4491660� � � � ��aQOSeC+EuiMCISUp34gEd7RfM/
+1	a.wb.ru /e/AB_Test_Splitter_Request
+1	marketplace-sentry.wb.ru /api/183/envelope/
+1	static-basket-01.wbbasket.ru /vol0/data/settings-front.json.hash
+1	www.wildberries.ru /favicon.ico����:�)https://www.wildberries.ru/seller/4491660)https://www.wildberries.ru/sel
+1	www.wildberries.ru /seller/4491660� ����������Ϣ�W/EdTws2zGNAZczVJqyzOg==���)https://www.wildberries.ru/se
+1	static-basket-01.wbbasket.ru /vol0/data/promotion-creatives.json.hash
+1	a.wb.ru /e/Carousel_Block_S
+1	suppliers-shipment-2.wildberries.ru /api/v1/suppliers/4491660
+1	a.wb.ru /e/Seller_Info_S
+1	a.wb.ru /e/Catalog_Supplier_V
+1	a.wb.ru /e/Screen_V
+
+=== Response body keyword hits (sessions) ===
+6	inn
+4	entity
+2	legal
+2	country
+2	supplierid
+2	"supplier"
+2	"brand"
+2	kpp
+1	vendor
+1	sellerid
+1	brandname
+
+=== Snippets (truncated, for structure only) ===
+b'"brand"'	7069766657,"dist":111,"root":472722672,"kindId":0,"brand":"HONOR","brandId":24012,"siteBrandId":0,"colors":[{"name":"серый","id":8421504}],"subjectId":2290,"subjectParentId":6238,"name"
+b'"brand"'	7069766657,"dist":111,"root":472722672,"kindId":0,"brand":"HONOR","brandId":24012,"siteBrandId":0,"colors":[{"name":"серый","id":8421504}],"subjectId":2290,"subjectParentId":6238,"name"
+b'"supplier"'	","entity":"ноутбуки","matchId":186163827,"supplier":"Мировая электроника","supplierId":4491660,"supplierRating":4.9,"supplierFlags":6080,"pics":15,"rating":5,"revi
+b'"supplier"'	","entity":"ноутбуки","matchId":186163827,"supplier":"Мировая электроника","supplierId":4491660,"supplierRating":4.9,"supplierFlags":6080,"pics":15,"rating":5,"revi
+b'brandname'	u/catalog/374933130/detail.aspx","brandId":24012,"brandName":"HONOR","brandUrl":null,"imageUrl":"https://basket-22.wbbasket.ru/vol3749/part374933/374933130/images/c246x328/1.webp","sellerId"
+b'country'	ss="simple-menu__item header__currency j-b-header-country"> <span class="simple-menu__link simple-menu__link--country j-wba-header-item" data-wba-header-name="Country"> <span class="simple-m
+b'country'	r":"15316272977","currency":"CNY","company":null,"countryCode":null,"timezoneId":null,"regtime":1761247991443,"sex":"0","avatar":"","status":"0","delFlag":"0","loginIp":"114.92.117.223","log
+b'entity'	etails: aggregate all stores under the same legal entity</h3><p><img src=\"https://seerfar-cn.tos-cn-beijing.volces.com/public/prod/systemMessage/20260128180955A006.PNG\" alt=\"\" data-href=
+b'entity'	etails: aggregate all stores under the same legal entity</h3><p><img src=\"https://seerfar-cn.tos-cn-beijing.volces.com/public/prod/systemMessage/20260128180955A006.PNG\" alt=\"\" data-href=
+b'inn'	/wibes.ru/clips?utm_source=main_topbar&utm_medium=inner_wb" class="simple-menu__switch-item" target="_blank"><span class="simple-menu__wibes-logo">Wibes</span></a> </div> </li> </ul> <div cl
+b'inn'	"name":"Гостиная","url":"/catalog/dom/gostinnaya","shardKey":"blackhole","rawQuery":"subject=330;451;783;937;1133;1157;1158;1262;1263;1348;1387;1443;1503;1617;1619;1621;1714;1891;189
+b'kpp'	nFLpGDPyALMxs8paZTNg5goHzCg/NgMW5p5SAS9be67xGEE69NKPP97U8af8liqvuJ52F5vR5Oju3w6mCrOqHKc/pXCIwwZhT151TqqQ"}],"totalQuantity":1,"meta":{"tokens":[]}},{"id":735862122,"__sort":65347,"ksort":186
+b'kpp'	xCbPcz7y6B7PXas5uJUhHG5GJ0zepBjezF/bYAGCmc3KWj6vAYKpp7eiPTx9VdUEb1J+w5nSok7wUe88dLbc4fyKH8AKriX8whU+7ee2Cfiv6vevl6EYkOr2pkDxm8vs5E6lOh60nDurMLmqbdu+ZAcV4oRf+cq0zZIoeCeGkZpNj7+b1lhKG0jFL9cGC3
+b'legal'	pany details: aggregate all stores under the same legal entity</h3><p><img src=\"https://seerfar-cn.tos-cn-beijing.volces.com/public/prod/systemMessage/20260128180955A006.PNG\" alt=\"\" data
+b'legal'	pany details: aggregate all stores under the same legal entity</h3><p><img src=\"https://seerfar-cn.tos-cn-beijing.volces.com/public/prod/systemMessage/20260128180955A006.PNG\" alt=\"\" data
+b'sellerid'	749/part374933/374933130/images/c246x328/1.webp","sellerId":4491660,"sellerName":"Мировая электроника","sellers":null,"fulfillment":["FBS_OVERSEAS"],"weight":null,"question
+b'supplierid'	upplier":"Мировая электроника","supplierId":4491660,"supplierRating":4.9,"supplierFlags":6080,"pics":15,"rating":5,"reviewRating":4.8,"nmReviewRating":4.8,"feedbacks":127,"
+b'supplierid'	upplier":"Мировая электроника","supplierId":4491660,"supplierRating":4.9,"supplierFlags":6080,"pics":15,"rating":5,"reviewRating":4.8,"nmReviewRating":4.8,"feedbacks":127,"
+b'vendor'	/static-basket-01.wbbasket.ru/vol2/site/app/react-vendors.fca2be27c300c922c0b9.js" fetchpriority="high"></script> <script src="https://static-basket-01.wbbasket.ru/vol2/site/app/react-app.20
+
+=== Sample URLs ===
+https://www.wildberries.ru/__internal/catalog/menu/v12/api?appType=1&dest=-1257786&id=131289&lang=ru&locale=ru
+https://static-basket-01.wbbasket.ru/vol0/data/prodversion-front-v2.json
+https://www.wildberries.ru/catalog/387625439/detail.aspxhttps://seerfar.cn/
+https://static-basket-01.wbbasket.ru/vol0/data/settings-front.json.hash
+https://www.wildberries.ru/catalog/387625439/detail.aspxhttps://seerfar.cn/
+https://static-basket-01.wbbasket.ru/vol0/data/promotion-creatives.json.hash
+https://www.wildberries.ru/__internal/catalog/menu/v12/api?appType=1&dest=-1257786&id=131776&lang=ru&locale=ru
+https://www.wildberries.ru/__internal/u-catalog/sellers/v8/filters?ab_testing=false&appType=1&curr=rub&dest=-1257786&filters=xsubject&hide_vflags=4294967296&spp=30&supplier=4491660
+https://www.wildberries.ru/__internal/u-catalog/sellers/v4/catalog?ab_testing=false&appType=1&curr=rub&dest=-1257786&hide_vflags=4294967296&lang=ru&page=1&sort=popular&spp=30&supplier=4491660
+https://suppliers-shipment-2.wildberries.ru/api/v1/suppliers/4491660?curr=RUB
+https://www.wildberries.ru/__internal/u-catalog/sellers/v4/catalog?ab_testing=false&appType=1&curr=rub&dest=-1257786&hide_vflags=4294967296&lang=ru&page=1&sort=popular&spp=30&supplier=4491660
+https://a.wb.ru/e/Catalog_Supplier_V?t=%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%BD%D0%B5%D1%82%E2%80%91%D0%BC%D0%B0%D0%B3%D0%B0%D0%B7%D0%B8%D0%BD%20Wildberries%3A%20%D1%88%D0%B8%D1%80%D0%BE%D0%BA%D0%B8%D0%B9%20%D0%B0%D1%81%D1%81%D0%BE%D1%80%D1%82%D0%B8%D0%BC%D0%B5%D0%BD%D1%82%20%D1%82%D0%BE%D0%B2%D0%B0%D1%80%D0%BE%D0%B2%20-%20%D1%81%D0%BA%D0%B8%D0%B4%D0%BA%D0%B8%20%D0%BA%D0%B0%D0%B6%D0%B4%D1%8B%D0%B9%20%D0%B4%D0%B5%D0%BD%D1%8C!&u=https%3A%2F%2Fwww.wildb
+https://www.wildberries.ru/__internal/u-catalog/sellers/v8/filters?ab_testing=false&appType=1&curr=rub&dest=-1257786&hide_vflags=4294967296&lang=ru&spp=30&supplier=4491660

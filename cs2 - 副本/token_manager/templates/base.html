@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Token 管理面板{% endblock %}</title>
+<link rel="stylesheet" href="/static/css/app.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<nav class="sidebar">
+  <div class="sidebar-brand">
+    <h1>Token 管理面板</h1>
+    <span>API Pool Manager</span>
+  </div>
+  <div class="sidebar-nav">
+    <a href="/" class="nav-item {% if page == 'dashboard' %}active{% endif %}">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>
+      仪表盘
+    </a>
+    <a href="/tokens" class="nav-item {% if page == 'tokens' %}active{% endif %}">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-3a1 1 0 01.293-.707l6.95-6.95A6 6 0 0121 9z"/></svg>
+      GPT Token
+    </a>
+    <a href="/gemini" class="nav-item {% if page == 'gemini' %}active{% endif %}">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+      Gemini Token
+    </a>
+    <a href="/grok" class="nav-item {% if page == 'grok' %}active{% endif %}">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      Grok2API
+    </a>
+    <a href="/logs" class="nav-item {% if page == 'logs' %}active{% endif %}">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+      日志
+    </a>
+    <a href="/settings" class="nav-item {% if page == 'settings' %}active{% endif %}">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+      设置
+    </a>
+    <div style="border-top:1px solid rgba(255,255,255,.1);margin:10px 12px;"></div>
+    <a id="nav-link-newapi" href="#" class="nav-item">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.66 0 3-4.03 3-9s-1.34-9-3-9m0 18c-1.66 0-3-4.03-3-9s1.34-9 3-9m-9 9a9 9 0 019-9"/></svg>
+      New API
+    </a>
+    <a id="nav-link-grok" href="#" class="nav-item">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      Grok 管理
+    </a>
+  </div>
+  <div class="sidebar-footer" id="svc-footer" data-c2="{{ public_chat2api_port }}" data-gk="{{ public_grok2api_port }}" style="font-size:12px;line-height:1.5;"></div>
+</nav>
+
+<div class="main">
+  <div class="topbar">
+    <span class="topbar-title">{% block topbar_title %}{% endblock %}</span>
+    <div style="display:flex;align-items:center;gap:14px;font-size:13px;color:var(--text-muted);flex-wrap:wrap;">
+      <span id="chat2api-status" style="display:flex;align-items:center;gap:5px;">
+        <span style="width:8px;height:8px;border-radius:50%;background:#94a3b8;display:inline-block;" id="status-dot"></span>
+        chat2api
+      </span>
+      <span id="grok2api-status" style="display:flex;align-items:center;gap:5px;">
+        <span style="width:8px;height:8px;border-radius:50%;background:#94a3b8;display:inline-block;" id="grok-status-dot"></span>
+        grok2api
+      </span>
+    </div>
+  </div>
+  <div class="page-body">
+    {% block content %}{% endblock %}
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+function showToast(msg, type='info') {
+  const c = document.getElementById('toastContainer');
+  const el = document.createElement('div');
+  el.className = `toast toast-${type}`;
+  el.textContent = msg;
+  c.appendChild(el);
+  setTimeout(() => el.remove(), 3000);
+}
+
+async function api(method, url, body, timeoutMs = 30000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const opts = {
+      method,
+      headers: {'Content-Type':'application/json'},
+      signal: controller.signal,
+    };
+    if (body !== undefined && body !== null) opts.body = JSON.stringify(body);
+
+    const r = await fetch(url, opts);
+
+    if (r.redirected && /\/login(\?|$)/.test(r.url)) {
+      throw new Error('登录状态已失效，请先到 New API 重新登录。');
+    }
+
+    const ct = (r.headers.get('content-type') || '').toLowerCase();
+    let data = null;
+    let text = '';
+
+    if (ct.includes('application/json')) {
+      try { data = await r.json(); } catch (_) {}
+    } else {
+      text = await r.text();
+      if (text) {
+        try { data = JSON.parse(text); } catch (_) {}
+      }
+    }
+
+    if (!r.ok) {
+      const detail = (data && (data.detail || data.message || data.error))
+        ? (data.detail || data.message || data.error)
+        : (text || `HTTP ${r.status}`);
+      throw new Error(typeof detail === 'string' ? detail : JSON.stringify(detail));
+    }
+
+    if (data !== null) return data;
+    return {};
+  } catch (e) {
+    if (e && e.name === 'AbortError') {
+      throw new Error(`请求超时（${Math.round(timeoutMs / 1000)}s）`);
+    }
+    throw e;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+const _CHAT2API_PORT = {{ public_chat2api_port }};
+const _GROK2API_PORT = {{ public_grok2api_port }};
+
+(function initSvcFooter() {
+  const el = document.getElementById('svc-footer');
+  if (!el) return;
+  const h = location.hostname;
+  const c2 = el.getAttribute('data-c2');
+  const gk = el.getAttribute('data-gk');
+  el.innerHTML = '<a href="http://' + h + ':' + c2 + '/" target="_blank" rel="noopener" style="color:var(--text-muted);">chat2api :' + c2 + '</a>' +
+    ' <span style="opacity:.5">·</span> ' +
+    '<a href="http://' + h + ':' + gk + '/admin" target="_blank" rel="noopener" style="color:var(--text-muted);">grok2api :' + gk + '</a>' +
+    ' <span style="opacity:.5">·</span> ' +
+    '<span style="color:var(--text-muted);">manager :5010</span>';
+})();
+
+async function checkStatus() {
+  const h = location.hostname;
+  try {
+    await fetch('http://' + h + ':' + _CHAT2API_PORT + '/', { signal: AbortSignal.timeout(2500) });
+    document.getElementById('status-dot').style.background = '#22c55e';
+  } catch (e) {
+    document.getElementById('status-dot').style.background = '#ef4444';
+  }
+  try {
+    const r = await fetch('http://' + h + ':' + _GROK2API_PORT + '/health', { signal: AbortSignal.timeout(2500) });
+    document.getElementById('grok-status-dot').style.background = r.ok ? '#22c55e' : '#ef4444';
+  } catch (e) {
+    document.getElementById('grok-status-dot').style.background = '#ef4444';
+  }
+}
+checkStatus();
+setInterval(checkStatus, 30000);
+
+(function initCrossLinks() {
+  var h = location.hostname;
+  var a = document.getElementById('nav-link-newapi');
+  var g = document.getElementById('nav-link-grok');
+  if (a) a.href = 'http://' + h + ':3000/console';
+  if (g) g.href = 'http://' + h + ':8000/admin/account';
+})();
+</script>
+
+{% block scripts %}{% endblock %}
+</body>
+</html>

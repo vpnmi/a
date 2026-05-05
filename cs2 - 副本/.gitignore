@@ -1,0 +1,4 @@
+# Local secrets for session file tests (never commit)
+chatgpt_session.json
+*_chatgpt_session.json
+gpt_web_cookie.txt

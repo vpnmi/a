@@ -1,0 +1,79 @@
+[*] attach pid=49964
+[*] log=c:\Users\li\Desktop\curosr\qianiu\tools\out\disasm_49964_v31_1777425353.log
+
+========== results JSON (compact) ==========
+{
+  "registerPushCb": {
+    "name": "registerPushCb",
+    "rva": 10064,
+    "count": 80,
+    "stores": [
+      {
+        "off": "0x27de",
+        "mnem": "mov",
+        "op": "rdi, qword ptr [rcx]"
+      }
+    ]
+  },
+  "registerConnectCb": {
+    "name": "registerConnectCb",
+    "rva": 10992,
+    "count": 12,
+    "stores": []
+  },
+  "bindApp": {
+    "name": "bindApp",
+    "rva": 11072,
+    "count": 80,
+    "stores": [
+      {
+        "off": "0x2b7a",
+        "mnem": "mov",
+        "op": "rax, qword ptr [rcx + 8]"
+      },
+      {
+        "off": "0x2caa",
+        "mnem": "mov",
+        "op": "rcx, qword ptr [rcx - 8]"
+      }
+    ]
+  },
+  "bindUser": {
+    "name": "bindUser",
+    "rva": 11840,
+    "count": 80,
+    "stores": [
+      {
+        "off": "0x2f98",
+        "mnem": "mov",
+        "op": "rcx, qword ptr [rcx - 8]"
+      }
+    ]
+  },
+  "init": {
+    "name": "init",
+    "rva": 7360,
+    "count": 80,
+    "stores": []
+  },
+  "getClient": {
+    "name": "getClient",
+    "rva": 9760,
+    "count": 64,
+    "stores": []
+  }
+}
+
+========== summary ==========
+[★] registerPushCb (libaccs+0x2750) 找到 1 个 STORE-TO-THIS:
+      0x27de: mov rdi, qword ptr [rcx]
+    registerConnectCb: no STORE-TO-THIS captured
+[★] bindApp (libaccs+0x2b40) 找到 2 个 STORE-TO-THIS:
+      0x2b7a: mov rax, qword ptr [rcx + 8]
+      0x2caa: mov rcx, qword ptr [rcx - 8]
+[★] bindUser (libaccs+0x2e40) 找到 1 个 STORE-TO-THIS:
+      0x2f98: mov rcx, qword ptr [rcx - 8]
+    init: no STORE-TO-THIS captured
+    getClient: no STORE-TO-THIS captured
+
+[*] log saved: c:\Users\li\Desktop\curosr\qianiu\tools\out\disasm_49964_v31_1777425353.log

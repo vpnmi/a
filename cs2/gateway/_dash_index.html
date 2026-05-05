@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>tejiaapi.com 站点导航</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif; }
+body { min-height: 100vh; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 30px 20px 60px; color: #1f2937; }
+.wrap { max-width: 1200px; margin: 0 auto; }
+header { text-align: center; margin-bottom: 36px; color: #fff; }
+header h1 { font-size: 36px; font-weight: 700; margin-bottom: 8px; letter-spacing: 1px; }
+header .sub { font-size: 14px; opacity: .85; }
+header .sub a { color: #fff; text-decoration: underline; opacity: .9; }
+.section { background: rgba(255,255,255,.96); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-radius: 16px; padding: 24px 28px; margin-bottom: 22px; box-shadow: 0 8px 30px rgba(0,0,0,.12); }
+.section-head { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 2px solid #f3f4f6; }
+.section-head .icon { font-size: 22px; }
+.section-head h2 { font-size: 19px; font-weight: 600; color: #1f2937; }
+.section-head .desc { font-size: 12px; color: #6b7280; margin-left: auto; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 16px 18px; transition: all .2s; cursor: pointer; text-decoration: none; color: inherit; display: flex; flex-direction: column; gap: 6px; position: relative; overflow: hidden; }
+.card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--accent, #4f46e5); }
+.card:hover { transform: translateY(-2px); border-color: var(--accent, #4f46e5); box-shadow: 0 6px 18px rgba(79,70,229,.15); }
+.card .name { font-size: 15px; font-weight: 600; color: #1f2937; display: flex; align-items: center; gap: 8px; }
+.card .name .emoji { font-size: 18px; }
+.card .url { font-size: 12px; color: #6b7280; font-family: ui-monospace, "SF Mono", Menlo, monospace; word-break: break-all; }
+.card .desc { font-size: 12px; color: #4b5563; line-height: 1.5; margin-top: 4px; }
+.card .badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 10px; font-weight: 600; }
+.badge.public { background: #d1fae5; color: #065f46; }
+.badge.admin { background: #fee2e2; color: #991b1b; }
+.badge.infra { background: #e0e7ff; color: #3730a3; }
+.card.public { --accent: #10b981; }
+.card.admin { --accent: #ef4444; }
+.card.infra { --accent: #6366f1; }
+footer { text-align: center; margin-top: 30px; color: rgba(255,255,255,.7); font-size: 12px; }
+footer code { background: rgba(255,255,255,.15); padding: 2px 6px; border-radius: 4px; font-family: ui-monospace, monospace; }
+@media (max-width: 600px) {
+  header h1 { font-size: 28px; }
+  .section { padding: 18px 16px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>🚀 tejiaapi.com</h1>
+  <div class="sub">站点 / 服务 导航 · <a href="https://chat.tejiaapi.com/" target="_blank" rel="noopener">进入聊天</a></div>
+</header>
+
+<!-- 用户面向站点 -->
+<div class="section">
+  <div class="section-head">
+    <span class="icon">👥</span>
+    <h2>用户面向</h2>
+    <span class="desc">普通用户使用的入口</span>
+  </div>
+  <div class="grid">
+    <a class="card public" href="https://chat.tejiaapi.com/" target="_blank" rel="noopener">
+      <div class="name"><span class="emoji">💬</span>聊天主站 <span class="badge public">PUBLIC</span></div>
+      <div class="url">chat.tejiaapi.com</div>
+      <div class="desc">OpenWebUI 自定义 fork。登录后选模型 (Grok / Gemini / Claude / OpenAI) 直接对话、画图、生成视频。</div>
+    </a>
+    <a class="card public" href="https://chat.tejiaapi.com/signup" target="_blank" rel="noopener">
+      <div class="name"><span class="emoji">📝</span>注册账号 <span class="badge public">PUBLIC</span></div>
+      <div class="url">chat.tejiaapi.com/signup</div>
+      <div class="desc">激活码注册入口。支持邀请链接 <code>/signup/&lt;平台&gt;/&lt;激活码&gt;</code> 一键激活并锁定平台。</div>
+    </a>
+    <a class="card public" href="https://chat.tejiaapi.com/my" target="_blank" rel="noopener">
+      <div class="name"><span class="emoji">💰</span>我的余额 / 充值 <span class="badge public">PUBLIC</span></div>
+      <div class="url">chat.tejiaapi.com/my</div>
+      <div class="desc">查看各平台余额 / 今日用量 / 模型每日额度 / 流水。每个平台卡片底部有独立激活码输入框。</div>
+    </a>
+  </div>
+</div>
+
+<!-- 运营管理 -->
+<div class="section">
+  <div class="section-head">
+    <span class="icon">⚙️</span>
+    <h2>运营管理</h2>
+    <span class="desc">业务后台 (你自己用)</span>
+  </div>
+  <div class="grid">
+    <a class="card admin" href="https://admin.tejiaapi.com/" target="_blank" rel="noopener">
+      <div class="name"><span class="emoji">🛠️</span>运营后台 <span class="badge admin">ADMIN</span></div>
+      <div class="url">admin.tejiaapi.com</div>
+      <div class="desc">套餐管理 (平台/模型/限额) · 通用激活码批量生成 · 用户列表 (邮箱搜索) · 调余额 · 购买地址配置 · 仪表盘.</div>
+    </a>
+    <a class="card admin" href="https://api.tejiaapi.com/" target="_blank" rel="noopener">
+      <div class="name"><span class="emoji">🔀</span>Newapi 路由后台 <span class="badge admin">ADMIN</span></div>
+      <div class="url">api.tejiaapi.com</div>
+      <div class="desc">LLM 路由层. 配置上游 channel (claude-relay / clewdr / grok2api / gemini-bridge / token-manager), 模型分发.</div>
+    </a>
+    <a class="card admin" href="https://xai.tejiaapi.com/admin/login" target="_blank" rel="noopener">
+      <div class="name"><span class="emoji">🤖</span>Grok2api 后台 <span class="badge admin">ADMIN</span></div>
+      <div class="url">xai.tejiaapi.com</div>
+      <div class="desc">Grok 上游 token 池管理. <code>/webui/chat</code> 自带聊天 (画图视频测试不消耗付费 token).</div>
+    </a>
+    <a class="card admin" href="https://webapi.tejiaapi.com/" target="_blank" rel="noopener">
+      <div class="name"><span class="emoji">🎫</span>Token Manager <span class="badge admin">ADMIN</span></div>
+      <div class="url">webapi.tejiaapi.com</div>
+      <div class="desc">Token / cookie 池管理. 维护多账号轮询.</div>
+    </a>
+    <a class="card admin" href="https://gemini-bridge.tejiaapi.com/health" target="_blank" rel="noopener">
+      <div class="name"><span class="emoji">🌉</span>Gemini Bridge <span class="badge admin">ADMIN</span></div>
+      <div class="url">gemini-bridge.tejiaapi.com</div>
+      <div class="desc">Bit 浏览器 + Gemini 真账号 → OpenAI 兼容 API 桥梁. 本地 Windows 跑 (Task Scheduler), CF Tunnel 暴露. 端点: <code>/health</code> · <code>/pool</code> · <code>/gemini/convs</code>.</div>
+    </a>
+    <a class="card admin" href="https://claude.tejiaapi.com/" target="_blank" rel="noopener">
+      <div class="name"><span class="emoji">🎨</span>Claude Relay <span class="badge admin">ADMIN</span></div>
+      <div class="url">claude.tejiaapi.com</div>
+      <div class="desc">Claude Max 订阅转 API 中继. 多账号池 + 配额管理.</div>
+    </a>
+    <a class="card admin" href="https://relay.tejiaapi.com/" target="_blank" rel="noopener">
+      <div class="name"><span class="emoji">🔁</span>Relay 备用 <span class="badge admin">ADMIN</span></div>
+      <div class="url">relay.tejiaapi.com</div>
+      <div class="desc">预留中继域名 (按需启用).</div>
+    </a>
+    <a class="card admin" href="https://erp.tejiaapi.com/" target="_blank" rel="noopener">
+      <div class="name"><span class="emoji">📊</span>ERP 后台 <span class="badge admin">ADMIN</span></div>
+      <div class="url">erp.tejiaapi.com</div>
+      <div class="desc">订单 / 财务 / 库存系统 (按需启用).</div>
+    </a>
+  </div>
+</div>
+
+<!-- 系统 / 基础设施 -->
+<div class="section">
+  <div class="section-head">
+    <span class="icon">🏗️</span>
+    <h2>系统 / 基础设施</h2>
+    <span class="desc">服务器 / 数据库 / 监控</span>
+  </div>
+  <div class="grid">
+    <a class="card infra" href="https://bt.tejiaapi.com:35581/" target="_blank" rel="noopener">
+      <div class="name"><span class="emoji">🎛️</span>宝塔面板 <span class="badge infra">INFRA</span></div>
+      <div class="url">bt.tejiaapi.com:35581</div>
+      <div class="desc">VPS 主机管理. 站点 / SSL / Apache vhost / MySQL / 备份. (4c8g100g 韩国 Vultr)</div>
+    </a>
+    <a class="card infra" href="https://db.tejiaapi.com/" target="_blank" rel="noopener">
+      <div class="name"><span class="emoji">🐘</span>pgAdmin <span class="badge infra">INFRA</span></div>
+      <div class="url">db.tejiaapi.com</div>
+      <div class="desc">PostgreSQL 管理 (OpenWebUI 用户库 / 对话历史). 同时可手动连 MySQL gateway/newapi 库.</div>
+    </a>
+  </div>
+</div>
+
+<footer>
+  本页 = <code>https://dash.tejiaapi.com</code> · 部署位置 <code>/www/wwwroot/dash/index.html</code> · 编辑直接 SCP 替换即可
+</footer>
+
+</div>
+</body>
+</html>

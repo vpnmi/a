@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      try {
+        if (window.self !== window.top) document.documentElement.classList.add("wb-in-iframe");
+      } catch (e) {}
+    </script>
+    <script src="js/session.js?v=ls-3-wb-http"></script>
+    <script src="js/auth-guard.js?v=8-top-only-embed"></script>
+    <title>采集商品管理 - Wildberries</title>
+    <!-- 同源优先：首屏不卡在 CDN；Bootstrap/FA 加载后补全细节 -->
+    <link rel="stylesheet" href="css/wb-theme.css?v=1" />
+    <link rel="stylesheet" href="css/wb-state.css?v=1" />
+    <link rel="stylesheet" href="css/collected-products.css?v=excel-publish-log-9-shop-wide-cwb2" />
+    <link rel="stylesheet" href="css/wb-bootstrap-shim.css?v=dropdown-pagination-20260330" />
+    <link rel="stylesheet" href="css/wb-app-shell.css?v=3-narrow-180" />
+    <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="vendor/font-awesome/css/font-awesome.min.css" />
+    <link rel="stylesheet" href="css/selection-market.css" />
+  </head>
+  <body class="wb-app-body">
+    <div class="wb-app d-flex min-vh-100">
+      <aside class="wb-sidebar border-end bg-white d-flex flex-column" aria-label="主导航">
+        <div id="wb-sidebar-nav-mount"></div>
+        <div class="wb-sidebar-auth border-top px-2 py-3 mt-auto small" id="wb-nav-auth-host"></div>
+      </aside>
+      <main class="wb-main flex-grow-1 min-vw-0">
+    <div class="container-fluid py-3 px-4 wb-collect-page">
+      <!-- 采集箱内容区：#wb-collect-box -->
+      <div id="wb-collect-box" role="tabpanel" class="tab-pane active show">
+        <div class="row g-2 align-items-center">
+          <div class="col-auto">
+            <div class="btn-group flex-wrap" role="group" aria-label="采集状态切换">
+              <input
+                type="radio"
+                autocomplete="off"
+                name="wb-collect-status"
+                value="9"
+                id="wb-collect-wb"
+                class="btn-check"
+              />
+              <label for="wb-collect-wb" class="btn btn-outline-secondary">
+                <span class="me-1">采集wb</span>
+              </label>
+              <input
+                type="radio"
+                autocomplete="off"
+                name="wb-collect-status"
+                value="4"
+                id="wb-collecting"
+                class="btn-check"
+              />
+              <label for="wb-collecting" class="btn btn-outline-secondary">
+                <span class="me-1">我的采集</span>
+                (<span class="collecting-num">0</span>)
+              </label>
+              <input
+                type="radio"
+                autocomplete="off"
+                name="wb-collect-status"
+                value="0"
+                id="wb-unclaimed"
+                class="btn-check"
+                checked
+              />
+              <label for="wb-unclaimed" class="btn btn-outline-secondary">
+                <span class="me-1">已编辑</span>
+                (<span class="unclaimed-num">0</span>)
+              </label>
+              <input
+                type="radio"
+                autocomplete="off"
+                name="wb-collect-status"
+                value="5"
+                id="wb-excel-tasks"
+                class="btn-check"
+              />
+              <label for="wb-excel-tasks" class="btn btn-outline-secondary">
+                批量列队发布
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="mb-2" id="wb-collected-cat-filter">
+          <div class="sm-cat-filter-wrap" id="sm-cat-filter-wrap">
+            <div class="sm-cat-chips" id="sm-cat-chips" aria-live="polite"></div>
+            <div class="sm-cat-toolbar">
+              <button type="button" class="btn btn-sm btn-sm-cat-primary" id="sm-cat-toggle">类目筛选</button>
+              <button type="button" class="btn btn-sm btn-outline-secondary" id="sm-cat-clear" type="button">清除</button>
+              <button
+                type="button"
+                class="btn btn-sm btn-outline-secondary d-none"
+                id="wb-excel-task-batch-delete"
+                title="批量清空当前列队任务"
+              >
+                批量删除任务
+              </button>
+            </div>
+            <div id="sm-cat-panel" class="sm-cat-panel d-none" role="dialog" aria-label="类目筛选">
+              <div class="sm-cat-bc" id="sm-cat-bc"></div>
+              <div class="sm-cat-panel-inner">
+                <div class="sm-cat-col">
+                  <div id="sm-cat-left"></div>
+                </div>
+                <div class="sm-cat-col">
+                  <div id="sm-cat-right"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 批量列队分页条 fallback/init，避免 Tab 切换后丢失 -->
+        <div class="d-none" id="wb-global-page-size-host-fallback">
+          <div
+            class="wb-global-page-size-bar d-flex align-items-center justify-content-end flex-wrap gap-2"
+            id="wb-global-page-size-bar"
+          >
+            <span class="small text-muted wb-global-pagination-summary" id="wb-global-pagination-summary"></span>
+            <div class="d-inline-flex align-items-center gap-2 flex-wrap">
+              <div class="btn-group btn-group-sm" role="group" aria-label="分页">
+                <button type="button" class="btn btn-outline-secondary" id="wb-global-prev">上一页</button>
+                <button type="button" class="btn btn-outline-secondary" id="wb-global-next">下一页</button>
+              </div>
+              <div class="page-list d-inline-flex align-items-center gap-2 text-muted small mb-0">
+                <span>每页</span>
+                <div class="btn-group">
+                  <button
+                    type="button"
+                    class="btn btn-sm btn-outline-secondary dropdown-toggle"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false"
+                    id="wb-global-page-size-btn"
+                  >
+                    <span class="page-size" id="wb-global-page-size-label">20</span>
+                  </button>
+                  <ul class="dropdown-menu dropdown-menu-end">
+                    <li><a class="dropdown-item wb-global-page-size-opt" href="#" data-size="10">10</a></li>
+                    <li><a class="dropdown-item wb-global-page-size-opt" href="#" data-size="20">20</a></li>
+                    <li><a class="dropdown-item wb-global-page-size-opt" href="#" data-size="50">50</a></li>
+                    <li><a class="dropdown-item wb-global-page-size-opt" href="#" data-size="100">100</a></li>
+                  </ul>
+                </div>
+                <span>每页</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 采集wb：服务端按用户列队拉取 v18/search + card.json 入库（与 Qt 桌面端「采集管理」对齐） -->
+        <div id="wb-collect-wb-content" class="content-tab mt-3 d-none">
+          <div class="wb-cwb-panel">
+            <div class="wb-cwb-row mb-2">
+              <label class="wb-cwb-label" for="wb-cwb-keyword">关键词</label>
+              <input
+                type="text"
+                id="wb-cwb-keyword"
+                class="form-control form-control-sm wb-cwb-input"
+                placeholder="直接输入中文将自动翻译俄文（DeepSeek）；也可粘贴俄文/英文词，或完整 WB 搜索 URL / 类目 / 店铺 URL"
+                autocomplete="off"
+              />
+              <label class="wb-cwb-label ms-2" for="wb-cwb-pages">采集</label>
+              <input type="number" id="wb-cwb-pages" class="form-control form-control-sm wb-cwb-pages" min="1" max="500" value="2" />
+              <span class="text-muted small">页</span>
+              <button type="button" id="wb-cwb-enqueue" class="btn btn-sm btn-primary ms-2">加入列队</button>
+              <button type="button" id="wb-cwb-clear-queue" class="btn btn-sm btn-outline-secondary">清空列队</button>
+              <button type="button" id="wb-cwb-import-cookie" class="btn btn-sm btn-outline-warning">手动导入Cookie</button>
+              <button type="button" id="wb-cwb-test-cors" class="btn btn-sm btn-outline-info" title="测试浏览器能否直接跨域 fetch v18/search 与 basket card.json">浏览器直采可行性测试</button>
+            </div>
+            <div class="wb-cwb-row mb-2">
+              <button type="button" id="wb-cwb-start" class="btn btn-sm btn-success">开始采集</button>
+              <button type="button" id="wb-cwb-pause" class="btn btn-sm btn-warning">暂停采集</button>
+              <button type="button" id="wb-cwb-resume" class="btn btn-sm btn-outline-success d-none">继续采集</button>
+              <span id="wb-cwb-runtime-status" class="text-muted small ms-2">未启动</span>
+              <span id="wb-cwb-cookie-status" class="text-muted small ms-3">Cookie：检测中…</span>
+              <span id="wb-cwb-mode-badge" class="small ms-3">采集模式：检测中…</span>
+            </div>
+
+            <div class="mb-1 d-flex align-items-center justify-content-between">
+              <div class="fw-bold small">任务列队 <span id="wb-cwb-task-count" class="text-muted">共 0 条</span></div>
+              <button type="button" id="wb-cwb-refresh-queue" class="btn btn-sm btn-outline-secondary">刷新</button>
+            </div>
+            <div class="wb-cwb-table-wrap">
+              <table class="table table-sm table-hover wb-cwb-table">
+                <thead>
+                  <tr>
+                    <th>序号</th>
+                    <th>关键词</th>
+                    <th>页数</th>
+                    <th>nm</th>
+                    <th>已处理 / 入库</th>
+                    <th>地址</th>
+                    <th>状态</th>
+                    <th>操作</th>
+                  </tr>
+                </thead>
+                <tbody id="wb-cwb-task-tbody">
+                  <tr><td class="text-center text-muted" colspan="8">暂无任务</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="d-flex align-items-center justify-content-between mb-1 mt-3">
+              <div class="fw-bold small">采集日志</div>
+              <div>
+                <button type="button" id="wb-cwb-log-clear" class="btn btn-sm btn-outline-secondary">清空日志</button>
+                <button type="button" id="wb-cwb-log-copy" class="btn btn-sm btn-outline-secondary">复制全部</button>
+              </div>
+            </div>
+            <pre id="wb-cwb-log" class="wb-cwb-log" aria-live="polite">加入列队、开始/暂停采集、列表与详情进度将记录在此…</pre>
+          </div>
+
+          <!-- 手动导入 Cookie 弹窗 -->
+          <div class="modal fade" id="wb-cwb-cookie-modal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h5 class="modal-title">手动导入 Cookie</h5>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="关闭"></button>
+                </div>
+                <div class="modal-body">
+                  <p class="small text-muted">
+                    在 Chrome / Edge 打开 wildberries.ru 通过校验后，从开发者工具
+                    <code>Application → Cookies → https://www.wildberries.ru</code>
+                    复制全部键值（或网络请求头里的整段 Cookie），粘贴到下方。<br />
+                    格式示例：<code>_wbauid=…; __zzatw-wb=…; cfidsw-wb=…; wbx-validation-key=…</code>，多个键用英文分号分隔。<strong>不要包含「Cookie:」前缀。</strong>
+                  </p>
+                  <textarea
+                    id="wb-cwb-cookie-text"
+                    class="form-control wb-cwb-cookie-textarea"
+                    placeholder="key1=value1; key2=value2; ..."
+                  ></textarea>
+                  <div id="wb-cwb-cookie-modal-msg" class="small mt-2"></div>
+                </div>
+                <div class="modal-footer">
+                  <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">取消</button>
+                  <button type="button" id="wb-cwb-cookie-save" class="btn btn-primary">保存到我的账号</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 待采商品 -->
+        <div id="wb-collecting-content" class="content-tab mt-3 d-none">
+          <p class="small text-muted mb-2">
+            在这里查看当前已加入采集箱的待处理商品，先确认内容再进入批量操作。          </p>
+          <p class="small text-muted mb-1 mt-2">
+            当前支持 <strong>批量编辑</strong>、<strong>批量删除</strong>，以及 <strong>DeepSeek 估算包装</strong> 与 <strong>批量列队发布</strong>。          </p>
+          <div class="wb-toolbar-panel d-flex align-items-center flex-wrap gap-2 justify-content-between mb-3 p-2 rounded bg-light border">
+            <div class="d-flex align-items-center flex-wrap gap-2">
+            <button
+              type="button"
+              data-type="batch-draft-edit"
+              class="btn btn-sm wb-collect-batch-outline wb-collect-batch--draft-edit disabled"
+              disabled
+            >
+              批量编辑
+            </button>
+            <button
+              type="button"
+              data-type="batch-delete-draft"
+              class="btn btn-sm wb-collect-batch-outline wb-collect-batch--del disabled"
+              disabled
+            >
+              批量删除
+            </button>
+            <button
+              type="button"
+              class="btn btn-sm wb-collect-batch-outline wb-collect-batch--clear"
+              data-type="clear-all-draft-collection"
+            >
+              清空全部            </button>
+            <button type="button" class="btn btn-sm wb-collect-batch-outline wb-collect-batch--refresh refresh-btn">
+              刷新
+            </button>
+            </div>
+            <div class="d-flex align-items-center flex-shrink-0" id="wb-global-page-size-anchor-collecting"></div>
+          </div>
+          <div class="mt-2">
+            <table id="wb-collecting-table" class="table table-bordered table-center table-vcenter">
+              <thead></thead>
+              <tbody>
+                <tr>
+                  <td colspan="8" class="text-center p-0"><div class="wb-empty-state">暂无数据，请先同步商品 API</div></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 未编辑列表：从采集箱中继续处理 -->
+        <div id="wb-unclaimed-content" class="content-tab mt-3">
+          <div class="row g-2 align-items-center">
+            <div class="col-12 small text-muted">
+              选中商品后可进行<strong>批量编辑</strong>、<strong>批量删除</strong>与发布前处理；这里按 nmID 继续维护采集箱中的记录。            </div>
+          </div>
+          <div class="wb-toolbar-panel row g-2 align-items-center justify-content-between mt-2 mb-3 mx-0 p-2 rounded bg-light border">
+            <div class="d-flex align-items-center col-auto flex-wrap">
+              <div class="col-auto">
+                <button
+                  type="button"
+                  data-type="edited-batch-edit"
+                  class="btn btn-sm wb-collect-batch-outline wb-collect-batch--draft-edit action-btn disabled"
+                  disabled
+                >
+                  批量编辑
+                </button>
+              </div>
+              <div class="col-auto ms-2">
+                <button
+                  type="button"
+                  data-type="batch-delete"
+                  class="btn btn-sm wb-collect-batch-outline wb-collect-batch--del action-btn disabled"
+                  disabled
+                >
+                  批量删除
+                </button>
+              </div>
+              <div class="col-auto ms-2">
+                <button
+                  type="button"
+                  class="btn btn-sm wb-collect-batch-outline wb-collect-batch--refresh refresh-btn"
+                  id="wb-refresh-unclaimed"
+                >
+                  刷新
+                </button>
+              </div>
+            </div>
+            <div class="d-flex align-items-center col-auto flex-wrap gap-3 ms-auto">
+              <div class="d-flex align-items-center flex-shrink-0" id="wb-global-page-size-anchor-unclaimed"></div>
+              <span class="text-muted small">分页设置：默认每页 30 条</span>
+            </div>
+          </div>
+          <div class="card-body bs-table-result p-0 mt-2">
+            <div class="bootstrap-table bootstrap5">
+              <div class="fixed-table-container border rounded overflow-hidden">
+                <table id="wb-unclaimed-table" class="table table-hover table-center table-vcenter mb-0">
+                  <thead class="table-light">
+                    <tr>
+                      <th class="bs-checkbox text-transform-none" style="width: 36px" data-field="0">
+                        <div class="th-inner">
+                          <label>
+                            <input name="btSelectAll" type="checkbox" id="wb-bt-select-all" />
+                            <span></span>
+                          </label>
+                        </div>
+                      </th>
+                      <th class="text-start text-transform-none" style="width: 400px" data-field="sku">
+                        <div class="th-inner d-flex align-items-center flex-wrap gap-2">
+                          <span>商品信息</span>
+                          <button
+                            type="button"
+                            class="btn btn-sm btn-outline-secondary"
+                            id="wb-unclaimed-merge-imt-btn"
+                            title="将同一上家 imt 合并显示"
+                          >
+                            批量编辑SKU
+                          </button>
+                        </div>
+                      </th>
+                      <th class="text-nowrap text-transform-none" data-field="subject">
+                        <div class="th-inner">类目</div>
+                      </th>
+                      <th class="text-nowrap text-transform-none" data-field="price">
+                        <div class="th-inner">
+                          <span>商品信息</span><span class="form-help help-tips" title="人民币最终成交价；失焦保存" aria-label="最终价格说明">?</span>
+                        </div>
+                      </th>
+                      <th class="text-nowrap text-transform-none" data-field="publishPrice">
+                        <div class="th-inner" title="人民币最终成交价；失焦保存">最终价格（¥）</div>
+                      </th>
+                      <th class="text-end text-nowrap text-transform-none" data-field="remark">
+                        <div class="th-inner">类目</div>
+                      </th>
+                      <th class="text-end text-nowrap text-transform-none" data-field="createTime">
+                        <div class="th-inner sortable both desc">发布结果</div>
+                      </th>
+                      <th class="text-start text-transform-none" style="min-width: 220px">
+                        <div class="th-inner">操作</div>
+                      </th>
+                      <th class="text-nowrap text-transform-none" style="min-width: 200px">
+                        <div class="th-inner">类目</div>
+                      </th>
+                      <th class="text-nowrap text-transform-none" style="min-width: 72px">
+                        <div class="th-inner">类目</div>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody id="wb-unclaimed-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 批量列队任务 -->
+        <div id="wb-excel-tasks-content" class="content-tab mt-3 d-none">
+          <div id="wb-excel-publish-log-wrap" class="border rounded p-2 mb-2 bg-light">
+            <div class="text-muted small mb-1">
+              批量列队任务最多只展示 50 条，超出部分请按页查看。            </div>
+            <div
+              id="wb-excel-publish-log"
+              class="wb-excel-publish-log small"
+              role="log"
+              aria-live="polite"
+              aria-relevant="additions"
+            ></div>
+          </div>
+          <div class="card-body bs-table-result p-0 mt-2">
+            <table class="table table-bordered table-center table-vcenter mb-0" id="wb-excel-task-table">
+              <thead class="table-light">
+                <tr>
+                  <th class="text-nowrap" style="width: 3rem" title="全选">
+                    <input
+                      type="checkbox"
+                      class="form-check-input"
+                      id="wb-excel-task-select-all"
+                      aria-label="全选"
+                    />
+                  </th>
+                  <th class="text-nowrap" style="width: 11rem">任务号</th>
+                  <th class="text-nowrap" style="width: 7rem" title="任务内商品条数，点击展开商品清单">条数</th>
+                  <th class="text-nowrap" style="width: 7rem">状态</th>
+                  <th class="text-nowrap" style="width: 7rem">发布</th>
+                  <th class="text-nowrap" style="width: 7rem" title="智能续跑补发：沿用任务卖家编码，跳过已成功步骤">补发</th>
+                  <th
+                    class="text-nowrap"
+                    style="width: 10rem"
+                    title="从 WB 店铺商品列表默认顺序（新到旧）同步指定页数到本地，每页最多 100 条"
+                  >
+                    同步
+                  </th>
+                  <th
+                    class="text-nowrap"
+                    style="width: 16rem"
+                    title="最近一次发布结果摘要"
+                  >
+                    发布摘要
+                  </th>
+                  <th class="text-nowrap" style="width: 12rem" title="失焦后自动保存到数据库">备注</th>
+                  <th class="text-nowrap" style="width: 9rem">展开</th>
+                  <th class="text-nowrap" style="width: 7rem">删除</th>
+                </tr>
+              </thead>
+              <tbody id="wb-excel-task-tbody">
+                <tr>
+                  <td class="text-center p-0" colspan="11"><div class="wb-empty-state">暂无已编辑记录</div></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+      </main>
+    </div>
+
+    <div
+      class="modal fade"
+      id="wb-batch-price-stock-modal"
+      tabindex="-1"
+      aria-labelledby="wb-batch-price-stock-modal-title"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+          <div class="modal-header py-2">
+            <h5 class="modal-title h6" id="wb-batch-price-stock-modal-title">批量编辑</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="关闭"></button>
+          </div>
+          <div class="modal-body">
+            <div class="mb-3">
+              <div class="fw-semibold small mb-2">价格与库存设置</div>
+              <!-- 仅兼容 Bootstrap .row 与 wb-bootstrap-shim 的 .row > *，否则 width:100% 会挤坏 .col-6 -->
+              <div class="wb-batch-psp-price-grid">
+                <div class="wb-batch-psp-price-field">
+                  <label
+                    class="small mb-0 d-block wb-batch-psp-lbl wb-batch-psp-lbl--percent"
+                    for="wb-batch-psp-percent"
+                    >百分比调整</label
+                  >
+                  <input
+                    type="number"
+                    step="any"
+                    class="form-control form-control-sm mt-1"
+                    id="wb-batch-psp-percent"
+                    placeholder="例如 0 或 +0%"
+                  />
+                </div>
+                <div class="wb-batch-psp-price-field">
+                  <label
+                    class="small mb-0 d-block wb-batch-psp-lbl wb-batch-psp-lbl--fixed"
+                    for="wb-batch-psp-fixed"
+                    >固定加减</label
+                  >
+                  <input
+                    type="number"
+                    step="any"
+                    class="form-control form-control-sm mt-1"
+                    id="wb-batch-psp-fixed"
+                    placeholder="例如 0 或 +0"
+                  />
+                </div>
+                <div class="wb-batch-psp-price-field">
+                  <label
+                    class="small mb-0 d-block wb-batch-psp-lbl wb-batch-psp-lbl--discount"
+                    for="wb-batch-psp-discount"
+                    >设置折扣</label
+                  >
+                  <input
+                    type="number"
+                    min="0"
+                    max="99"
+                    step="1"
+                    class="form-control form-control-sm mt-1"
+                    id="wb-batch-psp-discount"
+                    placeholder="折扣百分比，0-99"
+                  />
+                </div>
+                <div class="wb-batch-psp-price-field">
+                  <label
+                    class="small mb-0 d-block wb-batch-psp-lbl wb-batch-psp-lbl--final"
+                    for="wb-batch-psp-final-cny"
+                    >最终价格（¥）</label
+                  >
+                  <input
+                    type="number"
+                    min="0.01"
+                    step="0.01"
+                    class="form-control form-control-sm mt-1"
+                    id="wb-batch-psp-final-cny"
+                    placeholder="失焦后保存，支持直接输入人民币最终价"
+                    inputmode="decimal"
+                  />
+                </div>
+              </div>
+              <div class="border-top pt-2 mt-2">
+                <div class="form-check mb-1">
+                  <input class="form-check-input" type="checkbox" id="wb-batch-psp-apply-brand" />
+                  <label class="form-check-label small" for="wb-batch-psp-apply-brand"
+                    >勾选<strong>修改品牌</strong>后可批量设置或清空品牌</label
+                  >
+                </div>
+                <p class="small mb-2 d-none wb-batch-psp-brand-disabled-reason" id="wb-batch-psp-brand-disabled-reason"></p>
+                <div id="wb-batch-psp-brand-panel" class="d-none small">
+                  <div class="mb-2">
+                    <div class="form-check form-check-inline">
+                      <input
+                        class="form-check-input"
+                        type="radio"
+                        name="wb-batch-brand-mode"
+                        id="wb-batch-brand-mode-clear"
+                        value="clear"
+                        checked
+                      />
+                      <label class="form-check-label" for="wb-batch-brand-mode-clear">清空品牌</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                      <input
+                        class="form-check-input"
+                        type="radio"
+                        name="wb-batch-brand-mode"
+                        id="wb-batch-brand-mode-set"
+                        value="set"
+                      />
+                      <label class="form-check-label" for="wb-batch-brand-mode-set">指定品牌</label>
+                    </div>
+                  </div>
+                  <div id="wb-batch-brand-set-wrap" class="d-none">
+                    <div class="d-flex flex-wrap gap-1 mb-1 align-items-center">
+                      <button type="button" class="btn btn-sm btn-outline-secondary" id="wb-batch-brand-load">
+                        加载品牌列表
+                      </button>
+                      <button
+                        type="button"
+                        class="btn btn-sm btn-outline-secondary d-none"
+                        id="wb-batch-brand-load-more"
+                        disabled
+                      >
+                        加载更多
+                      </button>
+                    </div>
+                    <select class="form-select form-select-sm" id="wb-batch-brand-select" disabled>
+                      <option value="">请选择品牌</option>
+                    </select>
+                    <p class="small text-muted mb-0 mt-1" id="wb-batch-brand-load-hint"></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="border-top pt-3">
+              <div class="form-check mb-2">
+                <input class="form-check-input" type="checkbox" id="wb-batch-psp-deepseek-dims" checked />
+                <label class="form-check-label small" for="wb-batch-psp-deepseek-dims">DeepSeek 估算包装</label>
+              </div>
+              <div id="wb-batch-psp-stock-section">
+                <div class="form-check mb-2">
+                  <input class="form-check-input" type="checkbox" id="wb-batch-psp-do-stock" />
+                  <label class="form-check-label small" for="wb-batch-psp-do-stock"
+                    >勾选后同步库存并保留<strong>计划库存</strong></label
+                  >
+                </div>
+                <div class="mb-2">
+                  <label class="form-label small mb-0" for="wb-batch-psp-wh">卖家仓库</label>
+                  <select id="wb-batch-psp-wh" class="form-select form-select-sm" disabled>
+                    <option value="">请选择仓库</option>
+                  </select>
+                </div>
+                <div class="mb-0">
+                  <label class="form-label small mb-0" for="wb-batch-psp-amt">计划库存</label>
+                  <input
+                    type="number"
+                    id="wb-batch-psp-amt"
+                    class="form-control form-control-sm"
+                    min="1"
+                    step="1"
+                    value="1"
+                    disabled
+                  />
+                </div>
+              </div>
+            </div>
+            <p class="small text-danger mb-0 mt-2 d-none" id="wb-batch-psp-err"></p>
+            <p class="small text-success mb-0 mt-2 d-none fw-semibold" id="wb-batch-psp-ok" role="status" aria-live="polite"></p>
+          </div>
+          <div class="modal-footer py-2 wb-batch-price-stock-footer">
+            <div class="d-flex gap-2 flex-wrap">
+              <button type="button" class="btn btn-sm btn-outline-primary" id="wb-batch-psp-enqueue-excel">
+                加入发布列队
+              </button>
+              <button
+                type="button"
+                class="btn btn-sm btn-outline-danger"
+                id="wb-batch-psp-export-bulk-xlsx"
+                title="生成 WB 批量建卡 xlsx,本地保存后手动上传到 seller.wildberries.ru 的批量建卡页（避免 429 限流）"
+              >
+                保存到 Excel
+              </button>
+            </div>
+            <div class="d-flex gap-2 flex-wrap justify-content-end">
+              <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">取消</button>
+              <button type="button" class="btn btn-sm btn-primary" id="wb-batch-psp-confirm">加入已编辑</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="modal fade"
+      id="wb-publish-preset-modal"
+      tabindex="-1"
+      aria-labelledby="wb-publish-preset-modal-title"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header py-2">
+            <h5 class="modal-title h6" id="wb-publish-preset-modal-title">批量列队发布</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="关闭"></button>
+          </div>
+          <div class="modal-body">
+            <p class="small text-muted mb-2" id="wb-publish-preset-summary"></p>
+            <p class="small text-muted mb-2">
+              发布前请确认<strong>店铺</strong>、<strong>仓库</strong>、以及可用的 Token 是否正确。
+              <strong>Marketplace</strong> 相关权限正常即可继续。            </p>
+            <div class="mb-2">
+              <label class="form-label small mb-0 d-block" for="wb-publish-preset-shop-select">发布店铺</label>
+              <select id="wb-publish-preset-shop-select" class="form-select form-select-sm">
+                <option value="">请选择发布店铺</option>
+              </select>
+              <input type="hidden" id="wb-publish-preset-shop" value="" />
+            </div>
+            <div class="mb-2">
+              <div class="d-flex align-items-center justify-content-between">
+                <label class="form-label small mb-0" for="wb-publish-preset-wh">卖家仓库</label>
+                <button type="button" class="btn btn-link btn-sm p-0 small" id="wb-publish-preset-wh-sync">
+                  同步仓库
+                </button>
+              </div>
+              <input type="hidden" id="wb-publish-preset-wh" value="" disabled />
+              <div class="wb-simple-select w-100">
+                <button
+                  id="wb-publish-preset-wh-btn"
+                  type="button"
+                  class="btn btn-sm btn-outline-secondary w-100 text-start"
+                  aria-expanded="false"
+                  disabled
+                >
+                  请选择仓库
+                </button>
+                <ul id="wb-publish-preset-wh-menu" class="wb-simple-select-menu d-none"></ul>
+              </div>
+            </div>
+            <div class="mb-0">
+              <label class="form-label small mb-0" for="wb-publish-preset-amt">计划数量</label>
+              <input
+                type="number"
+                id="wb-publish-preset-amt"
+                class="form-control form-control-sm"
+                min="1"
+                step="1"
+                value="999"
+              />
+            </div>
+            <p class="small text-danger mb-0 mt-2 d-none" id="wb-publish-preset-err"></p>
+          </div>
+          <div class="modal-footer py-2">
+            <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">取消</button>
+            <button type="button" class="btn btn-sm btn-primary" id="wb-publish-preset-confirm">发布</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="js/wb-sidebar-deps-bundle.js?v=3-shop-hid-sync"></script>
+    <script src="js/wb-product-thumb-hover.js?v=2-wb-basket-hover"></script>
+    <script src="js/app-sidebar.js?v=13-impersonate-slot"></script>
+    <script src="js/nav-auth.js?v=8-iframe-dedupe"></script>
+    <script src="js/admin-impersonate.js?v=4-sidebar"></script>
+    <script src="js/sm-category-filter.js"></script>
+    <script src="js/excel_publish_client.js?v=excel-fe-publish-2"></script>
+    <script src="js/collect-wb.js?v=5-mode-router-hybrid"></script>
+    <script src="js/collected-products.js?v=bulk-xlsx-export-4"></script>
+  </body>
+</html>

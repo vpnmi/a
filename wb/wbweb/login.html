@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>登录 - WB 采集台</title>
+    <link rel="stylesheet" href="css/wb-theme.css?v=1" />
+    <link rel="stylesheet" href="css/collected-products.css" />
+    <link rel="stylesheet" href="css/wb-bootstrap-shim.css" />
+    <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css" />
+  </head>
+  <body class="wb-app-body">
+    <div class="wb-auth-wrapper">
+      <div class="container py-5" style="max-width: 420px; position: relative; z-index: 1;">
+        <h1 class="h3 mb-4 text-center text-wb-gradient">WB 采集台 · 登录</h1>
+        <p id="reg-ok-hint" class="text-success small text-center d-none">注册成功，请登录</p>
+        <div class="card wb-auth-card">
+          <div class="card-body p-4">
+            <form id="form-login" novalidate>
+              <div class="mb-3">
+                <label class="form-label" for="login-username">用户名</label>
+                <input type="text" class="form-control form-control-lg fs-6" id="login-username" name="username" required autocomplete="username" />
+              </div>
+              <div class="mb-4">
+                <label class="form-label" for="login-password">密码</label>
+                <input type="password" class="form-control form-control-lg fs-6" id="login-password" name="password" required autocomplete="current-password" />
+              </div>
+              <div id="login-error" class="alert alert-danger py-2 small d-none" role="alert"></div>
+              <button type="submit" class="btn btn-primary btn-lg fs-6 w-100 shadow-sm" id="btn-login">登  录</button>
+            </form>
+        </div>
+      </div>
+        <p class="text-center mt-4 small text-muted">
+          没有账号？<a href="register.html" class="text-decoration-none fw-semibold" style="color: var(--wb-purple)">注册</a>
+          <span class="mx-2 opacity-50">·</span>
+          <a href="/app/" class="text-decoration-none text-muted">返回首页</a>
+        </p>
+      </div>
+    </div>
+    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="js/session.js?v=ls-3-wb-http"></script>
+    <script src="js/login.js"></script>
+    <script>
+      if (new URLSearchParams(location.search).get("registered") === "1") {
+        document.getElementById("reg-ok-hint").classList.remove("d-none");
+      }
+    </script>
+  </body>
+</html>

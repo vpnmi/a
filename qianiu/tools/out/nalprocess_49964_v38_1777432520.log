@@ -1,0 +1,58 @@
+[*] attach pid=49964  marker='QNRECON-V38-NALPROC-FINAL'
+[*] log=c:\Users\li\Desktop\curosr\qianiu\tools\out\nalprocess_49964_v38_1777432520.log
+[*] set_marker: {'ok': True, 'marker': 'QNRECON-V38-NALPROC-FINAL'}
+
+>>>> phase: idle  (15s)
+     啥也不做
+     [idle] 10s elapsed...
+     [idle] 15s elapsed...
+<<<< phase done: idle  fire counts: {"sendRequest": 3}
+
+>>>> phase: send-out  (25s)
+     店铺号给客户发 1-2 条任意消息(sanity)
+     [send-out] 10s elapsed...
+     [send-out] 20s elapsed...
+     [send-out] 25s elapsed...
+<<<< phase done: send-out  fire counts: {"sendRequest": 18}
+
+>>>> phase: recv-in  (60s)
+     ★ 第二个号给店铺逐字发: QNRECON-V38-NALPROC-FINAL
+     ★★★ NAL_process data 模式应直接 dump 出 LWP 文本含 marker
+     [recv-in] 10s elapsed...
+     [recv-in] 20s elapsed...
+     [recv-in] 30s elapsed...
+     [recv-in] 40s elapsed...
+     [recv-in] 50s elapsed...
+     [recv-in] 60s elapsed...
+<<<< phase done: recv-in  fire counts: {"sendRequest": 58}
+
+========== final snapshot ==========
+
+stats:
+  sendRequest: count=79  accs_hits=0  marker_hits=0  header_mode=0  data_mode=0
+  NAL_process: count=0  accs_hits=0  marker_hits=0  header_mode=0  data_mode=0
+
+labelCounts:
+{
+  "idle": {
+    "sendRequest": 3
+  },
+  "send-out": {
+    "sendRequest": 18
+  },
+  "recv-in": {
+    "sendRequest": 58
+  }
+}
+
+========== NAL_process samples ==========
+total: 0
+
+========== verdict ==========
+sendRequest fire=79 (sanity OK)
+NAL_process fire=0  header_mode=0  data_mode=0
+NAL_process accs_hits=0  marker_hits=0
+
+[!] NAL_process 0 fire — 这进程不在 wtnet 入站路径,换 PID 或扫别的进程
+
+[*] log saved: c:\Users\li\Desktop\curosr\qianiu\tools\out\nalprocess_49964_v38_1777432520.log

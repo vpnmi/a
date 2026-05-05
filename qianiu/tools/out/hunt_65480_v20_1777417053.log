@@ -1,0 +1,20 @@
+[*] attach pid=65480
+[*] log=c:\Users\li\Desktop\curosr\qianiu\tools\out\hunt_65480_v20_1777417053.log
+
+========== full candidate list (JSON) ==========
+[
+  {
+    "storedAt": "0x7ffa9284d090",
+    "storedIn": "libaccs.dll",
+    "storedRva": "0x3d090",
+    "target": "0x7ffa9283b7c0",
+    "targetMod": "libaccs.dll",
+    "targetRva": "0x2b7c0",
+    "prologue": "4883ec484c8bc24533c98bd1488d4c24",
+    "prologueKind": "sub rsp,X"
+  }
+]
+
+[*] total fn-like candidates: 1
+
+[*] log saved: c:\Users\li\Desktop\curosr\qianiu\tools\out\hunt_65480_v20_1777417053.log

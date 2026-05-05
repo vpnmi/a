@@ -1,0 +1,32 @@
+mysql:
+  host: mysql
+  port: 3306
+  db: chatnio
+  user: chatnio
+  password: 6dd1f27b3f1fc1c57ad9b3d3
+  tls: false
+
+redis:
+  host: redis
+  port: 6379
+  db: 3
+  password: ""
+
+secret: 6babb4a2a3bcbd6fa7cb0b5ab66169c7ad9c090e007b47f5a1b7040ad19a6fac
+serve_static: true
+
+server:
+  port: 8094
+
+system:
+  general:
+    backend: ""
+  mail:
+    host: ""
+    port: 465
+    username: ""
+    password: ""
+    from: ""
+  search:
+    endpoint: https://duckduckgo-api.vercel.app
+    query: 5

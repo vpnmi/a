@@ -1,0 +1,284 @@
+
+[api-ms-win-crt-convert-l1-1-0.dll]  (2 imports)
+  _wcstoi64
+  atoi
+
+[api-ms-win-crt-heap-l1-1-0.dll]  (4 imports)
+  _callnewh
+  free
+  malloc
+  realloc
+
+[api-ms-win-crt-math-l1-1-0.dll]  (1 imports)
+  ceilf
+
+[api-ms-win-crt-runtime-l1-1-0.dll]  (12 imports)
+  _cexit
+  _configure_narrow_argv
+  _crt_atexit
+  _execute_onexit_table
+  _initialize_narrow_environment
+  _initialize_onexit_table
+  _initterm
+  _initterm_e
+  _invalid_parameter_noinfo_noreturn
+  _register_onexit_function
+  _seh_filter_dll
+  terminate
+
+[api-ms-win-crt-stdio-l1-1-0.dll]  (1 imports)
+  __stdio_common_vsprintf
+
+[api-ms-win-crt-string-l1-1-0.dll]  (4 imports)
+  isspace
+  strcmp
+  tolower
+  wcscpy_s
+
+[api-ms-win-crt-time-l1-1-0.dll]  (3 imports)
+  _localtime64
+  _time64
+  strftime
+
+[crypt32.dll]  (8 imports)
+  CertCloseStore
+  CertFindCertificateInStore
+  CertFreeCertificateContext
+  CertGetNameStringW
+  CryptDecodeObject
+  CryptMsgClose
+  CryptMsgGetParam
+  CryptQueryObject
+
+[kernel32.dll]  (27 imports)
+  AcquireSRWLockExclusive
+  CloseHandle
+  CreateProcessW
+  DeleteCriticalSection
+  GetCurrentProcess
+  GetCurrentProcessId
+  GetCurrentThreadId
+  GetLastError
+  GetSystemTimeAsFileTime
+  InitializeCriticalSectionEx
+  InitializeSListHead
+  IsDebuggerPresent
+  IsProcessorFeaturePresent
+  LocalAlloc
+  LocalFree
+  OutputDebugStringW
+  QueryPerformanceCounter
+  ReleaseSRWLockExclusive
+  ResumeThread
+  RtlCaptureContext
+  RtlLookupFunctionEntry
+  RtlVirtualUnwind
+  SetUnhandledExceptionFilter
+  SleepConditionVariableSRW
+  TerminateProcess
+  UnhandledExceptionFilter
+  WakeAllConditionVariable
+
+[msvcp140.dll]  (18 imports)
+  ??0?$codecvt@_WDU_Mbstatet@@@std@@QEAA@_K@Z
+  ??1?$codecvt@_WDU_Mbstatet@@@std@@MEAA@XZ
+  ??4?$_Yarn@D@std@@QEAAAEAV01@PEBD@Z
+  ??Bid@locale@std@@QEAA_KXZ
+  ?_Decref@facet@locale@std@@UEAAPEAV_Facet_base@3@XZ
+  ?_Incref@facet@locale@std@@UEAAXXZ
+  ?_Init@locale@std@@CAPEAV_Locimp@12@_N@Z
+  ?_Locimp_Addfac@_Locimp@locale@std@@CAXPEAV123@PEAVfacet@23@_K@Z
+  ?_New_Locimp@_Locimp@locale@std@@CAPEAV123@AEBV123@@Z
+  ?_Throw_Cpp_error@std@@YAXH@Z
+  ?_Xlength_error@std@@YAXPEBD@Z
+  ?_Xout_of_range@std@@YAXPEBD@Z
+  ?id@?$codecvt@_WDU_Mbstatet@@@std@@2V0locale@2@A
+  ?out@?$codecvt@_WDU_Mbstatet@@@std@@QEBAHAEAU_Mbstatet@@PEB_W1AEAPEB_WPEAD3AEAPEAD@Z
+  _Mtx_lock
+  _Mtx_unlock
+  _Query_perf_counter
+  _Query_perf_frequency
+
+[prgbase.dll]  (145 imports)
+  ??0BindStateBase@internal@base@@AEAA@P6AXXZP6AXPEBV012@@Z@Z
+  ??0BindStateBase@internal@base@@AEAA@P6AXXZP6AXPEBV012@@ZP6A_N1@Z@Z
+  ??0CallbackBase@internal@base@@IEAA@PEAVBindStateBase@12@@Z
+  ??0CallbackBase@internal@base@@QEAA@$$QEAV012@@Z
+  ??0CallbackBase@internal@base@@QEAA@$$QEAVCallbackBaseCopyable@12@@Z
+  ??0CallbackBaseCopyable@internal@base@@IEAA@PEAVBindStateBase@12@@Z
+  ??0CallbackBaseCopyable@internal@base@@QEAA@$$QEAV012@@Z
+  ??0CallbackBaseCopyable@internal@base@@QEAA@AEBV012@@Z
+  ??0DictionaryValue@base@@QEAA@XZ
+  ??0FilePath@base@@QEAA@AEBV01@@Z
+  ??0FilePath@base@@QEAA@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
+  ??0FilePath@base@@QEAA@XZ
+  ??0Iterator@DictionaryValue@base@@QEAA@AEBV12@@Z
+  ??0ListValue@base@@QEAA@XZ
+  ??0Location@base@@QEAA@AEBV01@@Z
+  ??0Location@base@@QEAA@XZ
+  ??0Lock@base@@QEAA@XZ
+  ??0LockImpl@internal@base@@QEAA@XZ
+  ??0LogMessage@logging@@QEAA@PEBDH0@Z
+  ??0Options@Thread@base@@QEAA@XZ
+  ??0RefCountedThreadSafeBase@subtle@base@@IEAA@W4StartRefCountFromZeroTag@12@@Z
+  ??0SequenceToken@SequencedWorkerPool@base@@QEAA@XZ
+  ??0Thread@base@@QEAA@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
+  ??0TimeDelta@base@@QEAA@AEBV01@@Z
+  ??0Value@base@@QEAA@$$QEAV01@@Z
+  ??0Value@base@@QEAA@PEBD@Z
+  ??0WaitableEvent@base@@QEAA@W4ResetPolicy@01@W4InitialState@01@@Z
+  ??0WeakPtrBase@internal@base@@IEAA@AEBVWeakReference@12@_K@Z
+  ??0WeakPtrBase@internal@base@@QEAA@$$QEAV012@@Z
+  ??0WeakPtrFactoryBase@internal@base@@IEAA@_K@Z
+  ??0WeakReference@internal@base@@QEAA@$$QEAV012@@Z
+  ??0WeakReference@internal@base@@QEAA@AEBV012@@Z
+  ??1CallbackBase@internal@base@@IEAA@XZ
+  ??1CallbackBaseCopyable@internal@base@@IEAA@XZ
+  ??1DictionaryValue@base@@QEAA@XZ
+  ??1FilePath@base@@QEAA@XZ
+  ??1Iterator@DictionaryValue@base@@QEAA@XZ
+  ??1ListValue@base@@QEAA@XZ
+  ??1Lock@base@@QEAA@XZ
+  ??1LogMessage@logging@@QEAA@XZ
+  ??1Options@Thread@base@@QEAA@XZ
+  ??1Thread@base@@UEAA@XZ
+  ??1Value@base@@QEAA@XZ
+  ??1WaitableEvent@base@@QEAA@XZ
+  ??1WeakPtrBase@internal@base@@QEAA@XZ
+  ??1WeakPtrFactoryBase@internal@base@@IEAA@XZ
+  ??1WeakReference@internal@base@@QEAA@XZ
+  ??4CallbackBaseCopyable@internal@base@@QEAAAEAV012@$$QEAV012@@Z
+  ??4CallbackBaseCopyable@internal@base@@QEAAAEAV012@AEBV012@@Z
+  ??4FilePath@base@@QEAAAEAV01@AEBV01@@Z
+  ??BCallbackBase@internal@base@@QEBA_NXZ
+  ??G?$TimeBase@VTime@base@@@time_internal@base@@QEBA?AVTimeDelta@2@VTime@2@@Z
+  ?ASCIIToWide@base@@YA?AV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@AEBV?$BasicStringPiece@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@1@@Z
+  ?Acquire@Lock@base@@QEAAXXZ
+  ?AddRef@RefCountedThreadSafeBase@subtle@base@@IEBAXXZ
+  ?Advance@Iterator@DictionaryValue@base@@QEAAXXZ
+  ?Append@FilePath@base@@QEBA?AV12@AEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
+  ?Append@FilePath@base@@QEBA?AV12@V?$BasicStringPiece@V?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@@2@@Z
+  ?Append@ListValue@base@@QEAAXV?$unique_ptr@VValue@base@@U?$default_delete@VValue@base@@@std@@@std@@@Z
+  ?AsUTF8Unsafe@FilePath@base@@QEBA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ
+  ?AsWStringUnsafe@FilePath@base@@QEBA?AV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@XZ
+  ?CompleteLazyInstance@internal@base@@YAXPEA_J_JP6AXPEAX@Z2@Z
+  ?CreateDirectoryW@base@@YA_NAEBVFilePath@1@@Z
+  ?CreateFromHere@Location@base@@SA?AV12@PEBD0H@Z
+  ?CreateXParamParser@xparam@@YA?AV?$scoped_refptr@VXParamParser@xparam@@@@XZ
+  ?DeepCopy@Value@base@@QEBAPEAV12@XZ
+  ?DirectoryExists@base@@YA_NAEBVFilePath@1@@Z
+  ?EventPostTask@base@@YA_NHAEBV?$RepeatingCallback@$$A6AXXZ@1@@Z
+  ?FromHours@TimeDelta@base@@SA?AV12@H@Z
+  ?FromMilliseconds@TimeDelta@base@@SA?AV12@_J@Z
+  ?FromMinutes@TimeDelta@base@@SA?AV12@H@Z
+  ?FromSeconds@TimeDelta@base@@SA?AV12@_J@Z
+  ?FromTimeT@Time@base@@SA?AV12@_J@Z
+  ?GenerateGUID@base@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ
+  ?Get@PathService@base@@SA_NHPEAVFilePath@2@@Z
+  ?GetAsBoolean@Value@base@@QEBA_NPEA_N@Z
+  ?GetAsDictionary@Value@base@@QEAA_NPEAPEAVDictionaryValue@2@@Z
+  ?GetAsDictionary@Value@base@@QEBA_NPEAPEBVDictionaryValue@2@@Z
+  ?GetAsInteger@Value@base@@QEBA_NPEAH@Z
+  ?GetAsList@Value@base@@QEAA_NPEAPEAVListValue@2@@Z
+  ?GetAsList@Value@base@@QEBA_NPEAPEBVListValue@2@@Z
+  ?GetAsString@Value@base@@QEBA_NPEAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
+  ?GetCurrentProcId@base@@YAKXZ
+  ?GetInstance@Pinyin@prg@@SAPEAV12@XZ
+  ?GetRef@WeakReferenceOwner@internal@base@@QEBA?AVWeakReference@23@XZ
+  ?GetUIMessageLoop@base@@YAPEAVMessageLoop@1@XZ
+  ?InDays@TimeDelta@base@@QEBAHXZ
+  ?InMilliseconds@TimeDelta@base@@QEBA_JXZ
+  ?InitUIMessageLoop@base@@YA_NXZ
+  ?Invalidate@WeakReferenceOwner@internal@base@@QEAAXXZ
+  ?IsAtEnd@Iterator@DictionaryValue@base@@QEBA_NXZ
+  ?IsCancelled@CallbackBase@internal@base@@QEBA_NXZ
+  ?IsSignaled@WaitableEvent@base@@QEAA_NXZ
+  ?IsValid@SequenceToken@SequencedWorkerPool@base@@QEBA_NXZ
+  ?LocalExplode@Time@base@@QEBAXPEAUExploded@12@@Z
+  ?Lock@LockImpl@internal@base@@QEAAXXZ
+  ?Lookup@Pinyin@prg@@QEAAXAEBV?$PrgStringT@_W@2@AEAV?$list@V?$PrgStringT@_W@prg@@V?$allocator@V?$PrgStringT@_W@prg@@@std@@@std@@@Z
+  ?LookupWithExtend@Pinyin@prg@@QEAAXAEBV?$PrgStringT@_W@2@AEAV?$list@V?$list@V?$PrgStringT@_W@prg@@V?$allocator@V?$PrgStringT@_W@prg@@@std@@@std@@V?$allocator@V?$list@V?$PrgStringT@_W@prg@@V?$allocator@V?$PrgStringT@_W@prg@@@std@@@std@@@2@@std@@@Z
+  ?MD5String@base@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AEBV?$BasicStringPiece@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@1@@Z
+  ?NeedsLazyInstance@internal@base@@YA_NPEA_J@Z
+  ?Now@Time@base@@SA?AV12@XZ
+  ?NumberToString@base@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@Z
+  ?NumberToString@base@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@_J@Z
+  ?PathExists@base@@YA_NAEBVFilePath@1@@Z
+  ?PostTask@TaskRunner@base@@QEAA_NAEBVLocation@2@V?$OnceCallback@$$A6AXXZ@2@@Z
+  ?Read@JSONReader@base@@SA?AV?$unique_ptr@VValue@base@@U?$default_delete@VValue@base@@@std@@@std@@V?$BasicStringPiece@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@Z
+  ?Release@Lock@base@@QEAAXXZ
+  ?Release@RefCountedThreadSafeBase@subtle@base@@IEBA_NXZ
+  ?Reset@CallbackBase@internal@base@@QEAAXXZ
+  ?Reset@WaitableEvent@base@@QEAAXXZ
+  ?SetWithoutPathExpansion@DictionaryValue@base@@QEAAPEAVValue@2@V?$BasicStringPiece@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$unique_ptr@VValue@base@@U?$default_delete@VValue@base@@@std@@@std@@@Z
+  ?Signal@WaitableEvent@base@@QEAAXXZ
+  ?SplitString@base@@YA?AV?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@V?$BasicStringPiece@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@1@0W4WhitespaceHandling@1@W4SplitResult@1@@Z
+  ?StartWithOptions@Thread@base@@QEAA_NAEBUOptions@12@@Z
+  ?Stop@Thread@base@@QEAAXXZ
+  ?StringPrintV@base@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PEBDPEAD@Z
+  ?StringPrintf@base@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PEBDZZ
+  ?StringToDouble@base@@YA_NAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PEAN@Z
+  ?StringToInt64@base@@YA_NV?$BasicStringPiece@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@1@PEA_J@Z
+  ?StringToInt@base@@YA_NV?$BasicStringPiece@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@1@PEAH@Z
+  ?StringToUint64@base@@YA_NV?$BasicStringPiece@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@1@PEA_K@Z
+  ?SysWideToUTF8@base@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AEBV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@3@@Z
+  ?TimedWait@WaitableEvent@base@@QEAA_NAEBVTimeDelta@2@@Z
+  ?ToDoubleT@Time@base@@QEBANXZ
+  ?ToJavaTime@Time@base@@QEBA_JXZ
+  ?ToString@Location@base@@QEBA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ
+  ?ToTimeT@Time@base@@QEBA_JXZ
+  ?UTF8ToUTF16@base@@YA?AV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@V?$BasicStringPiece@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@1@@Z
+  ?UTF8ToWide@base@@YA?AV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@std@@V?$BasicStringPiece@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@1@@Z
+  ?Unlock@LockImpl@internal@base@@QEAAXXZ
+  ?WideToUTF8@base@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AEBV?$basic_string@_WU?$char_traits@_W@std@@V?$allocator@_W@2@@3@@Z
+  ?WriteWithOptions@JSONWriter@base@@SA_NAEBVValue@2@HPEAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
+  ?begin@ListValue@base@@QEAA?AV?$_Vector_iterator@V?$_Vector_val@U?$_Simple_types@VValue@base@@@std@@@std@@@std@@XZ
+  ?begin@ListValue@base@@QEBA?AV?$_Vector_const_iterator@V?$_Vector_val@U?$_Simple_types@VValue@base@@@std@@@std@@@std@@XZ
+  ?current@MessageLoop@base@@SAPEAV12@XZ
+  ?end@ListValue@base@@QEAA?AV?$_Vector_iterator@V?$_Vector_val@U?$_Simple_types@VValue@base@@@std@@@std@@@std@@XZ
+  ?end@ListValue@base@@QEBA?AV?$_Vector_const_iterator@V?$_Vector_val@U?$_Simple_types@VValue@base@@@std@@@std@@@std@@XZ
+  ?is_null@CallbackBase@internal@base@@QEBA_NXZ
+  ?is_valid@WeakReference@internal@base@@QEBA_NXZ
+  ?key@Iterator@DictionaryValue@base@@QEBAAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ
+  ?message_loop@Thread@base@@QEBAPEAVMessageLoop@2@XZ
+  ?polymorphic_invoke@CallbackBase@internal@base@@IEBAP6AXXZXZ
+  ?task_runner@MessageLoop@base@@QEAAAEBV?$scoped_refptr@VSingleThreadTaskRunner@base@@@@XZ
+  ?type@Value@base@@QEBA?AW4Type@12@XZ
+  ?value@Iterator@DictionaryValue@base@@QEBAAEBVValue@3@XZ
+
+[prgcore.dll]  (1 imports)
+  ?GetPrgCOM@@YAJPEAPEAVIPrgCOM@prg@@@Z
+
+[prgipc.dll]  (2 imports)
+  ?GetPrgIPCClientChannelMgr@@YA?AV?$scoped_refptr@VIIPCClientChannelMgr@prg@@@@AEBV?$PrgStringT@_W@prg@@@Z
+  ?GetPrgIPCServerChannelMgr@@YA?AV?$scoped_refptr@VIIPCServerChannelMgr@prg@@@@AEBV?$PrgStringT@_W@prg@@@Z
+
+[prgnet.dll]  (7 imports)
+  ??0GURL@@QEAA@V?$BasicStringPiece@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@base@@@Z
+  ??0Parsed@url@@QEAA@XZ
+  ??1GURL@@QEAA@XZ
+  ??1Parsed@url@@QEAA@XZ
+  ?EscapeUrlEncodedData@net@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$BasicStringPiece@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@base@@_N@Z
+  ?ParseStandardURL@url@@YAXPEBDHPEAUParsed@1@@Z
+  ?host@GURL@@QEBA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ
+
+[vcruntime140.dll]  (16 imports)
+  _CxxThrowException
+  __C_specific_handler
+  __RTDynamicCast
+  __current_exception
+  __current_exception_context
+  __std_exception_copy
+  __std_exception_destroy
+  __std_terminate
+  __std_type_info_destroy_list
+  __std_type_info_name
+  _purecall
+  memchr
+  memcmp
+  memcpy
+  memmove
+  memset
+
+[vcruntime140_1.dll]  (1 imports)
+  __CxxFrameHandler4

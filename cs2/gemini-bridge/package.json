@@ -1,0 +1,18 @@
+{
+  "name": "gemini-bridge",
+  "version": "0.1.0",
+  "description": "把 Bit 浏览器里真登录的 Gemini 账号暴露成 OpenAI 兼容 HTTP API. 通过 CDP 连接真浏览器, page.evaluate 里用页面自带的 fetch + session 发请求, Google 看到的是 100% 真浏览器流量.",
+  "type": "module",
+  "scripts": {
+    "start": "node bridge.js",
+    "dev": "node --watch bridge.js"
+  },
+  "dependencies": {
+    "playwright": "^1.48.0",
+    "express": "^4.21.1",
+    "dotenv": "^16.4.5"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

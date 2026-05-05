@@ -1,0 +1,70 @@
+version: "3.8"
+
+services:
+  clove:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: clove
+    restart: unless-stopped
+    ports:
+      - "5201:5201"
+    volumes:
+      - ./data:/data
+    environment:
+      # Server configuration
+      - HOST=0.0.0.0
+      - PORT=5201
+      # 注意：实际生效的 api_keys / admin_api_keys 以 data/config.json 为准
+      # （Clove 优先使用 config.json，env 仅作为兜底）。这里只留兜底默认值。
+      - ADMIN_API_KEYS=${CLOVE_ADMIN_KEY:-asd123asd}
+      - API_KEYS=${CLOVE_API_KEY:-sk-9FYrAXiTggt9uDCElwrNnluYn8xVd2IdqXIPX5fysKbCaanv}
+
+      # Data storage
+      - DATA_FOLDER=/data
+
+      # API Keys (comma-separated)
+      # - API_KEYS=your-api-key-1,your-api-key-2
+      # - ADMIN_API_KEYS=your-admin-key-1,your-admin-key-2
+
+      # Claude cookies (comma-separated)
+      # - COOKIES=your-claude-cookie-1,your-claude-cookie-2
+
+      # Proxy configuration (optional)
+      # - PROXY_URL=http://proxy-server:port
+
+      # Claude URLs (optional, defaults are usually fine)
+      # - CLAUDE_AI_URL=https://claude.ai
+      # - CLAUDE_API_BASEURL=https://api.anthropic.com
+
+      - REQUEST_TIMEOUT=${REQUEST_TIMEOUT:-60}
+
+      # Logging
+      - LOG_LEVEL=INFO
+      - LOG_TO_FILE=true
+      - LOG_FILE_PATH=/data/logs/app.log
+
+  # ====== 开源聊天前端：LobeChat（自带多会话、Markdown、代码高亮、附件等） ======
+  # 启动后访问 http://localhost:3210
+  # 在 LobeChat 里选择「Anthropic Claude」服务，无需再填 base url 与 key（已通过环境变量注入）。
+  # 若想加访问密码，把 ACCESS_CODE 改成你想要的字符串。
+  lobe-chat:
+    image: lobehub/lobe-chat:latest
+    container_name: lobe-chat
+    restart: unless-stopped
+    depends_on:
+      - clove
+    ports:
+      - "3210:3210"
+    environment:
+      # 通过 Clove 转发到 Claude；此处 API Key 必须与 Clove 「应用设置 → API 密钥」一致
+      - ANTHROPIC_API_KEY=${CLOVE_API_KEY:-sk-9FYrAXiTggt9uDCElwrNnluYn8xVd2IdqXIPX5fysKbCaanv}
+      - ANTHROPIC_PROXY_URL=http://clove:5201
+      # 仅显示 Anthropic 这一家，让界面更接近 Claude 官网
+      - ENABLED_ANTHROPIC=1
+      # 可选：访问 LobeChat 时要求输入这个口令；留空则任何人都能访问。
+      - ACCESS_CODE=${LOBE_ACCESS_CODE:-}
+
+volumes:
+  data:
+    driver: local

@@ -1,0 +1,21 @@
+{
+  "name": "relay-chat-test",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "cursor:bridge:test": "node scripts/cursor-bridge-test.mjs",
+    "bridge:server": "node local-ide-bridge/bridge-server.mjs",
+    "bridge:send": "node scripts/bridge-send.mjs",
+    "bridge:check": "node scripts/bridge-check.mjs",
+    "bridge:chat:send": "node scripts/bridge-chat-send.mjs",
+    "bridge:chat:capture": "node scripts/bridge-chat-capture.mjs",
+    "bridge:chat:roundtrip": "node scripts/bridge-chat-roundtrip.mjs"
+  },
+  "devDependencies": {
+    "vite": "^6.2.5"
+  }
+}

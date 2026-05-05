@@ -1,0 +1,321 @@
+
+[api-ms-win-crt-convert-l1-1-0.dll]  (4 imports)
+  _atoi64
+  atoi
+  strtod
+  strtol
+
+[api-ms-win-crt-filesystem-l1-1-0.dll]  (6 imports)
+  _findclose
+  _findfirst64i32
+  _findnext64i32
+  _fullpath
+  _stat64i32
+  remove
+
+[api-ms-win-crt-heap-l1-1-0.dll]  (4 imports)
+  _callnewh
+  free
+  malloc
+  realloc
+
+[api-ms-win-crt-math-l1-1-0.dll]  (1 imports)
+  ceilf
+
+[api-ms-win-crt-runtime-l1-1-0.dll]  (17 imports)
+  _beginthreadex
+  _cexit
+  _configure_narrow_argv
+  _crt_atexit
+  _errno
+  _execute_onexit_table
+  _getpid
+  _initialize_narrow_environment
+  _initialize_onexit_table
+  _initterm
+  _initterm_e
+  _invalid_parameter_noinfo_noreturn
+  _register_onexit_function
+  _seh_filter_dll
+  abort
+  strerror_s
+  terminate
+
+[api-ms-win-crt-stdio-l1-1-0.dll]  (11 imports)
+  __acrt_iob_func
+  __stdio_common_vfprintf
+  __stdio_common_vsnprintf_s
+  __stdio_common_vsprintf
+  __stdio_common_vsscanf
+  _wfopen
+  fclose
+  feof
+  fflush
+  fread
+  fwrite
+
+[api-ms-win-crt-string-l1-1-0.dll]  (5 imports)
+  _strdup
+  isspace
+  strncmp
+  tolower
+  toupper
+
+[api-ms-win-crt-time-l1-1-0.dll]  (5 imports)
+  _gmtime64_s
+  _localtime64_s
+  _mktime64
+  _time64
+  strftime
+
+[api-ms-win-crt-utility-l1-1-0.dll]  (2 imports)
+  rand
+  srand
+
+[kernel32.dll]  (52 imports)
+  AcquireSRWLockExclusive
+  CloseHandle
+  CreateDirectoryW
+  CreateFileMappingW
+  CreateFileW
+  CreateWaitableTimerW
+  DeleteFileW
+  DisableThreadLibraryCalls
+  FindClose
+  FindFirstFileW
+  FindNextFileW
+  FormatMessageW
+  GetCurrentProcess
+  GetCurrentProcessId
+  GetCurrentThreadId
+  GetFileAttributesW
+  GetFileInformationByHandle
+  GetFileSize
+  GetLastError
+  GetLocalTime
+  GetSystemTimeAsFileTime
+  InitOnceBeginInitialize
+  InitOnceComplete
+  InitializeSListHead
+  IsDebuggerPresent
+  IsProcessorFeaturePresent
+  LocalFree
+  MapViewOfFile
+  MoveFileW
+  MultiByteToWideChar
+  QueryPerformanceCounter
+  RaiseException
+  ReleaseSRWLockExclusive
+  RemoveDirectoryW
+  RtlCaptureContext
+  RtlLookupFunctionEntry
+  RtlVirtualUnwind
+  SetEndOfFile
+  SetFilePointer
+  SetUnhandledExceptionFilter
+  SetWaitableTimer
+  SleepConditionVariableSRW
+  SwitchToThread
+  TerminateProcess
+  TlsAlloc
+  TlsGetValue
+  TlsSetValue
+  UnhandledExceptionFilter
+  UnmapViewOfFile
+  WaitForSingleObject
+  WakeAllConditionVariable
+  WideCharToMultiByte
+
+[msvcp140.dll]  (123 imports)
+  ??0?$basic_ios@DU?$char_traits@D@std@@@std@@IEAA@XZ
+  ??0?$basic_ios@_WU?$char_traits@_W@std@@@std@@IEAA@XZ
+  ??0?$basic_iostream@DU?$char_traits@D@std@@@std@@QEAA@PEAV?$basic_streambuf@DU?$char_traits@D@std@@@1@@Z
+  ??0?$basic_iostream@_WU?$char_traits@_W@std@@@std@@QEAA@PEAV?$basic_streambuf@_WU?$char_traits@_W@std@@@1@@Z
+  ??0?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAA@PEAV?$basic_streambuf@DU?$char_traits@D@std@@@1@_N@Z
+  ??0?$basic_streambuf@DU?$char_traits@D@std@@@std@@IEAA@XZ
+  ??0?$basic_streambuf@_WU?$char_traits@_W@std@@@std@@IEAA@XZ
+  ??0?$codecvt@_WDU_Mbstatet@@@std@@QEAA@_K@Z
+  ??0_Locinfo@std@@QEAA@PEBD@Z
+  ??0_Lockit@std@@QEAA@H@Z
+  ??0facet@locale@std@@IEAA@_K@Z
+  ??1?$basic_ios@DU?$char_traits@D@std@@@std@@UEAA@XZ
+  ??1?$basic_ios@_WU?$char_traits@_W@std@@@std@@UEAA@XZ
+  ??1?$basic_iostream@DU?$char_traits@D@std@@@std@@UEAA@XZ
+  ??1?$basic_iostream@_WU?$char_traits@_W@std@@@std@@UEAA@XZ
+  ??1?$basic_ostream@DU?$char_traits@D@std@@@std@@UEAA@XZ
+  ??1?$basic_streambuf@DU?$char_traits@D@std@@@std@@UEAA@XZ
+  ??1?$basic_streambuf@_WU?$char_traits@_W@std@@@std@@UEAA@XZ
+  ??1?$codecvt@_WDU_Mbstatet@@@std@@MEAA@XZ
+  ??1_Locinfo@std@@QEAA@XZ
+  ??1_Lockit@std@@QEAA@XZ
+  ??1facet@locale@std@@MEAA@XZ
+  ??4?$_Yarn@D@std@@QEAAAEAV01@PEBD@Z
+  ??5?$basic_istream@DU?$char_traits@D@std@@@std@@QEAAAEAV01@AEA_J@Z
+  ??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAAEAV01@H@Z
+  ??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAAEAV01@I@Z
+  ??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAAEAV01@M@Z
+  ??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAAEAV01@N@Z
+  ??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAAEAV01@P6AAEAV01@AEAV01@@Z@Z
+  ??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAAEAV01@P6AAEAVios_base@1@AEAV21@@Z@Z
+  ??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAAEAV01@PEBX@Z
+  ??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAAEAV01@_J@Z
+  ??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAAEAV01@_K@Z
+  ??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAAEAV01@_N@Z
+  ??6?$basic_ostream@_WU?$char_traits@_W@std@@@std@@QEAAAEAV01@K@Z
+  ??Bid@locale@std@@QEAA_KXZ
+  ?_Addfac@_Locimp@locale@std@@AEAAXPEAVfacet@23@_K@Z
+  ?_Decref@facet@locale@std@@UEAAPEAV_Facet_base@3@XZ
+  ?_Getcat@?$ctype@D@std@@SA_KPEAPEBVfacet@locale@2@PEBV42@@Z
+  ?_Getcat@?$ctype@_W@std@@SA_KPEAPEBVfacet@locale@2@PEBV42@@Z
+  ?_Getcoll@_Locinfo@std@@QEBA?AU_Collvec@@XZ
+  ?_Getgloballocale@locale@std@@CAPEAV_Locimp@12@XZ
+  ?_Incref@facet@locale@std@@UEAAXXZ
+  ?_Init@locale@std@@CAPEAV_Locimp@12@_N@Z
+  ?_Lock@?$basic_streambuf@DU?$char_traits@D@std@@@std@@UEAAXXZ
+  ?_Lock@?$basic_streambuf@_WU?$char_traits@_W@std@@@std@@UEAAXXZ
+  ?_New_Locimp@_Locimp@locale@std@@CAPEAV123@AEBV123@@Z
+  ?_Osfx@?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAXXZ
+  ?_Osfx@?$basic_ostream@_WU?$char_traits@_W@std@@@std@@QEAAXXZ
+  ?_Random_device@std@@YAIXZ
+  ?_Syserror_map@std@@YAPEBDH@Z
+  ?_Throw_Cpp_error@std@@YAXH@Z
+  ?_Unlock@?$basic_streambuf@DU?$char_traits@D@std@@@std@@UEAAXXZ
+  ?_Unlock@?$basic_streambuf@_WU?$char_traits@_W@std@@@std@@UEAAXXZ
+  ?_Xbad_alloc@std@@YAXXZ
+  ?_Xbad_function_call@std@@YAXXZ
+  ?_Xlength_error@std@@YAXPEBD@Z
+  ?_Xout_of_range@std@@YAXPEBD@Z
+  ?_Xregex_error@std@@YAXW4error_type@regex_constants@1@@Z
+  ?cerr@std@@3V?$basic_ostream@DU?$char_traits@D@std@@@1@A
+  ?clear@?$basic_ios@DU?$char_traits@D@std@@@std@@QEAAXH_N@Z
+  ?flush@?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAAEAV12@XZ
+  ?flush@?$basic_ostream@_WU?$char_traits@_W@std@@@std@@QEAAAEAV12@XZ
+  ?getloc@ios_base@std@@QEBA?AVlocale@2@XZ
+  ?good@ios_base@std@@QEBA_NXZ
+  ?id@?$codecvt@_WDU_Mbstatet@@@std@@2V0locale@2@A
+  ?id@?$collate@D@std@@2V0locale@2@A
+  ?id@?$collate@_W@std@@2V0locale@2@A
+  ?id@?$ctype@D@std@@2V0locale@2@A
+  ?id@?$ctype@_W@std@@2V0locale@2@A
+  ?imbue@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MEAAXAEBVlocale@2@@Z
+  ?imbue@?$basic_streambuf@_WU?$char_traits@_W@std@@@std@@MEAAXAEBVlocale@2@@Z
+  ?in@?$codecvt@_WDU_Mbstatet@@@std@@QEBAHAEAU_Mbstatet@@PEBD1AEAPEBDPEA_W3AEAPEA_W@Z
+  ?is@?$ctype@_W@std@@QEBA_NF_W@Z
+  ?put@?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAAEAV12@D@Z
+  ?setbuf@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MEAAPEAV12@PEAD_J@Z
+  ?setbuf@?$basic_streambuf@_WU?$char_traits@_W@std@@@std@@MEAAPEAV12@PEA_W_J@Z
+  ?setstate@?$basic_ios@DU?$char_traits@D@std@@@std@@QEAAXH_N@Z
+  ?setstate@?$basic_ios@_WU?$char_traits@_W@std@@@std@@QEAAXH_N@Z
+  ?setw@std@@YA?AU?$_Smanip@_J@1@_J@Z
+  ?showmanyc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MEAA_JXZ
+  ?showmanyc@?$basic_streambuf@_WU?$char_traits@_W@std@@@std@@MEAA_JXZ
+  ?sputc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@QEAAHD@Z
+  ?sputc@?$basic_streambuf@_WU?$char_traits@_W@std@@@std@@QEAAG_W@Z
+  ?sputn@?$basic_streambuf@DU?$char_traits@D@std@@@std@@QEAA_JPEBD_J@Z
+  ?sputn@?$basic_streambuf@_WU?$char_traits@_W@std@@@std@@QEAA_JPEB_W_J@Z
+  ?sync@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MEAAHXZ
+  ?sync@?$basic_streambuf@_WU?$char_traits@_W@std@@@std@@MEAAHXZ
+  ?tolower@?$ctype@D@std@@QEBADD@Z
+  ?tolower@?$ctype@D@std@@QEBAPEBDPEADPEBD@Z
+  ?tolower@?$ctype@_W@std@@QEBAPEB_WPEA_WPEB_W@Z
+  ?tolower@?$ctype@_W@std@@QEBA_W_W@Z
+  ?uflow@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MEAAHXZ
+  ?uflow@?$basic_streambuf@_WU?$char_traits@_W@std@@@std@@MEAAGXZ
+  ?uncaught_exceptions@std@@YAHXZ
+  ?widen@?$basic_ios@DU?$char_traits@D@std@@@std@@QEBADD@Z
+  ?widen@?$ctype@_W@std@@QEBA_WD@Z
+  ?xsgetn@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MEAA_JPEAD_J@Z
+  ?xsgetn@?$basic_streambuf@_WU?$char_traits@_W@std@@@std@@MEAA_JPEA_W_J@Z
+  ?xsputn@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MEAA_JPEBD_J@Z
+  ?xsputn@?$basic_streambuf@_WU?$char_traits@_W@std@@@std@@MEAA_JPEB_W_J@Z
+  _Cnd_broadcast
+  _Cnd_destroy_in_situ
+  _Cnd_do_broadcast_at_thread_exit
+  _Cnd_init_in_situ
+  _Cnd_signal
+  _Cnd_timedwait
+  _Cnd_wait
+  _Mtx_destroy_in_situ
+  _Mtx_init_in_situ
+  _Mtx_lock
+  _Mtx_unlock
+  _Query_perf_counter
+  _Query_perf_frequency
+  _Strcoll
+  _Strxfrm
+  _Thrd_detach
+  _Thrd_hardware_concurrency
+  _Thrd_id
+  _Thrd_join
+  _Wcscoll
+  _Wcsxfrm
+  _Xtime_get_ticks
+
+[shlwapi.dll]  (2 imports)
+  PathFileExistsW
+  PathMatchSpecA
+
+[sqlite3.dll]  (36 imports)
+  sqlite3_bind_blob
+  sqlite3_bind_double
+  sqlite3_bind_int
+  sqlite3_bind_int64
+  sqlite3_bind_text
+  sqlite3_busy_timeout
+  sqlite3_changes
+  sqlite3_clear_bindings
+  sqlite3_close
+  sqlite3_column_blob
+  sqlite3_column_bytes
+  sqlite3_column_count
+  sqlite3_column_int
+  sqlite3_column_int64
+  sqlite3_column_name
+  sqlite3_column_text
+  sqlite3_config
+  sqlite3_errmsg
+  sqlite3_exec
+  sqlite3_extended_errcode
+  sqlite3_finalize
+  sqlite3_fts5_async_clear
+  sqlite3_fts5_async_clear_all
+  sqlite3_fts5_async_init
+  sqlite3_fts5_exec_fullsync
+  sqlite3_fts5_semi_fullsync
+  sqlite3_fts5_set_lower_bound
+  sqlite3_fts5_trigger_disable
+  sqlite3_fts5_trigger_enable
+  sqlite3_key
+  sqlite3_open_v2
+  sqlite3_prepare_v2
+  sqlite3_reset
+  sqlite3_step
+  sqlite3_win_get_flush_count
+  sqlite3_win_get_flush_ms
+
+[vcruntime140.dll]  (18 imports)
+  _CxxThrowException
+  __C_specific_handler
+  __RTDynamicCast
+  __current_exception
+  __current_exception_context
+  __std_exception_copy
+  __std_exception_destroy
+  __std_terminate
+  __std_type_info_compare
+  __std_type_info_destroy_list
+  _purecall
+  memchr
+  memcmp
+  memcpy
+  memmove
+  memset
+  strchr
+  strrchr
+
+[vcruntime140_1.dll]  (1 imports)
+  __CxxFrameHandler4
+
+[ws2_32.dll]  (2 imports)
+  gethostname
+  htons

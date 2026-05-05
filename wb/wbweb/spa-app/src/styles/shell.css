@@ -1,0 +1,412 @@
+/* =============================================================
+ * 外壳：顶栏 + 侧栏 + 主区
+ * ============================================================= */
+
+.wb-spa {
+  min-height: 100vh;
+  background: var(--wb2-bg-app);
+}
+
+.wb-spa-shell {
+  display: grid;
+  grid-template-columns: var(--wb2-sidebar-w) 1fr;
+  grid-template-rows: var(--wb2-topbar-h) 1fr;
+  grid-template-areas:
+    "sidebar topbar"
+    "sidebar main";
+  min-height: 100vh;
+  background: var(--wb2-bg-app);
+  transition: grid-template-columns var(--wb2-trans);
+}
+
+.wb-spa-shell.is-collapsed {
+  grid-template-columns: var(--wb2-sidebar-w-collapsed) 1fr;
+}
+
+/* ---- 顶栏 ---- */
+.wb-topbar {
+  grid-area: topbar;
+  height: var(--wb2-topbar-h);
+  display: flex;
+  align-items: center;
+  padding: 0 var(--wb2-space-6);
+  background: var(--wb2-bg-card);
+  border-bottom: 1px solid var(--wb2-border);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  gap: var(--wb2-space-4);
+}
+
+.wb-topbar-collapse {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--wb2-radius-sm);
+  border: 0;
+  background: transparent;
+  color: var(--wb2-text-3);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--wb2-trans-fast);
+}
+.wb-topbar-collapse:hover {
+  background: var(--wb2-bg-hover);
+  color: var(--wb2-text-1);
+}
+
+.wb-topbar-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: var(--wb2-space-2);
+  font-size: var(--wb2-fs-sm);
+  color: var(--wb2-text-3);
+  min-width: 0;
+}
+.wb-topbar-breadcrumb .sep {
+  color: var(--wb2-text-4);
+  font-size: 12px;
+}
+.wb-topbar-breadcrumb .cur {
+  color: var(--wb2-text-1);
+  font-weight: 600;
+}
+
+.wb-topbar-grow {
+  flex: 1 1 auto;
+}
+
+.wb-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--wb2-space-2);
+}
+
+.wb-topbar-ctx {
+  display: flex;
+  align-items: center;
+  gap: var(--wb2-space-2);
+  padding: 6px 10px;
+  border-radius: var(--wb2-radius);
+  background: var(--wb2-bg-subtle);
+  border: 1px solid var(--wb2-border);
+  font-size: var(--wb2-fs-sm);
+  color: var(--wb2-text-2);
+  transition: all var(--wb2-trans-fast);
+  cursor: pointer;
+  max-width: 260px;
+  user-select: none;
+  position: relative;
+}
+.wb-topbar-ctx:hover {
+  border-color: var(--wb2-brand);
+  color: var(--wb2-text-1);
+  background: var(--wb2-brand-softer);
+}
+.wb-topbar-ctx .lbl {
+  color: var(--wb2-text-4);
+  font-size: var(--wb2-fs-xs);
+  white-space: nowrap;
+}
+.wb-topbar-ctx .val {
+  font-weight: 600;
+  color: var(--wb2-text-1);
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wb-topbar-ctx i.fa {
+  color: var(--wb2-brand);
+  font-size: 12px;
+}
+
+.wb-topbar-user {
+  display: flex;
+  align-items: center;
+  gap: var(--wb2-space-2);
+  padding: 4px 10px 4px 4px;
+  border-radius: var(--wb2-radius-pill);
+  cursor: pointer;
+  transition: background var(--wb2-trans-fast);
+}
+.wb-topbar-user:hover {
+  background: var(--wb2-bg-hover);
+}
+.wb-topbar-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--wb2-brand-grad);
+  color: #fff;
+  font-weight: 700;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: var(--wb2-shadow-brand);
+}
+.wb-topbar-user .uname {
+  font-size: var(--wb2-fs-sm);
+  color: var(--wb2-text-1);
+  font-weight: 500;
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---- 侧栏 ---- */
+.wb-sidebar2 {
+  grid-area: sidebar;
+  background: var(--wb2-bg-card);
+  border-right: 1px solid var(--wb2-border);
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  z-index: 21;
+}
+
+.wb-sidebar2-brand {
+  height: var(--wb2-topbar-h);
+  display: flex;
+  align-items: center;
+  gap: var(--wb2-space-3);
+  padding: 0 var(--wb2-space-5);
+  border-bottom: 1px solid var(--wb2-border);
+  flex-shrink: 0;
+  overflow: hidden;
+}
+.wb-sidebar2-logo {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--wb2-radius-sm);
+  background: var(--wb2-brand-grad);
+  color: #fff;
+  font-weight: 800;
+  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: var(--wb2-shadow-brand);
+  letter-spacing: -0.5px;
+}
+.wb-sidebar2-name {
+  font-size: var(--wb2-fs-md);
+  font-weight: 700;
+  color: var(--wb2-text-1);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.15;
+}
+.wb-sidebar2-name small {
+  display: block;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--wb2-text-4);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-top: 1px;
+}
+
+.wb-sidebar2-scroll {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: var(--wb2-space-3) 0 var(--wb2-space-4);
+}
+
+.wb-sidebar2-group {
+  padding: var(--wb2-space-3) 0 var(--wb2-space-1);
+}
+.wb-sidebar2-group-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--wb2-text-4);
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  padding: 0 var(--wb2-space-5) var(--wb2-space-1);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.wb-sidebar2-link {
+  display: flex;
+  align-items: center;
+  gap: var(--wb2-space-3);
+  padding: 8px 14px;
+  margin: 1px var(--wb2-space-3);
+  border-radius: var(--wb2-radius);
+  color: var(--wb2-text-2);
+  font-size: var(--wb2-fs-base);
+  text-decoration: none;
+  cursor: pointer;
+  position: relative;
+  transition: all var(--wb2-trans-fast);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.wb-sidebar2-link i.fa {
+  width: 18px;
+  text-align: center;
+  font-size: 15px;
+  color: var(--wb2-text-3);
+  flex-shrink: 0;
+  transition: color var(--wb2-trans-fast);
+}
+.wb-sidebar2-link .lbl {
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wb-sidebar2-link:hover {
+  background: var(--wb2-bg-hover);
+  color: var(--wb2-text-1);
+}
+.wb-sidebar2-link:hover i.fa {
+  color: var(--wb2-brand);
+}
+.wb-sidebar2-link.router-link-active,
+.wb-sidebar2-link.is-active {
+  background: var(--wb2-brand-soft);
+  color: var(--wb2-brand-active);
+  font-weight: 600;
+}
+.wb-sidebar2-link.router-link-active i.fa,
+.wb-sidebar2-link.is-active i.fa {
+  color: var(--wb2-brand);
+}
+.wb-sidebar2-link.router-link-active::before,
+.wb-sidebar2-link.is-active::before {
+  content: "";
+  position: absolute;
+  left: -12px;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  background: var(--wb2-brand);
+  border-radius: 0 3px 3px 0;
+}
+
+/* 折叠状态 */
+.wb-spa-shell.is-collapsed .wb-sidebar2-name,
+.wb-spa-shell.is-collapsed .wb-sidebar2-group-title,
+.wb-spa-shell.is-collapsed .wb-sidebar2-link .lbl {
+  display: none;
+}
+.wb-spa-shell.is-collapsed .wb-sidebar2-link {
+  justify-content: center;
+  padding: 10px;
+  margin: 2px var(--wb2-space-2);
+}
+.wb-spa-shell.is-collapsed .wb-sidebar2-brand {
+  padding: 0;
+  justify-content: center;
+}
+
+.wb-sidebar2-footer {
+  border-top: 1px solid var(--wb2-border);
+  padding: var(--wb2-space-3) var(--wb2-space-4);
+  font-size: var(--wb2-fs-xs);
+  color: var(--wb2-text-4);
+  flex-shrink: 0;
+  text-align: center;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.wb-spa-shell.is-collapsed .wb-sidebar2-footer {
+  padding: var(--wb2-space-2);
+}
+
+/* ---- 主区 ---- */
+.wb-main2 {
+  grid-area: main;
+  padding: var(--wb2-space-6);
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+}
+
+.wb-main2--flush {
+  padding: 0;
+}
+
+/* 顶层下拉菜单浮层 */
+.wb-popover {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 240px;
+  background: var(--wb2-bg-card);
+  border: 1px solid var(--wb2-border);
+  border-radius: var(--wb2-radius-lg);
+  box-shadow: var(--wb2-shadow-lg);
+  padding: var(--wb2-space-2);
+  z-index: 1080;
+  opacity: 0;
+  transform: translateY(-4px);
+  pointer-events: none;
+  transition: opacity var(--wb2-trans-fast), transform var(--wb2-trans-fast);
+}
+.wb-popover.is-open {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.wb-popover-item {
+  display: flex;
+  align-items: center;
+  gap: var(--wb2-space-3);
+  padding: 9px 12px;
+  border-radius: var(--wb2-radius-sm);
+  font-size: var(--wb2-fs-sm);
+  color: var(--wb2-text-1);
+  cursor: pointer;
+  transition: background var(--wb2-trans-fast);
+  white-space: nowrap;
+}
+.wb-popover-item i.fa {
+  width: 16px;
+  text-align: center;
+  color: var(--wb2-text-3);
+}
+.wb-popover-item:hover {
+  background: var(--wb2-bg-hover);
+}
+.wb-popover-item.is-active {
+  background: var(--wb2-brand-soft);
+  color: var(--wb2-brand-active);
+  font-weight: 600;
+}
+.wb-popover-item.is-danger:hover {
+  background: var(--wb2-danger-soft);
+  color: var(--wb2-danger);
+}
+.wb-popover-divider {
+  height: 1px;
+  background: var(--wb2-divider);
+  margin: 4px 2px;
+}
+.wb-popover-caption {
+  padding: 6px 12px 4px;
+  font-size: 11px;
+  color: var(--wb2-text-4);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* 店铺/仓库切换面板扩大一点 */
+.wb-popover--ctx {
+  min-width: 300px;
+  max-height: 420px;
+  overflow-y: auto;
+}

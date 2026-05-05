@@ -1,0 +1,191 @@
+{% extends "base.html" %}
+{% block title %}日志 - Token 管理{% endblock %}
+{% block topbar_title %}日志{% endblock %}
+
+{% block content %}
+<div class="tab-bar">
+  <div class="tab active" onclick="switchLog(this,'audit')">操作审计日志</div>
+  <div class="tab" onclick="switchLog(this,'request')">请求日志</div>
+</div>
+
+<!-- Audit Logs -->
+<div id="auditSection">
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <select class="form-control" style="width:150px;" id="auditAction" onchange="loadAudit()">
+        <option value="">全部操作</option>
+        <option value="add">添加</option>
+        <option value="delete">删除</option>
+        <option value="status_change">状态变更</option>
+        <option value="test">健康检测</option>
+        <option value="import">文件导入</option>
+        <option value="import_file">文件上传</option>
+        <option value="save_settings">保存设置</option>
+        <option value="batch_enable">批量启用</option>
+        <option value="batch_disable">批量禁用</option>
+        <option value="batch_delete">批量删除</option>
+      </select>
+    </div>
+    <div class="toolbar-right">
+      <button class="btn btn-ghost btn-sm" onclick="loadAudit()">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+        刷新
+      </button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-body" style="padding:0;">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>时间</th><th>操作者</th><th>操作</th><th>对象</th><th>详情</th></tr>
+          </thead>
+          <tbody id="auditTable"></tbody>
+        </table>
+      </div>
+      <div class="pagination" id="auditPagination"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Request Logs -->
+<div id="requestSection" style="display:none;">
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <input type="text" class="form-control" style="width:180px;" id="reqToken" placeholder="搜索 token..." oninput="debounceReq()">
+      <select class="form-control" style="width:140px;" id="reqModel" onchange="loadRequests()">
+        <option value="">全部模型</option>
+        <option>gpt-4o</option>
+        <option>gpt-4o-mini</option>
+        <option>gpt-4-turbo</option>
+        <option>gpt-3.5-turbo</option>
+        <option>o1-mini</option>
+        <option>o3-mini</option>
+      </select>
+      <select class="form-control" style="width:110px;" id="reqSuccess" onchange="loadRequests()">
+        <option value="">全部结果</option>
+        <option value="true">成功</option>
+        <option value="false">失败</option>
+      </select>
+    </div>
+    <div class="toolbar-right">
+      <button class="btn btn-ghost btn-sm" onclick="loadRequests()">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+        刷新
+      </button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-body" style="padding:0;">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>时间</th><th>Token</th><th>模型</th><th>状态码</th><th>延迟</th><th>结果</th><th>错误信息</th></tr>
+          </thead>
+          <tbody id="requestTable"></tbody>
+        </table>
+      </div>
+      <div class="pagination" id="requestPagination"></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+let currentLog = 'audit';
+let auditPage = 1, reqPage = 1;
+let reqTimer;
+
+function switchLog(el, type) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  currentLog = type;
+  document.getElementById('auditSection').style.display = type === 'audit' ? '' : 'none';
+  document.getElementById('requestSection').style.display = type === 'request' ? '' : 'none';
+}
+
+function debounceReq() {
+  clearTimeout(reqTimer);
+  reqTimer = setTimeout(() => { reqPage = 1; loadRequests(); }, 300);
+}
+
+const actionLabels = {
+  add:'添加', delete:'删除', status_change:'状态变更', test:'健康检测',
+  import:'文件同步', import_file:'文件上传', save_settings:'保存设置',
+  batch_enable:'批量启用', batch_disable:'批量禁用', batch_delete:'批量删除',
+  edit:'编辑', add_proxy:'添加代理'
+};
+
+async function loadAudit() {
+  const action = document.getElementById('auditAction').value;
+  const params = new URLSearchParams({ page: auditPage, page_size: 30 });
+  if (action) params.set('action', action);
+  const d = await api('GET', `/api/logs/audit?${params}`);
+  const tbody = document.getElementById('auditTable');
+  if (!d.items.length) {
+    tbody.innerHTML = '<tr><td colspan="5"><div class="empty-state"><p>暂无日志</p></div></td></tr>';
+    return;
+  }
+  tbody.innerHTML = d.items.map(l => `
+    <tr>
+      <td style="font-size:12px;white-space:nowrap;">${fmtDateTime(l.created_at)}</td>
+      <td style="font-size:12px;">${l.operator}</td>
+      <td><span class="action-badge">${actionLabels[l.action]||l.action}</span></td>
+      <td style="font-size:12px;font-family:monospace;">${l.target||'-'}</td>
+      <td style="font-size:12px;color:var(--text-muted);max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${l.detail||'-'}</td>
+    </tr>
+  `).join('');
+  renderPg('auditPagination', d.total, 30, auditPage, p => { auditPage = p; loadAudit(); });
+}
+
+async function loadRequests() {
+  const params = new URLSearchParams({ page: reqPage, page_size: 30 });
+  const token = document.getElementById('reqToken').value;
+  const model = document.getElementById('reqModel').value;
+  const success = document.getElementById('reqSuccess').value;
+  if (token) params.set('display_token', token);
+  if (model) params.set('model', model);
+  if (success !== '') params.set('success', success);
+  const d = await api('GET', `/api/logs/requests?${params}`);
+  const tbody = document.getElementById('requestTable');
+  if (!d.items.length) {
+    tbody.innerHTML = '<tr><td colspan="7"><div class="empty-state"><p>暂无请求日志</p></div></td></tr>';
+    return;
+  }
+  tbody.innerHTML = d.items.map(l => `
+    <tr>
+      <td style="font-size:12px;white-space:nowrap;">${fmtDateTime(l.created_at)}</td>
+      <td><span class="token-code">${l.display_token}</span></td>
+      <td style="font-size:12px;">${l.model||'-'}</td>
+      <td style="font-size:12px;text-align:center;">${l.status_code||'-'}</td>
+      <td style="font-size:12px;text-align:center;">${l.latency_ms ? l.latency_ms+'ms' : '-'}</td>
+      <td><span class="badge ${l.success?'badge-active':'badge-dead'}">${l.success?'成功':'失败'}</span></td>
+      <td style="font-size:11px;color:var(--text-muted);max-width:250px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${l.error_msg||'-'}</td>
+    </tr>
+  `).join('');
+  renderPg('requestPagination', d.total, 30, reqPage, p => { reqPage = p; loadRequests(); });
+}
+
+function renderPg(containerId, total, pageSize, current, cb) {
+  const pg = document.getElementById(containerId);
+  const pages = Math.ceil(total / pageSize);
+  if (pages <= 1) { pg.innerHTML = ''; return; }
+  let html = `<span class="page-info">共 ${total} 条</span>`;
+  html += `<button class="page-btn" onclick="cb(${current-1})" ${current<=1?'disabled':''}>上一页</button>`;
+  for (let i = Math.max(1, current-2); i <= Math.min(pages, current+2); i++) {
+    html += `<button class="page-btn ${i===current?'active':''}" onclick="(${cb.toString()})(${i})">${i}</button>`;
+  }
+  html += `<button class="page-btn" onclick="(${cb.toString()})(${current+1})" ${current>=pages?'disabled':''}>下一页</button>`;
+  pg.innerHTML = html;
+}
+
+function fmtDateTime(iso) {
+  if (!iso) return '-';
+  const d = new Date(iso + (iso.endsWith('Z')?'':'Z'));
+  return d.toLocaleDateString('zh-CN') + ' ' + d.toLocaleTimeString('zh-CN', {hour:'2-digit',minute:'2-digit',second:'2-digit'});
+}
+
+loadAudit();
+</script>
+{% endblock %}

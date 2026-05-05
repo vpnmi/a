@@ -1,0 +1,169 @@
+
+[api-ms-win-crt-convert-l1-1-0.dll]  (4 imports)
+  atoi
+  atol
+  strtol
+  strtoll
+
+[api-ms-win-crt-heap-l1-1-0.dll]  (3 imports)
+  _callnewh
+  free
+  malloc
+
+[api-ms-win-crt-runtime-l1-1-0.dll]  (16 imports)
+  _beginthreadex
+  _cexit
+  _configure_narrow_argv
+  _crt_atexit
+  _errno
+  _execute_onexit_table
+  _initialize_narrow_environment
+  _initialize_onexit_table
+  _initterm
+  _initterm_e
+  _invalid_parameter_noinfo
+  _invalid_parameter_noinfo_noreturn
+  _register_onexit_function
+  _seh_filter_dll
+  abort
+  terminate
+
+[api-ms-win-crt-stdio-l1-1-0.dll]  (6 imports)
+  __acrt_iob_func
+  __stdio_common_vfprintf
+  __stdio_common_vfwprintf
+  __stdio_common_vsprintf
+  __stdio_common_vsprintf_s
+  __stdio_common_vsscanf
+
+[api-ms-win-crt-string-l1-1-0.dll]  (6 imports)
+  strncat
+  strpbrk
+  tolower
+  wcsncpy_s
+  wcsnlen
+  wmemcpy_s
+
+[api-ms-win-crt-time-l1-1-0.dll]  (2 imports)
+  _time64
+  clock
+
+[kernel32.dll]  (43 imports)
+  AcquireSRWLockExclusive
+  DeleteCriticalSection
+  DisableThreadLibraryCalls
+  EnterCriticalSection
+  FindResourceExW
+  FindResourceW
+  FreeLibrary
+  GetCurrentProcess
+  GetCurrentProcessId
+  GetCurrentThreadId
+  GetLastError
+  GetModuleFileNameW
+  GetProcAddress
+  GetProcessHeap
+  GetSystemTimeAsFileTime
+  HeapAlloc
+  HeapDestroy
+  HeapFree
+  HeapReAlloc
+  HeapSize
+  InitOnceBeginInitialize
+  InitOnceComplete
+  InitializeCriticalSectionEx
+  InitializeSListHead
+  IsDebuggerPresent
+  IsProcessorFeaturePresent
+  LeaveCriticalSection
+  LoadLibraryW
+  LoadResource
+  LockResource
+  MultiByteToWideChar
+  OutputDebugStringW
+  QueryPerformanceCounter
+  ReleaseSRWLockExclusive
+  RtlCaptureContext
+  RtlLookupFunctionEntry
+  RtlVirtualUnwind
+  SetUnhandledExceptionFilter
+  SizeofResource
+  SleepConditionVariableSRW
+  TerminateProcess
+  UnhandledExceptionFilter
+  WakeAllConditionVariable
+
+[msvcp140.dll]  (47 imports)
+  ??0?$basic_ios@DU?$char_traits@D@std@@@std@@IEAA@XZ
+  ??0?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAA@PEAV?$basic_streambuf@DU?$char_traits@D@std@@@1@_N@Z
+  ??0?$basic_streambuf@DU?$char_traits@D@std@@@std@@IEAA@XZ
+  ??1?$basic_ios@DU?$char_traits@D@std@@@std@@UEAA@XZ
+  ??1?$basic_ostream@DU?$char_traits@D@std@@@std@@UEAA@XZ
+  ??1?$basic_streambuf@DU?$char_traits@D@std@@@std@@UEAA@XZ
+  ??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAAEAV01@H@Z
+  ??6?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAAEAV01@P6AAEAVios_base@1@AEAV21@@Z@Z
+  ?_Lock@?$basic_streambuf@DU?$char_traits@D@std@@@std@@UEAAXXZ
+  ?_Osfx@?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAXXZ
+  ?_Throw_Cpp_error@std@@YAXH@Z
+  ?_Unlock@?$basic_streambuf@DU?$char_traits@D@std@@@std@@UEAAXXZ
+  ?_Xbad_function_call@std@@YAXXZ
+  ?_Xlength_error@std@@YAXPEBD@Z
+  ?_Xout_of_range@std@@YAXPEBD@Z
+  ?flush@?$basic_ostream@DU?$char_traits@D@std@@@std@@QEAAAEAV12@XZ
+  ?good@ios_base@std@@QEBA_NXZ
+  ?imbue@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MEAAXAEBVlocale@2@@Z
+  ?setbuf@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MEAAPEAV12@PEAD_J@Z
+  ?setstate@?$basic_ios@DU?$char_traits@D@std@@@std@@QEAAXH_N@Z
+  ?setw@std@@YA?AU?$_Smanip@_J@1@_J@Z
+  ?showmanyc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MEAA_JXZ
+  ?sputc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@QEAAHD@Z
+  ?sputn@?$basic_streambuf@DU?$char_traits@D@std@@@std@@QEAA_JPEBD_J@Z
+  ?sync@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MEAAHXZ
+  ?uflow@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MEAAHXZ
+  ?uncaught_exceptions@std@@YAHXZ
+  ?xsgetn@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MEAA_JPEAD_J@Z
+  ?xsputn@?$basic_streambuf@DU?$char_traits@D@std@@@std@@MEAA_JPEBD_J@Z
+  _Cnd_broadcast
+  _Cnd_destroy_in_situ
+  _Cnd_do_broadcast_at_thread_exit
+  _Cnd_init_in_situ
+  _Cnd_signal
+  _Cnd_timedwait
+  _Cnd_wait
+  _Mtx_current_owns
+  _Mtx_destroy_in_situ
+  _Mtx_init_in_situ
+  _Mtx_lock
+  _Mtx_unlock
+  _Query_perf_counter
+  _Query_perf_frequency
+  _Thrd_detach
+  _Thrd_id
+  _Thrd_join
+  _Xtime_get_ticks
+
+[shlwapi.dll]  (2 imports)
+  PathAppendW
+  PathRemoveFileSpecW
+
+[vcruntime140.dll]  (17 imports)
+  _CxxThrowException
+  __C_specific_handler
+  __RTDynamicCast
+  __current_exception
+  __current_exception_context
+  __std_exception_copy
+  __std_exception_destroy
+  __std_terminate
+  __std_type_info_destroy_list
+  _purecall
+  memchr
+  memcmp
+  memcpy
+  memmove
+  memset
+  strchr
+  strrchr
+
+[vcruntime140_1.dll]  (1 imports)
+  __CxxFrameHandler4

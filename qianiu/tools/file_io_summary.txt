@@ -1,0 +1,15 @@
+=== OPEN events: 9 ===
+=== WRITE events: 1 ===
+=== READ events: 0 ===
+
+Top OPEN by first caller module:
+  Aliworkbench.exe          opens  sync                                     x8
+  Aliworkbench.exe          opens  runtime_cache.json                       x1
+
+Top WRITE by first caller module:
+  Aliworkbench.exe          writes runtime_cache.json                       x1 total=0.1 KB
+
+im.sqlite OPEN hits: 0
+
+message-*.db OPEN hits: 0
+

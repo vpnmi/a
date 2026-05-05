@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>我的会员 · 特价 API</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif; }
+body { min-height: 100vh; background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); padding: 20px; color: #333; }
+.container { max-width: 720px; margin: 0 auto; }
+.brand { text-align: center; margin-bottom: 24px; }
+.brand h1 { font-size: 22px; color: #1f2937; }
+.brand p { color: #666; font-size: 13px; margin-top: 4px; }
+.card { background: #fff; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.08); padding: 28px; margin-bottom: 16px; }
+
+/* Login */
+.login { max-width: 380px; margin: 60px auto; }
+.field { margin-bottom: 14px; }
+.field label { display: block; font-size: 13px; color: #555; margin-bottom: 6px; }
+.field input { width: 100%; padding: 11px 13px; border: 1px solid #ddd; border-radius: 8px; font-size: 14px; }
+.field input:focus { outline: none; border-color: #4f46e5; }
+button.btn { padding: 11px 18px; background: #4f46e5; color: #fff; border: none; border-radius: 8px; font-size: 14px; cursor: pointer; transition: background .15s; }
+button.btn:hover { background: #4338ca; }
+button.btn:disabled { background: #aaa; cursor: not-allowed; }
+button.btn.full { width: 100%; }
+button.btn.ghost { background: transparent; color: #4f46e5; border: 1px solid #4f46e5; }
+.error-msg { color: #d33; font-size: 13px; margin-top: 12px; min-height: 18px; }
+
+/* Header bar */
+.userbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding: 14px 20px; background: #fff; border-radius: 10px; }
+.userbar .who { font-size: 14px; color: #555; }
+.userbar .who b { color: #1f2937; }
+.userbar a { color: #888; font-size: 12px; cursor: pointer; }
+.userbar a:hover { color: #4f46e5; }
+
+/* Platform card */
+.platform-grid { display: grid; gap: 12px; }
+.platform { padding: 18px; background: #fff; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,.06); }
+.platform-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+.platform-name { font-size: 16px; font-weight: 600; color: #1f2937; }
+.platform-name .badge { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 4px; font-size: 11px; }
+.badge.active { background: #d1fae5; color: #065f46; }
+.badge.inactive { background: #fee2e2; color: #991b1b; }
+.platform-stats { color: #666; font-size: 12px; }
+.platform-balance { font-size: 22px; font-weight: 600; color: #4f46e5; }
+.platform-balance .unit { font-size: 13px; color: #888; font-weight: 400; }
+.platform-detail { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; margin-top: 10px; padding-top: 10px; border-top: 1px solid #f3f4f6; }
+.detail-item { font-size: 12px; }
+.detail-item .label { color: #888; }
+.detail-item .value { color: #333; font-weight: 500; margin-top: 2px; }
+
+/* Redeem */
+.redeem-row { display: flex; gap: 8px; margin-top: 8px; }
+.redeem-row input { flex: 1; padding: 11px 13px; border: 1px solid #ddd; border-radius: 8px; font-size: 13px; font-family: ui-monospace, monospace; text-transform: uppercase; }
+.redeem-row input:focus { outline: none; border-color: #4f46e5; }
+
+/* Transactions */
+.txn-list { max-height: 320px; overflow-y: auto; margin-top: 8px; }
+.txn { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-bottom: 1px solid #f3f4f6; font-size: 13px; }
+.txn:last-child { border-bottom: none; }
+.txn-info { color: #666; font-size: 12px; }
+.txn-amount { font-weight: 600; }
+.txn-amount.positive { color: #10b981; }
+.txn-amount.negative { color: #ef4444; }
+
+/* Toast */
+.toast { position: fixed; top: 20px; right: 20px; padding: 12px 18px; border-radius: 8px; color: #fff; z-index: 100; box-shadow: 0 4px 12px rgba(0,0,0,.2); font-size: 13px; }
+.toast.success { background: #10b981; }
+.toast.error { background: #ef4444; }
+
+.empty { text-align: center; padding: 30px; color: #9ca3af; font-size: 13px; }
+.tip { background: #fef3c7; color: #92400e; padding: 10px 12px; border-radius: 8px; font-size: 12px; margin: 12px 0; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="brand">
+    <h1>🎫 我的会员中心</h1>
+    <p>充值激活码 / 查看余额 / 管理订阅</p>
+  </div>
+  <div id="root"></div>
+</div>
+
+<script>
+const SESSION_KEY = 'tj_user_session';
+const session = localStorage.getItem(SESSION_KEY);
+
+function fmt(cents) { return (cents / 100).toFixed(2); }
+function escapeHtml(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function toast(msg, type = 'success') {
+  const t = document.createElement('div');
+  t.className = 'toast ' + type;
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 2800);
+}
+
+async function api(method, path, body, withAuth = true) {
+  const opt = { method, headers: {} };
+  if (withAuth) {
+    const s = JSON.parse(localStorage.getItem(SESSION_KEY) || '{}');
+    if (s.token) opt.headers['Authorization'] = 'Bearer ' + s.token;
+  }
+  if (body !== undefined) {
+    opt.headers['Content-Type'] = 'application/json';
+    opt.body = JSON.stringify(body);
+  }
+  const r = await fetch(path, opt);
+  const text = await r.text();
+  let d; try { d = JSON.parse(text); } catch (_) { d = { error: text }; }
+  if (r.status === 401) { logout(); throw new Error('登录已失效, 请重新登录'); }
+  if (!r.ok) throw new Error(d.detail || d.error?.message || d.error || `HTTP ${r.status}`);
+  return d;
+}
+
+function logout() {
+  localStorage.removeItem(SESSION_KEY);
+  renderLogin();
+}
+
+function renderLogin() {
+  document.getElementById('root').innerHTML = `
+    <div class="card login">
+      <h2 style="margin-bottom: 18px; font-size: 18px;">登录</h2>
+      <div class="tip">用你在 chat.tejiaapi.com 注册的邮箱密码登录</div>
+      <form id="loginForm">
+        <div class="field">
+          <label>邮箱</label>
+          <input type="email" id="email" required autocomplete="email">
+        </div>
+        <div class="field">
+          <label>密码</label>
+          <input type="password" id="password" required autocomplete="current-password">
+        </div>
+        <button class="btn full" type="submit" id="loginBtn">登录</button>
+        <div class="error-msg" id="err"></div>
+      </form>
+      <div style="margin-top: 16px; text-align: center; font-size: 12px; color: #888;">
+        还没有账号？<a href="https://chat.tejiaapi.com" style="color: #4f46e5;">前往 chat.tejiaapi.com 注册</a>
+      </div>
+    </div>
+  `;
+  document.getElementById('loginForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('loginBtn');
+    const err = document.getElementById('err');
+    btn.disabled = true; btn.textContent = '登录中…'; err.textContent = '';
+    try {
+      const d = await api('POST', '/user/login', {
+        email: document.getElementById('email').value.trim(),
+        password: document.getElementById('password').value,
+      }, false);
+      localStorage.setItem(SESSION_KEY, JSON.stringify({
+        token: d.session_token,
+        user_id: d.user_id,
+        email: d.email,
+        name: d.name,
+      }));
+      renderHome();
+    } catch (e) {
+      err.textContent = '登录失败: ' + e.message;
+      btn.disabled = false; btn.textContent = '登录';
+    }
+  });
+}
+
+async function renderHome() {
+  const s = JSON.parse(localStorage.getItem(SESSION_KEY) || '{}');
+  document.getElementById('root').innerHTML = `
+    <div class="userbar">
+      <div class="who">你好, <b>${escapeHtml(s.name || s.email)}</b></div>
+      <a onclick="logout()">退出登录</a>
+    </div>
+    <div class="card" id="purchaseCard">
+      <h2 style="font-size: 16px; margin-bottom: 6px;">激活码购买地址</h2>
+      <div style="font-size: 12px; color: #666; margin-bottom: 10px;">下方任意平台卡片底部输入框可兑换激活码 (通用码绑定一个平台后不可换).</div>
+      <div id="purchaseLinks" style="display:flex;flex-wrap:wrap;gap:8px;"><div class="empty" style="padding:10px;font-size:12px;">加载中...</div></div>
+    </div>
+    <div id="platforms"></div>
+    <div class="card">
+      <h2 style="font-size: 16px; margin-bottom: 8px;">最近流水</h2>
+      <div class="txn-list" id="txns"><div class="empty">加载中…</div></div>
+    </div>
+  `;
+  await Promise.all([loadMe(), loadTxns(), loadPurchaseLinks()]);
+}
+
+async function loadPurchaseLinks() {
+  try {
+    const r = await fetch('/user/purchase-links');
+    const d = await r.json();
+    const wrap = document.getElementById('purchaseLinks');
+    if (!wrap) return;
+    const links = d.links || [];
+    if (!links.length) {
+      wrap.innerHTML = '<div class="empty" style="padding:10px;font-size:12px;color:#bbb;">管理员还没配置购买地址</div>';
+      const card = document.getElementById('purchaseCard');
+      if (card) card.style.display = 'none';
+      return;
+    }
+    wrap.innerHTML = links.map(l => `
+      <a href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer"
+         style="display:inline-flex;align-items:center;gap:4px;padding:8px 14px;background:#eef2ff;color:#4338ca;border-radius:8px;font-size:13px;font-weight:500;text-decoration:none;border:1px solid #c7d2fe;transition:all .15s;"
+         onmouseover="this.style.background='#4338ca';this.style.color='#fff';"
+         onmouseout="this.style.background='#eef2ff';this.style.color='#4338ca';">
+        ${escapeHtml(l.name)} <span style="font-size:11px;opacity:.7;">↗</span>
+      </a>
+    `).join('');
+  } catch (_) {}
+}
+
+async function loadMe() {
+  try {
+    const d = await api('GET', '/user/me');
+    document.getElementById('platforms').innerHTML = `
+      <div class="card">
+        <h2 style="font-size: 16px; margin-bottom: 12px;">我的订阅</h2>
+        <div class="platform-grid">${d.platforms.map(p => renderPlatform(p)).join('')}</div>
+      </div>
+    `;
+  } catch (e) {
+    toast('加载失败: ' + e.message, 'error');
+  }
+}
+
+function renderPlatform(p) {
+  const balanceYuan = fmt(p.balance_cents);
+  const dayPrice = fmt(p.daily_cost_cents);
+  const isActive = p.active_today || p.balance_cents >= p.daily_cost_cents;
+  return `
+    <div class="platform">
+      <div class="platform-head">
+        <div>
+          <div class="platform-name">
+            ${escapeHtml(p.display_name)}
+            <span class="badge ${isActive ? 'active' : 'inactive'}">${isActive ? '可用' : '未激活'}</span>
+          </div>
+          <div class="platform-stats">月卡 ¥${fmt(p.monthly_price_cents)} (¥${dayPrice}/天)</div>
+        </div>
+        <div style="text-align: right;">
+          <div class="platform-balance">¥${balanceYuan}<span class="unit"> 余额</span></div>
+          <div class="platform-stats">约剩 ${p.days_left} 天</div>
+        </div>
+      </div>
+      <div class="platform-detail">
+        ${(p.limits.image || 0) > 0 ? `
+          <div class="detail-item">
+            <div class="label">今日图片 (平台共享)</div>
+            <div class="value">${p.today_usage.image}/${p.limits.image}</div>
+          </div>
+        ` : ''}
+        ${(p.limits.video || 0) > 0 ? `
+          <div class="detail-item">
+            <div class="label">今日视频 (平台共享)</div>
+            <div class="value">${p.today_usage.video}/${p.limits.video}</div>
+          </div>
+        ` : ''}
+        ${p.overage.image_cents !== null && p.overage.image_cents !== undefined ? `
+          <div class="detail-item">
+            <div class="label">超额图片</div>
+            <div class="value">¥${fmt(p.overage.image_cents)}/张</div>
+          </div>
+        ` : ''}
+        ${p.overage.video_cents !== null && p.overage.video_cents !== undefined ? `
+          <div class="detail-item">
+            <div class="label">超额视频</div>
+            <div class="value">¥${fmt(p.overage.video_cents)}/次</div>
+          </div>
+        ` : ''}
+      </div>
+      ${renderModelList(p.models || [])}
+      <div style="margin-top:12px;border-top:1px dashed #e5e7eb;padding-top:10px;">
+        <div style="font-size:11px;color:#888;margin-bottom:6px;">用激活码激活 ${escapeHtml(p.display_name)} (输入对应平台的激活码)</div>
+        <div style="display:flex;gap:6px;">
+          <input type="text" id="rc_${p.platform}" placeholder="${p.platform.toUpperCase()}-XXXX-XXXX-XXXX-XXXX"
+            style="flex:1;padding:8px 10px;border:1px solid #ddd;border-radius:6px;font-size:12px;font-family:ui-monospace,monospace;text-transform:uppercase;">
+          <button class="btn" id="rb_${p.platform}" style="padding:8px 14px;font-size:12px;" onclick="doRedeemInline('${p.platform}')">激活</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+async function doRedeemInline(platform) {
+  const inp = document.getElementById('rc_' + platform);
+  const btn = document.getElementById('rb_' + platform);
+  const code = inp.value.trim().toUpperCase();
+  if (!code) { toast('请输入激活码', 'error'); return; }
+  btn.disabled = true; btn.textContent = '激活中…';
+  try {
+    // 把用户选的 platform 一起传 — 通用码必须传, 平台码会忽略
+    const r = await api('POST', '/user/redeem', { code, platform });
+    if (r.success) {
+      let note;
+      if (r.was_universal) {
+        note = `🌐 通用码激活成功! 已绑定到 ${r.platform.toUpperCase()} +¥${fmt(r.amount_cents)}`;
+      } else if (r.platform === platform) {
+        note = `激活成功! ${r.platform.toUpperCase()} +¥${fmt(r.amount_cents)}`;
+      } else {
+        note = `⚠️ 该码绑定 ${r.platform.toUpperCase()} (不是 ${platform.toUpperCase()}), 已充值到 ${r.platform} +¥${fmt(r.amount_cents)}`;
+      }
+      toast(note);
+      inp.value = '';
+      await loadMe();
+      await loadTxns();
+    } else {
+      toast('激活失败: ' + (r.error?.message || '未知错误'), 'error');
+    }
+  } catch (e) {
+    toast('激活失败: ' + e.message, 'error');
+  } finally {
+    btn.disabled = false; btn.textContent = '激活';
+  }
+}
+
+function renderModelList(models) {
+  const textModels = models.filter(m => m.type === 'text');
+  if (!textModels.length) return '';
+  return `
+    <div style="margin-top:12px;border-top:1px dashed #e5e7eb;padding-top:10px;">
+      <div style="font-size:12px;color:#6b7280;margin-bottom:6px;">文本模型每日额度 (按模型独立)</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;">
+        ${textModels.map(m => {
+          const limit = m.daily_text_limit;
+          const used = m.today_used || 0;
+          const isUnlimited = limit == null;
+          const exhausted = !isUnlimited && used >= limit;
+          return `
+            <div style="font-size:11px;padding:4px 9px;border-radius:6px;background:${exhausted ? '#fee2e2' : '#f3f4f6'};color:${exhausted ? '#991b1b' : '#374151'};">
+              ${escapeHtml(m.display_name || m.model_code)}
+              <b style="margin-left:4px;">${used}/${isUnlimited ? '∞' : limit}</b>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    </div>
+  `;
+}
+
+async function loadTxns() {
+  try {
+    const d = await api('GET', '/user/transactions?limit=30');
+    const el = document.getElementById('txns');
+    if (!d.items.length) { el.innerHTML = '<div class="empty">暂无流水</div>'; return; }
+    el.innerHTML = d.items.map(t => {
+      const typeMap = {
+        redeem: '充值',
+        daily_charge: '日订阅',
+        overage: '超额',
+        refund: '退费',
+        admin_adjust: '后台调整',
+      };
+      return `
+        <div class="txn">
+          <div>
+            <div>${typeMap[t.type] || t.type} · ${escapeHtml(t.platform)}</div>
+            <div class="txn-info">${(t.created_at || '').replace('T', ' ').slice(0, 16)} · ${escapeHtml(t.note || '')}</div>
+          </div>
+          <div class="txn-amount ${t.amount_cents > 0 ? 'positive' : 'negative'}">
+            ${t.amount_cents > 0 ? '+' : ''}¥${fmt(t.amount_cents)}
+          </div>
+        </div>
+      `;
+    }).join('');
+  } catch (_) {}
+}
+
+// (旧的顶部全局 doRedeem 已删除 — 现在用每个平台卡片底部的 doRedeemInline)
+
+// 启动: 优先现有 session, 否则尝试用 chat 页 OpenWebUI JWT 自动登录 (同源 SSO),
+//       都失败再显示登录页
+async function bootstrap() {
+  if (session) { renderHome(); return; }
+  // 同源 (chat.tejiaapi.com/my) 时, OpenWebUI JWT 在 localStorage.token
+  const owuiToken = localStorage.getItem('token');
+  if (owuiToken) {
+    try {
+      const d = await api('POST', '/user/exchange_owui_token', { token: owuiToken }, false);
+      localStorage.setItem(SESSION_KEY, JSON.stringify({
+        token: d.session_token,
+        user_id: d.user_id,
+        email: d.email,
+        name: d.name,
+      }));
+      renderHome();
+      return;
+    } catch (e) {
+      console.warn('SSO 失败, 走密码登录:', e.message);
+    }
+  }
+  renderLogin();
+}
+bootstrap();
+</script>
+</body>
+</html>

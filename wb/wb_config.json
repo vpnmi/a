@@ -1,0 +1,18 @@
+{
+  "api_token": "eyJhbGciOiJFUzI1NiIsImtpZCI6IjIwMjYwMzAydjEiLCJ0eXAiOiJKV1QifQ.eyJhY2MiOjMsImVudCI6MSwiZXhwIjoxNzg5NjI4MjAyLCJmb3IiOiJzZWxmIiwiaWQiOiIwMTlkMDI0ZS1hODMyLTc0OGItOTY5Yi03ZjViYjJjMWZmZWIiLCJpaWQiOjMwMzgyOTAyMywib2lkIjoyNTAwNjAyMTYsInMiOjgxNjYyLCJzaWQiOiIxNmY4OWMxMS01YmI0LTQ3ZTctYjQzZC1mYTM4M2QwZjY2YWUiLCJ0IjpmYWxzZSwidWlkIjozMDM4MjkwMjN9.2avW8Re8IIWou0-wvaHmuL2hkcRkF2seRmmmi1Qod2esOEfa7Ob_tM8rFSb3VDNcM-yqyRUy_N77a_JlQVafbw",
+  "seller_base_url": "https://seller.wildberries.ru",
+  "deepseek_api_key": "sk-90b6a7289a54490baaf6bec6024e3829",
+  "db": {
+    "host": "81.68.81.201",
+    "port": 3306,
+    "database": "wb",
+    "user": "wb",
+    "password": "wbkelaiman",
+    "charset": "utf8mb4"
+  },
+  "wb_cookie": "_wbauid=8582292791775036245; x_wbaas_token=1.1000.fafa70c7771a4f499f01e790f6c1165a.NjV8MzguMjA3LjEzNy4xMjh8TW96aWxsYS81LjAgKFdpbmRvd3MgTlQgMTAuMDsgV2luNjQ7IHg2NCkgQXBwbGVXZWJLaXQvNTM3LjM2IChLSFRNTCwgbGlrZSBHZWNrbykgQ2hyb21lLzEzMS4wLjAuMCBTYWZhcmkvNTM3LjM2fDE3NzgxNjY0OTJ8cmV1c2FibGV8MnxleUpvWVhOb0lqb2lJbjA9fDB8M3wxNzc3NTYxNjkyfDE=.MEYCIQDNX3FHJROPvIQcwL5XinKi97KdrY5kzi8xzi+JM6/BvAIhAIVZFOV3/B3LZX/OJXwlKdk1oMeD/gkBEyWsZmUFUbYC",
+  "zh_to_ru_search_enabled": true,
+  "exchange_rate_convert_enabled": true,
+  "wb_sync_user_id": 2,
+  "wb_sync_username": "123"
+}

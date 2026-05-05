@@ -1,0 +1,19 @@
+{
+  "order": [
+    "c75e9b86-6e1f-4326-b3e2-3946af2137aa"
+  ],
+  "accounts": [
+    {
+      "id": "c75e9b86-6e1f-4326-b3e2-3946af2137aa",
+      "name": "default-from-env",
+      "psid": "g.a0008wgYhGUYhyPboph5cMicGox5hPWIg2t3VyMYSHEFTrvFJbmI2orsgzlV1hXnxepwgcVkwQACgYKAdYSARYSFQHGX2MiydBOVXvkn7kNfyeuCDAusxoVAUF8yKrGeVWresEqoZvjFaUfUImn0076",
+      "psidts": "sidts-CjYBWhotCV6iHjDnDhB1IBpdROzWBiMqO6AwjANZLxJ_xGF4rMX7VDVJ-p51b_6g5Si4-qC-u-YQAA",
+      "status": "active",
+      "fail_count": 0,
+      "use_count": 3,
+      "last_used_at": 1776824636,
+      "created_at": 1776823872,
+      "updated_at": 1776823872
+    }
+  ]
+}

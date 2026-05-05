@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>第三方选品 · WB 助手</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+        margin: 0;
+        padding: 16px 20px;
+        background: #f6f8fb;
+        color: #222;
+        font-size: 13px;
+      }
+      h1 {
+        font-size: 18px;
+        margin: 0 0 12px;
+      }
+      .panel {
+        background: #fff;
+        padding: 14px;
+        border-radius: 8px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        margin-bottom: 14px;
+      }
+      .row {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: center;
+        margin-bottom: 8px;
+      }
+      label {
+        font-size: 12px;
+        color: #555;
+      }
+      input,
+      select,
+      textarea {
+        font-family: inherit;
+        font-size: 13px;
+        padding: 6px 8px;
+        border: 1px solid #d0d7de;
+        border-radius: 4px;
+        background: #fff;
+      }
+      input[type="text"],
+      input[type="email"],
+      input[type="password"] {
+        min-width: 180px;
+      }
+      input[type="number"] {
+        width: 100px;
+      }
+      button {
+        font-family: inherit;
+        font-size: 13px;
+        padding: 6px 12px;
+        border: 1px solid #d0d7de;
+        border-radius: 4px;
+        background: #fff;
+        cursor: pointer;
+      }
+      button.primary {
+        background: #6750a4;
+        color: #fff;
+        border-color: #6750a4;
+      }
+      button:hover {
+        background: #f0f0f5;
+      }
+      button.primary:hover {
+        background: #5a4690;
+      }
+      .muted {
+        color: #666;
+        font-size: 12px;
+      }
+      .err {
+        color: #b00020;
+      }
+      .ok {
+        color: #1b7c2c;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12px;
+      }
+      th,
+      td {
+        padding: 6px 8px;
+        text-align: left;
+        border-bottom: 1px solid #eee;
+        vertical-align: top;
+      }
+      th {
+        background: #f4f1fa;
+        position: sticky;
+        top: 0;
+        z-index: 1;
+      }
+      img.thumb {
+        width: 56px;
+        height: 56px;
+        object-fit: cover;
+        border-radius: 4px;
+        background: #eee;
+        cursor: pointer;
+      }
+      .nm-cell {
+        font-family: Consolas, "Courier New", monospace;
+        color: #0a3aa0;
+      }
+      .nm-cell a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .nm-cell a:hover {
+        text-decoration: underline;
+      }
+      .toolbar-right {
+        margin-left: auto;
+      }
+      .badge {
+        display: inline-block;
+        padding: 1px 6px;
+        border-radius: 3px;
+        background: #e8f5e9;
+        color: #1b7c2c;
+        font-size: 11px;
+      }
+      .badge-warn {
+        background: #fff8e1;
+        color: #b45309;
+      }
+      .pager {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        margin-top: 10px;
+      }
+      .checkbox-cell {
+        text-align: center;
+      }
+
+      /* 类目筛选 */
+      .cat-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        margin-top: 4px;
+        max-width: 600px;
+      }
+      .cat-chip {
+        display: inline-flex;
+        align-items: center;
+        background: #ede9f6;
+        color: #4b3a8a;
+        border-radius: 12px;
+        padding: 2px 8px;
+        font-size: 11px;
+      }
+      .cat-chip button {
+        margin-left: 4px;
+        background: none;
+        border: 0;
+        padding: 0 2px;
+        cursor: pointer;
+        color: #6b5da0;
+        font-size: 13px;
+      }
+      .modal-mask {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.4);
+        display: none;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 60px 16px;
+        z-index: 1000;
+      }
+      .modal-mask.show {
+        display: flex;
+      }
+      .modal-box {
+        background: #fff;
+        width: 920px;
+        max-width: 100%;
+        max-height: 85vh;
+        border-radius: 8px;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+      .modal-head {
+        padding: 12px 16px;
+        border-bottom: 1px solid #eee;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .modal-head .title {
+        font-size: 14px;
+        font-weight: 600;
+        flex: 1;
+      }
+      .modal-body {
+        padding: 12px 16px;
+        overflow: auto;
+        flex: 1;
+      }
+      .modal-foot {
+        padding: 8px 16px;
+        border-top: 1px solid #eee;
+        text-align: right;
+      }
+      .cat-search-input {
+        width: 100%;
+        padding: 8px;
+        margin-bottom: 8px;
+      }
+      .cat-result {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        font-size: 12px;
+      }
+      .cat-result li {
+        padding: 6px 8px;
+        cursor: pointer;
+        border-bottom: 1px solid #f0f0f0;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .cat-result li:hover {
+        background: #f5f3fa;
+      }
+      .cat-result li.selected {
+        background: #e8f5e9;
+        color: #1b5e20;
+      }
+      .cat-result li .role {
+        font-size: 10px;
+        color: #888;
+        margin-left: auto;
+      }
+      .cat-modal-status {
+        margin-bottom: 6px;
+      }
+      .cat-modal-selected {
+        margin-bottom: 8px;
+      }
+      .cat-bc-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 8px;
+      }
+      .cat-back-btn {
+        padding: 4px 8px;
+        font-size: 12px;
+      }
+      .cat-back-btn:disabled {
+        color: #aaa;
+        cursor: not-allowed;
+      }
+      .cat-breadcrumb {
+        font-size: 12px;
+        color: #555;
+        flex: 1;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .cat-result li.cat-row {
+        cursor: default;
+        gap: 10px;
+      }
+      .cat-result li.cat-row .cat-cb {
+        flex-shrink: 0;
+        cursor: pointer;
+      }
+      .cat-result li.cat-row .cat-name {
+        flex: 1;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .cat-result li.cat-row .cat-arrow {
+        font-size: 16px;
+        color: #888;
+        cursor: pointer;
+        padding: 0 6px;
+        -webkit-user-select: none;
+        user-select: none;
+      }
+      .cat-result li.cat-row.has-children .cat-name {
+        cursor: pointer;
+      }
+      .cat-result li.cat-row .cat-arrow:hover,
+      .cat-result li.cat-row.has-children .cat-name:hover {
+        color: #6750a4;
+      }
+      /* 两列布局 */
+      .cat-modal-body {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+      }
+      .cat-two-col {
+        display: flex;
+        gap: 8px;
+        flex: 1;
+        min-height: 360px;
+        overflow: hidden;
+      }
+      .cat-col-left,
+      .cat-col-right {
+        flex: 1 1 0;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        overflow-y: auto;
+        border: 1px solid #eee;
+        border-radius: 4px;
+        background: #fff;
+      }
+      .cat-col-right {
+        background: #fafbff;
+      }
+      .cat-col-left .cat-row.focused {
+        background: #ede9f6;
+      }
+      .cat-search-only {
+        max-height: 360px;
+        overflow-y: auto;
+      }
+      .cat-search-only.d-none-soft {
+        display: none;
+      }
+      /* 配送方式 inline 复选组 */
+      .ful-group {
+        display: inline-flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .ful-tag {
+        font-size: 12px;
+        color: #333;
+        display: inline-flex;
+        align-items: center;
+        gap: 3px;
+        padding: 2px 8px;
+        border-radius: 12px;
+        background: #f0eef7;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .ful-tag input[type="checkbox"] {
+        margin: 0;
+      }
+      .ful-tag.ful-hidden {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>第三方选品（Seerfar） · 直连 seerfar.cn</h1>
+
+    <!-- 凭据区 -->
+    <div class="panel">
+      <div class="row">
+        <label for="sf-email">邮箱</label>
+        <input type="email" id="sf-email" autocomplete="username" />
+        <label for="sf-pass">密码</label>
+        <input type="password" id="sf-pass" autocomplete="current-password" />
+        <button type="button" id="sf-btn-login" class="primary">登录获取 Token</button>
+        <button type="button" id="sf-btn-save-creds">保存凭据</button>
+        <span id="sf-cred-status" class="muted"></span>
+      </div>
+      <div class="row">
+        <label for="sf-bearer">Bearer Token</label>
+        <input type="text" id="sf-bearer" placeholder="登录后自动填入；触发滑动验证时可手动粘贴" style="flex: 1; min-width: 360px" />
+        <label for="sf-visitor">visitorId</label>
+        <input type="text" id="sf-visitor" placeholder="可选" />
+      </div>
+      <p class="muted">
+        登录失败若提示「需滑动验证」，请到
+        <a href="https://www.seerfar.cn/admin/sign-in.html" target="_blank">seerfar.cn 官网</a>
+        登录后从浏览器开发者工具任意请求里复制 Bearer Token，粘贴到上方输入框。
+      </p>
+    </div>
+
+    <!-- 搜索条件 -->
+    <div class="panel">
+      <div class="row">
+        <label>售价（戈比）</label>
+        <input type="number" id="sf-price-min" placeholder="最小" />
+        —
+        <input type="number" id="sf-price-max" placeholder="最大" />
+        <label>毛利率（%）</label>
+        <input type="number" id="sf-margin-min" placeholder="最小" />
+        —
+        <input type="number" id="sf-margin-max" placeholder="最大" />
+        <label>重量（kg）</label>
+        <input type="number" id="sf-weight-min" placeholder="最小" step="0.01" />
+        —
+        <input type="number" id="sf-weight-max" placeholder="最大" step="0.01" />
+      </div>
+      <div class="row">
+        <label>类目</label>
+        <button type="button" id="sf-cat-toggle">按类目筛选</button>
+        <button type="button" id="sf-cat-clear">清除</button>
+        <input type="hidden" id="sf-category-ids" />
+        <div id="sf-cat-chips" class="cat-chips"></div>
+      </div>
+      <div class="row">
+        <label>日期范围</label>
+        <select id="sf-search-date">
+          <option value="">近30天</option>
+          <option value="ONE_DAY">近1天</option>
+          <option value="ONE_WEEK">近7天</option>
+          <option value="ONE_MONTH">近30天</option>
+          <option value="THREE_MONTHS">近3个月</option>
+          <option value="ONE_YEAR">近1年</option>
+        </select>
+        <label>卖家类型</label>
+        <select id="sf-seller-type">
+          <option value="all">全部</option>
+          <option value="local">本土卖家</option>
+          <option value="crossBorder">跨境卖家</option>
+        </select>
+        <label>配送方式</label>
+        <span class="ful-group" id="sf-ful-group" role="group" aria-label="配送方式">
+          <label class="ful-tag" data-ful-for="both">
+            <input type="checkbox" class="sf-ful-cb" id="sf-ful-fbs" value="FBS" checked /> FBS
+          </label>
+          <label class="ful-tag" data-ful-for="crossBorder">
+            <input type="checkbox" class="sf-ful-cb" id="sf-ful-fbs-cn" value="FBS(国内直发)" /> FBS(国内直发)
+          </label>
+          <label class="ful-tag" data-ful-for="crossBorder">
+            <input type="checkbox" class="sf-ful-cb" id="sf-ful-fbs-hw" value="FBS(海外仓)" /> FBS(海外仓)
+          </label>
+          <label class="ful-tag" data-ful-for="local">
+            <input type="checkbox" class="sf-ful-cb" id="sf-ful-fbw" value="FBW" /> FBW
+          </label>
+          <label class="ful-tag" data-ful-for="local">
+            <input type="checkbox" class="sf-ful-cb" id="sf-ful-wb" value="WB" /> WB
+          </label>
+        </span>
+        <label>每页</label>
+        <select id="sf-page-size">
+          <option value="10">10</option>
+          <option value="20" selected>20</option>
+          <option value="50">50</option>
+          <option value="100">100</option>
+        </select>
+        <label>排序字段</label>
+        <select id="sf-sort-field">
+          <option value="revenue">销售额</option>
+          <option value="monthlySales">月销量</option>
+          <option value="price">售价</option>
+          <option value="grossMargin">毛利率</option>
+          <option value="creationDate">上架日期</option>
+        </select>
+        <select id="sf-sort-dir">
+          <option value="DESC">降序</option>
+          <option value="ASC">升序</option>
+        </select>
+      </div>
+      <div class="row">
+        <label>店铺名</label>
+        <input type="text" id="sf-seller-names" placeholder="逗号分隔" style="flex: 1" />
+        <label>标题热词</label>
+        <input type="text" id="sf-title-kw" placeholder="逗号分隔" style="flex: 1" />
+        <label>排除关键词</label>
+        <input type="text" id="sf-exclude-kw" placeholder="逗号分隔" style="flex: 1" />
+      </div>
+      <div class="row">
+        <label>SKU (nmId)</label>
+        <input type="text" id="sf-skus" placeholder="逗号或空格分隔" style="flex: 1" />
+        <button type="button" id="sf-btn-search" class="primary">查询</button>
+        <button type="button" id="sf-btn-reset">重置</button>
+        <span id="sf-search-status" class="muted"></span>
+      </div>
+    </div>
+
+    <!-- 结果 -->
+    <div class="panel">
+      <div class="row">
+        <span id="sf-result-summary" class="muted">未查询</span>
+        <div class="toolbar-right row">
+          <button type="button" id="sf-btn-select-all">全选本页</button>
+          <button type="button" id="sf-btn-select-none">取消全选</button>
+          <button type="button" id="sf-btn-add-queue" class="primary">把选中加入采集列队</button>
+        </div>
+      </div>
+      <div style="max-height: 60vh; overflow: auto">
+        <table id="sf-result-table">
+          <thead>
+            <tr>
+              <th class="checkbox-cell"><input type="checkbox" id="sf-th-cb" title="本页全选" /></th>
+              <th>图</th>
+              <th>nmId</th>
+              <th>标题</th>
+              <th>售价 ₽</th>
+              <th>月销售额</th>
+              <th>月销量</th>
+              <th>毛利%</th>
+              <th>店铺</th>
+              <th>类目</th>
+            </tr>
+          </thead>
+          <tbody id="sf-result-tbody">
+            <tr>
+              <td class="muted" colspan="10" style="text-align: center; padding: 20px">先填凭据并查询</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pager">
+        <button type="button" id="sf-pg-prev">上一页</button>
+        <span id="sf-pg-info" class="muted">—</span>
+        <button type="button" id="sf-pg-next">下一页</button>
+      </div>
+    </div>
+
+    <!-- 类目筛选 modal：树状浏览 + 关键词搜索 -->
+    <div id="sf-cat-modal" class="modal-mask" role="dialog" aria-modal="true" aria-label="按类目筛选">
+      <div class="modal-box">
+        <div class="modal-head">
+          <span class="title">按类目筛选（Wildberries 中文类目库）</span>
+          <button type="button" id="sf-cat-modal-close">关闭</button>
+        </div>
+        <div class="modal-body cat-modal-body">
+          <div id="sf-cat-modal-selected" class="cat-chips cat-modal-selected"></div>
+          <input
+            type="text"
+            id="sf-cat-search-input"
+            class="cat-search-input"
+            placeholder="搜索类目关键字（中文）"
+            autocomplete="off"
+          />
+          <div class="cat-bc-row">
+            <button type="button" id="sf-cat-back" class="cat-back-btn" disabled>← 返回上级</button>
+            <span id="sf-cat-breadcrumb" class="cat-breadcrumb muted">全部类目</span>
+          </div>
+          <div id="sf-cat-modal-status" class="muted cat-modal-status"></div>
+          <div class="cat-two-col" id="sf-cat-two-col">
+            <ul id="sf-cat-tree-list" class="cat-result cat-col-left" aria-label="一级类目"></ul>
+            <ul id="sf-cat-right-list" class="cat-result cat-col-right" aria-label="二级类目"></ul>
+          </div>
+          <ul id="sf-cat-search-results" class="cat-result cat-search-only"></ul>
+        </div>
+        <div class="modal-foot">
+          <button type="button" id="sf-cat-modal-clear">清空已选</button>
+          <button type="button" id="sf-cat-modal-confirm" class="primary">确定</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="seerfar.js"></script>
+  </body>
+</html>

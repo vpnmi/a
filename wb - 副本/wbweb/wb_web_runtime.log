@@ -1,0 +1,912 @@
+2026-04-24 03:11:24 [request-exception] TypeError("'NoneType' object is not subscriptable")
+2026-04-24 03:11:24 Traceback (most recent call last):
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 3202, in handle_one_request
+    try:
+         
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 4018, in do_GET
+    # Vue SPA（Vite 构建到 wbweb/app/）：/app/* 无对应文件时回退 index.html，供 History 路由刷新
+        ^^^^^^^^^
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 4488, in _handle_wb_all_products_db
+    from wbweb.wb_shop_products_handlers import handle_wb_all_products_db_warehouses
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\wb_shop_products_handlers.py", line 29, in handle_wb_all_products_db
+    uid = int(u["id"])
+              ~^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+
+2026-04-24 03:12:02 [request-exception] ConnectionAbortedError(10053, '你的主机中的软件中止了一个已建立的连接。', None, 10053, None)
+2026-04-24 03:12:02 Traceback (most recent call last):
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 3200, in handle_one_request
+    return super().handle_one_request()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 4034, in do_GET
+    return super().do_GET()
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 678, in do_GET
+    self.copyfile(f, self.wfile)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 877, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\shutil.py", line 200, in copyfileobj
+    fdst_write(buf)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\socketserver.py", line 834, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 你的主机中的软件中止了一个已建立的连接。
+
+2026-04-24 03:12:02 [request-exception] ConnectionAbortedError(10053, '你的主机中的软件中止了一个已建立的连接。', None, 10053, None)
+2026-04-24 03:12:02 Traceback (most recent call last):
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 3200, in handle_one_request
+    return super().handle_one_request()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 4033, in do_GET
+    return super().do_GET()
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 678, in do_GET
+    self.copyfile(f, self.wfile)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 877, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\shutil.py", line 200, in copyfileobj
+    fdst_write(buf)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\socketserver.py", line 834, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 你的主机中的软件中止了一个已建立的连接。
+
+2026-04-24 03:33:09 [wbweb][batch-price-stock][package_dims] nm_selected=20 resolved=20 subject_cache=1
+2026-04-24 03:34:57 [wbweb][batch-price-stock][package_dims] nm_selected=20 resolved=20 subject_cache=1
+2026-04-24 03:46:24 [request-exception] ConnectionAbortedError(10053, '你的主机中的软件中止了一个已建立的连接。', None, 10053, None)
+2026-04-24 03:46:24 [request-exception] ConnectionAbortedError(10053, '你的主机中的软件中止了一个已建立的连接。', None, 10053, None)
+2026-04-24 03:46:24 Traceback (most recent call last):
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 3200, in handle_one_request
+    return super().handle_one_request()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 4034, in do_GET
+    return super().do_GET()
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 678, in do_GET
+    self.copyfile(f, self.wfile)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 877, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\shutil.py", line 200, in copyfileobj
+    fdst_write(buf)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\socketserver.py", line 834, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 你的主机中的软件中止了一个已建立的连接。
+
+2026-04-24 03:46:24 Traceback (most recent call last):
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 3200, in handle_one_request
+    return super().handle_one_request()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 4034, in do_GET
+    return super().do_GET()
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 678, in do_GET
+    self.copyfile(f, self.wfile)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 877, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\shutil.py", line 200, in copyfileobj
+    fdst_write(buf)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\socketserver.py", line 834, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 你的主机中的软件中止了一个已建立的连接。
+
+2026-04-24 03:48:46 [wbweb][batch-price-stock][package_dims] nm_selected=20 resolved=20 subject_cache=1
+2026-04-24 06:22:46 [request-exception] ConnectionAbortedError(10053, '你的主机中的软件中止了一个已建立的连接。', None, 10053, None)
+2026-04-24 06:22:46 Traceback (most recent call last):
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 3205, in handle_one_request
+    return super().handle_one_request()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 4039, in do_GET
+    return super().do_GET()
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 678, in do_GET
+    self.copyfile(f, self.wfile)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 877, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\shutil.py", line 200, in copyfileobj
+    fdst_write(buf)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\socketserver.py", line 834, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 你的主机中的软件中止了一个已建立的连接。
+
+2026-04-24 06:36:17 [request-exception] ConnectionAbortedError(10053, '你的主机中的软件中止了一个已建立的连接。', None, 10053, None)
+2026-04-24 06:36:17 [request-exception] ConnectionAbortedError(10053, '你的主机中的软件中止了一个已建立的连接。', None, 10053, None)
+2026-04-24 06:36:17 [request-exception] ConnectionAbortedError(10053, '你的主机中的软件中止了一个已建立的连接。', None, 10053, None)
+2026-04-24 06:36:17 Traceback (most recent call last):
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 3205, in handle_one_request
+    return super().handle_one_request()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 4039, in do_GET
+    return super().do_GET()
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 678, in do_GET
+    self.copyfile(f, self.wfile)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 877, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\shutil.py", line 200, in copyfileobj
+    fdst_write(buf)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\socketserver.py", line 834, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 你的主机中的软件中止了一个已建立的连接。
+
+2026-04-24 06:36:17 Traceback (most recent call last):
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 3205, in handle_one_request
+    return super().handle_one_request()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 4038, in do_GET
+    return super().do_GET()
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 678, in do_GET
+    self.copyfile(f, self.wfile)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 877, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\shutil.py", line 200, in copyfileobj
+    fdst_write(buf)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\socketserver.py", line 834, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 你的主机中的软件中止了一个已建立的连接。
+
+2026-04-24 06:36:17 Traceback (most recent call last):
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 3205, in handle_one_request
+    return super().handle_one_request()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 4038, in do_GET
+    return super().do_GET()
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 678, in do_GET
+    self.copyfile(f, self.wfile)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 877, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\shutil.py", line 200, in copyfileobj
+    fdst_write(buf)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\socketserver.py", line 834, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 你的主机中的软件中止了一个已建立的连接。
+
+2026-04-24 06:39:09 [request-exception] ConnectionAbortedError(10053, '你的主机中的软件中止了一个已建立的连接。', None, 10053, None)
+2026-04-24 06:39:09 Traceback (most recent call last):
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 3205, in handle_one_request
+    return super().handle_one_request()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 4039, in do_GET
+    return super().do_GET()
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 678, in do_GET
+    self.copyfile(f, self.wfile)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 877, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\shutil.py", line 200, in copyfileobj
+    fdst_write(buf)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\socketserver.py", line 834, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 你的主机中的软件中止了一个已建立的连接。
+
+2026-04-24 07:47:17 [wbweb][batch-price-stock][package_dims] nm_selected=20 resolved=20 subject_cache=1
+2026-04-24 07:49:42 [request-exception] ConnectionAbortedError(10053, '你的主机中的软件中止了一个已建立的连接。', None, 10053, None)
+2026-04-24 07:49:42 [request-exception] ConnectionAbortedError(10053, '你的主机中的软件中止了一个已建立的连接。', None, 10053, None)
+2026-04-24 07:49:43 Traceback (most recent call last):
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 3205, in handle_one_request
+    return super().handle_one_request()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 4038, in do_GET
+    return super().do_GET()
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 678, in do_GET
+    self.copyfile(f, self.wfile)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 877, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\shutil.py", line 200, in copyfileobj
+    fdst_write(buf)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\socketserver.py", line 834, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 你的主机中的软件中止了一个已建立的连接。
+
+2026-04-24 07:49:43 Traceback (most recent call last):
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 3205, in handle_one_request
+    return super().handle_one_request()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 4039, in do_GET
+    return super().do_GET()
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 678, in do_GET
+    self.copyfile(f, self.wfile)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 877, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\shutil.py", line 200, in copyfileobj
+    fdst_write(buf)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\socketserver.py", line 834, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 你的主机中的软件中止了一个已建立的连接。
+
+2026-04-24 08:19:53 [wbweb][batch-price-stock][package_dims] nm_selected=20 resolved=20 subject_cache=1
+2026-04-24 08:20:51 [wbweb][batch-price-stock][package_dims] nm_selected=20 resolved=20 subject_cache=1
+2026-04-24 08:21:40 [wbweb][batch-price-stock][package_dims] nm_selected=10 resolved=10 subject_cache=1
+2026-04-24 08:38:21 [wbweb][batch-price-stock][package_dims] nm_selected=20 resolved=20 subject_cache=1
+2026-04-24 08:39:16 [wbweb][batch-price-stock][package_dims] nm_selected=20 resolved=20 subject_cache=1
+2026-04-24 08:49:20 [wbweb][batch-price-stock][package_dims] nm_selected=20 resolved=20 subject_cache=1
+2026-04-24 08:49:37 [wbweb][batch-price-stock][package_dims] nm_selected=20 resolved=20 subject_cache=1
+2026-04-24 08:58:09 [wbweb][batch-price-stock][package_dims] nm_selected=20 resolved=20 subject_cache=1
+2026-04-24 09:16:54 [wbweb][batch-price-stock][package_dims] nm_selected=20 resolved=20 subject_cache=1
+2026-04-24 09:32:41 [wbweb][batch-price-stock][package_dims] nm_selected=20 resolved=20 subject_cache=1
+2026-04-24 09:39:46 [wbweb][batch-price-stock][package_dims] nm_selected=20 resolved=20 subject_cache=1
+2026-04-24 10:07:57 [request-exception] ConnectionAbortedError(10053, '你的主机中的软件中止了一个已建立的连接。', None, 10053, None)
+2026-04-24 10:07:57 Traceback (most recent call last):
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 3205, in handle_one_request
+    return super().handle_one_request()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 4092, in do_GET
+    return super().do_GET()
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 678, in do_GET
+    self.copyfile(f, self.wfile)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 877, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\shutil.py", line 200, in copyfileobj
+    fdst_write(buf)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\socketserver.py", line 834, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 你的主机中的软件中止了一个已建立的连接。
+
+2026-04-24 10:32:37 [request-exception] TypeError("'NoneType' object is not subscriptable")
+2026-04-24 10:32:37 Traceback (most recent call last):
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 3205, in handle_one_request
+    return super().handle_one_request()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 4075, in do_GET
+    "/api/product-image-file": self._handle_product_image_file,
+    ^^^^^^^^^^
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 4525, in _handle_user_shops_warehouses_get
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\wb_user_shop_handlers.py", line 41, in handle_user_shops_warehouses_get
+    uid = int(u["id"])
+              ~^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+
+2026-04-24 11:13:53 [request-exception] TypeError("'NoneType' object is not subscriptable")
+2026-04-24 11:13:53 Traceback (most recent call last):
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 3205, in handle_one_request
+    return super().handle_one_request()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 4010, in do_POST
+    fn()
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 4544, in _handle_dashboard_summary_post
+    return handle_dashboard_summary_post(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\wb_aux_handlers.py", line 744, in handle_dashboard_summary_post
+    if result.get("success"):
+                       ^^^^^^^
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 4314, in _resolve_user_shop_token
+    uid = int(u["id"])
+              ~^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+
+2026-04-24 11:29:28 [request-exception] ConnectionAbortedError(10053, '你的主机中的软件中止了一个已建立的连接。', None, 10053, None)
+2026-04-24 11:29:28 Traceback (most recent call last):
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 3205, in handle_one_request
+    return super().handle_one_request()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 4099, in do_GET
+    return super().do_GET()
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 678, in do_GET
+    self.copyfile(f, self.wfile)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 877, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\shutil.py", line 200, in copyfileobj
+    fdst_write(buf)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\socketserver.py", line 834, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 你的主机中的软件中止了一个已建立的连接。
+
+2026-04-24 12:02:06 [request-exception] ConnectionAbortedError(10053, '你的主机中的软件中止了一个已建立的连接。', None, 10053, None)
+2026-04-24 12:02:06 Traceback (most recent call last):
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 3205, in handle_one_request
+    return super().handle_one_request()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 4100, in do_GET
+    return super().do_GET()
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 678, in do_GET
+    self.copyfile(f, self.wfile)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 877, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\shutil.py", line 200, in copyfileobj
+    fdst_write(buf)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\socketserver.py", line 834, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 你的主机中的软件中止了一个已建立的连接。
+
+2026-04-24 12:19:56 [request-exception] ConnectionAbortedError(10053, '你的主机中的软件中止了一个已建立的连接。', None, 10053, None)
+2026-04-24 12:19:56 [request-exception] ConnectionAbortedError(10053, '你的主机中的软件中止了一个已建立的连接。', None, 10053, None)
+2026-04-24 12:19:56 Traceback (most recent call last):
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 3205, in handle_one_request
+    return super().handle_one_request()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 4100, in do_GET
+    return super().do_GET()
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 678, in do_GET
+    self.copyfile(f, self.wfile)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 877, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\shutil.py", line 200, in copyfileobj
+    fdst_write(buf)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\socketserver.py", line 834, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 你的主机中的软件中止了一个已建立的连接。
+
+2026-04-24 12:19:56 Traceback (most recent call last):
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 3205, in handle_one_request
+    return super().handle_one_request()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 4100, in do_GET
+    return super().do_GET()
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 678, in do_GET
+    self.copyfile(f, self.wfile)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 877, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\shutil.py", line 200, in copyfileobj
+    fdst_write(buf)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\socketserver.py", line 834, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 你的主机中的软件中止了一个已建立的连接。
+
+2026-04-25 02:01:53 [request-exception] ConnectionAbortedError(10053, '你的主机中的软件中止了一个已建立的连接。', None, 10053, None)
+2026-04-25 02:01:53 Traceback (most recent call last):
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 3205, in handle_one_request
+    return super().handle_one_request()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 4168, in do_GET
+    return super().do_GET()
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 678, in do_GET
+    self.copyfile(f, self.wfile)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 877, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\shutil.py", line 200, in copyfileobj
+    fdst_write(buf)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\socketserver.py", line 834, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 你的主机中的软件中止了一个已建立的连接。
+
+2026-04-25 02:11:12 [request-exception] TypeError("'NoneType' object is not subscriptable")
+2026-04-25 02:11:12 Traceback (most recent call last):
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 3205, in handle_one_request
+    return super().handle_one_request()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 4037, in do_POST
+    fn()
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 5144, in _handle_wb_fbs_orders_sync_new
+    return handle_wb_fbs_orders_sync_new(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\wb_fbs_handlers.py", line 151, in handle_wb_fbs_orders_sync_new
+    r = wb_api.get_fbs_orders_new(token)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\li\Desktop\curosr\wb\wb_api.py", line 4062, in get_fbs_orders_new
+    if not r["success"]:
+           ~^^^^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+
+2026-04-25 02:11:19 [request-exception] TypeError("'NoneType' object is not subscriptable")
+2026-04-25 02:11:19 Traceback (most recent call last):
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 3205, in handle_one_request
+    return super().handle_one_request()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 4037, in do_POST
+    fn()
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 5144, in _handle_wb_fbs_orders_sync_new
+    return handle_wb_fbs_orders_sync_new(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\wb_fbs_handlers.py", line 151, in handle_wb_fbs_orders_sync_new
+    r = wb_api.get_fbs_orders_new(token)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\li\Desktop\curosr\wb\wb_api.py", line 4062, in get_fbs_orders_new
+    if not r["success"]:
+           ~^^^^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+
+2026-04-25 02:17:40 [request-exception] TypeError("'NoneType' object is not subscriptable")
+2026-04-25 02:17:40 Traceback (most recent call last):
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 3205, in handle_one_request
+    return super().handle_one_request()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 4037, in do_POST
+    fn()
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 5164, in _handle_wb_fbs_orders_stickers
+    return handle_wb_fbs_orders_stickers(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\wb_fbs_handlers.py", line 365, in handle_wb_fbs_orders_stickers
+    r = wb_api.post_fbs_orders_stickers(token, ids, st, w, h)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\li\Desktop\curosr\wb\wb_api.py", line 4206, in post_fbs_orders_stickers
+    if not r["success"]:
+           ~^^^^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+
+2026-04-25 02:17:42 [request-exception] TypeError("'NoneType' object is not subscriptable")
+2026-04-25 02:17:42 Traceback (most recent call last):
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 3205, in handle_one_request
+    return super().handle_one_request()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 4037, in do_POST
+    fn()
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 5164, in _handle_wb_fbs_orders_stickers
+    return handle_wb_fbs_orders_stickers(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\wb_fbs_handlers.py", line 365, in handle_wb_fbs_orders_stickers
+    r = wb_api.post_fbs_orders_stickers(token, ids, st, w, h)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\li\Desktop\curosr\wb\wb_api.py", line 4206, in post_fbs_orders_stickers
+    if not r["success"]:
+           ~^^^^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+
+2026-04-25 02:17:53 [request-exception] TypeError("'NoneType' object is not subscriptable")
+2026-04-25 02:17:53 Traceback (most recent call last):
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 3205, in handle_one_request
+    return super().handle_one_request()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 4037, in do_POST
+    fn()
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 5154, in _handle_wb_fbs_orders_status_refresh
+    return handle_wb_fbs_orders_status_refresh(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\wb_fbs_handlers.py", line 279, in handle_wb_fbs_orders_status_refresh
+    sr = wb_api.post_fbs_orders_status(token, chunk)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\li\Desktop\curosr\wb\wb_api.py", line 4146, in post_fbs_orders_status
+    if not r["success"]:
+           ~^^^^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+
+2026-04-25 02:17:54 [request-exception] TypeError("'NoneType' object is not subscriptable")
+2026-04-25 02:17:54 Traceback (most recent call last):
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 3205, in handle_one_request
+    return super().handle_one_request()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 4037, in do_POST
+    fn()
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 5154, in _handle_wb_fbs_orders_status_refresh
+    return handle_wb_fbs_orders_status_refresh(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\wb_fbs_handlers.py", line 279, in handle_wb_fbs_orders_status_refresh
+    sr = wb_api.post_fbs_orders_status(token, chunk)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\li\Desktop\curosr\wb\wb_api.py", line 4146, in post_fbs_orders_status
+    if not r["success"]:
+           ~^^^^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+
+2026-04-25 02:17:59 [request-exception] TypeError("'NoneType' object is not subscriptable")
+2026-04-25 02:17:59 Traceback (most recent call last):
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 3205, in handle_one_request
+    return super().handle_one_request()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 4037, in do_POST
+    fn()
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 5154, in _handle_wb_fbs_orders_status_refresh
+    return handle_wb_fbs_orders_status_refresh(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\wb_fbs_handlers.py", line 279, in handle_wb_fbs_orders_status_refresh
+    sr = wb_api.post_fbs_orders_status(token, chunk)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\li\Desktop\curosr\wb\wb_api.py", line 4146, in post_fbs_orders_status
+    if not r["success"]:
+           ~^^^^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+
+2026-04-25 02:30:31 [request-exception] ConnectionAbortedError(10053, '你的主机中的软件中止了一个已建立的连接。', None, 10053, None)
+2026-04-25 02:30:31 Traceback (most recent call last):
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 3205, in handle_one_request
+    return super().handle_one_request()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 4168, in do_GET
+    return super().do_GET()
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 678, in do_GET
+    self.copyfile(f, self.wfile)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 877, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\shutil.py", line 200, in copyfileobj
+    fdst_write(buf)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\socketserver.py", line 834, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 你的主机中的软件中止了一个已建立的连接。
+
+2026-04-25 02:56:14 [request-exception] ConnectionAbortedError(10053, '你的主机中的软件中止了一个已建立的连接。', None, 10053, None)
+2026-04-25 02:56:14 [request-exception] ConnectionAbortedError(10053, '你的主机中的软件中止了一个已建立的连接。', None, 10053, None)
+2026-04-25 02:56:14 Traceback (most recent call last):
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 3205, in handle_one_request
+    return super().handle_one_request()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 4168, in do_GET
+    return super().do_GET()
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 678, in do_GET
+    self.copyfile(f, self.wfile)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 877, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\shutil.py", line 200, in copyfileobj
+    fdst_write(buf)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\socketserver.py", line 834, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 你的主机中的软件中止了一个已建立的连接。
+
+2026-04-25 02:56:14 Traceback (most recent call last):
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 3205, in handle_one_request
+    return super().handle_one_request()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 4168, in do_GET
+    return super().do_GET()
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 678, in do_GET
+    self.copyfile(f, self.wfile)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 877, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\shutil.py", line 200, in copyfileobj
+    fdst_write(buf)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\socketserver.py", line 834, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 你的主机中的软件中止了一个已建立的连接。
+
+2026-04-25 03:40:48 [request-exception] ConnectionAbortedError(10053, '你的主机中的软件中止了一个已建立的连接。', None, 10053, None)
+2026-04-25 03:40:48 [request-exception] ConnectionAbortedError(10053, '你的主机中的软件中止了一个已建立的连接。', None, 10053, None)
+2026-04-25 03:40:48 Traceback (most recent call last):
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 3205, in handle_one_request
+    return super().handle_one_request()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 4169, in do_GET
+    return super().do_GET()
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 678, in do_GET
+    self.copyfile(f, self.wfile)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 877, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\shutil.py", line 200, in copyfileobj
+    fdst_write(buf)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\socketserver.py", line 834, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 你的主机中的软件中止了一个已建立的连接。
+
+2026-04-25 03:40:48 Traceback (most recent call last):
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 3205, in handle_one_request
+    return super().handle_one_request()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 4169, in do_GET
+    return super().do_GET()
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 678, in do_GET
+    self.copyfile(f, self.wfile)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 877, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\shutil.py", line 200, in copyfileobj
+    fdst_write(buf)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\socketserver.py", line 834, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 你的主机中的软件中止了一个已建立的连接。
+
+2026-04-25 04:44:48 [request-exception] ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None)
+2026-04-25 04:44:48 Traceback (most recent call last):
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 3205, in handle_one_request
+    return super().handle_one_request()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 4169, in do_GET
+    return super().do_GET()
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 678, in do_GET
+    self.copyfile(f, self.wfile)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 877, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\shutil.py", line 200, in copyfileobj
+    fdst_write(buf)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\socketserver.py", line 834, in write
+    self._sock.sendall(b)
+ConnectionResetError: [WinError 10054] 远程主机强迫关闭了一个现有的连接。
+
+2026-04-25 05:03:37 [request-exception] TypeError("'NoneType' object is not subscriptable")
+2026-04-25 05:03:37 Traceback (most recent call last):
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 3205, in handle_one_request
+    return super().handle_one_request()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 4037, in do_POST
+    fn()
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 5190, in _handle_wb_fbs_supplies_sync
+    return handle_wb_fbs_supplies_sync(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\wb_fbs_handlers.py", line 522, in handle_wb_fbs_supplies_sync
+    r = wb_api.get_fbs_supplies(token, 1000, next_c)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\li\Desktop\curosr\wb\wb_api.py", line 4305, in get_fbs_supplies
+    url = f"{MARKETPLACE_API_BASE}/api/v3/orders/{oid}/cancel"
+           ^^^^^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+
+2026-04-25 05:05:30 [request-exception] TypeError("'NoneType' object is not subscriptable")
+2026-04-25 05:05:30 Traceback (most recent call last):
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 3205, in handle_one_request
+    return super().handle_one_request()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 4037, in do_POST
+    fn()
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 5190, in _handle_wb_fbs_supplies_sync
+    return handle_wb_fbs_supplies_sync(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\wb_fbs_handlers.py", line 522, in handle_wb_fbs_supplies_sync
+    r = wb_api.get_fbs_supplies(token, 1000, next_c)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\li\Desktop\curosr\wb\wb_api.py", line 4305, in get_fbs_supplies
+    url = f"{MARKETPLACE_API_BASE}/api/v3/orders/{oid}/cancel"
+           ^^^^^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+
+2026-04-25 05:12:09 [wbweb][batch-price-stock][package_dims] nm_selected=20 resolved=20 subject_cache=1
+2026-04-25 05:23:26 [wbweb][batch-price-stock][package_dims] nm_selected=50 resolved=50 subject_cache=1
+2026-04-25 06:13:04 [request-exception] ConnectionAbortedError(10053, '你的主机中的软件中止了一个已建立的连接。', None, 10053, None)
+2026-04-25 06:13:04 Traceback (most recent call last):
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 3205, in handle_one_request
+    return super().handle_one_request()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 4170, in do_GET
+    return super().do_GET()
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 678, in do_GET
+    self.copyfile(f, self.wfile)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 877, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\shutil.py", line 200, in copyfileobj
+    fdst_write(buf)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\socketserver.py", line 834, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 你的主机中的软件中止了一个已建立的连接。
+
+2026-04-25 06:13:04 [request-exception] ConnectionAbortedError(10053, '你的主机中的软件中止了一个已建立的连接。', None, 10053, None)
+2026-04-25 06:13:04 Traceback (most recent call last):
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 3205, in handle_one_request
+    return super().handle_one_request()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 4171, in do_GET
+    return super().do_GET()
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 678, in do_GET
+    self.copyfile(f, self.wfile)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 877, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\shutil.py", line 200, in copyfileobj
+    fdst_write(buf)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\socketserver.py", line 834, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 你的主机中的软件中止了一个已建立的连接。
+
+2026-04-25 06:13:04 [request-exception] ConnectionAbortedError(10053, '你的主机中的软件中止了一个已建立的连接。', None, 10053, None)
+2026-04-25 06:13:04 Traceback (most recent call last):
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 730, in send_head
+    f = open(path, 'rb')
+        ^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\li\\Desktop\\curosr\\wb\\wbweb\\favicon.ico'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 3205, in handle_one_request
+    return super().handle_one_request()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 4171, in do_GET
+    return super().do_GET()
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 675, in do_GET
+    f = self.send_head()
+        ^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 732, in send_head
+    self.send_error(HTTPStatus.NOT_FOUND, "File not found")
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 491, in send_error
+    self.wfile.write(body)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\socketserver.py", line 834, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 你的主机中的软件中止了一个已建立的连接。
+
+2026-04-25 06:14:52 [wbweb][batch-price-stock][package_dims] nm_selected=20 resolved=20 subject_cache=1
+2026-04-25 06:47:06 [request-exception] ConnectionAbortedError(10053, '你的主机中的软件中止了一个已建立的连接。', None, 10053, None)
+2026-04-25 06:47:06 Traceback (most recent call last):
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 3205, in handle_one_request
+    return super().handle_one_request()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 4170, in do_GET
+    return super().do_GET()
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 678, in do_GET
+    self.copyfile(f, self.wfile)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 877, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\shutil.py", line 200, in copyfileobj
+    fdst_write(buf)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\socketserver.py", line 834, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 你的主机中的软件中止了一个已建立的连接。
+
+2026-04-25 06:52:37 [request-exception] ConnectionAbortedError(10053, '你的主机中的软件中止了一个已建立的连接。', None, 10053, None)
+2026-04-25 06:52:37 Traceback (most recent call last):
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 3205, in handle_one_request
+    return super().handle_one_request()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 4170, in do_GET
+    return super().do_GET()
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 678, in do_GET
+    self.copyfile(f, self.wfile)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 877, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\shutil.py", line 200, in copyfileobj
+    fdst_write(buf)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\socketserver.py", line 834, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 你的主机中的软件中止了一个已建立的连接。
+
+2026-04-25 06:52:37 [request-exception] ConnectionAbortedError(10053, '你的主机中的软件中止了一个已建立的连接。', None, 10053, None)
+2026-04-25 06:52:37 Traceback (most recent call last):
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 3205, in handle_one_request
+    return super().handle_one_request()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 4170, in do_GET
+    return super().do_GET()
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 678, in do_GET
+    self.copyfile(f, self.wfile)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 877, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\shutil.py", line 200, in copyfileobj
+    fdst_write(buf)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\socketserver.py", line 834, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 你的主机中的软件中止了一个已建立的连接。
+
+2026-04-25 07:19:19 [request-exception] ConnectionAbortedError(10053, '你的主机中的软件中止了一个已建立的连接。', None, 10053, None)
+2026-04-25 07:19:19 Traceback (most recent call last):
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 3205, in handle_one_request
+    return super().handle_one_request()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 4170, in do_GET
+    return super().do_GET()
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 678, in do_GET
+    self.copyfile(f, self.wfile)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 877, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\shutil.py", line 200, in copyfileobj
+    fdst_write(buf)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\socketserver.py", line 834, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 你的主机中的软件中止了一个已建立的连接。
+
+2026-05-03 12:58:07 [request-exception] ConnectionAbortedError(10053, '你的主机中的软件中止了一个已建立的连接。', None, 10053, None)
+2026-05-03 12:58:07 Traceback (most recent call last):
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 3205, in handle_one_request
+    return super().handle_one_request()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 4170, in do_GET
+    return super().do_GET()
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 678, in do_GET
+    self.copyfile(f, self.wfile)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 877, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\shutil.py", line 200, in copyfileobj
+    fdst_write(buf)
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\socketserver.py", line 834, in write
+    self._sock.sendall(b)
+ConnectionAbortedError: [WinError 10053] 你的主机中的软件中止了一个已建立的连接。
+
+2026-05-03 13:20:31 [request-exception] TypeError("'NoneType' object is not subscriptable")
+2026-05-03 13:20:31 Traceback (most recent call last):
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 3205, in handle_one_request
+    return super().handle_one_request()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\li\AppData\Local\Programs\Python\Python311\Lib\http\server.py", line 424, in handle_one_request
+    method()
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 4153, in do_GET
+    fn(parsed)
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\api_server.py", line 4671, in _handle_user_shops_warehouses_get
+    return handle_user_shops_warehouses_get(self, parsed)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\li\Desktop\curosr\wb\wbweb\wb_user_shop_handlers.py", line 41, in handle_user_shops_warehouses_get
+    uid = int(u["id"])
+              ~^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+
+2026-05-03 15:32:37 [wbweb][batch-price-stock][package_dims] nm_selected=2 resolved=2 subject_cache=1
+2026-05-03 16:01:25 [wbweb][batch-price-stock][package_dims] nm_selected=3 resolved=3 subject_cache=1
+2026-05-03 16:12:25 [wbweb][batch-price-stock][package_dims] nm_selected=20 resolved=20 subject_cache=1
+2026-05-03 16:37:33 [wbweb][batch-price-stock][package_dims] nm_selected=20 resolved=20 subject_cache=1
+2026-05-03 20:27:37 [wbweb][batch-price-stock][package_dims] nm_selected=3 resolved=3 subject_cache=1
+2026-05-03 20:41:49 [wbweb][batch-price-stock][package_dims] nm_selected=2 resolved=2 subject_cache=1
+2026-05-03 20:44:22 [wbweb][batch-price-stock][package_dims] nm_selected=20 resolved=20 subject_cache=1
+2026-05-03 22:32:19 [wbweb][batch-price-stock][package_dims] nm_selected=10 resolved=10 subject_cache=1
+2026-05-03 22:35:02 [wbweb][batch-price-stock][package_dims] nm_selected=4 resolved=4 subject_cache=1
+2026-05-03 23:15:29 [wbweb][batch-price-stock][package_dims] nm_selected=20 resolved=20 subject_cache=1
+2026-05-03 23:21:25 [wbweb][batch-price-stock][package_dims] nm_selected=20 resolved=20 subject_cache=1
+2026-05-03 23:26:26 [wbweb][batch-price-stock][package_dims] nm_selected=6 resolved=6 subject_cache=1
+2026-05-03 23:31:11 [wbweb][batch-price-stock][package_dims] nm_selected=2 resolved=2 subject_cache=1
+2026-05-03 23:37:54 [wbweb][batch-price-stock][package_dims] nm_selected=20 resolved=20 subject_cache=1

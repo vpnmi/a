@@ -1,0 +1,9 @@
+{
+  "api": "mtop.1688.shop.data.get",
+  "data": {},
+  "ret": [
+    "FAIL_SYS_BIZPARAM_MISSED::缺少业务参数dataType"
+  ],
+  "traceId": "213e065917737742650918884e1cb3",
+  "v": "1.0"
+}

@@ -1,0 +1,30 @@
+HTTP/1.1 200 OK
+Date: Sat, 07 Mar 2026 19:12:31 GMT
+Content-Type: application/json;charset=UTF-8
+Content-Length: 601
+Connection: keep-alive
+Vary: Accept-Encoding
+Server: Tengine
+s_read_unit: [CN:CENTER]
+s_tid: 213e07c917729107512463595e19a7
+x-node: 639f3497bca793c30aeefc92aeae45d0
+s_ip: 457079564a7541343355775563794b63
+x-eagleeye-id: 213e07c917729107512463595e19a7
+MTOP-x-provider: fc6239c040594689246ab2e25cf364a352159d7b3ddba1a26cf0323d67f65e55
+s_v: 4.0.10-fix
+Pragma: no-cache
+s_tag: 285873024827392|134217728^0|^xianyu:2214333876220:^xianyu#45106365017915392|0
+Cache-Control: no-cache
+s_group: tao-session
+s_status: STATUS_NORMAL
+s_ucode: CN:CENTER
+X-Powered-By: m.taobao.com
+Ups-Target-Key: mtop.uncenter.mbis
+X-protocol: HTTP/1.1
+EagleEye-TraceId: 213e07c917729107512463595e19a7
+Strict-Transport-Security: max-age=0
+s-brt: 34
+s-rt: 53
+s-cunit: 0
+
+ mtopjsonp8({"api":"mtop.taobao.mbis.updatedeliveraddress","data":{"code":"592","message":"行政区划需要升级","msgInfo":"{\"improvedArea\":\"余干县\",\"improvedAreaDivisionCode\":\"361127\",\"improvedCity\":\"上饶市\",\"improvedCityDivisionCode\":\"361100\",\"improvedDivision\":\"江西省 上饶市 余干县 玉亭镇 \",\"improvedProvDivisionCode\":\"360000\",\"improvedProvince\":\"江西省\",\"improvedTown\":\"玉亭镇\",\"improvedTownDivisionCode\":\"361127100\"}","success":"false"},"ret":["592::行政区划需要升级"],"traceId":"213e07c917729107512463595e19a7","v":"2.0"})

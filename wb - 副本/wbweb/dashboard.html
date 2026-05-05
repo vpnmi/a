@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      try {
+        if (window.self !== window.top) document.documentElement.classList.add("wb-in-iframe");
+      } catch (e) {}
+    </script>
+    <script src="js/session.js?v=ls-3-wb-http"></script>
+    <script src="js/auth-guard.js?v=8-top-only-embed"></script>
+    <title>数据看板 - WB 采集台</title>
+    <link rel="stylesheet" href="css/wb-theme.css?v=1" />
+    <link rel="stylesheet" href="css/wb-state.css?v=1" />
+    <link rel="stylesheet" href="css/wb-bootstrap-shim.css" />
+    <link rel="stylesheet" href="css/wb-app-shell.css?v=3-narrow-180" />
+    <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="vendor/font-awesome/css/font-awesome.min.css" />
+    <link rel="stylesheet" href="css/dashboard.css?v=1" />
+  </head>
+  <body class="wb-app-body">
+    <div class="wb-app d-flex min-vh-100">
+      <aside class="wb-sidebar border-end bg-white d-flex flex-column" aria-label="主导航">
+        <div id="wb-sidebar-nav-mount"></div>
+        <div class="wb-sidebar-auth border-top px-2 py-3 mt-auto small" id="wb-nav-auth-host"></div>
+      </aside>
+      <main class="wb-main flex-grow-1 min-vw-0">
+        <div class="container-fluid py-4 px-4">
+          <div class="d-flex align-items-center mb-3">
+            <h1 class="h4 mb-0">数据看板</h1>
+            <div id="dash-sync-badge" class="dash-sync-badge ms-3" title="点击查看各端点详情">
+              <span class="dash-sync-dot" id="dash-sync-dot"></span>
+              <span id="dash-sync-text" class="small">正在加载…</span>
+            </div>
+            <div id="dash-global-badge" class="dash-global-badge ms-2 small text-muted">
+              <i class="fa fa-server me-1" aria-hidden="true"></i>
+              <span id="dash-global-text">—</span>
+            </div>
+            <div class="ms-auto d-flex align-items-center gap-2">
+              <button id="dash-manual-refresh" type="button" class="btn btn-sm btn-outline-primary">
+                <i class="fa fa-refresh me-1" aria-hidden="true"></i>立即同步 WB
+              </button>
+            </div>
+          </div>
+          <div id="dash-sync-detail" class="dash-sync-detail card mb-3 d-none">
+            <div class="card-body py-2 small">
+              <div id="dash-sync-detail-body"></div>
+            </div>
+          </div>
+
+          <div class="nav nav-tabs dash-tabs mb-3" role="tablist">
+            <button class="nav-link active" data-dash-tab="overview" type="button" role="tab">
+              <i class="fa fa-dashboard me-1" aria-hidden="true"></i>看板总览
+            </button>
+            <button class="nav-link" data-dash-tab="analysis" type="button" role="tab">
+              <i class="fa fa-bar-chart me-1" aria-hidden="true"></i>数据分析（明细表）
+            </button>
+          </div>
+
+          <div id="dash-tab-overview" class="dash-tab-panel">
+          <div class="card mb-3">
+            <div class="card-body py-3">
+              <div class="row g-2 align-items-center">
+                <div class="col-auto d-flex align-items-center wb-toolbar-date-range">
+                  <label class="col-form-label col-form-label-sm mb-0" for="dash-start">日期</label>
+                  <input id="dash-start" type="date" class="form-control form-control-sm" />
+                  <span class="small text-muted">~</span>
+                  <input id="dash-end" type="date" class="form-control form-control-sm" aria-label="结束日期" />
+                </div>
+                <div class="col-auto">
+                  <div class="form-check form-check-inline mb-0">
+                    <input id="dash-compare-on" class="form-check-input" type="checkbox" checked />
+                    <label class="form-check-label small" for="dash-compare-on">对比上期</label>
+                  </div>
+                </div>
+                <div
+                  class="col-auto dash-quick-range d-inline-flex flex-wrap align-items-center gap-1"
+                  role="toolbar"
+                  aria-label="快捷区间"
+                >
+                  <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill" data-dash-quick="today">
+                    今天
+                  </button>
+                  <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill" data-dash-quick="yesterday">
+                    昨天
+                  </button>
+                  <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill" data-dash-quick="d7">
+                    近7天
+                  </button>
+                  <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill" data-dash-quick="d30">
+                    近30天
+                  </button>
+                  <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill" data-dash-quick="d90">
+                    近90天
+                  </button>
+                </div>
+                <div class="col-auto">
+                  <button id="dash-query" type="button" class="btn btn-sm btn-primary">查询</button>
+                </div>
+                <div class="col-auto">
+                  <span id="dash-status" class="small text-muted">请先在左侧栏选择店铺</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- KPI 卡片行 -->
+          <div class="dash-kpi-grid mb-3" id="dash-kpi-grid">
+            <div class="dash-kpi-card" data-kpi="orderSum">
+              <div class="dash-kpi-label">订单额</div>
+              <div class="dash-kpi-value" id="kpi-orderSum">—</div>
+              <div class="dash-kpi-delta" id="kpi-orderSum-delta"></div>
+            </div>
+            <div class="dash-kpi-card" data-kpi="orderCount">
+              <div class="dash-kpi-label">订单数</div>
+              <div class="dash-kpi-value" id="kpi-orderCount">—</div>
+              <div class="dash-kpi-delta" id="kpi-orderCount-delta"></div>
+            </div>
+            <div class="dash-kpi-card" data-kpi="buyoutSum">
+              <div class="dash-kpi-label">支付额</div>
+              <div class="dash-kpi-value" id="kpi-buyoutSum">—</div>
+              <div class="dash-kpi-delta" id="kpi-buyoutSum-delta"></div>
+            </div>
+            <div class="dash-kpi-card" data-kpi="buyoutCount">
+              <div class="dash-kpi-label">支付数</div>
+              <div class="dash-kpi-value" id="kpi-buyoutCount">—</div>
+              <div class="dash-kpi-delta" id="kpi-buyoutCount-delta"></div>
+            </div>
+            <div class="dash-kpi-card" data-kpi="openCount">
+              <div class="dash-kpi-label">曝光</div>
+              <div class="dash-kpi-value" id="kpi-openCount">—</div>
+              <div class="dash-kpi-delta" id="kpi-openCount-delta"></div>
+            </div>
+            <div class="dash-kpi-card" data-kpi="cartCount">
+              <div class="dash-kpi-label">加购</div>
+              <div class="dash-kpi-value" id="kpi-cartCount">—</div>
+              <div class="dash-kpi-delta" id="kpi-cartCount-delta"></div>
+            </div>
+            <div class="dash-kpi-card" data-kpi="addToCartPercent">
+              <div class="dash-kpi-label">曝光→加购</div>
+              <div class="dash-kpi-value" id="kpi-addToCartPercent">—</div>
+              <div class="dash-kpi-delta" id="kpi-addToCartPercent-delta"></div>
+            </div>
+            <div class="dash-kpi-card" data-kpi="buyoutPercent">
+              <div class="dash-kpi-label">支付率</div>
+              <div class="dash-kpi-value" id="kpi-buyoutPercent">—</div>
+              <div class="dash-kpi-delta" id="kpi-buyoutPercent-delta"></div>
+            </div>
+          </div>
+
+          <!-- 图表两列布局 -->
+          <div class="row g-3 mb-3">
+            <div class="col-lg-6">
+              <div class="card h-100">
+                <div class="card-header py-2 d-flex align-items-center">
+                  <span class="fw-semibold">每日趋势</span>
+                  <div class="ms-auto d-flex align-items-center gap-2">
+                    <div class="wb-simple-select" style="min-width: 120px">
+                      <input type="hidden" id="dash-trend-metric" value="orderCount" />
+                      <button
+                        type="button"
+                        id="dash-trend-metric-btn"
+                        class="btn btn-sm btn-outline-secondary w-100 text-start"
+                        aria-expanded="false"
+                      >
+                        订单数
+                      </button>
+                      <ul id="dash-trend-metric-menu" class="wb-simple-select-menu d-none">
+                        <li>
+                          <button type="button" class="wb-simple-option" data-value="orderCount" data-label="订单数">
+                            订单数
+                          </button>
+                        </li>
+                        <li>
+                          <button type="button" class="wb-simple-option" data-value="orderSum" data-label="订单额">
+                            订单额
+                          </button>
+                        </li>
+                        <li>
+                          <button type="button" class="wb-simple-option" data-value="buyoutCount" data-label="支付数">
+                            支付数
+                          </button>
+                        </li>
+                        <li>
+                          <button type="button" class="wb-simple-option" data-value="buyoutSum" data-label="支付额">
+                            支付额
+                          </button>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+                <div class="card-body p-2">
+                  <div id="dash-chart-trend" class="dash-chart" style="height: 320px"></div>
+                  <div class="small text-muted px-2" id="dash-trend-note">
+                    数据来源：Statistics-API（/orders 与 /sales）。首次加载或切换店铺后，WB 对该接口限流 1 次/分钟。
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="card h-100">
+                <div class="card-header py-2">
+                  <span class="fw-semibold">销售漏斗</span>
+                </div>
+                <div class="card-body p-2">
+                  <div id="dash-chart-funnel" class="dash-chart" style="height: 320px"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-lg-6">
+              <div class="card h-100">
+                <div class="card-header py-2 d-flex align-items-center">
+                  <span class="fw-semibold">Top 10 商品</span>
+                  <div class="ms-auto d-flex align-items-center gap-2">
+                    <div class="wb-simple-select" style="min-width: 120px">
+                      <input type="hidden" id="dash-top-metric" value="orderSum" />
+                      <button
+                        type="button"
+                        id="dash-top-metric-btn"
+                        class="btn btn-sm btn-outline-secondary w-100 text-start"
+                        aria-expanded="false"
+                      >
+                        订单额
+                      </button>
+                      <ul id="dash-top-metric-menu" class="wb-simple-select-menu d-none">
+                        <li>
+                          <button type="button" class="wb-simple-option" data-value="orderSum" data-label="订单额">
+                            订单额
+                          </button>
+                        </li>
+                        <li>
+                          <button type="button" class="wb-simple-option" data-value="orderCount" data-label="订单数">
+                            订单数
+                          </button>
+                        </li>
+                        <li>
+                          <button type="button" class="wb-simple-option" data-value="buyoutSum" data-label="支付额">
+                            支付额
+                          </button>
+                        </li>
+                        <li>
+                          <button type="button" class="wb-simple-option" data-value="openCount" data-label="曝光">
+                            曝光
+                          </button>
+                        </li>
+                        <li>
+                          <button type="button" class="wb-simple-option" data-value="buyoutPercent" data-label="支付率">
+                            支付率
+                          </button>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+                <div class="card-body p-2">
+                  <div id="dash-chart-top" class="dash-chart" style="height: 360px"></div>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="card h-100">
+                <div class="card-header py-2 d-flex align-items-center">
+                  <span class="fw-semibold">结构分布</span>
+                  <div class="ms-auto d-flex align-items-center gap-2">
+                    <div class="wb-simple-select" style="min-width: 120px">
+                      <input type="hidden" id="dash-pie-metric" value="by_subject" />
+                      <button
+                        type="button"
+                        id="dash-pie-metric-btn"
+                        class="btn btn-sm btn-outline-secondary w-100 text-start"
+                        aria-expanded="false"
+                      >
+                        按类目
+                      </button>
+                      <ul id="dash-pie-metric-menu" class="wb-simple-select-menu d-none">
+                        <li>
+                          <button type="button" class="wb-simple-option" data-value="by_subject" data-label="按类目">
+                            按类目
+                          </button>
+                        </li>
+                        <li>
+                          <button type="button" class="wb-simple-option" data-value="by_brand" data-label="按品牌">
+                            按品牌
+                          </button>
+                        </li>
+                        <li>
+                          <button type="button" class="wb-simple-option" data-value="by_warehouse" data-label="按仓库（库存）">
+                            按仓库（库存）
+                          </button>
+                        </li>
+                        <li>
+                          <button type="button" class="wb-simple-option" data-value="by_region" data-label="按区域（订单）">
+                            按区域（订单）
+                          </button>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+                <div class="card-body p-2">
+                  <div id="dash-chart-pie" class="dash-chart" style="height: 360px"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          </div><!-- /#dash-tab-overview -->
+
+          <div id="dash-tab-analysis" class="dash-tab-panel d-none">
+            <iframe
+              id="dash-analysis-iframe"
+              class="dash-analysis-iframe"
+              title="数据分析明细表"
+              src="about:blank"
+              loading="lazy"
+            ></iframe>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="vendor/echarts/echarts.min.js"></script>
+    <script src="js/wb-sidebar-deps-bundle.js?v=3-shop-hid-sync"></script>
+    <script src="js/app-sidebar.js?v=13-impersonate-slot"></script>
+    <script src="js/nav-auth.js?v=8-iframe-dedupe"></script>
+    <script src="js/admin-impersonate.js?v=4-sidebar"></script>
+    <script src="js/dashboard.js?v=5-global-shops"></script>
+  </body>
+</html>

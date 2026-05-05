@@ -1,0 +1,9 @@
+fastapi==0.115.3
+uvicorn
+sqlalchemy
+python-multipart
+jinja2
+apscheduler
+httpx
+python-dotenv
+itsdangerous

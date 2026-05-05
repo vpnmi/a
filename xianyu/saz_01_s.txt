@@ -1,0 +1,30 @@
+HTTP/1.1 200 Connection established
+
+Encrypted HTTPS traffic flows through this CONNECT tunnel. HTTPS Decryption is enabled in Fiddler, so decrypted sessions running in this tunnel will be shown in the Web Sessions list.
+
+Secure Protocol: Tls12
+Cipher: Aes128 128bits
+Hash Algorithm: Sha256 ?bits
+Key Exchange: ECDHE_RSA (0xae06) 255bits
+
+== Server Certificate ==========
+[Subject]
+  CN=*.tbcdn.cn, O="Alibaba (China) Technology Co., Ltd.", L=HangZhou, S=ZheJiang, C=CN
+
+[Issuer]
+  CN=GlobalSign GCC R3 OV TLS CA 2024, O=GlobalSign nv-sa, C=BE
+
+[Serial Number]
+  00D24A2BD529EED3A6ED9625
+
+[Not Before]
+  2025/11/28 11:07:13
+
+[Not After]
+  2026/7/18 17:41:04
+
+[Thumbprint]
+  014062EF8CE5C18A194C8DB6F5C2247FDCC09C8A
+
+[SubjectAltNames]
+*.tbcdn.cn, *.1688.com, *.3c.tmall.com, *.alibaba.com, *.alicdn.com, *.aliexpress.com, *.alikunlun.com, *.aliqin.tmall.com, *.alitrip.com, *.aliyun.com, *.cainiao.com, *.cainiao.com.cn, *.chi.taobao.com, *.chi.tmall.com, *.china.taobao.com, *.cloudvideocdn.taobao.com, *.cmos.greencompute.org, *.dingtalk.com, *.django.t.taobao.com, *.etao.com, *.feizhu.cn, *.feizhu.com, *.fliggy.com, *.fliggy.hk, *.food.tmall.com, *.jia.taobao.com, *.jia.tmall.com, *.ju.taobao.com, *.juhuasuan.com, *.lw.aliimg.com, *.m.1688.com, *.m.alibaba.com, *.m.alitrip.com, *.m.cainiao.com, *.m.etao.com, *.m.taobao.com, *.m.taopiaopiao.com, *.m.tmall.com, *.m.tmall.hk, *.mei.com, *.mobgslb.tbcache.com, *.taobao.com, *.taopiaopiao.com, *.tbcache.com, *.tmall.com, *.tmall.hk, *.trip.taobao.com, *.xiami.com, 1688.com, alibaba.com, alicdn.com, aliexpress.com, alikunlun.com, alitrip.com, aliyun.com, cainiao.com, cainiao.com.cn, cloudvideocdn.taobao.com, cmos.greencompute.org, dingtalk.com, etao.com, feizhu.cn, feizhu.com, fliggy.com, fliggy.hk, juhuasuan.com, m.intl.taobao.com, mei.com, taobao.com, taopiaopiao.com, tmall.com, tmall.hk, xiami.com, tbcdn.cn

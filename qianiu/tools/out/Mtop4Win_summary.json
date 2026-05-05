@@ -1,0 +1,80 @@
+{
+  "file": "D:\\软件安装\\千牛\\9.91.00N\\Mtop4Win.dll",
+  "base": 6442450944,
+  "exports_count": 31,
+  "imports_dlls": [
+    "kernel32.dll",
+    "msvcp140.dll",
+    "shlwapi.dll",
+    "vcruntime140_1.dll",
+    "vcruntime140.dll",
+    "api-ms-win-crt-runtime-l1-1-0.dll",
+    "api-ms-win-crt-heap-l1-1-0.dll",
+    "api-ms-win-crt-string-l1-1-0.dll",
+    "api-ms-win-crt-stdio-l1-1-0.dll",
+    "api-ms-win-crt-time-l1-1-0.dll",
+    "api-ms-win-crt-convert-l1-1-0.dll"
+  ],
+  "interesting_imports": [],
+  "rtti_total": 94,
+  "im_classes": [
+    ".?AV<lambda_1>@?1??ProcessContent@MtopSignImpl@@UEAAPEAUActionResult@@HAEAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@",
+    ".?AV<lambda_1>@?1??Sign6_2@MtopSignImpl@@UEAAPEAUSignResult@@HAEAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@",
+    ".?AV<lambda_1>@?1??Sign6_3@MtopSignImpl@@UEAAPEAUSignResult@@HAEAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@",
+    ".?AV?$_Binder@U_Unforced@std@@P8MtopServiceImpl@@EAAXPEAVMtopRequestImpl@@PEBD@ZPEAV3@AEAPEAV4@AEAPEBD@std@@",
+    ".?AV?$_Func_impl_no_alloc@V<lambda_1>@?1??ProcessContent@MtopSignImpl@@UEAAPEAUActionResult@@HAEAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z@X$$V@std@@",
+    ".?AV?$_Func_impl_no_alloc@V<lambda_1>@?1??Sign6_2@MtopSignImpl@@UEAAPEAUSignResult@@HAEAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@Z@X$$V@std@@",
+    ".?AV?$_Func_impl_no_alloc@V<lambda_1>@?1??Sign6_3@MtopSignImpl@@UEAAPEAUSignResult@@HAEAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z@X$$V@std@@",
+    ".?AV?$_Func_impl_no_alloc@V?$_Binder@U_Unforced@std@@P8AmdcDispatcher@@EAAXAEAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@ZPEAV3@AEAV42@@std@@X$$V@std@@",
+    ".?AV?$_Func_impl_no_alloc@V?$_Binder@U_Unforced@std@@P8MtopServiceImpl@@EAAXPEAVMtopRequestImpl@@PEBD@ZPEAV3@AEAPEAV4@AEAPEBD@std@@X$$V@std@@",
+    ".?AV?$_Func_impl_no_alloc@V?$_Binder@U_Unforced@std@@P8NetworkManager@@EAAXPEAVHttpRequest@@@ZPEAV3@AEAPEAV4@@std@@X$$V@std@@",
+    ".?AVCacheManagerImpl@@",
+    ".?AVDimensionSet@IMtopStatistics@@",
+    ".?AVDimensionValueSet@IMtopStatistics@@",
+    ".?AVIMtopCookieStorage@@",
+    ".?AVIMtopSign@@",
+    ".?AVIMultiAccountRemoteLogin@@",
+    ".?AVMeasureSet@IMtopStatistics@@",
+    ".?AVMeasureValueSet@IMtopStatistics@@",
+    ".?AVMtopDimensionSetRef@@",
+    ".?AVMtopDimensionValueSetRef@@",
+    ".?AVMtopRequestImpl@@",
+    ".?AVMtopResponseImpl@@",
+    ".?AVMtopServiceImpl@@",
+    ".?AVMtopSignImpl@@",
+    ".?AVTimeCalibrationAfterFilter@@",
+    ".?AVruntime_error@std@@"
+  ],
+  "im_export_candidates": [
+    {
+      "rva": 196464,
+      "name": "?SendSyncHttpRequest@NetworkManager@@QEAAPEAVHttpResponse@@PEAVHttpRequest@@@Z"
+    },
+    {
+      "rva": 196800,
+      "name": "?SendAsyncHttpRequest@NetworkManager@@QEAAHPEAVHttpRequest@@@Z"
+    },
+    {
+      "rva": 202656,
+      "name": "?login@IMultiAccountRemoteLogin@@UEBAXPEAVOnLoginListener@@@Z"
+    },
+    {
+      "rva": 202720,
+      "name": "?isLogining@IMultiAccountRemoteLogin@@UEBA_NXZ"
+    },
+    {
+      "rva": 202784,
+      "name": "?isSessionValid@IMultiAccountRemoteLogin@@UEBA_NXZ"
+    },
+    {
+      "rva": 202848,
+      "name": "?getLoginContext@IMultiAccountRemoteLogin@@UEBAPEAVLoginContext@@XZ"
+    },
+    {
+      "rva": 202912,
+      "name": "?setLoginImpl@RemoteLogin@@SAXPEAVIRemoteLogin@@@Z"
+    }
+  ],
+  "mtop_apis": [],
+  "urls": []
+}

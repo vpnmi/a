@@ -1,0 +1,20 @@
+{
+  "extendInfo": {
+    "videoWidth": "1280",
+    "coverImg": "https://cbu01.alicdn.com/img/ibank/O1CN01z9SlTX1Bs2zBQJDsV_!!0-0-cib.jpg",
+    "videoHeight": "720"
+  },
+  "modifiedTime": 1750745784000,
+  "videoId": 473043802183,
+  "videoType": "mp4",
+  "timeLength": 175,
+  "memberId": "b2b-2551014980ay6rf",
+  "scene": "cbu_base",
+  "createTime": 1750745784000,
+  "tags": "",
+  "description": "",
+  "address": "https://cloud.video.taobao.com/play/u/2551014980/p/2/e/6/t/1/473043802183.mp4",
+  "name": "������Ƶ2024.7",
+  "priority": 0,
+  "status": "online"
+}

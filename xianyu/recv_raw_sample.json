@@ -1,0 +1,109 @@
+--- id=14812 len=22485 ---
+{
+  "headers": {
+    "dt": "j",
+    "mid": "9341771069686265 0",
+    "sid": "2108a62869905fc3562a13c1298399843ee930be0b7d"
+  },
+  "code": 200,
+  "body": {
+    "nextCursor": 1771064246862,
+    "userMessageModels": [
+      {
+        "readStatus": 2,
+        "userExtension": {
+          "needPush": "true"
+        },
+        "recallFeature": {
+          "showRecallStatusSetting": 1,
+          "extension": {},
+          "code": "",
+          "operatorType": 0,
+          "operatorUid": ""
+        },
+        "message": {
+          "extension": {
+            "reminderContent": "在吗在吗？",
+            "_appVersion": "7.24.80",
+            "senderUserId": "2676903089",
+            "umid": "WV60005da67ff3f6a202107d9fef8aa5b",
+            "utdid": "aWJSYHid+XoDAAa13kwgcxlP",
+            "extJson": "{\"quickReply\":\"1\",\"utdid\":\"aWJSYHid+XoDAAa13kwgcxlP\",\"messageId\":\"d2fbc29af76e4f9e94e5ee9e8323464d\",\"umidToken\":\"wd0BKVxLPIZvUQKcWkHp8UOk3ihrNgWN\",\"tag\":\"u\"}",
+            "umidToken": "wd0BKVxLPIZvUQKcWkHp8UOk3ihrNgWN",
+            "_platform": "android",
+            "reminderNotice": "发来一条新消息",
+            "senderUserType": "0",
+            "detailNotice": "在吗在吗？",
+            "port": "59355",
+            "clientIp": "106.224.212.250",
+            "sessionType": "1",
+            "reminderUrl": "fleamarket://message_chat?itemId=1021137982229&peerUserId=2676903089&sid=58221599046&messageId=d2fbc29af76e4f9e94e5ee9e8323464d&adv=no",
+            "bizTag": "{\"sourceId\":\"S:1\",\"messageId\":\"d2fbc29af76e4f9e94e5ee9e8323464d\"}",
+            "reminderTitle": "ai权益批发商"
+          },
+          "messageId": "3977903773806.PNM",
+          "unreadCount": 0,
+          "msgReadStatusSetting": 1,
+          "createAt": 1771069426388,
+          "content": {
+            "custom": {
+              "summary": "在吗在吗？",
+              "data": "eyJhdFVzZXJzIjpbXSwiY29udGVudFR5cGUiOjEsInRleHQiOnsidGV4dCI6IuWcqOWQl+WcqOWQl++8nyJ9fQ==",
+              "title": "",
+              "type": 1,
+              "degrade": ""
+            },
+            "contentType": 101
+          },
+          "displayStyle": 0,
+          "redPointPolicy": 0,
+          "searchableContent": {
+            "summary": ""
+          },
+          "sender": {
+            "uid": "2676903089@goofish",
+            "tag": 0
+          },
+          "receivers": [],
+          "receiverCount": 2,
+          "cid": "58221599046@goofish"
+        },
+        "msgStatus": 1
+      },
+      {
+        "readStatus": 2,
+        "userExtension": {
+          "needPush": "true"
+        },
+        "recallFeature": {
+          "showRecallStatusSetting": 1,
+          "extension": {},
+          "code": "",
+          "operatorType": 0,
+          "operatorUid": ""
+        },
+        "message": {
+          "extension": {
+            "reminderContent": "[语音]",
+            "_appVersion": "7.24.80",
+            "senderUserId": "2676903089",
+            "umid": "WV60005da67ff3f6a202107d9fef8aa5b",
+            "utdid": "aWJSYHid+XoDAAa13kwgcxlP",
+            "extJson": "{\"quickReply\":\"1\",\"utdid\":\"aWJSYHid+XoDAAa13kwgcxlP\",\"messageId\":\"4caf133bb4e34f6e99ed7b283e760818\",\"umidToken\":\"wd0BKVxLPIZvUQKcWkHp8UOk3ihrNgWN\",\"tag\":\"u\"}",
+            "umidToken": "wd0BKVxLPIZvUQKcWkHp8UOk3ihrNgWN",
+            "_platform": "android",
+            "reminderNotice": "发来一条新消息",
+            "senderUserType": "0",
+            "detailNotice": "[语音]",
+            "port": "59425",
+            "clientIp": "106.224.212.250",
+            "sessionType": "1",
+            "reminderUrl": "fleamarket://message_chat?itemId=1021137982229&peerUserId=2676903089&sid=58221599046&messageId=4caf133bb4e34f6e99ed7b283e760818&adv=no",
+            "bizTag": "{\"sourceId\":\"S:1\",\"messageId\":\"4caf133bb4e34f6e99ed7b283e760818\"}",
+            "reminderTitle": "ai权益批发商"
+          },
+          "messageId": "3977869746867.PNM",
+          "unreadCount": 0,
+          "msgReadStatusSetting": 1,
+          "createAt": 1771066834860,
+          "co

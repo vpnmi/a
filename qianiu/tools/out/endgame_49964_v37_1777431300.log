@@ -1,0 +1,53 @@
+[*] attach pid=49964
+[*] log=c:\Users\li\Desktop\curosr\qianiu\tools\out\endgame_49964_v37_1777431300.log
+
+>>>> phase: idle  (15s)
+     啥也不做
+     [idle] 10s elapsed...
+     [idle] 15s elapsed...
+<<<< phase done: idle  fire counts: {}
+
+>>>> phase: send-out  (25s)
+     店铺号给客户发 1-2 条任意消息(sanity)
+     [send-out] 10s elapsed...
+     [send-out] 20s elapsed...
+     [send-out] 25s elapsed...
+<<<< phase done: send-out  fire counts: {"sendRequest": 16}
+
+>>>> phase: recv-in  (60s)
+     ★ 第二个号给店铺发 1-2 条消息(关键 — 看 find('accs-impaas') 的 caller)
+     [recv-in] 10s elapsed...
+     [recv-in] 20s elapsed...
+     [recv-in] 30s elapsed...
+     [recv-in] 40s elapsed...
+     [recv-in] 50s elapsed...
+     [recv-in] 60s elapsed...
+<<<< phase done: recv-in  fire counts: {"sendRequest": 34}
+
+========== final snapshot ==========
+sendRequest count: 50
+hashtable_op count: 0  insert: 0  find: 0
+
+========== top svc names ==========
+
+========== top callers ==========
+
+========== ACCS find samples (★ 关键)==========
+total accs find samples: 0
+
+========== labelHookCounts ==========
+{
+  "idle": {},
+  "send-out": {
+    "sendRequest": 16
+  },
+  "recv-in": {
+    "sendRequest": 34
+  }
+}
+
+========== verdict ==========
+[✓] sendRequest fire 50 次,PID sanity ok
+[!] hashtable_op 0 fire — 0x50d0 不在路径(意外!Ghidra 反编译应该确认)
+
+[*] log saved: c:\Users\li\Desktop\curosr\qianiu\tools\out\endgame_49964_v37_1777431300.log

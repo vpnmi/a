@@ -1,0 +1,1428 @@
+=== libaccs.dll decompiled (Ghidra Java script) ===
+program: libaccs.dll
+base:    180000000
+targets: 11
+
+
+==============================================================================
+FUNCTION registerPushCb @ libaccs+0x2750 (180002750)
+==============================================================================
+
+name:      registerPushCb
+signature: void __thiscall registerPushCb(ACCSClient * this, char * param_1, MessageReceiveCallback * param_2)
+
+
+/* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* public: void __cdecl ACCSClient::registerPushCb(char const * __ptr64,class MessageReceiveCallback
+   * __ptr64) __ptr64 */
+
+void __thiscall
+ACCSClient::registerPushCb(ACCSClient *this,char *param_1,MessageReceiveCallback *param_2)
+
+{
+  ulonglong *puVar1;
+  char *pcVar2;
+  void *pvVar3;
+  size_t sVar4;
+  int iVar5;
+  undefined1 auStackY_168 [32];
+  void *local_120;
+  undefined8 uStack_118;
+  undefined8 local_110;
+  ulonglong uStack_108;
+  void *local_f8;
+  undefined8 uStack_f0;
+  undefined8 local_e8;
+  ulonglong uStack_e0;
+  void *local_d8;
+  undefined8 uStack_d0;
+  undefined8 local_c8;
+  ulonglong uStack_c0;
+  MessageReceiveCallback *local_b8;
+  void *local_a8;
+  undefined8 uStack_a0;
+  undefined8 local_98;
+  ulonglong uStack_90;
+  MessageReceiveCallback *local_88;
+  void *local_78;
+  undefined8 uStack_70;
+  undefined8 local_68;
+  ulonglong uStack_60;
+  undefined1 local_58;
+  undefined7 uStack_57;
+  undefined8 uStack_50;
+  undefined8 local_48;
+  ulonglong uStack_40;
+  MessageReceiveCallback *local_38;
+  ulonglong local_28;
+  
+                    /* 0x2750  14
+                       ?registerPushCb@ACCSClient@@QEAAXPEBDPEAVMessageReceiveCallback@@@Z */
+  local_28 = DAT_18003d040 ^ (ulonglong)auStackY_168;
+  if (*(longlong *)(this + 8) == 0) {
+    pcVar2 = "not init, init first!!";
+    iVar5 = 0x108;
+LAB_18000299c:
+    Print(3,"D:\\jenkins\\workspace\\ci.libaccs.build\\libaccs\\source\\ACCSClient.cpp",
+          "registerPushCb",iVar5,pcVar2);
+    return;
+  }
+  if (((param_1 == (char *)0x0) || (*param_1 == '\0')) || (param_2 == (MessageReceiveCallback *)0x0)
+     ) {
+    pcVar2 = "registerPushCb input NULL!!!";
+    iVar5 = 0x10c;
+    goto LAB_18000299c;
+  }
+  local_a8 = (void *)0x0;
+  uStack_a0 = 0;
+  local_98 = 0;
+  uStack_90 = 0;
+  FUN_180004b60(&local_a8,&DAT_18002fe90,3);
+  puVar1 = *(ulonglong **)**(undefined8 **)this;
+  local_120 = (void *)0x0;
+  uStack_118 = 0;
+  local_110 = 0;
+  uStack_108 = 0;
+  sVar4 = 0xffffffffffffffff;
+  do {
+    sVar4 = sVar4 + 1;
+  } while (param_1[sVar4] != '\0');
+  local_88 = param_2;
+  FUN_180004b60(&local_120,param_1,sVar4);
+  local_78 = local_120;
+  uStack_70 = uStack_118;
+  local_68 = local_110;
+  uStack_60 = uStack_108;
+  local_110 = _DAT_180034c60;
+  uStack_108 = _UNK_180034c68;
+  local_120 = (void *)((ulonglong)local_120 & 0xffffffffffffff00);
+  FUN_180004640((undefined8 *)&local_58,&local_a8);
+  local_38 = local_88;
+  local_f8 = local_78;
+  uStack_f0 = uStack_70;
+  local_e8 = local_68;
+  uStack_e0 = uStack_60;
+  local_68 = _DAT_180034c60;
+  uStack_60 = _UNK_180034c68;
+  local_78 = (void *)((ulonglong)local_78 & 0xffffffffffffff00);
+  local_d8 = (void *)CONCAT71(uStack_57,local_58);
+  uStack_d0 = uStack_50;
+  local_c8 = local_48;
+  uStack_c0 = uStack_40;
+  local_48 = _DAT_180034c60;
+  uStack_40 = _UNK_180034c68;
+  local_58 = 0;
+  local_b8 = local_88;
+  FUN_1800050d0(puVar1,'\x01',(char *)&local_f8,&local_d8,(undefined8 *)0x0,'\0',FUN_180004e00);
+  if (0xf < uStack_c0) {
+    pvVar3 = local_d8;
+    if ((0xfff < uStack_c0 + 1) &&
+       (pvVar3 = *(void **)((longlong)local_d8 + -8),
+       0x1f < (ulonglong)((longlong)local_d8 + (-8 - (longlong)pvVar3)))) goto LAB_180002942;
+    FUN_18002a894(pvVar3);
+  }
+  local_c8 = _DAT_180034c60;
+  uStack_c0 = _UNK_180034c68;
+  local_d8 = (void *)((ulonglong)local_d8 & 0xffffffffffffff00);
+  if (0xf < uStack_e0) {
+    pvVar3 = local_f8;
+    if ((0xfff < uStack_e0 + 1) &&
+       (pvVar3 = *(void **)((longlong)local_f8 + -8),
+       0x1f < (ulonglong)((longlong)local_f8 + (-8 - (longlong)pvVar3)))) {
+LAB_180002942:
+                    /* WARNING: Subroutine does not return */
+      _invalid_parameter_noinfo_noreturn();
+    }
+    FUN_18002a894(pvVar3);
+  }
+  if (uStack_90 < 0x10) {
+    return;
+  }
+  pvVar3 = local_a8;
+  if ((0xfff < uStack_90 + 1) &&
+     (pvVar3 = *(void **)((longlong)local_a8 + -8),
+     0x1f < (ulonglong)((longlong)local_a8 + (-8 - (longlong)pvVar3)))) {
+                    /* WARNING: Subroutine does not return */
+    _invalid_parameter_noinfo_noreturn();
+  }
+  FUN_18002a894(pvVar3);
+  return;
+}
+
+
+
+==============================================================================
+FUNCTION registerConnectCb @ libaccs+0x2af0 (180002af0)
+==============================================================================
+
+name:      registerConnectCb
+signature: void __thiscall registerConnectCb(ACCSClient * this, ConnectCallback * param_1)
+
+
+/* public: void __cdecl ACCSClient::registerConnectCb(class ConnectCallback * __ptr64) __ptr64 */
+
+void __thiscall ACCSClient::registerConnectCb(ACCSClient *this,ConnectCallback *param_1)
+
+{
+                    /* 0x2af0  13  ?registerConnectCb@ACCSClient@@QEAAXPEAVConnectCallback@@@Z */
+  if (*(longlong *)(this + 8) == 0) {
+    Print(3,"D:\\jenkins\\workspace\\ci.libaccs.build\\libaccs\\source\\ACCSClient.cpp",
+          "registerConnectCb",0x116,"not init, init first!!");
+    return;
+  }
+  DAT_18003e1e8 = param_1;
+  return;
+}
+
+
+
+==============================================================================
+FUNCTION bindApp @ libaccs+0x2b40 (180002b40)
+==============================================================================
+
+name:      bindApp
+signature: void __thiscall bindApp(ACCSClient * this, BindCallback * param_1)
+
+
+/* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
+/* public: void __cdecl ACCSClient::bindApp(class BindCallback * __ptr64) __ptr64 */
+
+void __thiscall ACCSClient::bindApp(ACCSClient *this,BindCallback *param_1)
+
+{
+  code *pcVar1;
+  undefined4 *puVar2;
+  longlong *plVar3;
+  HKEY pHVar4;
+  void *pvVar5;
+  size_t sVar6;
+  size_t sVar7;
+  undefined1 auStackY_68 [32];
+  undefined4 *local_38;
+  void *local_30 [3];
+  ulonglong local_18;
+  ulonglong local_10;
+  
+                    /* 0x2b40  5  ?bindApp@ACCSClient@@QEAAXPEAVBindCallback@@@Z */
+  local_10 = DAT_18003d040 ^ (ulonglong)auStackY_68;
+  DAT_18003e1e0 = param_1;
+  if ((*(longlong *)(DAT_18003e438 + 8) == 0) || (*(longlong *)(this + 8) == 0)) {
+    Print(3,"D:\\jenkins\\workspace\\ci.libaccs.build\\libaccs\\source\\ACCSClient.cpp","bindApp",
+          0x123,"bindApp config null!!");
+    if (DAT_18003e1e0 != (BindCallback *)0x0) {
+      pcVar1 = (code *)**(undefined8 **)DAT_18003e1e0;
+      pHVar4 = FUN_180012270((HKEY)local_30);
+      if (0xf < *(ulonglong *)(pHVar4 + 6)) {
+        pHVar4 = *(HKEY *)pHVar4;
+      }
+      (*pcVar1)(DAT_18003e1e0,0xffffff9c,pHVar4);
+      if (0xf < local_18) {
+        pvVar5 = local_30[0];
+        if ((0xfff < local_18 + 1) &&
+           (pvVar5 = *(void **)((longlong)local_30[0] + -8),
+           0x1f < (ulonglong)((longlong)local_30[0] + (-8 - (longlong)pvVar5)))) {
+                    /* WARNING: Subroutine does not return */
+          _invalid_parameter_noinfo_noreturn();
+        }
+        FUN_18002a894(pvVar5);
+      }
+    }
+  }
+  else {
+    Print(1,"D:\\jenkins\\workspace\\ci.libaccs.build\\libaccs\\source\\ACCSClient.cpp","bindApp",
+          0x12a,"bindApp, appkey=%s");
+    local_38 = (undefined4 *)FUN_18002a4e0(0x228);
+    puVar2 = FUN_18001c740(local_38);
+    plVar3 = FUN_180005f10((longlong *)&local_38);
+    *(double *)(puVar2 + 0x7a) = (double)(*plVar3 / 1000000);
+    sVar6 = 0xffffffffffffffff;
+    sVar7 = 0xffffffffffffffff;
+    do {
+      sVar7 = sVar7 + 1;
+    } while (*(char *)((longlong)**(undefined8 **)(this + 8) + sVar7) != '\0');
+    FUN_1800047f0((longlong *)(puVar2 + 0x30),(void *)**(undefined8 **)(this + 8),sVar7);
+    do {
+      sVar6 = sVar6 + 1;
+    } while (*(char *)((longlong)*(void **)(*(longlong *)(this + 8) + 8) + sVar6) != '\0');
+    FUN_1800047f0((longlong *)(puVar2 + 0x54),*(void **)(*(longlong *)(this + 8) + 8),sVar6);
+    *puVar2 = 1;
+    *(undefined2 *)(puVar2 + 1) = 0x8800;
+    puVar2[0x40] = 3;
+    plVar3 = FUN_180012a80((longlong *)local_30);
+    FUN_1800045b0((longlong *)(puVar2 + 0x42),plVar3);
+    if (0xf < local_18) {
+      pvVar5 = local_30[0];
+      if ((0xfff < local_18 + 1) &&
+         (pvVar5 = *(void **)((longlong)local_30[0] + -8),
+         0x1f < (ulonglong)((longlong)local_30[0] + (-8 - (longlong)pvVar5)))) {
+                    /* WARNING: Subroutine does not return */
+        _invalid_parameter_noinfo_noreturn();
+      }
+      FUN_18002a894(pvVar5);
+    }
+    FUN_1800047f0((longlong *)(puVar2 + 0x1c),"3|dm|",5);
+    puVar2[0x2e] = 1;
+    puVar2[0x52] = 0xe3;
+    plVar3 = FUN_180012890(local_30);
+    FUN_1800045b0((longlong *)(puVar2 + 0x4a),plVar3);
+    if (0xf < local_18) {
+      pvVar5 = local_30[0];
+      if ((0xfff < local_18 + 1) &&
+         (pvVar5 = *(void **)((longlong)local_30[0] + -8),
+         0x1f < (ulonglong)((longlong)local_30[0] + (-8 - (longlong)pvVar5)))) {
+                    /* WARNING: Subroutine does not return */
+        _invalid_parameter_noinfo_noreturn();
+      }
+      FUN_18002a894(pvVar5);
+    }
+    FUN_1800047f0((longlong *)(puVar2 + 0x5c),&DAT_18002faf0,0);
+    *(undefined8 *)(puVar2 + 0x76) = 0;
+    FUN_18001ef10(*(longlong **)this,puVar2);
+  }
+  return;
+}
+
+
+
+==============================================================================
+FUNCTION bindUser @ libaccs+0x2e40 (180002e40)
+==============================================================================
+
+name:      bindUser
+signature: void __thiscall bindUser(ACCSClient * this, char * param_1)
+
+
+/* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
+/* public: void __cdecl ACCSClient::bindUser(char const * __ptr64) __ptr64 */
+
+void __thiscall ACCSClient::bindUser(ACCSClient *this,char *param_1)
+
+{
+  longlong lVar1;
+  undefined4 *puVar2;
+  longlong *plVar3;
+  char *pcVar4;
+  void *pvVar5;
+  size_t sVar6;
+  size_t sVar7;
+  int iVar8;
+  undefined1 auStackY_78 [32];
+  undefined4 *local_48;
+  void *local_40;
+  undefined8 uStack_38;
+  undefined8 local_30;
+  ulonglong local_28;
+  ulonglong local_20;
+  
+                    /* 0x2e40  7  ?bindUser@ACCSClient@@QEAAXPEBD@Z */
+  local_20 = DAT_18003d040 ^ (ulonglong)auStackY_78;
+  if ((*(longlong *)(DAT_18003e438 + 8) == 0) || (*(longlong *)(this + 8) == 0)) {
+    pcVar4 = "bindUser config null!!";
+    iVar8 = 0x146;
+  }
+  else {
+    if (param_1 != (char *)0x0) {
+      sVar6 = 0xffffffffffffffff;
+      lVar1 = -1;
+      do {
+        lVar1 = lVar1 + 1;
+      } while (param_1[lVar1] != '\0');
+      if (lVar1 != 0) {
+        Print(1,"D:\\jenkins\\workspace\\ci.libaccs.build\\libaccs\\source\\ACCSClient.cpp",
+              "bindUser",0x155,"bindUser, userId=%s");
+        local_48 = (undefined4 *)FUN_18002a4e0(0x228);
+        puVar2 = FUN_18001c740(local_48);
+        plVar3 = FUN_180005f10((longlong *)&local_48);
+        *(double *)(puVar2 + 0x7a) = (double)(*plVar3 / 1000000);
+        *puVar2 = 1;
+        *(undefined2 *)(puVar2 + 1) = 0x8800;
+        local_40 = (void *)0x0;
+        uStack_38 = 0;
+        local_30 = 0;
+        local_28 = 0;
+        sVar7 = 0xffffffffffffffff;
+        do {
+          sVar7 = sVar7 + 1;
+        } while (param_1[sVar7] != '\0');
+        FUN_180004b60(&local_40,param_1,sVar7);
+        FUN_1800045b0((longlong *)(puVar2 + 0xc),(longlong *)&local_40);
+        if (0xf < local_28) {
+          pvVar5 = local_40;
+          if ((0xfff < local_28 + 1) &&
+             (pvVar5 = *(void **)((longlong)local_40 + -8),
+             0x1f < (ulonglong)((longlong)local_40 + (-8 - (longlong)pvVar5)))) {
+                    /* WARNING: Subroutine does not return */
+            _invalid_parameter_noinfo_noreturn();
+          }
+          FUN_18002a894(pvVar5);
+        }
+        FUN_1800047f0((longlong *)(puVar2 + 0x1c),"3|dm|",5);
+        puVar2[0x2e] = 3;
+        puVar2[0x52] = 0xe3;
+        FUN_1800047f0((longlong *)(puVar2 + 0x5c),&DAT_18002faf0,0);
+        do {
+          sVar6 = sVar6 + 1;
+        } while (*(char *)((longlong)**(undefined8 **)(this + 8) + sVar6) != '\0');
+        FUN_1800047f0((longlong *)(puVar2 + 0x30),(void *)**(undefined8 **)(this + 8),sVar6);
+        plVar3 = FUN_180012890(&local_40);
+        FUN_1800045b0((longlong *)(puVar2 + 0x4a),plVar3);
+        if (0xf < local_28) {
+          pvVar5 = local_40;
+          if ((0xfff < local_28 + 1) &&
+             (pvVar5 = *(void **)((longlong)local_40 + -8),
+             0x1f < (ulonglong)((longlong)local_40 + (-8 - (longlong)pvVar5)))) {
+                    /* WARNING: Subroutine does not return */
+            _invalid_parameter_noinfo_noreturn();
+          }
+          FUN_18002a894(pvVar5);
+        }
+        *(undefined8 *)(puVar2 + 0x76) = 0;
+        FUN_18001ef10(*(longlong **)this,puVar2);
+        return;
+      }
+    }
+    pcVar4 = "bindUser userId null!!";
+    iVar8 = 0x14e;
+  }
+  Print(3,"D:\\jenkins\\workspace\\ci.libaccs.build\\libaccs\\source\\ACCSClient.cpp","bindUser",
+        iVar8,pcVar4);
+  if (DAT_18003e1e0 != (longlong *)0x0) {
+    (**(code **)(*DAT_18003e1e0 + 0x10))(DAT_18003e1e0,0xffffff9c,param_1);
+  }
+  return;
+}
+
+
+
+==============================================================================
+FUNCTION init @ libaccs+0x1cc0 (180001cc0)
+==============================================================================
+
+name:      init
+signature: bool __cdecl init(AccsConfig * param_1)
+
+
+/* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+/* public: static bool __cdecl ACCSClient::init(struct AccsConfig * __ptr64) */
+
+bool __cdecl ACCSClient::init(AccsConfig *param_1)
+
+{
+  void *pvVar1;
+  int iVar2;
+  longlong *plVar3;
+  undefined1 *puVar4;
+  undefined8 uVar5;
+  undefined8 ****ppppuVar6;
+  size_t sVar7;
+  size_t sVar8;
+  undefined1 auStackY_88 [32];
+  longlong *local_58;
+  undefined *local_50;
+  undefined8 ***local_48;
+  undefined8 uStack_40;
+  size_t local_38;
+  ulonglong local_30;
+  ulonglong local_28;
+  
+                    /* 0x1cc0  11  ?init@ACCSClient@@SA_NPEAUAccsConfig@@@Z */
+  local_28 = DAT_18003d040 ^ (ulonglong)auStackY_88;
+  Print(3,"D:\\jenkins\\workspace\\ci.libaccs.build\\libaccs\\source\\ACCSClient.cpp","init",0x96,
+        "ACCSClient init step 1");
+  local_50 = &DAT_18003e440;
+  iVar2 = _Mtx_lock(&DAT_18003e440);
+  if (iVar2 != 0) {
+                    /* WARNING: Subroutine does not return */
+    std::_Throw_Cpp_error(5);
+  }
+  if (DAT_18003e48c == 0x7fffffff) {
+    DAT_18003e48c = 0x7ffffffe;
+                    /* WARNING: Subroutine does not return */
+    std::_Throw_Cpp_error(6);
+  }
+  plVar3 = FUN_180005f10((longlong *)&local_58);
+  _DAT_18003d0c8 = (double)(*plVar3 / 1000000);
+  DAT_18003e1e8 = 0;
+  DAT_18003e1e0 = 0;
+  plVar3 = (longlong *)FUN_18002a4e0(0x40);
+  *plVar3 = 0;
+  plVar3[1] = 0;
+  plVar3[2] = 0;
+  plVar3[3] = 0;
+  plVar3[5] = 0;
+  plVar3[6] = 0;
+  *(undefined1 *)(plVar3 + 7) = 1;
+  puVar4 = &DAT_18002faf0;
+  if (*(undefined1 **)param_1 != (undefined1 *)0x0) {
+    puVar4 = *(undefined1 **)param_1;
+  }
+  *plVar3 = (longlong)puVar4;
+  plVar3[5] = *(longlong *)(param_1 + 0x28);
+  *(undefined4 *)(plVar3 + 4) = *(undefined4 *)(param_1 + 0x20);
+  *(undefined4 *)((longlong)plVar3 + 0x24) = *(undefined4 *)(param_1 + 0x24);
+  puVar4 = &DAT_18002faf0;
+  if (*(undefined1 **)(param_1 + 0x18) != (undefined1 *)0x0) {
+    puVar4 = *(undefined1 **)(param_1 + 0x18);
+  }
+  plVar3[3] = (longlong)puVar4;
+  puVar4 = &DAT_18002faf0;
+  if (*(undefined1 **)(param_1 + 0x10) != (undefined1 *)0x0) {
+    puVar4 = *(undefined1 **)(param_1 + 0x10);
+  }
+  plVar3[2] = (longlong)puVar4;
+  puVar4 = &DAT_18002faf0;
+  if (*(undefined1 **)(param_1 + 8) != (undefined1 *)0x0) {
+    puVar4 = *(undefined1 **)(param_1 + 8);
+  }
+  plVar3[1] = (longlong)puVar4;
+  *(AccsConfig *)(plVar3 + 7) = param_1[0x60];
+  pvVar1 = *(void **)(param_1 + 0x30);
+  sVar7 = 0xffffffffffffffff;
+  sVar8 = sVar7;
+  local_58 = plVar3;
+  if (pvVar1 != (void *)0x0) {
+    do {
+      sVar8 = sVar8 + 1;
+    } while (*(char *)((longlong)pvVar1 + sVar8) != '\0');
+    FUN_1800047f0(&DAT_18003d150,pvVar1,sVar8);
+  }
+  pvVar1 = *(void **)(param_1 + 0x38);
+  if (pvVar1 != (void *)0x0) {
+    local_48 = (undefined8 ****)0x0;
+    uStack_40 = 0;
+    local_38 = 0;
+    local_30 = 0;
+    sVar8 = sVar7;
+    do {
+      sVar8 = sVar8 + 1;
+    } while (*(char *)((longlong)pvVar1 + sVar8) != '\0');
+    FUN_180004b60(&local_48,pvVar1,sVar8);
+    ppppuVar6 = &local_48;
+    if (0xf < local_30) {
+      ppppuVar6 = (undefined8 ****)local_48;
+    }
+    FUN_1800047f0((longlong *)s_1_0_0_18003d130,ppppuVar6,local_38);
+    if (0xf < local_30) {
+      ppppuVar6 = (undefined8 ****)local_48;
+      if ((0xfff < local_30 + 1) &&
+         (ppppuVar6 = (undefined8 ****)local_48[-1],
+         0x1f < (ulonglong)((longlong)local_48 + (-8 - (longlong)ppppuVar6)))) goto LAB_18000203e;
+      FUN_18002a894(ppppuVar6);
+    }
+  }
+  pvVar1 = *(void **)(param_1 + 0x40);
+  if (pvVar1 != (void *)0x0) {
+    local_48 = (undefined8 ****)0x0;
+    uStack_40 = 0;
+    local_38 = 0;
+    local_30 = 0;
+    sVar8 = sVar7;
+    do {
+      sVar8 = sVar8 + 1;
+    } while (*(char *)((longlong)pvVar1 + sVar8) != '\0');
+    FUN_180004b60(&local_48,pvVar1,sVar8);
+    ppppuVar6 = &local_48;
+    if (0xf < local_30) {
+      ppppuVar6 = (undefined8 ****)local_48;
+    }
+    FUN_1800047f0(&DAT_18003d0f0,ppppuVar6,local_38);
+    if (0xf < local_30) {
+      ppppuVar6 = (undefined8 ****)local_48;
+      if ((0xfff < local_30 + 1) &&
+         (ppppuVar6 = (undefined8 ****)local_48[-1],
+         0x1f < (ulonglong)((longlong)local_48 + (-8 - (longlong)ppppuVar6)))) goto LAB_18000203e;
+      FUN_18002a894(ppppuVar6);
+    }
+  }
+  pvVar1 = *(void **)(param_1 + 0x48);
+  sVar8 = sVar7;
+  if (pvVar1 != (void *)0x0) {
+    do {
+      sVar8 = sVar8 + 1;
+    } while (*(char *)((longlong)pvVar1 + sVar8) != '\0');
+    if (sVar8 == 0x18) {
+      local_48 = (undefined8 ****)0x0;
+      uStack_40 = 0;
+      local_38 = 0;
+      local_30 = 0;
+      do {
+        sVar7 = sVar7 + 1;
+      } while (*(char *)((longlong)pvVar1 + sVar7) != '\0');
+      FUN_180004b60(&local_48,pvVar1,sVar7);
+      if (local_38 == 0x18) {
+        ppppuVar6 = &local_48;
+        if (0xf < local_30) {
+          ppppuVar6 = (undefined8 ****)local_48;
+        }
+        FUN_1800047f0(&DAT_18003d0d0,ppppuVar6,0x18);
+      }
+      else {
+        Print(3,"D:\\jenkins\\workspace\\ci.libaccs.build\\libaccs\\source\\AppInfoUtil.cpp",
+              "setDeviceId",0x2b3,"device id length must be 24.");
+      }
+      if (0xf < local_30) {
+        ppppuVar6 = (undefined8 ****)local_48;
+        if ((0xfff < local_30 + 1) &&
+           (ppppuVar6 = (undefined8 ****)local_48[-1],
+           0x1f < (ulonglong)((longlong)local_48 + (-8 - (longlong)ppppuVar6)))) {
+LAB_18000203e:
+                    /* WARNING: Subroutine does not return */
+          _invalid_parameter_noinfo_noreturn();
+        }
+        FUN_18002a894(ppppuVar6);
+      }
+    }
+  }
+  if (*(longlong *)(param_1 + 0x50) != 0) {
+    DAT_18003e1e8 = *(longlong *)(param_1 + 0x50);
+  }
+  if (*(longlong *)(param_1 + 0x58) != 0) {
+    plVar3[6] = *(longlong *)(param_1 + 0x58);
+  }
+  Print(3,"D:\\jenkins\\workspace\\ci.libaccs.build\\libaccs\\source\\ACCSClient.cpp","init",0xc3,
+        "ACCSClient init step 2");
+  uVar5 = FUN_180001780(plVar3);
+  _Mtx_unlock(&DAT_18003e440);
+  return (bool)(char)uVar5;
+}
+
+
+
+==============================================================================
+FUNCTION getClient @ libaccs+0x2620 (180002620)
+==============================================================================
+
+name:      getClient
+signature: ACCSClient * __cdecl getClient(void)
+
+
+/* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
+/* public: static class ACCSClient * __ptr64 __cdecl ACCSClient::getClient(void) */
+
+ACCSClient * __cdecl ACCSClient::getClient(void)
+
+{
+  ulonglong uVar1;
+  longlong *plVar2;
+  int iVar3;
+  undefined8 *_Buf2;
+  size_t _Size;
+  undefined1 auStackY_78 [32];
+  longlong local_48 [2];
+  longlong local_38;
+  char local_30 [4];
+  char local_2c [2];
+  char local_2a;
+  undefined1 local_29;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+  ulonglong local_10;
+  
+                    /* 0x2620  9  ?getClient@ACCSClient@@SAPEAV1@XZ */
+  plVar2 = DAT_18003e438;
+  local_10 = DAT_18003d040 ^ (ulonglong)auStackY_78;
+  local_28 = 0;
+  local_18 = 0xf;
+  local_20 = 7;
+  local_30 = (char  [4])s_DEFAULT_18002fc98._0_4_;
+  local_2c = (char  [2])s_DEFAULT_18002fc98._4_2_;
+  local_2a = s_DEFAULT_18002fc98[6];
+  local_29 = 0;
+  FUN_1800055b0(DAT_18003e438,local_48,(undefined8 *)local_30);
+  if (*(char *)(local_38 + 0x19) == '\0') {
+    _Buf2 = (undefined8 *)(local_38 + 0x20);
+    uVar1 = *(ulonglong *)(local_38 + 0x30);
+    if (0xf < *(ulonglong *)(local_38 + 0x38)) {
+      _Buf2 = (undefined8 *)*_Buf2;
+    }
+    _Size = 7;
+    if (uVar1 < 7) {
+      _Size = uVar1;
+    }
+    iVar3 = memcmp(local_30,_Buf2,_Size);
+    if (iVar3 == 0) {
+      if (uVar1 < 8) goto LAB_1800026dc;
+    }
+    else if (-1 < iVar3) goto LAB_1800026dc;
+  }
+  local_38 = *plVar2;
+LAB_1800026dc:
+  if (local_38 != *plVar2) {
+    return *(ACCSClient **)(local_38 + 0x40);
+  }
+  Print(3,"D:\\jenkins\\workspace\\ci.libaccs.build\\libaccs\\source\\ACCSClient.cpp","getClient",
+        0xfc,"not init, init first!!");
+  return (ACCSClient *)0x0;
+}
+
+
+
+==============================================================================
+FUNCTION sendRequest @ libaccs+0x38a0 (1800038a0)
+==============================================================================
+
+name:      sendRequest
+signature: __int64 __thiscall sendRequest(ACCSClient * this, ARequest * param_1)
+
+
+/* WARNING: Function: __security_check_cookie replaced with injection: security_check_cookie */
+/* public: __int64 __cdecl ACCSClient::sendRequest(class ARequest * __ptr64) __ptr64 */
+
+__int64 __thiscall ACCSClient::sendRequest(ACCSClient *this,ARequest *param_1)
+
+{
+  uint uVar1;
+  ulonglong uVar2;
+  char *pcVar3;
+  longlong lVar4;
+  undefined4 *puVar5;
+  longlong *plVar6;
+  void *pvVar7;
+  longlong *plVar8;
+  undefined8 *******pppppppuVar9;
+  undefined1 *puVar10;
+  longlong lVar11;
+  size_t sVar12;
+  undefined8 uVar13;
+  int iVar14;
+  undefined8 *******pppppppuVar15;
+  undefined1 auStackY_c8 [32];
+  longlong *local_98;
+  undefined8 local_90;
+  ACCSClient *local_88;
+  undefined8 ******local_80;
+  undefined8 uStack_78;
+  ulonglong local_70;
+  ulonglong uStack_68;
+  undefined8 ******local_60;
+  undefined8 uStack_58;
+  ulonglong local_50;
+  ulonglong uStack_48;
+  ulonglong local_40;
+  
+                    /* 0x38a0  16  ?sendRequest@ACCSClient@@QEAA_JPEAVARequest@@@Z */
+  local_40 = DAT_18003d040 ^ (ulonglong)auStackY_c8;
+  local_88 = this;
+  if ((*(longlong *)(DAT_18003e438 + 8) == 0) || (*(longlong *)(this + 8) == 0)) {
+    pcVar3 = "sendRequest config null!!";
+    iVar14 = 0x1e4;
+LAB_180003e71:
+    Print(3,"D:\\jenkins\\workspace\\ci.libaccs.build\\libaccs\\source\\ACCSClient.cpp",
+          "sendRequest",iVar14,pcVar3);
+    return -1;
+  }
+  if (param_1 == (ARequest *)0x0) {
+    pcVar3 = "sendRequest request null!!";
+    iVar14 = 0x1e9;
+    goto LAB_180003e71;
+  }
+  lVar11 = -1;
+  if (*(longlong *)param_1 != 0) {
+    lVar4 = -1;
+    do {
+      lVar4 = lVar4 + 1;
+    } while (*(char *)(*(longlong *)param_1 + lVar4) != '\0');
+    if (lVar4 != 0) {
+      if ((*(longlong *)(param_1 + 8) == 0) || (*(int *)(param_1 + 0x10) == 0)) {
+        pcVar3 = "sendRequest data null!!";
+        iVar14 = 499;
+        goto LAB_180003e42;
+      }
+      Print(1,"D:\\jenkins\\workspace\\ci.libaccs.build\\libaccs\\source\\ACCSClient.cpp",
+            "sendRequest",0x1f7,"sendRequest serviceId=%s");
+      local_98 = (longlong *)FUN_18002a4e0(0x228);
+      puVar5 = FUN_18001c740((undefined4 *)local_98);
+      plVar6 = FUN_180005f10((longlong *)&local_98);
+      *(double *)(puVar5 + 0x7a) = (double)(*plVar6 / 1000000);
+      *puVar5 = 1;
+      *(undefined2 *)(puVar5 + 1) = 0xc800;
+      puVar5[0x2e] = 100;
+      sVar12 = 0xffffffffffffffff;
+      do {
+        sVar12 = sVar12 + 1;
+      } while (*(char *)((longlong)**(undefined8 **)(this + 8) + sVar12) != '\0');
+      FUN_1800047f0((longlong *)(puVar5 + 0x30),(void *)**(undefined8 **)(this + 8),sVar12);
+      pvVar7 = *(void **)param_1;
+      if (pvVar7 == (void *)0x0) {
+LAB_180003a9f:
+        FUN_1800047f0((longlong *)(puVar5 + 0x14),&DAT_18002faf0,0);
+      }
+      else {
+        lVar4 = -1;
+        do {
+          lVar4 = lVar4 + 1;
+        } while (*(char *)((longlong)pvVar7 + lVar4) != '\0');
+        if (lVar4 == 0) goto LAB_180003a9f;
+        local_80 = (undefined8 *******)0x0;
+        uStack_78 = 0;
+        local_70 = 0;
+        uStack_68 = 0;
+        sVar12 = 0xffffffffffffffff;
+        do {
+          sVar12 = sVar12 + 1;
+        } while (*(char *)((longlong)pvVar7 + sVar12) != '\0');
+        FUN_180004b60(&local_80,pvVar7,sVar12);
+        FUN_1800045b0((longlong *)(puVar5 + 0x14),(longlong *)&local_80);
+        if (0xf < uStack_68) {
+          pppppppuVar9 = (undefined8 *******)local_80;
+          if ((0xfff < uStack_68 + 1) &&
+             (pppppppuVar9 = (undefined8 *******)local_80[-1],
+             0x1f < (ulonglong)((longlong)local_80 + (-8 - (longlong)pppppppuVar9))))
+          goto LAB_180003e12;
+          FUN_18002a894(pppppppuVar9);
+        }
+      }
+      pvVar7 = *(void **)(param_1 + 0x18);
+      if (pvVar7 == (void *)0x0) {
+LAB_180003b3d:
+        FUN_1800047f0((longlong *)(puVar5 + 0xc),&DAT_18002faf0,0);
+      }
+      else {
+        lVar4 = -1;
+        do {
+          lVar4 = lVar4 + 1;
+        } while (*(char *)((longlong)pvVar7 + lVar4) != '\0');
+        if (lVar4 == 0) goto LAB_180003b3d;
+        local_80 = (undefined8 *******)0x0;
+        uStack_78 = 0;
+        local_70 = 0;
+        uStack_68 = 0;
+        sVar12 = 0xffffffffffffffff;
+        do {
+          sVar12 = sVar12 + 1;
+        } while (*(char *)((longlong)pvVar7 + sVar12) != '\0');
+        FUN_180004b60(&local_80,pvVar7,sVar12);
+        FUN_1800045b0((longlong *)(puVar5 + 0xc),(longlong *)&local_80);
+        if (0xf < uStack_68) {
+          pppppppuVar9 = (undefined8 *******)local_80;
+          if ((0xfff < uStack_68 + 1) &&
+             (pppppppuVar9 = (undefined8 *******)local_80[-1],
+             0x1f < (ulonglong)((longlong)local_80 + (-8 - (longlong)pppppppuVar9))))
+          goto LAB_180003e12;
+          FUN_18002a894(pppppppuVar9);
+        }
+      }
+      pvVar7 = malloc((ulonglong)*(uint *)(param_1 + 0x10));
+      *(void **)(puVar5 + 100) = pvVar7;
+      memcpy(pvVar7,*(void **)(param_1 + 8),(ulonglong)*(uint *)(param_1 + 0x10));
+      puVar5[0x66] = *(undefined4 *)(param_1 + 0x10);
+      FUN_180004640(&local_80,(undefined8 *)(puVar5 + 0x14));
+      pvVar7 = *(void **)(param_1 + 0x28);
+      if (pvVar7 != (void *)0x0) {
+        lVar4 = -1;
+        do {
+          lVar4 = lVar4 + 1;
+        } while (*(char *)((longlong)pvVar7 + lVar4) != '\0');
+        if (lVar4 != 0) {
+          local_60 = (undefined8 *******)0x0;
+          uStack_58 = 0;
+          local_50 = 0;
+          uStack_48 = 0;
+          sVar12 = 0xffffffffffffffff;
+          do {
+            sVar12 = sVar12 + 1;
+          } while (*(char *)((longlong)pvVar7 + sVar12) != '\0');
+          FUN_180004b60(&local_60,pvVar7,sVar12);
+          if (0xf < uStack_68) {
+            pppppppuVar9 = (undefined8 *******)local_80;
+            if ((0xfff < uStack_68 + 1) &&
+               (pppppppuVar9 = (undefined8 *******)local_80[-1],
+               0x1f < (ulonglong)((longlong)local_80 + (-8 - (longlong)pppppppuVar9)))) {
+                    /* WARNING: Subroutine does not return */
+              _invalid_parameter_noinfo_noreturn();
+            }
+            FUN_18002a894(pppppppuVar9);
+          }
+          local_80 = local_60;
+          uStack_78 = uStack_58;
+          local_70 = local_50;
+          uStack_68 = uStack_48;
+        }
+      }
+      uVar13 = 2;
+      plVar6 = FUN_180004760((longlong *)(puVar5 + 0x1c),&DAT_1800300fc,2);
+      uVar2 = local_70;
+      pppppppuVar9 = (undefined8 *******)local_80;
+      pppppppuVar15 = &local_80;
+      if (0xf < uStack_68) {
+        pppppppuVar15 = (undefined8 *******)local_80;
+      }
+      lVar4 = plVar6[2];
+      if ((ulonglong)(plVar6[3] - lVar4) < local_70) {
+        plVar6 = FUN_180004c70(plVar6,local_70,uVar13,pppppppuVar15,local_70);
+        pppppppuVar9 = (undefined8 *******)local_80;
+      }
+      else {
+        plVar6[2] = local_70 + lVar4;
+        plVar8 = plVar6;
+        if (0xf < (ulonglong)plVar6[3]) {
+          plVar8 = (longlong *)*plVar6;
+        }
+        memmove((void *)((longlong)plVar8 + lVar4),pppppppuVar15,local_70);
+        *(undefined1 *)((longlong)plVar8 + lVar4 + uVar2) = 0;
+      }
+      plVar6 = FUN_180004760(plVar6,&DAT_180030100,1);
+      puVar10 = *(undefined1 **)(param_1 + 0x20);
+      if (puVar10 == (undefined1 *)0x0) {
+LAB_180003cd5:
+        puVar10 = &DAT_18002faf0;
+      }
+      else {
+        lVar4 = -1;
+        do {
+          lVar4 = lVar4 + 1;
+        } while (puVar10[lVar4] != '\0');
+        if (lVar4 == 0) goto LAB_180003cd5;
+      }
+      sVar12 = 0xffffffffffffffff;
+      do {
+        sVar12 = sVar12 + 1;
+      } while (puVar10[sVar12] != '\0');
+      FUN_180004760(plVar6,puVar10,sVar12);
+      if (*(short *)(param_1 + 0x40) != 0) {
+        *(short *)(puVar5 + 0x78) = *(short *)(param_1 + 0x40);
+      }
+      if (*(longlong *)(param_1 + 0x38) != 0) {
+        do {
+          lVar11 = lVar11 + 1;
+        } while (*(char *)(*(longlong *)(param_1 + 0x38) + lVar11) != '\0');
+        if ((lVar11 != 0) && (*(longlong *)(puVar5 + 0x2c) == 0)) {
+          plVar6 = (longlong *)FUN_18002a4e0(0x10);
+          *plVar6 = 0;
+          plVar6[1] = 0;
+          local_98 = plVar6;
+          lVar11 = FUN_18002a4e0(0x48);
+          *(longlong *)lVar11 = lVar11;
+          *(longlong *)(lVar11 + 8) = lVar11;
+          *(longlong *)(lVar11 + 0x10) = lVar11;
+          *(undefined2 *)(lVar11 + 0x18) = 0x101;
+          *plVar6 = lVar11;
+          local_98 = (longlong *)CONCAT44(local_98._4_4_,4);
+          local_90 = *(undefined8 *)(param_1 + 0x38);
+          FUN_180004960(plVar6,&local_60,(int *)&local_98);
+          *(longlong **)(puVar5 + 0x2c) = plVar6;
+        }
+      }
+      *(undefined8 *)(puVar5 + 0x76) = *(undefined8 *)(param_1 + 0x48);
+      FUN_18001ef10(*(longlong **)local_88,puVar5);
+      plVar6 = FUN_180005f10((longlong *)&local_98);
+      *(double *)(puVar5 + 0x7e) = (double)(*plVar6 / 1000000) - *(double *)(puVar5 + 0x7a);
+      uVar1 = puVar5[2];
+      if (uStack_68 < 0x10) {
+        return (ulonglong)uVar1;
+      }
+      pppppppuVar15 = pppppppuVar9;
+      if ((uStack_68 + 1 < 0x1000) ||
+         (pppppppuVar15 = (undefined8 *******)pppppppuVar9[-1],
+         (ulonglong)((longlong)pppppppuVar9 + (-8 - (longlong)pppppppuVar15)) < 0x20)) {
+        FUN_18002a894(pppppppuVar15);
+        return (ulonglong)uVar1;
+      }
+LAB_180003e12:
+                    /* WARNING: Subroutine does not return */
+      _invalid_parameter_noinfo_noreturn();
+    }
+  }
+  pcVar3 = "sendRequest serviceId null!!";
+  iVar14 = 0x1ee;
+LAB_180003e42:
+  Print(3,"D:\\jenkins\\workspace\\ci.libaccs.build\\libaccs\\source\\ACCSClient.cpp","sendRequest",
+        iVar14,pcVar3);
+  return -1;
+}
+
+
+
+==============================================================================
+FUNCTION internal_4640 @ libaccs+0x4640 (180004640)
+==============================================================================
+
+name:      FUN_180004640
+signature: undefined8 * __fastcall FUN_180004640(undefined8 * param_1, undefined8 * param_2)
+
+
+undefined8 * FUN_180004640(undefined8 *param_1,undefined8 *param_2)
+
+{
+  ulonglong uVar1;
+  ulonglong uVar2;
+  undefined8 uVar3;
+  ulonglong uVar4;
+  longlong lVar5;
+  void *_Dst;
+  ulonglong uVar6;
+  
+  _Dst = (void *)0x0;
+  *param_1 = 0;
+  param_1[1] = 0;
+  param_1[2] = 0;
+  param_1[3] = 0;
+  uVar2 = param_2[2];
+  if (0xf < (ulonglong)param_2[3]) {
+    param_2 = (undefined8 *)*param_2;
+  }
+  if (0x7fffffffffffffff < uVar2) {
+                    /* WARNING: Subroutine does not return */
+    FUN_180001610();
+  }
+  if (uVar2 < 0x10) {
+    param_1[2] = uVar2;
+    param_1[3] = 0xf;
+    uVar3 = param_2[1];
+    *param_1 = *param_2;
+    param_1[1] = uVar3;
+    return param_1;
+  }
+  uVar6 = uVar2 | 0xf;
+  if (uVar6 < 0x8000000000000000) {
+    if (uVar6 < 0x16) {
+      uVar6 = 0x16;
+    }
+    uVar1 = uVar6 + 1;
+    if (uVar1 < 0x1000) {
+      if (uVar1 != 0) {
+        _Dst = (void *)FUN_18002a4e0(uVar1);
+      }
+      goto LAB_18000471a;
+    }
+    uVar4 = uVar6 + 0x28;
+    if (uVar4 <= uVar1) {
+                    /* WARNING: Subroutine does not return */
+      FUN_180001550();
+    }
+  }
+  else {
+    uVar4 = 0x8000000000000027;
+    uVar6 = 0x7fffffffffffffff;
+  }
+  lVar5 = FUN_18002a4e0(uVar4);
+  if (lVar5 == 0) {
+                    /* WARNING: Subroutine does not return */
+    _invalid_parameter_noinfo_noreturn();
+  }
+  _Dst = (void *)(lVar5 + 0x27U & 0xffffffffffffffe0);
+  *(longlong *)((longlong)_Dst - 8) = lVar5;
+LAB_18000471a:
+  *param_1 = _Dst;
+  param_1[2] = uVar2;
+  param_1[3] = uVar6;
+  memcpy(_Dst,param_2,uVar2 + 1);
+  return param_1;
+}
+
+
+
+==============================================================================
+FUNCTION internal_4b60 @ libaccs+0x4b60 (180004b60)
+==============================================================================
+
+name:      FUN_180004b60
+signature: undefined __fastcall FUN_180004b60(undefined8 * param_1, void * param_2, size_t param_3)
+
+
+void FUN_180004b60(undefined8 *param_1,void *param_2,size_t param_3)
+
+{
+  ulonglong uVar1;
+  ulonglong uVar2;
+  ulonglong uVar3;
+  longlong lVar4;
+  void *_Dst;
+  
+  if (0x7fffffffffffffff < param_3) {
+                    /* WARNING: Subroutine does not return */
+    FUN_180001610();
+  }
+  if (param_3 < 0x10) {
+    param_1[2] = param_3;
+    param_1[3] = 0xf;
+    memcpy(param_1,param_2,param_3);
+    *(undefined1 *)(param_3 + (longlong)param_1) = 0;
+    return;
+  }
+  uVar2 = param_3 | 0xf;
+  if (uVar2 < 0x8000000000000000) {
+    if (uVar2 < 0x16) {
+      uVar2 = 0x16;
+    }
+    uVar1 = uVar2 + 1;
+    if (uVar1 < 0x1000) {
+      if (uVar1 == 0) {
+        _Dst = (void *)0x0;
+      }
+      else {
+        _Dst = (void *)FUN_18002a4e0(uVar1);
+      }
+      goto LAB_180004c2b;
+    }
+    uVar3 = uVar2 + 0x28;
+    if (uVar3 <= uVar1) {
+                    /* WARNING: Subroutine does not return */
+      FUN_180001550();
+    }
+  }
+  else {
+    uVar3 = 0x8000000000000027;
+    uVar2 = 0x7fffffffffffffff;
+  }
+  lVar4 = FUN_18002a4e0(uVar3);
+  if (lVar4 == 0) {
+                    /* WARNING: Subroutine does not return */
+    _invalid_parameter_noinfo_noreturn();
+  }
+  _Dst = (void *)(lVar4 + 0x27U & 0xffffffffffffffe0);
+  *(longlong *)((longlong)_Dst - 8) = lVar4;
+LAB_180004c2b:
+  *param_1 = _Dst;
+  param_1[2] = param_3;
+  param_1[3] = uVar2;
+  memcpy(_Dst,param_2,param_3);
+  *(undefined1 *)((longlong)_Dst + param_3) = 0;
+  return;
+}
+
+
+
+==============================================================================
+FUNCTION internal_2ada0 @ libaccs+0x2ada0 (18002ada0)
+==============================================================================
+
+name:      entry
+signature: undefined __fastcall entry(HINSTANCE__ * param_1, ulong param_2, void * param_3)
+
+
+void entry(HINSTANCE__ *param_1,ulong param_2,void *param_3)
+
+{
+  if (param_2 == 1) {
+    __security_init_cookie();
+  }
+  dllmain_dispatch(param_1,param_2,param_3);
+  return;
+}
+
+
+
+==============================================================================
+FUNCTION internal_50d0 @ libaccs+0x50d0 (1800050d0)
+==============================================================================
+
+name:      FUN_1800050d0
+signature: ulonglong __fastcall FUN_1800050d0(ulonglong * param_1, char param_2, char * param_3, undefined8 param_4, undefined8 * param_5, char param_6, undefined * param_7)
+
+
+ulonglong FUN_1800050d0(ulonglong *param_1,char param_2,char *param_3,undefined8 param_4,
+                       undefined8 *param_5,char param_6,undefined *param_7)
+
+{
+  spin_rw_mutex_v3 *psVar1;
+  char cVar2;
+  size_t sVar3;
+  bool bVar4;
+  int iVar5;
+  ulonglong uVar6;
+  longlong lVar7;
+  uint7 uVar8;
+  char *pcVar9;
+  ulonglong *puVar10;
+  ulonglong *puVar11;
+  ulonglong uVar12;
+  ulonglong *puVar13;
+  ulonglong uVar14;
+  ulonglong uVar15;
+  byte bVar16;
+  byte bStack0000000000000040;
+  ulonglong *local_78;
+  ulonglong local_70;
+  spin_rw_mutex_v3 *local_68;
+  char local_60;
+  longlong local_58;
+  
+  local_78 = (ulonglong *)0x0;
+  uVar14 = 0;
+  pcVar9 = param_3;
+  if (0xf < *(ulonglong *)(param_3 + 0x18)) {
+    pcVar9 = *(char **)param_3;
+  }
+  cVar2 = *pcVar9;
+  while (cVar2 != '\0') {
+    uVar14 = uVar14 * -0x61c8864680b583eb ^ (longlong)cVar2;
+    pcVar9 = pcVar9 + 1;
+    cVar2 = *pcVar9;
+  }
+  local_70 = 0;
+  puVar11 = (ulonglong *)0x0;
+  uVar6 = *param_1;
+LAB_180005150:
+  bStack0000000000000040 = 0;
+  local_68 = (spin_rw_mutex_v3 *)0x0;
+  local_60 = '\0';
+  FUN_180005770(&local_68,(longlong)param_1,uVar14 & uVar6,'\0');
+  lVar7 = local_58;
+  puVar13 = *(ulonglong **)(local_58 + 8);
+  if ((ulonglong *)0x3f < puVar13) {
+    uVar15 = *(ulonglong *)(param_3 + 0x18);
+    sVar3 = *(size_t *)(param_3 + 0x10);
+    do {
+      puVar10 = puVar13 + 2;
+      if (0xf < puVar13[5]) {
+        puVar10 = (ulonglong *)*puVar10;
+      }
+      pcVar9 = param_3;
+      if (0xf < uVar15) {
+        pcVar9 = *(char **)param_3;
+      }
+      puVar11 = local_78;
+    } while (((sVar3 != puVar13[4]) || (iVar5 = memcmp(pcVar9,puVar10,sVar3), iVar5 != 0)) &&
+            (puVar13 = (ulonglong *)*puVar13, 0x3f < puVar13));
+  }
+  if (param_2 == '\0') {
+    if (puVar13 != (ulonglong *)0x0) {
+LAB_1800053a6:
+      puVar10 = puVar13;
+      bVar16 = 1;
+      goto LAB_1800053a9;
+    }
+    uVar15 = *param_1;
+    if ((uVar6 != uVar15) && ((uVar14 & uVar6) != (uVar14 & uVar15))) {
+      for (uVar6 = uVar6 + 1; (uVar6 & uVar14) == 0; uVar6 = uVar6 * 2) {
+      }
+      uVar12 = uVar14 & uVar6 * 2 - 1;
+      uVar6 = uVar12 | 1;
+      lVar7 = 0x3f;
+      if (uVar6 != 0) {
+        for (; uVar6 >> lVar7 == 0; lVar7 = lVar7 + -1) {
+        }
+      }
+      if (*(longlong *)
+           (param_1[lVar7 + 1] + 8 +
+           (uVar12 - (1L << ((byte)lVar7 & 0x3f) & 0xfffffffffffffffeU)) * 0x10) != 3)
+      goto code_r0x00018000545a;
+    }
+    uVar8 = (uint7)((ulonglong)local_68 >> 8);
+    if (local_68 != (spin_rw_mutex_v3 *)0x0) {
+      if (local_60 != '\0') {
+        LOCK();
+        *(ulonglong *)local_68 = *(ulonglong *)local_68 & 0xfffffffffffffffc;
+        UNLOCK();
+        return (ulonglong)uVar8 << 8;
+      }
+      LOCK();
+      *(ulonglong *)local_68 = *(ulonglong *)local_68 - 4;
+      UNLOCK();
+    }
+    return (ulonglong)uVar8 << 8;
+  }
+  puVar10 = puVar13;
+  bVar16 = bStack0000000000000040;
+  if (puVar13 == (ulonglong *)0x0) {
+    if (puVar11 == (ulonglong *)0x0) {
+      local_78 = (ulonglong *)(*(code *)param_7)(param_1 + 0x46,param_3,param_4);
+    }
+    psVar1 = local_68;
+    puVar13 = local_78;
+    if (local_60 == '\0') {
+      local_60 = '\x01';
+      bVar4 = tbb::spin_rw_mutex_v3::internal_upgrade(local_68);
+      if ((!bVar4) && (puVar10 = *(ulonglong **)(lVar7 + 8), (ulonglong *)0x3f < puVar10)) {
+        uVar15 = *(ulonglong *)(param_3 + 0x18);
+        sVar3 = *(size_t *)(param_3 + 0x10);
+        do {
+          puVar11 = puVar10 + 2;
+          if (0xf < puVar10[5]) {
+            puVar11 = (ulonglong *)*puVar11;
+          }
+          pcVar9 = param_3;
+          if (0xf < uVar15) {
+            pcVar9 = *(char **)param_3;
+          }
+        } while (((sVar3 != puVar10[4]) || (iVar5 = memcmp(pcVar9,puVar11,sVar3), iVar5 != 0)) &&
+                (puVar10 = (ulonglong *)*puVar10, (ulonglong *)0x3f < puVar10));
+        if ((ulonglong *)0x3f < puVar10) {
+          LOCK();
+          *(longlong *)psVar1 = *(longlong *)psVar1 + 3;
+          UNLOCK();
+          local_60 = '\0';
+          bVar16 = bStack0000000000000040;
+          goto LAB_1800053a9;
+        }
+      }
+    }
+    uVar15 = *param_1;
+    if (uVar6 == uVar15) {
+LAB_180005343:
+      LOCK();
+      puVar11 = param_1 + 0x41;
+      uVar15 = *puVar11;
+      *puVar11 = *puVar11 + 1;
+      UNLOCK();
+      *local_78 = *(ulonglong *)(local_58 + 8);
+      *(ulonglong **)(local_58 + 8) = local_78;
+      if (uVar15 + 1 < uVar6) {
+LAB_180005396:
+        local_70 = 0;
+      }
+      else {
+        local_70 = 0x3f;
+        if (uVar6 + 1 != 0) {
+          for (; uVar6 + 1 >> local_70 == 0; local_70 = local_70 - 1) {
+          }
+        }
+        if (param_1[local_70 + 1] != 0) goto LAB_180005396;
+        LOCK();
+        bVar4 = param_1[local_70 + 1] == 0;
+        if (bVar4) {
+          param_1[local_70 + 1] = 2;
+        }
+        UNLOCK();
+        if (!bVar4) goto LAB_180005396;
+      }
+      local_78 = (ulonglong *)0x0;
+      goto LAB_1800053a6;
+    }
+    if ((uVar14 & uVar6) == (uVar14 & uVar15)) {
+LAB_180005312:
+      bVar4 = false;
+    }
+    else {
+      for (uVar6 = uVar6 + 1; (uVar6 & uVar14) == 0; uVar6 = uVar6 * 2) {
+      }
+      uVar12 = uVar14 & uVar6 * 2 - 1;
+      uVar6 = uVar12 | 1;
+      lVar7 = 0x3f;
+      if (uVar6 != 0) {
+        for (; uVar6 >> lVar7 == 0; lVar7 = lVar7 + -1) {
+        }
+      }
+      if (*(longlong *)
+           (param_1[lVar7 + 1] + 8 +
+           (uVar12 - (1L << ((byte)lVar7 & 0x3f) & 0xfffffffffffffffeU)) * 0x10) == 3)
+      goto LAB_180005312;
+      bVar4 = true;
+    }
+    uVar6 = uVar15;
+    if (!bVar4) goto LAB_180005343;
+    puVar11 = local_78;
+    if (local_68 != (spin_rw_mutex_v3 *)0x0) {
+      if (local_60 == '\0') goto LAB_180005339;
+      LOCK();
+      *(ulonglong *)local_68 = *(ulonglong *)local_68 & 0xfffffffffffffffc;
+      UNLOCK();
+    }
+    goto LAB_180005150;
+  }
+LAB_1800053a9:
+  if (param_5 == (undefined8 *)0x0) {
+    if (local_68 != (spin_rw_mutex_v3 *)0x0) {
+      if (local_60 == '\0') {
+        LOCK();
+        *(ulonglong *)local_68 = *(ulonglong *)local_68 - 4;
+        UNLOCK();
+      }
+      else {
+        LOCK();
+        *(ulonglong *)local_68 = *(ulonglong *)local_68 & 0xfffffffffffffffc;
+        UNLOCK();
+      }
+    }
+  }
+  else {
+    psVar1 = (spin_rw_mutex_v3 *)(puVar10 + 1);
+    *(char *)(param_5 + 1) = param_6;
+    if (param_6 == '\0') {
+      bVar4 = tbb::spin_rw_mutex_v3::internal_try_acquire_reader(psVar1);
+    }
+    else {
+      bVar4 = tbb::spin_rw_mutex_v3::internal_try_acquire_writer(psVar1);
+    }
+    if (bVar4 == false) {
+      iVar5 = 2;
+      while( true ) {
+        *(char *)(param_5 + 1) = param_6;
+        if (param_6 == '\0') {
+          bVar4 = tbb::spin_rw_mutex_v3::internal_try_acquire_reader(psVar1);
+        }
+        else {
+          bVar4 = tbb::spin_rw_mutex_v3::internal_try_acquire_writer(psVar1);
+        }
+        if (bVar4 != false) goto LAB_18000551d;
+        lVar7 = (longlong)iVar5;
+        if (iVar5 != 0) {
+          do {
+            lVar7 = lVar7 + -1;
+          } while (lVar7 != 0);
+        }
+        if (0xf < iVar5) break;
+        iVar5 = iVar5 * 2;
+      }
+      if (local_60 == '\0') {
+        LOCK();
+        *(ulonglong *)local_68 = *(ulonglong *)local_68 - 4;
+        UNLOCK();
+      }
+      else {
+        LOCK();
+        *(ulonglong *)local_68 = *(ulonglong *)local_68 & 0xfffffffffffffffc;
+        UNLOCK();
+      }
+      SwitchToThread();
+      puVar11 = local_78;
+      uVar6 = *param_1;
+      goto LAB_180005150;
+    }
+LAB_18000551d:
+    *param_5 = psVar1;
+    if (local_68 != (spin_rw_mutex_v3 *)0x0) {
+      if (local_60 != '\0') {
+        LOCK();
+        *(ulonglong *)local_68 = *(ulonglong *)local_68 & 0xfffffffffffffffc;
+        UNLOCK();
+        param_5[2] = puVar10;
+        param_5[3] = uVar14;
+        goto LAB_18000556b;
+      }
+      LOCK();
+      *(ulonglong *)local_68 = *(ulonglong *)local_68 - 4;
+      UNLOCK();
+    }
+    param_5[2] = puVar10;
+    param_5[3] = uVar14;
+  }
+LAB_18000556b:
+  if (local_70 != 0) {
+    FUN_180001680((longlong *)param_1,local_70);
+  }
+  if (local_78 != (ulonglong *)0x0) {
+    FUN_180002a40((longlong *)(local_78 + 2));
+    tbb::internal::deallocate_via_handler_v3(local_78);
+  }
+  return (ulonglong)bVar16;
+code_r0x00018000545a:
+  uVar6 = uVar15;
+  if (local_68 != (spin_rw_mutex_v3 *)0x0) {
+    if (local_60 == '\0') {
+LAB_180005339:
+      LOCK();
+      *(ulonglong *)local_68 = *(ulonglong *)local_68 - 4;
+      UNLOCK();
+      uVar6 = uVar15;
+    }
+    else {
+      LOCK();
+      *(ulonglong *)local_68 = *(ulonglong *)local_68 & 0xfffffffffffffffc;
+      UNLOCK();
+    }
+  }
+  goto LAB_180005150;
+}
+
+
+
+==============================================================================
+SUMMARY
+==============================================================================
+
+decompiled OK: 11 / 11

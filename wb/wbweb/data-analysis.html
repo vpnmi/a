@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      try {
+        if (window.self !== window.top) document.documentElement.classList.add("wb-in-iframe");
+      } catch (e) {}
+    </script>
+    <script src="js/session.js?v=ls-3-wb-http"></script>
+    <script src="js/auth-guard.js?v=8-top-only-embed"></script>
+    <title>数据分析 - WB 采集台</title>
+    <link rel="stylesheet" href="css/wb-theme.css?v=1" />
+    <link rel="stylesheet" href="css/wb-state.css?v=1" />
+    <link rel="stylesheet" href="css/collected-products.css?v=da-quick-range-8-shop-wide" />
+    <link rel="stylesheet" href="css/wb-bootstrap-shim.css" />
+    <link rel="stylesheet" href="css/wb-app-shell.css?v=3-narrow-180" />
+    <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="vendor/font-awesome/css/font-awesome.min.css" />
+    <link rel="stylesheet" href="css/selection-market.css" />
+  </head>
+  <body class="wb-app-body">
+    <div class="wb-app d-flex min-vh-100">
+      <aside class="wb-sidebar border-end bg-white d-flex flex-column" aria-label="主导航">
+        <div id="wb-sidebar-nav-mount"></div>
+        <div class="wb-sidebar-auth border-top px-2 py-3 mt-auto small" id="wb-nav-auth-host"></div>
+      </aside>
+      <main class="wb-main flex-grow-1 min-vw-0">
+        <div class="container-fluid py-4 px-4">
+          <h1 class="h4 mb-3">数据分析</h1>
+
+          <div class="card mb-3">
+            <div class="card-body py-3">
+              <div class="mb-2">
+                <div class="sm-cat-filter-wrap" id="sm-cat-filter-wrap">
+                  <div class="sm-cat-chips" id="sm-cat-chips" aria-live="polite"></div>
+                  <div class="sm-cat-toolbar">
+                    <button type="button" class="btn btn-sm btn-sm-cat-primary" id="sm-cat-toggle">类目筛选</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" id="sm-cat-clear">清除</button>
+                  </div>
+                  <div id="sm-cat-panel" class="sm-cat-panel d-none" role="dialog" aria-label="类目选择">
+                    <div class="sm-cat-bc" id="sm-cat-bc"></div>
+                    <div class="sm-cat-panel-inner">
+                      <div class="sm-cat-col"><div id="sm-cat-left"></div></div>
+                      <div class="sm-cat-col"><div id="sm-cat-right"></div></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="row g-2 align-items-center mb-2">
+                <div class="col-auto d-flex align-items-center wb-toolbar-date-range">
+                  <label class="col-form-label col-form-label-sm mb-0" for="da-start">日期</label>
+                  <input id="da-start" type="date" class="form-control form-control-sm" placeholder="YYYY-MM-DD" />
+                  <span class="small text-muted">~</span>
+                  <input id="da-end" type="date" class="form-control form-control-sm" placeholder="YYYY-MM-DD" />
+                </div>
+                <div class="col-auto"><label class="col-form-label col-form-label-sm">品牌</label></div>
+                <div class="col-auto">
+                  <div class="form-check form-check-inline mb-0">
+                    <input id="da-compare-on" class="form-check-input" type="checkbox" />
+                    <label class="form-check-label small" for="da-compare-on">对比开关</label>
+                  </div>
+                </div>
+                <div class="col-auto"><input id="da-past-start" type="date" class="form-control form-control-sm" placeholder="对比区间起始 YYYY-MM-DD" /></div>
+                <div class="col-auto"><input id="da-past-end" type="date" class="form-control form-control-sm" placeholder="对比区间结束 YYYY-MM-DD" /></div>
+              </div>
+              <div class="row g-2 align-items-center">
+                <div class="col-auto"><label class="col-form-label col-form-label-sm">nmIds</label></div>
+                <div class="col-sm-2"><input id="da-nmids" type="text" class="form-control form-control-sm" placeholder="nmID 列表" /></div>
+                <div class="col-auto"><label class="col-form-label col-form-label-sm">品牌</label></div>
+                <div class="col-sm-2"><input id="da-brands" type="text" class="form-control form-control-sm" placeholder="品牌列表" /></div>
+                <div class="col-auto"><label class="col-form-label col-form-label-sm">类目ID</label></div>
+                <div class="col-sm-2"><input id="da-subjects" type="text" class="form-control form-control-sm" title="类目 ID 列表" /></div>
+                <div class="col-auto"><label class="col-form-label col-form-label-sm">类目ID</label></div>
+                <div class="col-sm-2"><input id="da-tags" type="text" class="form-control form-control-sm" placeholder="标签列表" /></div>
+              </div>
+              <div class="row g-2 align-items-center mt-1">
+                <div class="col-auto"><label class="col-form-label col-form-label-sm mb-0 text-nowrap" for="da-offset">偏移</label></div>
+                <div class="col-auto"><input id="da-offset" type="number" class="form-control form-control-sm" min="0" value="0" style="width:90px" /></div>
+                <div class="col-auto"><label class="col-form-label col-form-label-sm mb-0" for="da-limit">条数</label></div>
+                <div class="col-auto"><input id="da-limit" type="number" class="form-control form-control-sm" min="1" max="1000" value="100" style="width:90px" /></div>
+                <div class="col-auto"><label class="col-form-label col-form-label-sm mb-0" for="da-order-field-btn">排序字段</label></div>
+                <div class="col-auto">
+                  <input type="hidden" id="da-order-field" value="openCard" />
+                  <div class="wb-simple-select" style="min-width: 200px">
+                    <button
+                      type="button"
+                      id="da-order-field-btn"
+                      class="btn btn-sm btn-outline-secondary w-100 text-start"
+                      aria-expanded="false"
+                    >
+                      打开商品页
+                    </button>
+                    <ul id="da-order-field-menu" class="wb-simple-select-menu d-none">
+                      <li>
+                        <button type="button" class="wb-simple-option" data-value="openCard" data-label="打开商品页">
+                          打开商品页
+                        </button>
+                      </li>
+                      <li><button type="button" class="wb-simple-option" data-value="cartCount" data-label="加购">加购</button></li>
+                      <li><button type="button" class="wb-simple-option" data-value="orderCount" data-label="下单">下单</button></li>
+                      <li><button type="button" class="wb-simple-option" data-value="orderSum" data-label="下单金额">下单金额</button></li>
+                      <li><button type="button" class="wb-simple-option" data-value="buyoutCount" data-label="支付">支付</button></li>
+                      <li><button type="button" class="wb-simple-option" data-value="buyoutSum" data-label="支付金额">支付金额</button></li>
+                      <li><button type="button" class="wb-simple-option" data-value="cancelCount" data-label="取消">取消</button></li>
+                      <li><button type="button" class="wb-simple-option" data-value="avgPrice" data-label="均价">均价</button></li>
+                      <li><button type="button" class="wb-simple-option" data-value="addToWishlist" data-label="收藏">收藏</button></li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="col-auto">
+                  <input type="hidden" id="da-order-mode" value="desc" />
+                  <div class="wb-simple-select" style="min-width: 90px">
+                    <button
+                      type="button"
+                      id="da-order-mode-btn"
+                      class="btn btn-sm btn-outline-secondary w-100 text-start"
+                      aria-expanded="false"
+                    >
+                      降序
+                    </button>
+                    <ul id="da-order-mode-menu" class="wb-simple-select-menu d-none">
+                      <li><button type="button" class="wb-simple-option" data-value="desc" data-label="降序">降序</button></li>
+                      <li><button type="button" class="wb-simple-option" data-value="asc" data-label="升序">升序</button></li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="col-auto"><button id="da-query" type="button" class="btn btn-sm btn-primary">查询</button></div>
+                <div class="col-auto"><button id="da-reset" type="button" class="btn btn-sm btn-outline-secondary">重置</button></div>
+                <div class="col-auto"><div class="form-check form-check-inline mb-0"><input id="da-skip-deleted" class="form-check-input" type="checkbox" checked /><label class="form-check-label small" for="da-skip-deleted">排除已删除</label></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="wb-toolbar-panel d-flex flex-wrap align-items-center gap-2 mb-2 p-2 rounded bg-light border">
+            <span id="da-status" class="small text-muted">请先点击查询</span>
+            <span id="da-page" class="small text-muted"></span>
+            
+            <div class="d-flex align-items-center gap-2 ms-auto">
+              <button id="da-delete" type="button" class="btn btn-sm btn-outline-danger shadow-sm">删除</button>
+              <button id="da-trash" type="button" class="btn btn-sm btn-outline-secondary shadow-sm">回收站</button>
+              <button id="da-toggle-all" type="button" class="btn btn-sm btn-outline-secondary shadow-sm">切换全部</button>
+            </div>
+            
+            <div class="wb-pagination-container ms-3">
+              <div class="btn-group btn-group-sm" role="group" aria-label="分页">
+                <button id="da-prev" type="button" class="btn btn-outline-secondary">上一页</button>
+                <button id="da-next" type="button" class="btn btn-outline-secondary">下一页</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-responsive border rounded">
+            <table class="table table-sm table-hover mb-0" id="da-table">
+              <thead class="table-light">
+                <tr>
+                  <th style="width:36px"><input id="da-check-all" type="checkbox" /></th>
+                  <th class="d-none" aria-hidden="true">imtID</th>
+                  <th>标题</th>
+                  <th>类目</th>
+                  <th>发布日期</th>
+                  <th>曝光</th>
+                  <th>加购</th>
+                  <th>订单</th>
+                  <th>订单额</th>
+                  <th>购买</th>
+                  <th>购买额</th>
+                  <th>取消</th>
+                  <th>取消额</th>
+                  <th>均价</th>
+                  <th>收藏</th>
+                  <th>加购%</th>
+                  <th>下单%</th>
+                  <th>购买%</th>
+                </tr>
+                <tr id="da-summary-row" class="table-secondary">
+                  <td></td>
+                  <td class="d-none text-muted" aria-hidden="true">—</td>
+                  <td class="text-start small">
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                      <span id="da-summary-title" class="fw-semibold text-body text-nowrap">本页合计</span>
+                      <div
+                        class="da-quick-range d-inline-flex flex-wrap align-items-center gap-1"
+                        role="toolbar"
+                        aria-label="快捷区间"
+                      >
+                        <button
+                          type="button"
+                          class="btn btn-sm btn-outline-secondary rounded-pill da-quick-range-btn"
+                          data-da-quick="today"
+                        >
+                          今天
+                        </button>
+                        <button
+                          type="button"
+                          class="btn btn-sm btn-outline-secondary rounded-pill da-quick-range-btn"
+                          data-da-quick="yesterday"
+                        >
+                          昨天
+                        </button>
+                        <button
+                          type="button"
+                          class="btn btn-sm btn-outline-secondary rounded-pill da-quick-range-btn"
+                          data-da-quick="d3"
+                        >
+                          近3天
+                        </button>
+                        <button
+                          type="button"
+                          class="btn btn-sm btn-outline-secondary rounded-pill da-quick-range-btn"
+                          data-da-quick="d7"
+                        >
+                          近7天
+                        </button>
+                        <button
+                          type="button"
+                          class="btn btn-sm btn-outline-secondary rounded-pill da-quick-range-btn"
+                          data-da-quick="m1"
+                        >
+                          近1月
+                        </button>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="text-muted">当前</td>
+                  <td class="text-muted">当前</td>
+                  <td id="da-sum-open">0</td>
+                  <td id="da-sum-cart">0</td>
+                  <td id="da-sum-order">0</td>
+                  <td id="da-sum-order-sum">0</td>
+                  <td id="da-sum-buyout">0</td>
+                  <td id="da-sum-buyout-sum">0</td>
+                  <td id="da-sum-cancel">0</td>
+                  <td id="da-sum-cancel-sum">0</td>
+                  <td id="da-sum-avg">0</td>
+                  <td id="da-sum-wish">0</td>
+                  <td id="da-sum-pct-cart">0%</td>
+                  <td id="da-sum-pct-order">0%</td>
+                  <td id="da-sum-pct-buyout">0%</td>
+                </tr>
+              </thead>
+              <tbody id="da-tbody">
+                <tr><td colspan="18" class="text-center p-0"><div class="wb-empty-state">请先点击查询</div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="js/wb-sidebar-deps-bundle.js?v=3-shop-hid-sync"></script>
+    <script src="js/wb-product-thumb-hover.js?v=da-title-hover-4"></script>
+    <script src="js/app-sidebar.js?v=13-impersonate-slot"></script>
+    <script src="js/nav-auth.js?v=8-iframe-dedupe"></script>
+    <script src="js/admin-impersonate.js?v=4-sidebar"></script>
+    <script src="js/sm-category-filter.js"></script>
+    <script src="js/data-analysis.js?v=da-main-img-upstreams-1"></script>
+  </body>
+</html>

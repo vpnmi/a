@@ -1,0 +1,408 @@
+/**
+ * app.html 壳 + 全站侧栏统一设计。
+ * 业务页在 iframe 内时根节点带 .wb-in-iframe（由各自 HTML 内联脚本设置），
+ * 内层侧栏整体隐藏，仅保留外层 Vue/app 壳的侧栏。
+ *
+ * 本文件在所有页面的 <link> 链中位于最末（collected-products.css 之后），
+ * 所以此处定义的侧栏样式具有最终覆盖权，是全站的"视觉真相源"。
+ */
+
+/* ============================================================
+ * Shell 骨架（app.html + Vue SPA 共用）
+ * ============================================================ */
+
+html.wb-app-shell,
+html.wb-app-shell body {
+  height: 100%;
+  margin: 0;
+}
+
+html.wb-app-shell body.wb-app-body {
+  min-height: 100%;
+}
+
+html.wb-app-shell .wb-app.wb-app-shell-root {
+  min-height: 100vh;
+  height: 100vh;
+}
+
+iframe.wb-shell-content-frame {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100vh;
+  border: 0;
+  display: block;
+}
+
+html.wb-in-iframe aside.wb-sidebar {
+  display: none !important;
+}
+
+html.wb-in-iframe .wb-sidebar-auth {
+  display: none !important;
+}
+
+html.wb-in-iframe .wb-app {
+  min-height: 100vh;
+}
+
+html.wb-in-iframe main.wb-main {
+  max-width: 100%;
+}
+
+/* ============================================================
+ * 侧栏整体容器
+ * ============================================================ */
+
+aside.wb-sidebar {
+  width: 180px !important;
+  flex-shrink: 0;
+  min-height: 100vh;
+  position: sticky;
+  top: 0;
+  align-self: flex-start;
+  max-height: 100vh;
+  overflow-y: auto;
+  background: linear-gradient(180deg, #ffffff 0%, #faf9ff 100%) !important;
+  border-right: 1px solid var(--wb-border-color) !important;
+  box-shadow: 1px 0 3px rgba(123, 97, 255, 0.05);
+  display: flex;
+  flex-direction: column;
+}
+
+aside.wb-sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+
+aside.wb-sidebar::-webkit-scrollbar-thumb {
+  background: rgba(123, 97, 255, 0.15);
+  border-radius: 3px;
+}
+
+aside.wb-sidebar::-webkit-scrollbar-thumb:hover {
+  background: rgba(123, 97, 255, 0.3);
+}
+
+/* ============================================================
+ * 品牌头
+ * ============================================================ */
+
+aside.wb-sidebar .wb-sidebar-brand {
+  padding: 16px 12px 12px !important;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #3d3566;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid rgba(123, 97, 255, 0.08) !important;
+  margin-bottom: 0;
+}
+
+aside.wb-sidebar .wb-sidebar-brand::before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--wb-purple-gradient-from), var(--wb-purple-gradient-to));
+  box-shadow:
+    0 2px 6px rgba(123, 97, 255, 0.4),
+    0 0 0 3px rgba(123, 97, 255, 0.12);
+  flex-shrink: 0;
+}
+
+/* ============================================================
+ * 全局店铺/仓库/切换身份：统一 select 卡片组
+ * ============================================================ */
+
+aside.wb-sidebar .wb-sidebar-global-shop {
+  padding: 10px 10px !important;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: transparent;
+  border-bottom: 1px solid rgba(123, 97, 255, 0.08) !important;
+}
+
+aside.wb-sidebar .wb-global-shop-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* 字段标题（小文字） */
+aside.wb-sidebar .wb-global-shop-field > .small.text-muted {
+  font-size: 11px !important;
+  font-weight: 500;
+  color: var(--wb-text-muted) !important;
+  margin-bottom: 2px !important;
+  letter-spacing: 0.2px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* 字段标题图标（通过 data-* 或 id 前缀区分） */
+aside.wb-sidebar .wb-global-shop-field > .small::before {
+  font-family: "FontAwesome";
+  color: var(--wb-purple);
+  opacity: 0.7;
+  font-size: 11px;
+  display: inline-block;
+  width: 12px;
+  text-align: center;
+}
+
+/* 切换身份（超管专用）—— 用户图标 */
+aside.wb-sidebar #wb-sidebar-impersonate-field > .small::before {
+  content: "\f007"; /* user */
+  color: #d97706;
+}
+
+/* 当前店铺：先用 :nth-child(2) 稳妥匹配（impersonate field 为 1，shop 为 2） */
+/* 若页面不是超管，店铺就是 :first-child；也处理。 */
+aside.wb-sidebar .wb-sidebar-global-shop .wb-global-shop-field:has(#wb-global-shop-btn) > .small::before {
+  content: "\f015"; /* home */
+}
+
+aside.wb-sidebar .wb-sidebar-global-shop .wb-global-shop-field:has(#wb-global-warehouse-btn) > .small::before {
+  content: "\f1b2"; /* cubes */
+}
+
+/* 统一下拉按钮外观 */
+aside.wb-sidebar .wb-simple-select {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  min-width: 0;
+  position: relative;
+}
+
+aside.wb-sidebar .wb-simple-select > .btn {
+  width: 100%;
+  padding: 6px 22px 6px 9px !important;
+  background: #fff !important;
+  border: 1px solid var(--wb-border-color) !important;
+  border-radius: var(--wb-radius) !important;
+  font-size: 12px !important;
+  color: var(--wb-text-primary) !important;
+  text-align: left !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: all var(--wb-transition);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+  line-height: 1.4;
+  font-weight: 500;
+}
+
+aside.wb-sidebar .wb-simple-select > .btn:hover:not(:disabled) {
+  border-color: var(--wb-purple) !important;
+  background: var(--wb-purple-light) !important;
+  color: var(--wb-purple-dark) !important;
+  box-shadow: 0 2px 6px rgba(123, 97, 255, 0.12);
+}
+
+aside.wb-sidebar .wb-simple-select > .btn:disabled {
+  background: #f5f3fa !important;
+  color: var(--wb-text-muted) !important;
+  cursor: not-allowed;
+}
+
+aside.wb-sidebar .wb-simple-select > .btn[aria-expanded="true"] {
+  border-color: var(--wb-purple) !important;
+  background: var(--wb-purple-light) !important;
+  color: var(--wb-purple-dark) !important;
+}
+
+/* 按钮右端下拉箭头 */
+aside.wb-sidebar .wb-simple-select::after {
+  content: "\f107"; /* chevron down */
+  font-family: "FontAwesome";
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--wb-text-muted);
+  font-size: 11px;
+  pointer-events: none;
+  transition: transform var(--wb-transition);
+}
+
+aside.wb-sidebar .wb-simple-select:has(> .btn[aria-expanded="true"])::after {
+  transform: translateY(-50%) rotate(180deg);
+  color: var(--wb-purple);
+}
+
+/* 切换身份 —— 超管已切为其他用户时的高亮 */
+aside.wb-sidebar #wb-sidebar-impersonate-field.wb-ai-impersonating #wb-sidebar-impersonate-btn {
+  background: #fef3c7 !important;
+  border-color: #fbbf24 !important;
+  color: #78350f !important;
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(251, 191, 36, 0.3);
+}
+
+/* "超管"标签小徽章 */
+.wb-ai-admin-tag {
+  display: inline-flex;
+  align-items: center;
+  background: linear-gradient(135deg, #facc15, #fbbf24);
+  color: #3b2a6b;
+  font-weight: 700;
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 9px;
+  margin-left: 4px;
+  vertical-align: middle;
+  letter-spacing: 0.5px;
+  box-shadow: 0 1px 2px rgba(251, 191, 36, 0.4);
+}
+
+/* ============================================================
+ * 下拉菜单浮层
+ * ============================================================ */
+
+.wb-simple-select-menu {
+  max-height: 320px;
+  overflow-y: auto;
+  border-radius: var(--wb-radius) !important;
+  box-shadow: 0 8px 24px rgba(123, 97, 255, 0.18) !important;
+  border: 1px solid var(--wb-border-color) !important;
+  padding: 4px !important;
+  background: #fff !important;
+  z-index: 1050;
+  min-width: 200px;
+}
+
+.wb-simple-select-menu::-webkit-scrollbar {
+  width: 6px;
+}
+
+.wb-simple-select-menu::-webkit-scrollbar-thumb {
+  background: rgba(123, 97, 255, 0.2);
+  border-radius: 3px;
+}
+
+.wb-simple-option {
+  display: block !important;
+  width: 100% !important;
+  text-align: left !important;
+  padding: 7px 10px !important;
+  border: 0 !important;
+  background: transparent !important;
+  border-radius: 6px !important;
+  font-size: 12.5px !important;
+  color: var(--wb-text-primary) !important;
+  cursor: pointer;
+  transition: background var(--wb-transition), color var(--wb-transition);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.4;
+}
+
+.wb-simple-option:hover {
+  background: var(--wb-purple-soft) !important;
+  color: var(--wb-purple-dark) !important;
+}
+
+.wb-simple-option.active {
+  background: var(--wb-purple-light) !important;
+  color: var(--wb-purple-dark) !important;
+  font-weight: 600;
+}
+
+/* ============================================================
+ * 左侧主导航
+ * ============================================================ */
+
+#wb-sidebar-nav-mount {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+aside.wb-sidebar .wb-sidebar-page-nav {
+  padding: 8px 6px !important;
+  gap: 1px;
+}
+
+aside.wb-sidebar .wb-nav-link {
+  display: flex !important;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px !important;
+  margin: 1px 0;
+  border-radius: var(--wb-radius);
+  color: var(--wb-text-secondary) !important;
+  font-size: 13px !important;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all var(--wb-transition);
+  position: relative;
+  overflow: hidden;
+}
+
+aside.wb-sidebar .wb-nav-link i.fa {
+  width: 18px;
+  text-align: center;
+  color: var(--wb-text-muted);
+  font-size: 14px;
+  flex-shrink: 0;
+  transition: color var(--wb-transition), transform var(--wb-transition);
+}
+
+aside.wb-sidebar .wb-nav-link:hover {
+  background: var(--wb-purple-soft) !important;
+  color: var(--wb-purple) !important;
+  transform: translateX(2px);
+}
+
+aside.wb-sidebar .wb-nav-link:hover i.fa {
+  color: var(--wb-purple);
+  transform: scale(1.08);
+}
+
+aside.wb-sidebar .wb-nav-link.active,
+aside.wb-sidebar .wb-nav-link.router-link-active {
+  background: linear-gradient(90deg, rgba(123, 97, 255, 0.14), rgba(123, 97, 255, 0.06)) !important;
+  color: var(--wb-purple) !important;
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--wb-purple);
+  transform: none;
+}
+
+aside.wb-sidebar .wb-nav-link.active i.fa,
+aside.wb-sidebar .wb-nav-link.router-link-active i.fa {
+  color: var(--wb-purple);
+}
+
+/* ============================================================
+ * 底部登录/登出信息块
+ * ============================================================ */
+
+aside.wb-sidebar .wb-sidebar-auth {
+  padding: 12px 14px !important;
+  background: rgba(123, 97, 255, 0.04);
+  border-top: 1px solid rgba(123, 97, 255, 0.1) !important;
+  font-size: 12px;
+  color: var(--wb-text-secondary);
+}
+
+aside.wb-sidebar .wb-sidebar-auth a {
+  color: var(--wb-purple);
+  font-weight: 500;
+  text-decoration: none;
+  transition: color var(--wb-transition);
+}
+
+aside.wb-sidebar .wb-sidebar-auth a:hover {
+  color: var(--wb-purple-dark);
+  text-decoration: underline;
+}

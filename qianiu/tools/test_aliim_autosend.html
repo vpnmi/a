@@ -1,0 +1,36 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>aliim autosend test</title>
+<style>body{font-family:sans-serif;padding:24px;line-height:1.8}a,button{display:block;margin:8px 0;padding:8px 16px;font-size:16px}</style>
+
+<h2>千牛 9.96 aliim autosend 实测</h2>
+<p>修改下方的 <code>tb423108116229</code> 为你买家号实际 ID。</p>
+
+<a href="aliim:sendmsg?touid=cntaobaotb423108116229&siteid=cntaobao&content=hello%20from%20web&autosend=true">
+  ① 点我唤起千牛发消息(标准格式 + autosend=true)
+</a>
+
+<a href="aliim:sendmsg?touid=cntaobaotb423108116229&siteid=cntaobao&content=test%20without%20autosend">
+  ② 不带 autosend(只测 content 是否预填)
+</a>
+
+<a href="aliim:sendmsg?touid=cntaobaotb423108116229&siteid=cntaobao&content=test&status=1">
+  ③ 用 status=1 替代 autosend(老格式)
+</a>
+
+<a href="aliim:SendMsg?touid=cntaobaotb423108116229&siteid=cntaobao&content=test&autosend=true">
+  ④ 大写 SendMsg(部分版本大小写敏感)
+</a>
+
+<script>
+function openQianniu(to, msg) {
+  const url = "aliim:sendmsg?touid=cntaobao" + encodeURIComponent(to)
+            + "&siteid=cntaobao&content=" + encodeURIComponent(msg)
+            + "&autosend=true";
+  console.log('[FIRE]', url);
+  window.location.href = url;
+}
+</script>
+<button onclick="openQianniu('tb423108116229', '网页直唤测试 ' + new Date().toISOString())">
+  ⑤ JS 动态拼装(模拟你老代码逻辑)
+</button>

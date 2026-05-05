@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>分类关键字 - 内嵌框架</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; overflow: hidden; }
+    body { font: 14px/1.5 "Microsoft YaHei", sans-serif; background: #f0f2f5; padding: 0; }
+
+    /* 内嵌时宽度与父级一致，建议 iframe 宽高约 1000px * 560px 或 100% * 560px */
+    .nav-wrap {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      min-height: 480px;
+      background: #f5f6f8;
+      border-radius: 0;
+      overflow: hidden;
+    }
+
+    /* 左侧一级分类 - 两列网格、圆角灰块 */
+    .primary-col {
+      width: 200px;
+      flex-shrink: 0;
+      padding: 12px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      align-content: start;
+    }
+    .primary-btn {
+      padding: 10px 8px;
+      background: #e8eaed;
+      border: none;
+      border-radius: 8px;
+      font-size: 12px;
+      color: #333;
+      cursor: pointer;
+      text-align: center;
+      line-height: 1.35;
+    }
+    .primary-btn:hover,
+    .primary-btn.active {
+      background: #cce5ff;
+      color: #1a73e8;
+    }
+
+    /* 右侧二级/三级 - 悬停显示，内容过多时显示垂直滚动条 */
+    .secondary-col {
+      flex: 1;
+      min-width: 0;
+      height: 100%;
+      max-height: 100%;
+      background: #f0f2f5;
+      border-radius: 0;
+      padding: 16px;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+    .panel {
+      display: none;
+    }
+    .panel.active {
+      display: block;
+    }
+
+    .sec-group {
+      margin-bottom: 16px;
+    }
+    .sec-title {
+      display: inline-block;
+      padding: 6px 12px;
+      background: #e8eaed;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 10px;
+    }
+    .sec-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .sec-items span {
+      display: inline-block;
+      padding: 6px 12px;
+      background: #e8eaed;
+      border-radius: 8px;
+      font-size: 12px;
+      color: #333;
+      cursor: pointer;
+    }
+    .sec-items span:hover {
+      background: #d2d5da;
+    }
+    .copy-toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 8px 16px;
+      background: #333;
+      color: #fff;
+      border-radius: 6px;
+      font-size: 12px;
+      z-index: 9999;
+      opacity: 0;
+      transition: opacity 0.2s;
+      pointer-events: none;
+    }
+    .copy-toast.show {
+      opacity: 1;
+    }
+    /* 底部占位垫高，避免最后一块关键字被遮挡；即便被挡也只挡占位符 */
+    .bottom-placeholder {
+      height: 100px;
+      min-height: 100px;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="copy-toast" id="copyToast" aria-live="polite">已复制</div>
+  <div class="nav-wrap">
+    <div class="primary-col">
+      <button type="button" class="primary-btn" data-id="cate1">电脑/配件/办公/文具</button>
+      <button type="button" class="primary-btn" data-id="cate2">工业品/商业/农业/定制</button>
+      <button type="button" class="primary-btn" data-id="cate3">家电/手机/通信/数码</button>
+      <button type="button" class="primary-btn" data-id="cate4">家具/家装/家居/厨具</button>
+      <button type="button" class="primary-btn" data-id="cate5">女装/男装/内衣/配饰</button>
+      <button type="button" class="primary-btn" data-id="cate6">女鞋/男鞋/运动/户外</button>
+      <button type="button" class="primary-btn" data-id="cate7">汽车/珠宝/文玩/箱包</button>
+      <button type="button" class="primary-btn" data-id="cate8">食品/生鲜/酒类/健康</button>
+      <button type="button" class="primary-btn" data-id="cate9">母婴/童装/玩具/宠物</button>
+      <button type="button" class="primary-btn" data-id="cate10">技能/卡券/潮玩</button>
+    </div>
+    <div class="secondary-col">
+      <!-- 电脑/配件/办公/文具 -->
+      <div class="panel" id="cate1">
+        <div class="sec-group"><div class="sec-title">电脑整机</div><div class="sec-items"><span>一体机</span><span>台式机</span><span>工作站</span><span>服务器</span><span>游戏本</span><span>闺蜜机</span><span>平板电脑</span><span>DIY电脑</span><span>笔记本电脑</span><span>服务器/工作站</span></div></div>
+        <div class="sec-group"><div class="sec-title">电脑配件</div><div class="sec-items"><span>主板</span><span>光驱</span><span>内存</span><span>声卡</span><span>显卡</span><span>机箱</span><span>电源</span><span>硬盘</span><span>CPU</span><span>散热器</span><span>显示器</span><span>组装电脑</span><span>装机配件</span><span>主板CPU</span><span>显示器支架</span><span>USB分线器</span><span>SSD固态硬盘</span></div></div>
+        <div class="sec-group"><div class="sec-title">外设产品</div><div class="sec-items"><span>U盘</span><span>键盘</span><span>鼠标</span><span>宣传单</span><span>手写板</span><span>扩展坞</span><span>投屏器</span><span>摄像头</span><span>电脑桌</span><span>笔定制</span><span>二手电脑</span><span>价签定制</span><span>定制证书</span><span>电脑支架</span><span>移动硬盘</span><span>胶带定制</span><span>钢笔定制</span><span>UPS电源</span><span>出库单定制</span><span>定制笔记本</span><span>洗烘一体机</span><span>笔记本电源</span><span>笔记本配件</span><span>个人定制文具</span><span>外卖小票定制</span><span>平板电脑配件</span><span>笔记本散热器</span><span>网络仪表仪器</span><span>不干胶商标定制</span><span>会议平板一体机</span><span>定制笔记本礼盒</span></div></div>
+        <div class="sec-group"><div class="sec-title">游戏设备</div><div class="sec-items"><span>游戏机</span><span>游戏周边</span><span>游戏手办</span><span>游戏耳机</span><span>游戏设备</span><span>游戏软件</span><span>手柄/方向盘</span></div></div>
+        <div class="sec-group"><div class="sec-title">网络产品</div><div class="sec-items"><span>网卡</span><span>网线</span><span>交换机</span><span>路由器</span><span>网络存储</span><span>网络配件</span><span>网络机顶盒</span><span>5G/4G上网</span></div></div>
+        <div class="sec-group"><div class="sec-title">办公设备</div><div class="sec-items"><span>保险柜</span><span>打印机</span><span>投影机</span><span>收银机</span><span>碎纸机</span><span>翻页笔</span><span>传真设备</span><span>办公用纸</span><span>办公设备</span><span>安防监控</span><span>考勤门禁</span><span>3D打印机</span><span>教育平板一体机</span><span>教育教学一体机</span><span>商务定制办公文具</span></div></div>
+        <div class="sec-group"><div class="sec-title">办公耗材</div><div class="sec-items"><span>卡纸</span><span>墨盒</span><span>墨粉</span><span>纸类</span><span>色带</span><span>工程纸</span><span>收银纸</span><span>铜版纸</span><span>刻录光盘</span><span>其他标签纸</span><span>条码标签纸</span><span>电脑打印纸</span><span>姓名贴打印纸</span></div></div>
+        <div class="sec-group"><div class="sec-title">财务办公</div><div class="sec-items"><span>印泥</span><span>票夹</span><span>胶带</span><span>账本</span><span>号码机</span><span>复写纸</span><span>大头针</span><span>美工刀</span><span>计算器</span><span>订书机</span><span>凭证定制</span><span>印章定制</span><span>奖杯定制</span><span>定制书签</span><span>定制相册</span><span>定制贺卡</span><span>旗帜定制</span><span>条幅定制</span><span>桌牌定制</span><span>锦旗定制</span><span>公文包定制</span><span>档案盒定制</span></div></div>
+        <div class="sec-group"><div class="sec-title">书写工具</div><div class="sec-items"><span>笔芯</span><span>钢笔</span><span>铅笔</span><span>中性笔</span><span>圆珠笔</span><span>油漆笔</span><span>秀丽笔</span><span>荧光笔</span><span>记号笔</span></div></div>
+        <div class="sec-group"><div class="sec-title">本册纸签</div><div class="sec-items"><span>手帐</span><span>相册</span><span>作业本</span><span>文稿纸</span><span>日记本</span><span>明信片</span><span>索引纸</span><span>纪念册</span><span>记事本</span><span>教学用本</span></div></div>
+        <div class="sec-group"><div class="sec-title">学习用品</div><div class="sec-items"><span>修正带</span><span>卷笔刀</span><span>地球仪</span><span>文具盒</span><span>橡皮擦</span><span>练字帖</span><span>阅读架</span><span>拼音机口算机</span></div></div>
+        <div class="sec-group"><div class="sec-title">绘画书法</div><div class="sec-items"><span>宣纸</span><span>画架</span><span>画纸</span><span>砚台</span><span>蜡笔</span><span>勾线笔</span><span>水彩笔</span><span>文房套装</span><span>毛笔字帖</span><span>颜料画笔</span></div></div>
+<div class="bottom-placeholder" aria-hidden="true"></div>
+      </div>
+
+      <!-- 工业品/商业/农业/定制 -->
+      <div class="panel" id="cate2">
+        <div class="sec-group"><div class="sec-title">五金机电</div><div class="sec-items"><span>吨桶</span><span>气管</span><span>阀门</span><span>切割机</span><span>压力罐</span><span>发电机</span><span>垃圾袋</span><span>布草车</span><span>指示牌</span><span>收餐车</span><span>攻丝机</span><span>气钉枪</span><span>滚塑箱</span><span>热风枪</span><span>电焊机</span><span>电焊钳</span><span>警示牌</span><span>鼓风机</span><span>化学品柜</span><span>工业涂层</span><span>应急疏散</span><span>气动扳手</span><span>绝缘地垫</span><span>逃生面具</span><span>垃圾分类亭</span><span>垃圾转运车</span><span>工业摄像头</span><span>工业无人机</span><span>污水提升器</span><span>油水分离器</span><span>金属探测仪</span><span>不锈钢垃圾桶</span><span>监控方案套装</span><span>机械五金及设备</span></div></div>
+        <div class="sec-group"><div class="sec-title">电子元件</div><div class="sec-items"><span>磁铁</span><span>芯片</span><span>二极管</span><span>传感器</span><span>开发板</span><span>树莓派</span><span>电容器</span><span>电路板</span><span>继电器</span><span>连接器</span><span>开关按钮</span><span>电机马达</span><span>电源模块</span><span>信号放大器</span></div></div>
+        <div class="sec-group"><div class="sec-title">磨具磨料</div><div class="sec-items"><span>砂纸</span><span>磨头</span><span>纱布</span><span>切割片</span><span>抛光轮</span><span>百页轮</span><span>钢丝轮</span><span>工业百洁布</span></div></div>
+        <div class="sec-group"><div class="sec-title">机械设备</div><div class="sec-items"><span>叉车</span><span>车床</span><span>上料机</span><span>剥线机</span><span>压缩机</span><span>压路机</span><span>挖掘机</span><span>搅拌机</span><span>注塑机</span><span>洒水车</span><span>烘干机</span><span>粉碎机</span><span>观光车</span><span>输送机</span><span>颗粒机</span></div></div>
+        <div class="sec-group"><div class="sec-title">零件耗材</div><div class="sec-items"><span>丝锥</span><span>弹簧</span><span>气缸</span><span>滑轮</span><span>管卡</span><span>螺丝</span><span>螺栓</span><span>螺母</span><span>软管</span><span>轴承</span><span>钻头</span><span>铆钉</span><span>铣刀</span><span>链条</span><span>密封圈</span><span>液压阀</span><span>电磁阀</span><span>螺纹保护套</span></div></div>
+        <div class="sec-group"><div class="sec-title">工控安防</div><div class="sec-items"><span>减速带</span><span>发电板</span><span>变压器</span><span>变频器</span><span>安全帽</span><span>定时器</span><span>断路器</span><span>灭火器</span><span>蓄电池</span><span>警戒带</span><span>计数器</span><span>逆变器</span><span>防护栏</span><span>隔离网</span><span>反光背心</span></div></div>
+        <div class="sec-group"><div class="sec-title">实验化学</div><div class="sec-items"><span>切削液</span><span>润滑脂</span><span>防锈剂</span><span>化学试剂</span><span>实验室器材</span><span>实验室设备</span><span>实验室试剂</span><span>工业润滑油</span></div></div>
+        <div class="sec-group"><div class="sec-title">金属橡塑</div><div class="sec-items"><span>石墨</span><span>钢筋</span><span>钢管</span><span>铁板</span><span>铝板</span><span>铝管</span><span>塑料板</span><span>尼龙板</span><span>彩钢瓦</span><span>橡胶垫</span><span>橡胶管</span><span>铝型材</span><span>POM板</span><span>不锈钢板</span><span>橡胶气囊</span></div></div>
+        <div class="sec-group"><div class="sec-title">纺织面料</div><div class="sec-items"><span>牛仔</span><span>纱线</span><span>土工布</span><span>梭织面料</span><span>纺织原料</span><span>纺织机械</span><span>面料样衣</span><span>面料/布类</span></div></div>
+        <div class="sec-group"><div class="sec-title">包装印刷</div><div class="sec-items"><span>纸箱</span><span>塑料袋</span><span>快递袋</span><span>气泡膜</span><span>泡沫箱</span><span>编织袋</span><span>缠绕膜</span><span>自封袋</span><span>包装胶带</span></div></div>
+        <div class="sec-group"><div class="sec-title">商业家具</div><div class="sec-items"><span>展柜</span><span>灯箱</span><span>货架</span><span>寄存柜</span><span>广告牌</span><span>摆摊车</span><span>收银台</span><span>易拉宝</span><span>更衣柜</span><span>洗头床</span><span>火锅桌</span><span>理发椅</span><span>五金货架</span><span>理发镜台</span><span>超市货架</span><span>酒店桌椅</span><span>冷藏展示柜</span><span>平板手推车</span><span>服装展示架</span></div></div>
+        <div class="sec-group"><div class="sec-title">商业设备</div><div class="sec-items"><span>商用炉灶</span><span>商用冷水机</span><span>商用冷藏柜</span><span>商用扫地机</span><span>商用油烟机</span><span>商用洗碗机</span><span>商用洗车机</span><span>家禽脱毛机</span></div></div>
+        <div class="sec-group"><div class="sec-title">市政景观</div><div class="sec-items"><span>岗亭</span><span>排椅</span><span>旗杆</span><span>花箱</span><span>讲台</span><span>雕塑</span><span>消防柜</span><span>防爆柜</span><span>标志标识</span><span>移动厕所</span></div></div>
+        <div class="sec-group"><div class="sec-title">商务服务</div><div class="sec-items"><span>3D绘图</span><span>代理记账</span><span>工商注册</span><span>平面设计</span><span>标书制作</span><span>知识产权</span><span>PPT制作</span><span>短视频动画</span><span>logo设计</span></div></div>
+        <div class="sec-group"><div class="sec-title">农用物资</div><div class="sec-items"><span>农药</span><span>肥料</span><span>农技农服</span><span>种子种苗</span><span>性诱剂/信息素</span></div></div>
+        <div class="sec-group"><div class="sec-title">畜牧养殖</div><div class="sec-items"><span>兽药</span><span>饲料</span><span>保温灯</span><span>全价料</span><span>浓缩料</span><span>预混料</span><span>养殖设备</span><span>动物种苗</span><span>畜牧养殖品</span><span>饲料添加剂</span><span>蚊香棒/蝇香</span><span>畜牧养殖/疫苗</span></div></div>
+        <div class="sec-group"><div class="sec-title">农机百货</div><div class="sec-items"><span>微耕机</span><span>农业机械</span><span>农机农具</span><span>农膜篷布</span><span>园林用品</span><span>园艺用品</span><span>大田种植</span><span>温室大棚</span><span>农产品加工</span><span>刀/剪/锯</span><span>喷灌/滴灌</span><span>种子趣味种植</span><span>喷雾器/打药机</span></div></div>
+        <div class="sec-group"><div class="sec-title">商务定制</div><div class="sec-items"><span>包装定制</span><span>奖杯奖牌</span><span>工牌定制</span><span>工装定制</span><span>证书奖状</span><span>不干胶定制</span></div></div>
+        <div class="sec-group"><div class="sec-title">个人定制</div><div class="sec-items"><span>海报印刷</span><span>照片冲印</span><span>西服定制</span><span>饰品定制</span><span>手机壳定制</span><span>贺卡/卡贴</span></div></div>
+<div class="bottom-placeholder" aria-hidden="true"></div>
+      </div>
+
+      <!-- 家电/手机/通信/数码 -->
+      <div class="panel" id="cate3">
+        <div class="sec-group"><div class="sec-title">电视</div><div class="sec-items"><span>低反屏</span><span>电视柜</span><span>会议电视</span><span>户外电视</span><span>智能电视</span><span>游戏电视</span><span>电视挂架</span><span>电视支架</span><span>电视配件</span><span>百吋电视</span><span>艺术电视</span><span>触控电视</span><span>酒店电视</span><span>门店电视</span><span>防爆电视</span><span>4k超高清</span><span>全面屏电视</span><span>电视遥控器</span><span>100寸电视</span><span>98英寸电视</span><span>电视伸缩支架</span><span>电视移动支架</span><span>电视艺术支架</span><span>电视音响套装</span><span>100英寸电视</span><span>MiniLED</span><span>会议电视商用电视</span></div></div>
+        <div class="sec-group"><div class="sec-title">空调</div><div class="sec-items"><span>中央空调</span><span>厨房空调</span><span>基站空调</span><span>挂式空调</span><span>挂机空调</span><span>新风空调</span><span>柜式空调</span><span>柜机3匹</span><span>柜机空调</span><span>移动空调</span><span>空调套装</span><span>空调支架</span><span>空调配件</span><span>空调铜管</span><span>健康风空调</span><span>空调减震垫</span><span>空调挡风帘</span><span>空调挡风板</span><span>空调排水管</span><span>空调接水盘</span><span>空调遥控器</span><span>舒适风空调</span><span>挂机1.5匹</span><span>天花板吸顶空调</span><span>空气能地暖空调</span></div></div>
+        <div class="sec-group"><div class="sec-title">洗衣机</div><div class="sec-items"><span>洗衣机</span><span>洗烘套装</span><span>洗衣机罩</span><span>壁挂洗衣机</span><span>多筒洗衣机</span><span>波轮洗衣机</span><span>洗衣机底座</span><span>洗衣机脚垫</span><span>洗衣机配件</span><span>滚筒洗衣机</span><span>迷你洗衣机</span><span>内衣裤洗衣机</span><span>洗衣机排水管</span><span>洗衣机水龙头</span><span>洗衣机进水管</span><span>内衣/裤洗衣机</span><span>洗衣机下水三通</span></div></div>
+        <div class="sec-group"><div class="sec-title">冰箱</div><div class="sec-items"><span>冰箱</span><span>双门</span><span>多门</span><span>酒柜</span><span>十字门</span><span>对开门</span><span>高保鲜</span><span>主动除菌</span><span>冰洗套装</span><span>冰箱配件</span><span>法式多门</span><span>自动制冰</span><span>超薄嵌入</span><span>风冷无霜</span><span>冰箱十字门</span><span>冰箱双系统</span><span>冰箱大容量</span><span>冰箱底座架</span><span>冰箱门封条</span><span>冰箱高保鲜</span><span>冷柜/冰吧</span><span>十字对开门</span><span>冰箱主动除菌</span><span>冰箱法式多门</span><span>冰箱自动制冰</span><span>大容量双系统</span></div></div>
+        <div class="sec-group"><div class="sec-title">中央空调</div><div class="sec-items"><span>多联机</span><span>风管机</span><span>商用柜机</span></div></div>
+        <div class="sec-group"><div class="sec-title">厨电</div><div class="sec-items"><span>灶具</span><span>烤箱</span><span>养生壶</span><span>厨师机</span><span>咖啡机</span><span>壁挂炉</span><span>干衣机</span><span>微波炉</span><span>播放器</span><span>榨汁机</span><span>油烟机</span><span>洗碗机</span><span>消毒柜</span><span>电磁炉</span><span>电饭煲</span><span>破壁机</span><span>红酒柜</span><span>软水机</span><span>集成灶</span><span>面包机</span><span>单门酒柜</span><span>双门酒柜</span><span>家庭影院</span><span>家电配件</span><span>恒温酒柜</span><span>气泡水机</span><span>烟灶套装</span><span>电压力锅</span><span>电热水器</span><span>电热水壶</span><span>空气炸锅</span><span>集成水槽</span><span>壁挂管线机</span><span>多功能酒柜</span><span>宠物净化器</span><span>毛球修剪器</span><span>热水器镁棒</span><span>燃气热水器</span><span>电热水龙头</span><span>衣物护理机</span><span>衣物消毒机</span><span>HIFI专区</span><span>太阳能热水器</span><span>嵌入式微蒸烤</span><span>挂烫机/熨斗</span><span>烟机灶具配件</span><span>空气能热水器</span><span>超声波清洗机</span><span>集成净洗中心</span><span>集成烹饪中心</span><span>便携风扇/风宝</span><span>家庭服务机器人</span><span>其它家庭服务机器人</span></div></div>
+        <div class="sec-group"><div class="sec-title">手机</div><div class="sec-items"><span>合约机</span><span>对讲机</span><span>老人机</span><span>5G手机</span><span>AI手机</span><span>二手手机</span><span>学习手机</span><span>学生手机</span><span>手机维修</span><span>拍照手机</span><span>新品手机</span><span>游戏手机</span><span>全面屏手机</span><span>小时达手机</span><span>性价比手机</span><span>卫星通话手机</span><span>高端旗舰手机</span></div></div>
+        <div class="sec-group"><div class="sec-title">运营商</div><div class="sec-items"><span>宽带</span><span>手机卡</span><span>中国电信</span><span>中国移动</span><span>中国联通</span><span>充话费/流量</span></div></div>
+        <div class="sec-group"><div class="sec-title">手机配件</div><div class="sec-items"><span>贴膜</span><span>充电器</span><span>手机壳</span><span>数据线</span><span>创意配件</span><span>手机支架</span><span>手机饰品</span><span>手机存储卡</span></div></div>
+        <div class="sec-group"><div class="sec-title">环境电器</div><div class="sec-items"><span>冷风扇</span><span>净水器</span><span>加湿器</span><span>取暖器</span><span>暖被机</span><span>烘鞋器</span><span>电暖桌</span><span>电风扇</span><span>除湿机</span><span>饮水机</span><span>净水滤芯</span><span>新风系统</span><span>空气净化器</span><span>潮流生活电器</span></div></div>
+        <div class="sec-group"><div class="sec-title">个护健康</div><div class="sec-items"><span>冲牙器</span><span>剃须刀</span><span>理发器</span><span>电吹风</span><span>美容仪</span><span>电动牙刷</span><span>卷/直发器</span><span>个护健康配件</span><span>冲牙器个护健康</span><span>按摩器个护健康</span><span>按摩椅个护健康</span><span>注氧仪个护健康</span><span>洁面仪个护健康</span><span>理发器个护健康</span><span>生发梳个护健康</span><span>电吹风个护健康</span><span>电子秤个护健康</span><span>直发梳个护健康</span><span>筋膜枪个护健康</span><span>蒸脸仪个护健康</span><span>足浴盆个护健康</span><span>足疗机个护健康</span><span>黑头仪个护健康</span><span>电动牙刷个护健康</span><span>剃/脱毛器个护健康</span><span>卷/直发器个护健康</span><span>头部按摩器个护健康</span><span>电动修眉刀个护健康</span><span>电动刮痧板个护健康</span><span>电动牙刷头个护健康</span><span>电动磨脚器个护健康</span><span>电动艾灸仪个护健康</span><span>眼部按摩器个护健康</span><span>肩颈按摩器个护健康</span><span>腰部按摩器个护健康</span><span>腹部按摩器/揉腹仪</span><span>膝盖按摩器个护健康</span><span>LED化妆镜个护健康</span><span>其它健康电器个护健康</span><span>潮流护理电器个护健康</span><span>电动睫毛翘卷器个护健康</span><span>电动鼻毛修剪器个护健康</span><span>手部/手臂按摩器个护健康</span></div></div>
+        <div class="sec-group"><div class="sec-title">清洁电器</div><div class="sec-items"><span>吸尘器</span><span>洗地机</span><span>除螨仪</span><span>电动拖把</span><span>割草机器人</span><span>扫地机器人</span><span>擦窗机器人</span><span>蒸汽清洁机</span><span>多功能清洁机</span><span>扫地机清洁液</span><span>洗地机清洁液</span><span>扫地机器人支架</span><span>泳池清洁机器人</span><span>蒸汽/电动拖把</span></div></div>
+        <div class="sec-group"><div class="sec-title">视听影音</div><div class="sec-items"><span>功放</span><span>回音壁</span><span>麦克风</span><span>吸顶音响</span><span>视听影音</span><span>迷你音响</span><span>DVD功放</span><span>KTV音响</span><span>播放器/DVD</span><span>KTV音响/点歌机</span><span>回音壁/Soundbar</span></div></div>
+        <div class="sec-group"><div class="sec-title">摄影摄像</div><div class="sec-items"><span>镜头</span><span>拍立得</span><span>摄像机</span><span>单反相机</span><span>微单相机</span><span>数码相机</span><span>胶卷相机</span><span>运动相机</span></div></div>
+        <div class="sec-group"><div class="sec-title">影音娱乐</div><div class="sec-items"><span>音箱</span><span>收音机</span><span>音频线</span><span>无线耳机</span><span>有线耳机</span><span>直播设备</span><span>头戴式耳机</span></div></div>
+        <div class="sec-group"><div class="sec-title">智能设备</div><div class="sec-items"><span>无人机</span><span>XR设备</span><span>健康监测</span><span>智能家居</span><span>智能手环</span><span>智能手表</span><span>监控摄像</span></div></div>
+        <div class="sec-group"><div class="sec-title">电子教育</div><div class="sec-items"><span>复读机</span><span>学习机</span><span>录音笔</span><span>电纸书</span><span>翻译机</span><span>早教益智</span><span>电子词典</span><span>点读机/笔</span></div></div>
+        <div class="sec-group"><div class="sec-title">家电服务</div><div class="sec-items"><span>家电清洗</span><span>家电维修</span><span>空调清洗</span><span>厨卫大电配件</span><span>厨房小电配件</span></div></div>
+        <div class="sec-group"><div class="sec-title">商用电器</div><div class="sec-items"><span>制冰机</span><span>展示柜</span><span>果糖机</span><span>肠粉机</span><span>饮料机</span><span>关东煮机</span><span>冰淇淋机</span><span>商用冰柜</span><span>商用冰箱</span><span>商用空调</span><span>商用酒柜</span><span>棉花糖机</span><span>爆米花机</span><span>电动餐车</span><span>章鱼丸机</span><span>保温售饭台</span><span>保鲜工作台</span><span>商用切菜机</span><span>商用吸尘器</span><span>商用咖啡机</span><span>商用啤酒机</span><span>商用微波炉</span><span>商用消毒柜</span><span>商用炒冰机</span><span>商用炒菜机</span><span>商用热水器</span><span>商用电饭煲</span><span>商用磨豆机</span><span>商用蛋卷机</span><span>商用除湿机</span><span>油烟净化器</span><span>自动售货机</span><span>刨冰/沙冰机</span><span>商用净水设备</span><span>商用电压力锅</span><span>商用电烧烤炉</span><span>封口/封杯机</span><span>煮面桶/汤桶</span><span>电炸炉/炸锅</span><span>蒸柜/蒸饭车</span><span>蒸炉/蒸包炉</span><span>香肠/热狗机</span><span>商用垃圾处理器</span><span>商用家电清洗机</span><span>晾鸭柜/晾胚柜</span><span>商用洗菜/洗米机</span><span>商用烤箱/烘烤炉</span><span>商用面条/压面机</span><span>醒发箱/发酵设备</span><span>商用和面机/打蛋机</span><span>商用榨汁机/甘蔗机</span><span>商用洗衣/干衣设备</span><span>商用电风扇/冷风扇</span><span>商用磨粉机/粉碎机</span><span>商用豆浆机/破壁机</span><span>食品烘干机/干果机</span><span>商用台式电磁炉/电陶炉</span><span>商用开水器/蒸气奶泡机</span><span>商用立式电磁炉/大锅灶</span><span>扒炉/铁板烧/手抓饼炉</span><span>熟成柜/挂肉柜/排酸柜</span><span>商用绞肉机/切肉机/切片机</span><span>商用电饼铛/煎包锅贴机/烤饼机</span></div></div>
+        <div class="sec-group"><div class="sec-title">家电配件</div><div class="sec-items"><span>聚火罩</span><span>风扇罩</span><span>剃须刀刀头</span><span>吸尘器支架</span><span>吹风机支架</span><span>吹风机风嘴</span><span>油烟机挂钩</span><span>燃气灶支架</span><span>电饭煲内胆</span><span>油烟机排烟管</span><span>生活电器配件</span></div></div>
+        <div class="sec-group"><div class="sec-title">冷柜</div><div class="sec-items"><span>冷柜</span><span>茶叶柜</span><span>单温冰柜</span><span>双温冰柜</span><span>复古冰吧</span><span>客厅冰吧</span><span>彩晶冰柜</span><span>无霜冰柜</span><span>深冷冰柜</span><span>立式冷柜</span><span>嵌入式冰吧</span><span>冷柜风冷无霜</span><span>双温双区冰吧</span><span>风冷无霜冰吧</span><span>风冷无霜冰柜</span></div></div>
+<div class="bottom-placeholder" aria-hidden="true"></div>
+      </div>
+
+      <!-- 家具/家装/家居/厨具 -->
+      <div class="panel" id="cate4">
+        <div class="sec-group"><div class="sec-title">全屋家具</div><div class="sec-items"><span>床</span><span>书架</span><span>床垫</span><span>沙发</span><span>茶几</span><span>衣柜</span><span>阳台</span><span>鞋柜</span><span>餐桌</span><span>餐椅</span><span>五斗柜</span><span>休闲椅</span><span>床头柜</span><span>折叠床</span><span>智能床</span><span>极有家</span><span>梳妆台</span><span>穿衣镜</span><span>置物架</span><span>餐边柜</span><span>书房家具</span><span>卧室家具</span><span>厨房岛台</span><span>实木家具</span><span>客厅家具</span><span>童车童床</span><span>进口家具</span><span>便携桌椅床</span><span>雪尼尔沙发</span><span>零重力沙发</span><span>零靠墙沙发</span><span>餐桌餐边柜</span><span>线下同款家具</span><span>酒店同款床垫</span></div></div>
+        <div class="sec-group"><div class="sec-title">儿童家具</div><div class="sec-items"><span>儿童床</span><span>学习桌</span><span>尿布台</span><span>儿童书架</span><span>儿童桌椅</span><span>儿童衣柜</span><span>儿童餐椅</span><span>玩具收纳</span><span>儿童灯桌一体</span></div></div>
+        <div class="sec-group"><div class="sec-title">办公家具</div><div class="sec-items"><span>会议桌</span><span>会议椅</span><span>办公桌</span><span>办公椅</span><span>培训桌</span><span>大板桌</span><span>大班台</span><span>密集柜</span><span>报刊架</span><span>接待台</span><span>演讲台</span><span>零件柜</span><span>静音仓</span><span>办公柜类</span><span>办公沙发</span><span>屏风隔断</span><span>人体工学椅</span><span>办公升降桌</span></div></div>
+        <div class="sec-group"><div class="sec-title">全屋定制</div><div class="sec-items"><span>门</span><span>地暖</span><span>橱柜</span><span>室内门</span><span>榻榻米</span><span>淋浴房</span><span>定制衣柜</span><span>防盗门窗</span></div></div>
+        <div class="sec-group"><div class="sec-title">建筑材料</div><div class="sec-items"><span>地板</span><span>墙纸</span><span>壁纸</span><span>瓷砖</span><span>美缝剂</span><span>强化地板</span><span>油漆涂料</span><span>涂刷辅料</span><span>防水涂料</span><span>木材/板材</span></div></div>
+        <div class="sec-group"><div class="sec-title">厨房卫浴</div><div class="sec-items"><span>水槽</span><span>浴霸</span><span>马桶</span><span>龙头</span><span>浴室柜</span><span>厨卫挂件</span><span>智能马桶</span><span>淋浴花洒</span><span>智能马桶盖</span></div></div>
+        <div class="sec-group"><div class="sec-title">五金电工</div><div class="sec-items"><span>拉手</span><span>工具箱</span><span>指纹锁</span><span>机械锁</span><span>配电箱</span><span>开关插座</span><span>手动工具</span><span>测量工具</span><span>电动工具</span></div></div>
+        <div class="sec-group"><div class="sec-title">装修设计</div><div class="sec-items"><span>全包装修</span><span>半包装修</span><span>安装服务</span><span>家装设计</span><span>局部装修</span><span>旧房翻新</span><span>装修公司</span></div></div>
+        <div class="sec-group"><div class="sec-title">全屋灯具</div><div class="sec-items"><span>台灯</span><span>吊灯</span><span>手电</span><span>筒灯</span><span>吸顶灯</span><span>庭院灯</span><span>落地灯</span><span>装饰灯</span><span>LED灯</span><span>氛围照明</span></div></div>
+        <div class="sec-group"><div class="sec-title">床上用品</div><div class="sec-items"><span>凉席</span><span>枕头</span><span>毛毯</span><span>蚊帐</span><span>被子</span><span>电热毯</span><span>婚庆用品</span><span>婴童凉席</span><span>婴童床垫</span><span>婴童枕头</span><span>婴童蚊帐</span><span>婴童被子</span><span>床品四件套</span><span>婴童床品套件</span></div></div>
+        <div class="sec-group"><div class="sec-title">居家布艺</div><div class="sec-items"><span>地垫</span><span>地毯</span><span>桌布</span><span>蒲团</span><span>门帘</span><span>沙发垫</span><span>飘窗垫</span><span>抱枕靠垫</span><span>窗帘窗纱</span></div></div>
+        <div class="sec-group"><div class="sec-title">生活日用</div><div class="sec-items"><span>衣架</span><span>香薰</span><span>化妆镜</span><span>洗漱杯</span><span>马桶刷</span><span>净化除味</span><span>火机烟具</span><span>雨伞雨具</span></div></div>
+        <div class="sec-group"><div class="sec-title">收纳用品</div><div class="sec-items"><span>收纳柜</span><span>洞洞板</span><span>手办收纳</span><span>收纳用品</span><span>鞋子收纳</span><span>内衣收纳盒</span><span>化妆品收纳</span><span>真空收纳袋</span></div></div>
+        <div class="sec-group"><div class="sec-title">家居饰品</div><div class="sec-items"><span>油画</span><span>桌面摆件</span><span>节庆用品</span><span>落地摆件</span><span>钟饰壁饰</span><span>现代装饰画</span><span>电表箱装饰画</span></div></div>
+        <div class="sec-group"><div class="sec-title">厨房厨具</div><div class="sec-items"><span>炒锅</span><span>碗碟</span><span>茶具</span><span>酒具</span><span>锅具</span><span>咖啡具</span><span>刀剪菜板</span><span>水具酒具</span></div></div>
+        <div class="sec-group"><div class="sec-title">厨房储物</div><div class="sec-items"><span>油壶</span><span>米桶</span><span>密封罐</span><span>料理盒</span><span>泡酒瓶</span><span>调味品罐</span></div></div>
+        <div class="sec-group"><div class="sec-title">烧烤用具</div><div class="sec-items"><span>锡纸</span><span>烧烤刷</span><span>烧烤夹</span><span>烧烤架</span><span>烧烤炉</span><span>烧烤炭</span><span>烧烤盘</span><span>烧烤网</span></div></div>
+        <div class="sec-group"><div class="sec-title">餐饮用具</div><div class="sec-items"><span>水壶</span><span>水杯</span><span>餐具</span><span>保鲜容器</span><span>一次性餐桌用品</span></div></div>
+<div class="bottom-placeholder" aria-hidden="true"></div>
+      </div>
+
+      <!-- 女装/男装/内衣/配饰 -->
+      <div class="panel" id="cate5">
+        <div class="sec-group"><div class="sec-title">流行女装</div><div class="sec-items"><span>T恤</span><span>卫衣</span><span>外套</span><span>大衣</span><span>毛衣</span><span>短裤</span><span>衬衫</span><span>西服</span><span>西裤</span><span>风衣</span><span>马夹</span><span>休闲裤</span><span>半身裙</span><span>工装裤</span><span>牛仔裤</span><span>直筒裤</span><span>羽绒服</span><span>运动裤</span><span>连衣裙</span><span>针织衫</span><span>商场同款</span><span>当季热卖</span><span>新品女装</span><span>新品推荐</span><span>皮衣/皮草</span></div></div>
+        <div class="sec-group"><div class="sec-title">流行男装</div><div class="sec-items"><span>棉衣</span><span>皮衣</span><span>美颈</span><span>西装</span><span>马甲</span><span>棒球服</span><span>羊绒衫</span><span>护理除菌</span><span>新品男装</span><span>牛仔外套</span><span>纤体塑形</span><span>POLO衫</span><span>手摸/足膜</span></div></div>
+        <div class="sec-group"><div class="sec-title">女士内衣</div><div class="sec-items"><span>聚拢</span><span>家居服</span><span>无钢圈</span><span>丝袜裤袜</span><span>塑身内衣</span><span>女士内裤</span><span>打底背心</span><span>文胸套装</span></div></div>
+        <div class="sec-group"><div class="sec-title">男士内衣</div><div class="sec-items"><span>男袜</span><span>平角裤</span><span>男士内裤</span><span>男士背心</span><span>组合内裤</span><span>男士家居服</span></div></div>
+        <div class="sec-group"><div class="sec-title">服饰配饰</div><div class="sec-items"><span>丝巾</span><span>围巾</span><span>手套</span><span>礼帽</span><span>耳罩</span><span>裤链</span><span>棒球帽</span><span>毛线帽</span><span>渔夫帽</span><span>贝雷帽</span><span>遮阳帽</span><span>防晒袖</span><span>雷锋帽</span><span>女士腰带</span><span>男士腰带</span></div></div>
+        <div class="sec-group"><div class="sec-title">眼镜专区</div><div class="sec-items"><span>偏光</span><span>眼镜框</span><span>蛤蟆镜</span><span>防蓝光</span><span>太阳眼镜</span></div></div>
+        <div class="sec-group"><div class="sec-title">饰品专区</div><div class="sec-items"><span>假发</span><span>发饰</span><span>戒指</span><span>控油</span><span>耳饰</span><span>胸针</span><span>袖扣</span><span>项链</span><span>领带</span><span>打火机</span><span>彩妆套装</span><span>手饰脚饰</span><span>男士香水</span><span>身体护理</span></div></div>
+        <div class="sec-group"><div class="sec-title">钟表专区</div><div class="sec-items"><span>DW</span><span>国表</span><span>天梭</span><span>天王</span><span>座钟</span><span>挂钟</span><span>浪琴</span><span>萧邦</span><span>闹钟</span><span>卡西欧</span><span>日韩表</span><span>欧米茄</span><span>西铁城</span><span>阿玛尼</span><span>儿童手表</span><span>钟表维修</span><span>钟表配件</span></div></div>
+<div class="bottom-placeholder" aria-hidden="true"></div>
+      </div>
+
+      <!-- 女鞋/男鞋/运动/户外 -->
+      <div class="panel" id="cate6">
+        <div class="sec-group"><div class="sec-title">女休闲鞋</div><div class="sec-items"><span>板鞋</span><span>小白鞋</span><span>帆布鞋</span><span>椰子鞋</span><span>网面鞋</span><span>老爹鞋</span><span>高帮鞋</span><span>内增高鞋</span><span>坡跟鞋女</span><span>时尚女鞋</span><span>松糕鞋女</span></div></div>
+        <div class="sec-group"><div class="sec-title">女单鞋</div><div class="sec-items"><span>乐福鞋</span><span>尖头鞋</span><span>平底鞋</span><span>粗跟鞋</span><span>女高跟鞋</span><span>浅口单鞋</span><span>深口单鞋</span><span>玛丽珍鞋</span></div></div>
+        <div class="sec-group"><div class="sec-title">时尚女靴</div><div class="sec-items"><span>踝靴</span><span>雨靴</span><span>休闲靴</span><span>短筒靴</span><span>踝靴女</span><span>过膝靴</span><span>雪地靴</span><span>马丁靴</span><span>高筒靴</span><span>马丁靴女</span><span>袜靴/弹力靴</span><span>切尔西/烟筒靴</span></div></div>
+        <div class="sec-group"><div class="sec-title">男休闲鞋</div><div class="sec-items"><span>豆豆鞋</span><span>鱼嘴鞋</span><span>休闲皮鞋</span><span>新品男鞋</span><span>流行男鞋</span><span>运动护具</span><span>防水台女</span></div></div>
+        <div class="sec-group"><div class="sec-title">时尚男靴</div><div class="sec-items"><span>男商务靴</span><span>男工装靴</span><span>男雪地靴</span><span>男马丁靴</span><span>男切尔西靴</span></div></div>
+        <div class="sec-group"><div class="sec-title">男商务鞋</div><div class="sec-items"><span>冲孔鞋</span><span>德比鞋</span><span>正装鞋</span><span>英伦鞋</span><span>布洛克鞋</span><span>套脚商务鞋</span><span>系带商务鞋</span><span>正装鞋 流行男鞋</span></div></div>
+        <div class="sec-group"><div class="sec-title">运动鞋包</div><div class="sec-items"><span>休闲鞋</span><span>篮球鞋</span><span>训练鞋</span><span>足球鞋</span><span>跑步鞋</span><span>运动包</span><span>运动鞋包</span><span>专项运动鞋</span></div></div>
+        <div class="sec-group"><div class="sec-title">运动服饰</div><div class="sec-items"><span>健身服</span><span>瑜伽裤</span><span>速干衣</span><span>运动内衣</span><span>运动套装</span><span>运动背心</span><span>夹克/风衣</span><span>卫衣/套头衫</span></div></div>
+        <div class="sec-group"><div class="sec-title">健身训练</div><div class="sec-items"><span>哑铃</span><span>倒立机</span><span>健身车</span><span>划船机</span><span>收腹机</span><span>椭圆机</span><span>甩脂机</span><span>跑步机</span><span>踏步机</span><span>健身训练</span><span>动感单车</span><span>瑜伽用品</span><span>舞蹈用品</span></div></div>
+        <div class="sec-group"><div class="sec-title">体育用品</div><div class="sec-items"><span>台球</span><span>排球</span><span>篮球</span><span>网球</span><span>足球</span><span>乒乓球</span><span>田径鞋</span><span>羽毛球</span><span>高尔夫</span><span>棋牌麻将</span><span>民俗运动</span><span>轮滑滑板</span></div></div>
+        <div class="sec-group"><div class="sec-title">游泳用品</div><div class="sec-items"><span>泳帽</span><span>泳镜</span><span>比基尼</span><span>游泳圈</span><span>女士泳衣</span><span>游泳配件</span><span>男士泳衣</span><span>游泳包防水包</span></div></div>
+        <div class="sec-group"><div class="sec-title">户外服装</div><div class="sec-items"><span>冲锋衣</span><span>冲锋裤</span><span>速干裤</span><span>防晒衣</span><span>防晒裤</span><span>一次性内衣裤</span></div></div>
+        <div class="sec-group"><div class="sec-title">户外装备</div><div class="sec-items"><span>背包</span><span>望远镜</span><span>军迷用品</span><span>冲浪潜水</span><span>户外工具</span><span>户外照明</span><span>户外配饰</span><span>极限户外</span><span>滑雪装备</span><span>烧烤用具</span><span>登山攀岩</span><span>野餐用品</span><span>帐篷/垫子</span><span>睡袋/吊床</span></div></div>
+        <div class="sec-group"><div class="sec-title">垂钓用品</div><div class="sec-items"><span>浮漂</span><span>钓竿</span><span>鱼线</span><span>鱼饵</span><span>渔具包</span><span>钓鱼灯</span><span>鱼线轮</span><span>辅助装备</span><span>钓箱钓椅</span><span>钓鱼配件</span></div></div>
+<div class="bottom-placeholder" aria-hidden="true"></div>
+      </div>
+
+      <!-- 汽车/珠宝/文玩/箱包 -->
+      <div class="panel" id="cate7">
+        <div class="sec-group"><div class="sec-title">汽车装饰</div><div class="sec-items"><span>脚垫</span><span>车衣</span><span>后备箱垫</span><span>头枕腰靠</span><span>安全座椅</span><span>座垫座套</span><span>方向盘套</span><span>汽车窗帘</span><span>汽车脚垫</span><span>车载支架</span><span>车钥匙扣</span><span>漆面保护膜</span><span>遮阳/雪挡</span><span>导航/中控膜</span><span>炭包/净化剂</span></div></div>
+        <div class="sec-group"><div class="sec-title">汽车配件</div><div class="sec-items"><span>机油</span><span>车灯</span><span>轮毂</span><span>轮胎</span><span>保险杠</span><span>刹车盘</span><span>微型车</span><span>滤芯器</span><span>火花塞</span><span>车顶架</span><span>雨刮器</span><span>品牌汽车</span><span>小型轿车</span><span>中大型货车</span></div></div>
+        <div class="sec-group"><div class="sec-title">电动车</div><div class="sec-items"><span>平衡车</span><span>电助力车</span><span>电动三轮车</span><span>电动四轮车</span><span>电动摩托车</span><span>电动滑板车</span><span>电动自行车</span><span>电动车头盔</span><span>老年代步车</span><span>电动车挡风被</span></div></div>
+        <div class="sec-group"><div class="sec-title">摩托车</div><div class="sec-items"><span>摩托车</span><span>头盔耳机</span><span>摩托车养护</span><span>摩托车头盔</span><span>摩托车手套</span><span>摩托车护具</span><span>摩托车风镜</span><span>摩托车骑行服</span><span>摩托车骑行鞋</span></div></div>
+        <div class="sec-group"><div class="sec-title">车载电器</div><div class="sec-items"><span>导航仪</span><span>洗车机</span><span>倒车雷达</span><span>对讲电台</span><span>智能驾驶</span><span>车机导航</span><span>车载蓝牙</span><span>安全预警仪</span><span>智能后视镜</span><span>行车记录仪</span><span>车载充电器</span><span>车载净化器</span><span>车载吸尘器</span><span>新能源充电桩</span></div></div>
+        <div class="sec-group"><div class="sec-title">汽车拍卖</div><div class="sec-items"><span>货卡</span><span>MPV</span><span>SUV</span><span>二手车</span><span>法拍车</span><span>低价起拍</span><span>公车处置</span><span>新能源车</span><span>新车特卖</span></div></div>
+        <div class="sec-group"><div class="sec-title">珠宝首饰</div><div class="sec-items"><span>玉吊坠</span><span>玉手镯</span><span>K金项链</span><span>彩宝首饰</span><span>珍珠项链</span><span>珠宝首饰</span><span>钻石戒指</span><span>铂金首饰</span><span>黄金戒指</span><span>黄金手饰</span><span>黄金项链/吊坠</span></div></div>
+        <div class="sec-group"><div class="sec-title">古董文玩</div><div class="sec-items"><span>书法</span><span>书画</span><span>器具</span><span>版画</span><span>玉石</span><span>紫砂</span><span>邮品</span><span>钱币</span><span>手工艺</span><span>水墨画</span><span>古玩杂项</span><span>艺术画册</span></div></div>
+        <div class="sec-group"><div class="sec-title">潮流女包</div><div class="sec-items"><span>礼品</span><span>钱包</span><span>单肩包</span><span>双肩包</span><span>手拿包</span><span>手提包</span><span>斜挎包</span><span>钥匙包</span><span>卡包/零钱包</span></div></div>
+        <div class="sec-group"><div class="sec-title">精品男包</div><div class="sec-items"><span>男士手包</span><span>男士钱包</span><span>卡包名片夹</span><span>商务公文包</span><span>单肩/斜挎包</span></div></div>
+        <div class="sec-group"><div class="sec-title">功能箱包</div><div class="sec-items"><span>书包</span><span>拉杆包</span><span>旅行包</span><span>电脑包</span><span>登山包</span><span>行李箱</span><span>功能箱包</span><span>旅行配件</span><span>休闲运动包</span><span>腰包/胸包</span></div></div>
+        <div class="sec-group"><div class="sec-title">奢侈品</div><div class="sec-items"><span>BALLY</span><span>COACH</span><span>GUCCI</span><span>PRADA</span><span>LV/路易威登</span><span>YSL/圣罗兰</span><span>Chanel/香奈儿</span></div></div>
+        <div class="sec-group"><div class="sec-title">钟表专区</div><div class="sec-items"><span>天王手表</span><span>阿玛尼手表</span></div></div>
+<div class="bottom-placeholder" aria-hidden="true"></div>
+      </div>
+
+      <!-- 食品/生鲜/酒类/健康 -->
+      <div class="panel" id="cate8">
+        <div class="sec-group"><div class="sec-title">粮油调味</div><div class="sec-items"><span>面</span><span>大米</span><span>杂粮</span><span>调味品</span><span>食用油</span><span>南北干货</span><span>方便食品</span><span>有机食品</span><span>烘焙原料</span></div></div>
+        <div class="sec-group"><div class="sec-title">休闲食品</div><div class="sec-items"><span>休闲零食</span><span>休闲食品</span><span>坚果炒货</span><span>肉干肉脯</span><span>营养零食</span><span>蜜饯果干</span><span>进口食品</span><span>饼干蛋糕</span><span>糖/巧克力</span></div></div>
+        <div class="sec-group"><div class="sec-title">饮料冲调</div><div class="sec-items"><span>茶</span><span>咖啡</span><span>牛奶</span><span>酸奶</span><span>饮料</span><span>饮用水</span><span>冲饮谷物</span><span>成人奶粉</span><span>茉莉花茶</span><span>饮料冲调</span><span>咖啡/奶茶</span><span>咖啡机器人</span><span>蜂蜜/蜂产品</span></div></div>
+        <div class="sec-group"><div class="sec-title">新鲜水果</div><div class="sec-items"><span>柚子</span><span>椰子</span><span>榴莲</span><span>橙子</span><span>芒果</span><span>苹果</span><span>火龙果</span><span>百香果</span><span>车厘子</span><span>国产水果</span><span>进口水果</span><span>奇异果/猕猴桃</span></div></div>
+        <div class="sec-group"><div class="sec-title">蔬菜蛋品</div><div class="sec-items"><span>山药</span><span>玉米</span><span>蛋品</span><span>叶菜类</span><span>根茎类</span><span>鲜菌菇</span><span>葱姜蒜椒</span><span>地瓜/红薯</span><span>半加工豆制品</span></div></div>
+        <div class="sec-group"><div class="sec-title">精选肉类</div><div class="sec-items"><span>牛排</span><span>牛肉</span><span>牛腩</span><span>猪肉</span><span>羊肉</span><span>鸡翅</span><span>鸡肉</span><span>鸭肉</span><span>内脏类</span><span>冷鲜肉</span><span>冷藏熟食</span><span>内脏类肉类</span></div></div>
+        <div class="sec-group"><div class="sec-title">海鲜水产</div><div class="sec-items"><span>活鲜</span><span>海参</span><span>虾类</span><span>蟹类</span><span>贝类</span><span>鱼类</span><span>三文鱼</span><span>大闸蟹</span><span>小龙虾</span><span>冷冻饮食</span><span>海产干货</span><span>鱿鱼/章鱼</span></div></div>
+        <div class="sec-group"><div class="sec-title">冷饮冻食</div><div class="sec-items"><span>面点</span><span>低温奶</span><span>冰淇淋</span><span>方便速食</span><span>火锅丸串</span><span>生日蛋糕</span><span>奶酪/黄油</span><span>水饺/馄饨</span><span>汤圆/元宵</span></div></div>
+        <div class="sec-group"><div class="sec-title">中外名酒</div><div class="sec-items"><span>啤酒</span><span>果酒</span><span>洋酒</span><span>白酒</span><span>葡萄酒</span><span>黄酒/养生酒</span><span>收藏酒/陈年老酒</span></div></div>
+        <div class="sec-group"><div class="sec-title">中西药品</div><div class="sec-items"><span>避孕药</span><span>口腔用药</span><span>心脑血管</span><span>感冒咳嗽</span><span>止痛镇痛</span><span>皮肤用药</span><span>眼科用药</span><span>肝胆用药</span><span>肠胃消化</span><span>补气养血</span><span>补肾壮阳</span><span>维生素/钙</span><span>耳鼻喉用药</span><span>风湿骨外伤</span></div></div>
+        <div class="sec-group"><div class="sec-title">营养健康</div><div class="sec-items"><span>玛咖</span><span>童书</span><span>邮币</span><span>青钱柳</span><span>中西药品</span><span>人文图书</span><span>养肝护肝</span><span>增强免疫</span><span>外语学习</span><span>孕产胎教</span><span>字典词典</span><span>改善睡眠</span><span>改善贫血</span><span>教材教辅</span><span>教育培训</span><span>文娱图书</span><span>文学小说</span><span>明目益智</span><span>清咽利喉</span><span>滋补养生</span><span>科学技术</span><span>经管励志</span><span>缓解疲劳</span><span>美容养颜</span><span>考证培训</span><span>考试用书</span><span>肠胃养护</span><span>营养健康</span><span>营养成分</span><span>补肾强身</span><span>语言培训</span><span>调节三高</span><span>骨骼健康</span><span>中小学教辅</span><span>大中专教材</span><span>大学生培训</span><span>生活类图书</span><span>青少年培训</span><span>职业技能培训</span></div></div>
+        <div class="sec-group"><div class="sec-title">保健器械</div><div class="sec-items"><span>拐杖</span><span>日抛</span><span>月抛</span><span>轮椅</span><span>体温计</span><span>制氧机</span><span>助听器</span><span>半年抛</span><span>呼吸机</span><span>心电仪</span><span>润眼液</span><span>理疗仪</span><span>胎心仪</span><span>血压计</span><span>血糖仪</span><span>雾化器</span><span>养生器械</span><span>智能健康</span><span>眼镜配件</span><span>隐形眼镜</span></div></div>
+<div class="bottom-placeholder" aria-hidden="true"></div>
+      </div>
+
+      <!-- 母婴/童装/玩具/宠物 -->
+      <div class="panel" id="cate9">
+        <div class="sec-group"><div class="sec-title">婴童洗护</div><div class="sec-items"><span>玩具</span><span>儿童彩妆</span><span>婴童口腔</span><span>婴童护肤</span><span>婴童洗浴</span><span>婴童清洁</span><span>婴童驱蚊</span><span>家庭清洁</span><span>益智玩具</span><span>婴幼童玩具</span><span>成人纸尿片</span><span>青少年护肤</span><span>青少年洗浴</span><span>响铃/安抚玩具</span><span>成人吸水巾漏尿</span><span>仿真/过家家玩具</span><span>AI/早教/智能玩具</span></div></div>
+        <div class="sec-group"><div class="sec-title">婴儿奶粉</div><div class="sec-items"><span>1段</span><span>2段</span><span>3段</span><span>4段</span><span>孕妈奶粉</span><span>有机奶粉</span><span>特殊配方奶粉</span></div></div>
+        <div class="sec-group"><div class="sec-title">尿裤湿巾</div><div class="sec-items"><span>拉拉裤</span><span>纸尿裤</span><span>婴儿湿巾</span><span>婴童柔巾</span><span>尿裤湿巾</span><span>成人尿裤</span><span>婴童乳霜纸</span><span>成人护理垫</span><span>成人拉拉裤</span><span>成人纸尿裤</span></div></div>
+        <div class="sec-group"><div class="sec-title">喂养用品</div><div class="sec-items"><span>围兜</span><span>吸奶器</span><span>儿童餐具</span><span>奶瓶奶嘴</span><span>婴童水壶</span><span>暖奶消毒</span><span>牙胶安抚</span><span>奶瓶干燥架</span><span>婴童保温杯</span><span>婴童直饮杯</span><span>辅食料理机</span><span>奶瓶盒/奶瓶存储</span></div></div>
+        <div class="sec-group"><div class="sec-title">宝宝辅食</div><div class="sec-items"><span>果泥</span><span>面条</span><span>磨牙棒</span><span>米粉/米糊</span><span>肉松/鱼松</span><span>菜粉/水果粉</span><span>宝宝米/宝宝粥</span></div></div>
+        <div class="sec-group"><div class="sec-title">孕产妇用品</div><div class="sec-items"><span>妈咪包</span><span>孕妇帽</span><span>孕妇袜</span><span>孕妇装</span><span>孕妇裤</span><span>托腹带</span><span>束腹带</span><span>孕妇内裤</span><span>孕妇彩妆</span><span>孕妇文胸</span><span>孕妇背带</span><span>防辐射服</span><span>一次性内裤</span><span>外用蜂蜜露</span><span>孕妇枕/护腰枕</span></div></div>
+        <div class="sec-group"><div class="sec-title">孕产妇营养品</div><div class="sec-items"><span>叶酸</span><span>DHA</span><span>牛初乳</span><span>益生菌</span><span>维生素</span><span>钙铁锌</span><span>鱼肝油</span><span>男士叶酸</span><span>辅酶Q10</span></div></div>
+        <div class="sec-group"><div class="sec-title">哺乳用品</div><div class="sec-items"><span>哺乳枕</span><span>哺乳衣</span><span>哺乳文胸</span><span>防溢乳垫</span><span>孕妇家居服</span><span>母乳储存袋</span></div></div>
+        <div class="sec-group"><div class="sec-title">乳房护理</div><div class="sec-items"><span>乳头矫正</span><span>乳房精油</span><span>乳晕护理</span><span>乳房护理工具</span><span>乳房乳霜/羊脂膏</span></div></div>
+        <div class="sec-group"><div class="sec-title">童车童床</div><div class="sec-items"><span>婴儿床</span><span>学坐椅</span><span>学步车</span><span>扭扭车</span><span>滑板车</span><span>电动车</span><span>自行车</span><span>三轮推车</span><span>四轮推车</span><span>婴儿推车</span><span>推车雨罩</span><span>防撞保护</span><span>双胞胎推车</span><span>婴童床护栏</span><span>摇篮/摇椅</span><span>单杆轻便推车</span><span>宝宝户外手推车</span><span>尿布台/抚触台/护理台</span></div></div>
+        <div class="sec-group"><div class="sec-title">童装童鞋</div><div class="sec-items"><span>凉鞋</span><span>套装</span><span>拖鞋</span><span>棉服</span><span>棉鞋</span><span>皮鞋</span><span>袜子</span><span>裙子</span><span>裤子</span><span>配饰</span><span>靴子</span><span>亲子装</span><span>内衣裤</span><span>演出服</span><span>运动鞋</span><span>婴儿礼盒</span><span>婴童睡袋</span><span>民族服装</span><span>户外运动服</span><span>抱被/抱毯</span><span>衬衫/针织衫</span><span>连体衣/爬服</span></div></div>
+        <div class="sec-group"><div class="sec-title">玩具潮玩</div><div class="sec-items"><span>口琴</span><span>吉他</span><span>潮玩</span><span>钢琴</span><span>玩具枪</span><span>电子琴</span><span>电钢琴</span><span>军事积木</span><span>减压玩具</span><span>动漫玩具</span><span>娃娃玩具</span><span>教学乐器</span><span>模型玩具</span><span>毛绒玩具</span><span>潮流盲盒</span><span>积木拼插</span><span>积木拼装</span><span>静态模型</span><span>高达模型</span><span>其他乐器配件</span><span>民族弹拨乐器</span><span>民族打击乐器</span><span>民族拉弦乐器</span><span>西洋管弦乐器</span><span>遥控电动玩具</span><span>跳舞毯/游戏毯</span><span>魔方解锁/迷宫</span></div></div>
+        <div class="sec-group"><div class="sec-title">宠物食品</div><div class="sec-items"><span>狗粮</span><span>猫粮</span><span>宠物零食</span><span>小宠食品</span><span>水族食品</span><span>狗狗罐头</span><span>猫咪罐头</span></div></div>
+        <div class="sec-group"><div class="sec-title">宠物玩具</div><div class="sec-items"><span>狗玩具</span><span>猫玩具</span><span>小宠玩具</span><span>智能玩具</span><span>训练用具</span><span>鸟类玩具</span></div></div>
+        <div class="sec-group"><div class="sec-title">宠物日用</div><div class="sec-items"><span>尿垫</span><span>猫砂</span><span>狗厕所</span><span>猫狗窝</span><span>猫砂盆</span><span>宠物生活</span><span>食具水具</span><span>鱼缸/水族箱</span></div></div>
+        <div class="sec-group"><div class="sec-title">宠物服饰</div><div class="sec-items"><span>衣服</span><span>鞋子</span><span>帽子/领结</span><span>颈圈/项圈</span></div></div>
+<div class="bottom-placeholder" aria-hidden="true"></div>
+      </div>
+
+      <!-- 技能/卡券/潮玩 -->
+      <div class="panel" id="cate10">
+        <div class="sec-group"><div class="sec-title">家政服务</div><div class="sec-items"><span>保姆</span><span>搬家</span><span>月嫂</span><span>家政保洁</span><span>清洗保养</span><span>维修服务</span><span>特色维修服务</span></div></div>
+        <div class="sec-group"><div class="sec-title">跑腿代办</div><div class="sec-items"><span>代驾</span><span>代排队</span><span>同城服务</span><span>拼单助力</span></div></div>
+        <div class="sec-group"><div class="sec-title">定制设计</div><div class="sec-items"><span>修图</span><span>建模</span><span>动画设计</span><span>头像约稿</span><span>文案撰写</span><span>服装设计</span><span>海报设计</span><span>硬装设计</span><span>视频剪辑</span><span>ppt制作</span></div></div>
+        <div class="sec-group"><div class="sec-title">上门回收</div><div class="sec-items"><span>二手奢品</span><span>家具回收</span><span>废品回收</span><span>手机回收</span><span>旧衣回收</span><span>电脑回收</span><span>黄金回收</span><span>二手苹果手机</span></div></div>
+        <div class="sec-group"><div class="sec-title">技能培训</div><div class="sec-items"><span>书法教学</span><span>健身指导</span><span>养生指导</span><span>声乐指导</span><span>形象管理</span><span>烹饪教学</span><span>绘画教学</span><span>设计教学</span><span>ppt教学</span><span>office教学</span></div></div>
+        <div class="sec-group"><div class="sec-title">餐饮美食</div><div class="sec-items"><span>咖啡券</span><span>外卖券</span><span>奶茶券</span><span>必胜客</span><span>火锅券</span><span>肯德基</span><span>麦当劳</span></div></div>
+        <div class="sec-group"><div class="sec-title">会员账号</div><div class="sec-items"><span>游戏充值</span><span>网盘会员</span><span>视频会员</span><span>话费充值</span><span>读书会员</span><span>音乐会员</span><span>音频会员</span><span>qq充值/直播充值游戏/视频服务</span></div></div>
+        <div class="sec-group"><div class="sec-title">便民服务</div><div class="sec-items"><span>京东卡</span><span>代金卡</span><span>健身卡</span><span>加油卡</span><span>游泳卡</span><span>电影票</span><span>美容卡</span><span>国内机票</span><span>景点门票</span><span>机票套餐</span><span>演出门票</span><span>网约车券</span><span>丽人/养生</span><span>交通出行机票</span><span>国际机票预订</span><span>旅游景点门票</span><span>酒店服务机器人</span><span>音乐会演出票务</span></div></div>
+        <div class="sec-group"><div class="sec-title">手办模玩</div><div class="sec-items"><span>吧唧</span><span>手办</span><span>痛包</span><span>盲盒</span><span>车模</span><span>人偶公仔</span><span>扭蛋食玩</span><span>明星小卡</span><span>棉花娃娃</span><span>棋牌桌游</span><span>BJD娃娃</span></div></div>
+        <div class="sec-group"><div class="sec-title">四坑</div><div class="sec-items"><span>JK</span><span>汉服</span><span>Lolita</span><span>Cosplay</span></div></div>
+<div class="bottom-placeholder" aria-hidden="true"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="qrc://qtwebchannel/qwebchannel.js"></script>
+  <script>
+    (function() {
+      var primary = document.querySelectorAll('.primary-btn');
+      var panels = document.querySelectorAll('.panel');
+      primary[0].classList.add('active');
+      if (panels[0]) panels[0].classList.add('active');
+      primary.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          var id = this.getAttribute('data-id');
+          primary.forEach(function(b) { b.classList.remove('active'); });
+          panels.forEach(function(p) { p.classList.remove('active'); });
+          this.classList.add('active');
+          var panel = document.getElementById(id);
+          if (panel) panel.classList.add('active');
+        });
+      });
+      // 与宿主程序通信：双击关键字加入采集队列（沿用下方设置的采集条件）
+      function initChannel() {
+        if (typeof qt === 'undefined' || !qt.webChannelTransport) {
+          setTimeout(initChannel, 50);
+          return;
+        }
+        try {
+          new QWebChannel(qt.webChannelTransport, function(channel) {
+            window.collectBridge = channel.objects.collectBridge;
+          });
+        } catch (e) {}
+      }
+      initChannel();
+      var toast = document.getElementById('copyToast');
+      function showCopyToast() {
+        if (toast) {
+          toast.classList.add('show');
+          clearTimeout(window._copyToastT);
+          window._copyToastT = setTimeout(function() { toast.classList.remove('show'); }, 1200);
+        }
+      }
+      function copyKeywordToClipboard(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(showCopyToast).catch(fallbackCopy);
+        } else {
+          fallbackCopy();
+        }
+        function fallbackCopy() {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand('copy');
+            showCopyToast();
+          } catch (e) {}
+          document.body.removeChild(ta);
+        }
+      }
+      document.querySelectorAll('.sec-items span, .sec-title').forEach(function(el) {
+        var isKeyword = el.parentElement && el.parentElement.classList.contains('sec-items');
+        el.setAttribute('title', isKeyword ? '单击复制关键字，双击加入采集队列' : '双击加入采集队列');
+        el.style.cursor = 'pointer';
+        if (isKeyword) {
+          el.addEventListener('click', function() {
+            var kw = this.textContent.trim();
+            if (kw) copyKeywordToClipboard(kw);
+          });
+        }
+        el.addEventListener('dblclick', function() {
+          var kw = this.textContent.trim();
+          if (kw && window.collectBridge) {
+            try { window.collectBridge.addKeywordToQueue(kw); } catch (e) {}
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

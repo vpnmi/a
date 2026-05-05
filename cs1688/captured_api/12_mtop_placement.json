@@ -1,0 +1,9 @@
+{
+  "api": "mtop.1688.pc.plugin.placement.decision.batchget",
+  "data": {},
+  "ret": [
+    "EXCEPTION::内部异常"
+  ],
+  "traceId": "213e032d17737742675513362e1ac9",
+  "v": "1.0"
+}

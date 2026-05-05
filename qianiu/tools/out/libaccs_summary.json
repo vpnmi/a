@@ -1,0 +1,63 @@
+{
+  "file": "D:\\软件安装\\千牛\\9.91.00N\\libaccs.dll",
+  "base": 6442450944,
+  "exports_count": 19,
+  "imports_dlls": [
+    "pthreadvc2.dll",
+    "wtnet.dll",
+    "tbb.dll",
+    "zlibwapi.dll",
+    "kernel32.dll",
+    "advapi32.dll",
+    "ole32.dll",
+    "oleaut32.dll",
+    "msvcp140.dll",
+    "shlwapi.dll",
+    "wininet.dll",
+    "version.dll",
+    "sensapi.dll",
+    "ws2_32.dll",
+    "vcruntime140_1.dll",
+    "vcruntime140.dll",
+    "api-ms-win-crt-heap-l1-1-0.dll",
+    "api-ms-win-crt-string-l1-1-0.dll",
+    "api-ms-win-crt-runtime-l1-1-0.dll",
+    "api-ms-win-crt-stdio-l1-1-0.dll",
+    "api-ms-win-crt-time-l1-1-0.dll",
+    "api-ms-win-crt-utility-l1-1-0.dll",
+    "api-ms-win-crt-convert-l1-1-0.dll"
+  ],
+  "interesting_imports": [
+    "wininet.dll",
+    "ws2_32.dll"
+  ],
+  "rtti_total": 41,
+  "im_classes": [
+    ".?AV?$_Func_impl_no_alloc@V?$_Binder@U_Unforced@std@@A6AXPEAUAccsDataEntity@@@ZAEAPEAU3@@std@@X$$V@std@@",
+    ".?AV?$_Func_impl_no_alloc@V?$_Binder@U_Unforced@std@@A6AXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@ZAEAV32@@std@@X$$V@std@@",
+    ".?AV?$_Func_impl_no_alloc@V?$_Binder@U_Unforced@std@@A6AXXZ$$V@std@@X$$V@std@@",
+    ".?AVAccsDimensionSetRef@@",
+    ".?AVAccsDimensionValueSetRef@@",
+    ".?AVDimensionSet@IAccsStatistics@@",
+    ".?AVDimensionValueSet@IAccsStatistics@@"
+  ],
+  "im_export_candidates": [
+    {
+      "rva": 10064,
+      "name": "?registerPushCb@ACCSClient@@QEAAXPEBDPEAVMessageReceiveCallback@@@Z"
+    },
+    {
+      "rva": 14496,
+      "name": "?sendRequest@ACCSClient@@QEAA_JPEAVARequest@@@Z"
+    },
+    {
+      "rva": 16928,
+      "name": "?getBaseSignUrl@ACCSClient@@SAPEBDPEBD@Z"
+    }
+  ],
+  "mtop_apis": [],
+  "urls": [
+    "https://%s:%d/accs/auth?1=%s&2=%s&3=%s&5=1&8=%d&13=%s&17=%d",
+    "https://www.taobao.com"
+  ]
+}

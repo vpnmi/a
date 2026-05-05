@@ -1,0 +1,1089 @@
+[*] attach pid=53976  marker='QNRECON-V29-VTABLEMARKER-13579'
+[*] log=c:\Users\li\Desktop\curosr\qianiu\tools\out\vtable_53976_v29_1777423402.log
+[*] set_marker: {'ok': True, 'marker': 'QNRECON-V29-VTABLEMARKER-13579'}
+
+>>>> phase: idle  (20s)
+     什么都不做
+     [idle] 10s elapsed...
+     [idle] 20s elapsed...
+<<<< phase done: idle  fire counts: {}
+
+>>>> phase: send-out  (25s)
+     店铺号给客户发 1-2 条任意消息
+     [send-out] 10s elapsed...
+     [send-out] 20s elapsed...
+     [send-out] 25s elapsed...
+<<<< phase done: send-out  fire counts: {}
+
+>>>> phase: recv-in  (60s)
+     ★ 第二个号给店铺逐字发: QNRECON-V29-VTABLEMARKER-13579
+     vtable slot 在这里 fire = 入站咽喉真正定位
+     [recv-in] 10s elapsed...
+     [recv-in] 20s elapsed...
+     [recv-in] 30s elapsed...
+     [recv-in] 40s elapsed...
+     [recv-in] 50s elapsed...
+     [recv-in] 60s elapsed...
+<<<< phase done: recv-in  fire counts: {}
+
+========== final snapshot ==========
+cbCandidates(发现的 cb 对象 + vtable):
+[
+  {
+    "cbObjOffset": "0x948",
+    "cbObj": "0x26911767bb0",
+    "vptr": "0x7ffa2a6e8160",
+    "vtable": "aim.dll+0x588160",
+    "slotCount": 12,
+    "slots": [
+      {
+        "idx": 0,
+        "fn": "aim.dll+0x360660",
+        "prologue": "48895c240848896c2410488974241857"
+      },
+      {
+        "idx": 1,
+        "fn": "aim.dll+0x376bb0",
+        "prologue": "e95398386690488b8900010000488bda"
+      },
+      {
+        "idx": 2,
+        "fn": "aim.dll+0x376bd0",
+        "prologue": "e93399386690488b8900010000488bda"
+      },
+      {
+        "idx": 3,
+        "fn": "aim.dll+0x5ba2e0",
+        "prologue": "e9236314669000000000000000896900"
+      },
+      {
+        "idx": 4,
+        "fn": "aim.dll+0x37ac60",
+        "prologue": "4883c108e94713ffffcccccccccccccc"
+      },
+      {
+        "idx": 5,
+        "fn": "aim.dll+0x37ac10",
+        "prologue": "48895c2408574883ec20488bd9b91000"
+      },
+      {
+        "idx": 6,
+        "fn": "aim.dll+0x2b9ad0",
+        "prologue": "48895c2408574883ec20488bd98bfa48"
+      },
+      {
+        "idx": 7,
+        "fn": "aim.dll+0x5bb4b8",
+        "prologue": "01000000000000000000000050c66900"
+      },
+      {
+        "idx": 8,
+        "fn": "aim.dll+0x2f1c0",
+        "prologue": "488b41104883c11033d248ff20cccccc"
+      },
+      {
+        "idx": 9,
+        "fn": "aim.dll+0xf520",
+        "prologue": "e9e3116f66488b01ba0100000048ff60"
+      },
+      {
+        "idx": 10,
+        "fn": "aim.dll+0x37c440",
+        "prologue": "40534883ec20488d0553bd2000488bd9"
+      },
+      {
+        "idx": 11,
+        "fn": "aim.dll+0x11f0",
+        "prologue": "33c0c3cccccccccccccccccccccccccc"
+      }
+    ]
+  },
+  {
+    "cbObjOffset": "0x950",
+    "cbObj": "0x26911767ba0",
+    "vptr": "0x7ffa2a6ead58",
+    "vtable": "aim.dll+0x58ad58",
+    "slotCount": 12,
+    "slots": [
+      {
+        "idx": 0,
+        "fn": "aim.dll+0x2f1c0",
+        "prologue": "488b41104883c11033d248ff20cccccc"
+      },
+      {
+        "idx": 1,
+        "fn": "aim.dll+0xf520",
+        "prologue": "e9e3116f66488b01ba0100000048ff60"
+      },
+      {
+        "idx": 2,
+        "fn": "aim.dll+0x3ca880",
+        "prologue": "e9835f336690488d05cb041c00488bd9"
+      },
+      {
+        "idx": 3,
+        "fn": "aim.dll+0x11f0",
+        "prologue": "33c0c3cccccccccccccccccccccccccc"
+      },
+      {
+        "idx": 4,
+        "fn": "aim.dll+0x5bc038",
+        "prologue": "01000000000000000000000000986a00"
+      },
+      {
+        "idx": 5,
+        "fn": "aim.dll+0x3c3d00",
+        "prologue": "4883c108e9e76effffcccccccccccccc"
+      },
+      {
+        "idx": 6,
+        "fn": "aim.dll+0x3c3ca0",
+        "prologue": "40534883ec20488bd9b920000000e84d"
+      },
+      {
+        "idx": 7,
+        "fn": "aim.dll+0x116d0",
+        "prologue": "40574883ec2048895c2430488bf9488b"
+      },
+      {
+        "idx": 8,
+        "fn": "aim.dll+0x5bef20",
+        "prologue": "010000000000000000000000e0176a00"
+      },
+      {
+        "idx": 9,
+        "fn": "aim.dll+0x5079a6",
+        "prologue": "ff2544fc0500ff2546fc0500ff2558fc"
+      },
+      {
+        "idx": 10,
+        "fn": "aim.dll+0x5079a6",
+        "prologue": "ff2544fc0500ff2546fc0500ff2558fc"
+      },
+      {
+        "idx": 11,
+        "fn": "aim.dll+0x3c11a0",
+        "prologue": "40534883ec20488d05f39b1c00488bd9"
+      }
+    ]
+  },
+  {
+    "cbObjOffset": "0x958",
+    "cbObj": "0x26911767bb0",
+    "vptr": "0x7ffa2a6e8160",
+    "vtable": "aim.dll+0x588160",
+    "slotCount": 12,
+    "slots": [
+      {
+        "idx": 0,
+        "fn": "aim.dll+0x360660",
+        "prologue": "48895c240848896c2410488974241857"
+      },
+      {
+        "idx": 1,
+        "fn": "aim.dll+0x376bb0",
+        "prologue": "e95398386690488b8900010000488bda"
+      },
+      {
+        "idx": 2,
+        "fn": "aim.dll+0x376bd0",
+        "prologue": "e93399386690488b8900010000488bda"
+      },
+      {
+        "idx": 3,
+        "fn": "aim.dll+0x5ba2e0",
+        "prologue": "e9236314669000000000000000896900"
+      },
+      {
+        "idx": 4,
+        "fn": "aim.dll+0x37ac60",
+        "prologue": "4883c108e94713ffffcccccccccccccc"
+      },
+      {
+        "idx": 5,
+        "fn": "aim.dll+0x37ac10",
+        "prologue": "48895c2408574883ec20488bd9b91000"
+      },
+      {
+        "idx": 6,
+        "fn": "aim.dll+0x2b9ad0",
+        "prologue": "48895c2408574883ec20488bd98bfa48"
+      },
+      {
+        "idx": 7,
+        "fn": "aim.dll+0x5bb4b8",
+        "prologue": "01000000000000000000000050c66900"
+      },
+      {
+        "idx": 8,
+        "fn": "aim.dll+0x2f1c0",
+        "prologue": "488b41104883c11033d248ff20cccccc"
+      },
+      {
+        "idx": 9,
+        "fn": "aim.dll+0xf520",
+        "prologue": "e9e3116f66488b01ba0100000048ff60"
+      },
+      {
+        "idx": 10,
+        "fn": "aim.dll+0x37c440",
+        "prologue": "40534883ec20488d0553bd2000488bd9"
+      },
+      {
+        "idx": 11,
+        "fn": "aim.dll+0x11f0",
+        "prologue": "33c0c3cccccccccccccccccccccccccc"
+      }
+    ]
+  },
+  {
+    "cbObjOffset": "0xa68",
+    "cbObj": "0x26911767bb0",
+    "vptr": "0x7ffa2a6e8160",
+    "vtable": "aim.dll+0x588160",
+    "slotCount": 12,
+    "slots": [
+      {
+        "idx": 0,
+        "fn": "aim.dll+0x360660",
+        "prologue": "48895c240848896c2410488974241857"
+      },
+      {
+        "idx": 1,
+        "fn": "aim.dll+0x376bb0",
+        "prologue": "e95398386690488b8900010000488bda"
+      },
+      {
+        "idx": 2,
+        "fn": "aim.dll+0x376bd0",
+        "prologue": "e93399386690488b8900010000488bda"
+      },
+      {
+        "idx": 3,
+        "fn": "aim.dll+0x5ba2e0",
+        "prologue": "e9236314669000000000000000896900"
+      },
+      {
+        "idx": 4,
+        "fn": "aim.dll+0x37ac60",
+        "prologue": "4883c108e94713ffffcccccccccccccc"
+      },
+      {
+        "idx": 5,
+        "fn": "aim.dll+0x37ac10",
+        "prologue": "48895c2408574883ec20488bd9b91000"
+      },
+      {
+        "idx": 6,
+        "fn": "aim.dll+0x2b9ad0",
+        "prologue": "48895c2408574883ec20488bd98bfa48"
+      },
+      {
+        "idx": 7,
+        "fn": "aim.dll+0x5bb4b8",
+        "prologue": "01000000000000000000000050c66900"
+      },
+      {
+        "idx": 8,
+        "fn": "aim.dll+0x2f1c0",
+        "prologue": "488b41104883c11033d248ff20cccccc"
+      },
+      {
+        "idx": 9,
+        "fn": "aim.dll+0xf520",
+        "prologue": "e9e3116f66488b01ba0100000048ff60"
+      },
+      {
+        "idx": 10,
+        "fn": "aim.dll+0x37c440",
+        "prologue": "40534883ec20488d0553bd2000488bd9"
+      },
+      {
+        "idx": 11,
+        "fn": "aim.dll+0x11f0",
+        "prologue": "33c0c3cccccccccccccccccccccccccc"
+      }
+    ]
+  },
+  {
+    "cbObjOffset": "0xa70",
+    "cbObj": "0x26911767ba0",
+    "vptr": "0x7ffa2a6ead58",
+    "vtable": "aim.dll+0x58ad58",
+    "slotCount": 12,
+    "slots": [
+      {
+        "idx": 0,
+        "fn": "aim.dll+0x2f1c0",
+        "prologue": "488b41104883c11033d248ff20cccccc"
+      },
+      {
+        "idx": 1,
+        "fn": "aim.dll+0xf520",
+        "prologue": "e9e3116f66488b01ba0100000048ff60"
+      },
+      {
+        "idx": 2,
+        "fn": "aim.dll+0x3ca880",
+        "prologue": "e9835f336690488d05cb041c00488bd9"
+      },
+      {
+        "idx": 3,
+        "fn": "aim.dll+0x11f0",
+        "prologue": "33c0c3cccccccccccccccccccccccccc"
+      },
+      {
+        "idx": 4,
+        "fn": "aim.dll+0x5bc038",
+        "prologue": "01000000000000000000000000986a00"
+      },
+      {
+        "idx": 5,
+        "fn": "aim.dll+0x3c3d00",
+        "prologue": "4883c108e9e76effffcccccccccccccc"
+      },
+      {
+        "idx": 6,
+        "fn": "aim.dll+0x3c3ca0",
+        "prologue": "40534883ec20488bd9b920000000e84d"
+      },
+      {
+        "idx": 7,
+        "fn": "aim.dll+0x116d0",
+        "prologue": "40574883ec2048895c2430488bf9488b"
+      },
+      {
+        "idx": 8,
+        "fn": "aim.dll+0x5bef20",
+        "prologue": "010000000000000000000000e0176a00"
+      },
+      {
+        "idx": 9,
+        "fn": "aim.dll+0x5079a6",
+        "prologue": "ff2544fc0500ff2546fc0500ff2558fc"
+      },
+      {
+        "idx": 10,
+        "fn": "aim.dll+0x5079a6",
+        "prologue": "ff2544fc0500ff2546fc0500ff2558fc"
+      },
+      {
+        "idx": 11,
+        "fn": "aim.dll+0x3c11a0",
+        "prologue": "40534883ec20488d05f39b1c00488bd9"
+      }
+    ]
+  },
+  {
+    "cbObjOffset": "0xa78",
+    "cbObj": "0x26911767bb0",
+    "vptr": "0x7ffa2a6e8160",
+    "vtable": "aim.dll+0x588160",
+    "slotCount": 12,
+    "slots": [
+      {
+        "idx": 0,
+        "fn": "aim.dll+0x360660",
+        "prologue": "48895c240848896c2410488974241857"
+      },
+      {
+        "idx": 1,
+        "fn": "aim.dll+0x376bb0",
+        "prologue": "e95398386690488b8900010000488bda"
+      },
+      {
+        "idx": 2,
+        "fn": "aim.dll+0x376bd0",
+        "prologue": "e93399386690488b8900010000488bda"
+      },
+      {
+        "idx": 3,
+        "fn": "aim.dll+0x5ba2e0",
+        "prologue": "e9236314669000000000000000896900"
+      },
+      {
+        "idx": 4,
+        "fn": "aim.dll+0x37ac60",
+        "prologue": "4883c108e94713ffffcccccccccccccc"
+      },
+      {
+        "idx": 5,
+        "fn": "aim.dll+0x37ac10",
+        "prologue": "48895c2408574883ec20488bd9b91000"
+      },
+      {
+        "idx": 6,
+        "fn": "aim.dll+0x2b9ad0",
+        "prologue": "48895c2408574883ec20488bd98bfa48"
+      },
+      {
+        "idx": 7,
+        "fn": "aim.dll+0x5bb4b8",
+        "prologue": "01000000000000000000000050c66900"
+      },
+      {
+        "idx": 8,
+        "fn": "aim.dll+0x2f1c0",
+        "prologue": "488b41104883c11033d248ff20cccccc"
+      },
+      {
+        "idx": 9,
+        "fn": "aim.dll+0xf520",
+        "prologue": "e9e3116f66488b01ba0100000048ff60"
+      },
+      {
+        "idx": 10,
+        "fn": "aim.dll+0x37c440",
+        "prologue": "40534883ec20488d0553bd2000488bd9"
+      },
+      {
+        "idx": 11,
+        "fn": "aim.dll+0x11f0",
+        "prologue": "33c0c3cccccccccccccccccccccccccc"
+      }
+    ]
+  },
+  {
+    "cbObjOffset": "0x1028",
+    "cbObj": "0x26906dc6830",
+    "vptr": "0x7ffa2aee0cd8",
+    "vtable": "MessageSDKBiz.dll+0x690cd8",
+    "slotCount": 2,
+    "slots": [
+      {
+        "idx": 0,
+        "fn": "MessageSDKBiz.dll+0xfab5",
+        "prologue": "e922923e00e975b02100e904775700e9"
+      },
+      {
+        "idx": 1,
+        "fn": "MessageSDKBiz.dll+0x10d0c",
+        "prologue": "e99f9f3e00e9c6d71800e9b5cd1900e9"
+      }
+    ]
+  },
+  {
+    "cbObjOffset": "0x1030",
+    "cbObj": "0x26906dc6820",
+    "vptr": "0x7ffa2aee2dd8",
+    "vtable": "MessageSDKBiz.dll+0x692dd8",
+    "slotCount": 4,
+    "slots": [
+      {
+        "idx": 0,
+        "fn": "MessageSDKBiz.dll+0x8ffd",
+        "prologue": "e9620d4000e985b42000e99c1b1e00e9"
+      },
+      {
+        "idx": 1,
+        "fn": "MessageSDKBiz.dll+0x6f19",
+        "prologue": "e9622d4000e9253a1700e9586b0c00e9"
+      },
+      {
+        "idx": 2,
+        "fn": "MessageSDKBiz.dll+0xe98a",
+        "prologue": "e98da23e00e980813700e9eb661600e9"
+      },
+      {
+        "idx": 3,
+        "fn": "MessageSDKBiz.dll+0x3de1",
+        "prologue": "e9ba900400e97dbf2c00e928c42800e9"
+      }
+    ]
+  },
+  {
+    "cbObjOffset": "0x1038",
+    "cbObj": "0x26906dc6830",
+    "vptr": "0x7ffa2aee0cd8",
+    "vtable": "MessageSDKBiz.dll+0x690cd8",
+    "slotCount": 2,
+    "slots": [
+      {
+        "idx": 0,
+        "fn": "MessageSDKBiz.dll+0xfab5",
+        "prologue": "e922923e00e975b02100e904775700e9"
+      },
+      {
+        "idx": 1,
+        "fn": "MessageSDKBiz.dll+0x10d0c",
+        "prologue": "e99f9f3e00e9c6d71800e9b5cd1900e9"
+      }
+    ]
+  },
+  {
+    "cbObjOffset": "0x10c8",
+    "cbObj": "0x26906dc6830",
+    "vptr": "0x7ffa2aee0cd8",
+    "vtable": "MessageSDKBiz.dll+0x690cd8",
+    "slotCount": 2,
+    "slots": [
+      {
+        "idx": 0,
+        "fn": "MessageSDKBiz.dll+0xfab5",
+        "prologue": "e922923e00e975b02100e904775700e9"
+      },
+      {
+        "idx": 1,
+        "fn": "MessageSDKBiz.dll+0x10d0c",
+        "prologue": "e99f9f3e00e9c6d71800e9b5cd1900e9"
+      }
+    ]
+  },
+  {
+    "cbObjOffset": "0x10d0",
+    "cbObj": "0x26906dc6820",
+    "vptr": "0x7ffa2aee2dd8",
+    "vtable": "MessageSDKBiz.dll+0x692dd8",
+    "slotCount": 4,
+    "slots": [
+      {
+        "idx": 0,
+        "fn": "MessageSDKBiz.dll+0x8ffd",
+        "prologue": "e9620d4000e985b42000e99c1b1e00e9"
+      },
+      {
+        "idx": 1,
+        "fn": "MessageSDKBiz.dll+0x6f19",
+        "prologue": "e9622d4000e9253a1700e9586b0c00e9"
+      },
+      {
+        "idx": 2,
+        "fn": "MessageSDKBiz.dll+0xe98a",
+        "prologue": "e98da23e00e980813700e9eb661600e9"
+      },
+      {
+        "idx": 3,
+        "fn": "MessageSDKBiz.dll+0x3de1",
+        "prologue": "e9ba900400e97dbf2c00e928c42800e9"
+      }
+    ]
+  },
+  {
+    "cbObjOffset": "0x10d8",
+    "cbObj": "0x26906dc6830",
+    "vptr": "0x7ffa2aee0cd8",
+    "vtable": "MessageSDKBiz.dll+0x690cd8",
+    "slotCount": 2,
+    "slots": [
+      {
+        "idx": 0,
+        "fn": "MessageSDKBiz.dll+0xfab5",
+        "prologue": "e922923e00e975b02100e904775700e9"
+      },
+      {
+        "idx": 1,
+        "fn": "MessageSDKBiz.dll+0x10d0c",
+        "prologue": "e99f9f3e00e9c6d71800e9b5cd1900e9"
+      }
+    ]
+  },
+  {
+    "cbObjOffset": "0x1208",
+    "cbObj": "0x26906dc6830",
+    "vptr": "0x7ffa2aee0cd8",
+    "vtable": "MessageSDKBiz.dll+0x690cd8",
+    "slotCount": 2,
+    "slots": [
+      {
+        "idx": 0,
+        "fn": "MessageSDKBiz.dll+0xfab5",
+        "prologue": "e922923e00e975b02100e904775700e9"
+      },
+      {
+        "idx": 1,
+        "fn": "MessageSDKBiz.dll+0x10d0c",
+        "prologue": "e99f9f3e00e9c6d71800e9b5cd1900e9"
+      }
+    ]
+  },
+  {
+    "cbObjOffset": "0x1210",
+    "cbObj": "0x26906dc6820",
+    "vptr": "0x7ffa2aee2dd8",
+    "vtable": "MessageSDKBiz.dll+0x692dd8",
+    "slotCount": 4,
+    "slots": [
+      {
+        "idx": 0,
+        "fn": "MessageSDKBiz.dll+0x8ffd",
+        "prologue": "e9620d4000e985b42000e99c1b1e00e9"
+      },
+      {
+        "idx": 1,
+        "fn": "MessageSDKBiz.dll+0x6f19",
+        "prologue": "e9622d4000e9253a1700e9586b0c00e9"
+      },
+      {
+        "idx": 2,
+        "fn": "MessageSDKBiz.dll+0xe98a",
+        "prologue": "e98da23e00e980813700e9eb661600e9"
+      },
+      {
+        "idx": 3,
+        "fn": "MessageSDKBiz.dll+0x3de1",
+        "prologue": "e9ba900400e97dbf2c00e928c42800e9"
+      }
+    ]
+  },
+  {
+    "cbObjOffset": "0x1218",
+    "cbObj": "0x26906dc6830",
+    "vptr": "0x7ffa2aee0cd8",
+    "vtable": "MessageSDKBiz.dll+0x690cd8",
+    "slotCount": 2,
+    "slots": [
+      {
+        "idx": 0,
+        "fn": "MessageSDKBiz.dll+0xfab5",
+        "prologue": "e922923e00e975b02100e904775700e9"
+      },
+      {
+        "idx": 1,
+        "fn": "MessageSDKBiz.dll+0x10d0c",
+        "prologue": "e99f9f3e00e9c6d71800e9b5cd1900e9"
+      }
+    ]
+  },
+  {
+    "cbObjOffset": "0x1348",
+    "cbObj": "0x26906dc6830",
+    "vptr": "0x7ffa2aee0cd8",
+    "vtable": "MessageSDKBiz.dll+0x690cd8",
+    "slotCount": 2,
+    "slots": [
+      {
+        "idx": 0,
+        "fn": "MessageSDKBiz.dll+0xfab5",
+        "prologue": "e922923e00e975b02100e904775700e9"
+      },
+      {
+        "idx": 1,
+        "fn": "MessageSDKBiz.dll+0x10d0c",
+        "prologue": "e99f9f3e00e9c6d71800e9b5cd1900e9"
+      }
+    ]
+  },
+  {
+    "cbObjOffset": "0x1350",
+    "cbObj": "0x26906dc6820",
+    "vptr": "0x7ffa2aee2dd8",
+    "vtable": "MessageSDKBiz.dll+0x692dd8",
+    "slotCount": 4,
+    "slots": [
+      {
+        "idx": 0,
+        "fn": "MessageSDKBiz.dll+0x8ffd",
+        "prologue": "e9620d4000e985b42000e99c1b1e00e9"
+      },
+      {
+        "idx": 1,
+        "fn": "MessageSDKBiz.dll+0x6f19",
+        "prologue": "e9622d4000e9253a1700e9586b0c00e9"
+      },
+      {
+        "idx": 2,
+        "fn": "MessageSDKBiz.dll+0xe98a",
+        "prologue": "e98da23e00e980813700e9eb661600e9"
+      },
+      {
+        "idx": 3,
+        "fn": "MessageSDKBiz.dll+0x3de1",
+        "prologue": "e9ba900400e97dbf2c00e928c42800e9"
+      }
+    ]
+  },
+  {
+    "cbObjOffset": "0x1358",
+    "cbObj": "0x26906dc6830",
+    "vptr": "0x7ffa2aee0cd8",
+    "vtable": "MessageSDKBiz.dll+0x690cd8",
+    "slotCount": 2,
+    "slots": [
+      {
+        "idx": 0,
+        "fn": "MessageSDKBiz.dll+0xfab5",
+        "prologue": "e922923e00e975b02100e904775700e9"
+      },
+      {
+        "idx": 1,
+        "fn": "MessageSDKBiz.dll+0x10d0c",
+        "prologue": "e99f9f3e00e9c6d71800e9b5cd1900e9"
+      }
+    ]
+  },
+  {
+    "cbObjOffset": "0x1528",
+    "cbObj": "0x26906dc6830",
+    "vptr": "0x7ffa2aee0cd8",
+    "vtable": "MessageSDKBiz.dll+0x690cd8",
+    "slotCount": 2,
+    "slots": [
+      {
+        "idx": 0,
+        "fn": "MessageSDKBiz.dll+0xfab5",
+        "prologue": "e922923e00e975b02100e904775700e9"
+      },
+      {
+        "idx": 1,
+        "fn": "MessageSDKBiz.dll+0x10d0c",
+        "prologue": "e99f9f3e00e9c6d71800e9b5cd1900e9"
+      }
+    ]
+  },
+  {
+    "cbObjOffset": "0x1530",
+    "cbObj": "0x26906dc6820",
+    "vptr": "0x7ffa2aee2dd8",
+    "vtable": "MessageSDKBiz.dll+0x692dd8",
+    "slotCount": 4,
+    "slots": [
+      {
+        "idx": 0,
+        "fn": "MessageSDKBiz.dll+0x8ffd",
+        "prologue": "e9620d4000e985b42000e99c1b1e00e9"
+      },
+      {
+        "idx": 1,
+        "fn": "MessageSDKBiz.dll+0x6f19",
+        "prologue": "e9622d4000e9253a1700e9586b0c00e9"
+      },
+      {
+        "idx": 2,
+        "fn": "MessageSDKBiz.dll+0xe98a",
+        "prologue": "e98da23e00e980813700e9eb661600e9"
+      },
+      {
+        "idx": 3,
+        "fn": "MessageSDKBiz.dll+0x3de1",
+        "prologue": "e9ba900400e97dbf2c00e928c42800e9"
+      }
+    ]
+  },
+  {
+    "cbObjOffset": "0x1538",
+    "cbObj": "0x26906dc6830",
+    "vptr": "0x7ffa2aee0cd8",
+    "vtable": "MessageSDKBiz.dll+0x690cd8",
+    "slotCount": 2,
+    "slots": [
+      {
+        "idx": 0,
+        "fn": "MessageSDKBiz.dll+0xfab5",
+        "prologue": "e922923e00e975b02100e904775700e9"
+      },
+      {
+        "idx": 1,
+        "fn": "MessageSDKBiz.dll+0x10d0c",
+        "prologue": "e99f9f3e00e9c6d71800e9b5cd1900e9"
+      }
+    ]
+  },
+  {
+    "cbObjOffset": "0x15c8",
+    "cbObj": "0x26906dc6830",
+    "vptr": "0x7ffa2aee0cd8",
+    "vtable": "MessageSDKBiz.dll+0x690cd8",
+    "slotCount": 2,
+    "slots": [
+      {
+        "idx": 0,
+        "fn": "MessageSDKBiz.dll+0xfab5",
+        "prologue": "e922923e00e975b02100e904775700e9"
+      },
+      {
+        "idx": 1,
+        "fn": "MessageSDKBiz.dll+0x10d0c",
+        "prologue": "e99f9f3e00e9c6d71800e9b5cd1900e9"
+      }
+    ]
+  },
+  {
+    "cbObjOffset": "0x15d0",
+    "cbObj": "0x26906dc6820",
+    "vptr": "0x7ffa2aee2dd8",
+    "vtable": "MessageSDKBiz.dll+0x692dd8",
+    "slotCount": 4,
+    "slots": [
+      {
+        "idx": 0,
+        "fn": "MessageSDKBiz.dll+0x8ffd",
+        "prologue": "e9620d4000e985b42000e99c1b1e00e9"
+      },
+      {
+        "idx": 1,
+        "fn": "MessageSDKBiz.dll+0x6f19",
+        "prologue": "e9622d4000e9253a1700e9586b0c00e9"
+      },
+      {
+        "idx": 2,
+        "fn": "MessageSDKBiz.dll+0xe98a",
+        "prologue": "e98da23e00e980813700e9eb661600e9"
+      },
+      {
+        "idx": 3,
+        "fn": "MessageSDKBiz.dll+0x3de1",
+        "prologue": "e9ba900400e97dbf2c00e928c42800e9"
+      }
+    ]
+  },
+  {
+    "cbObjOffset": "0x15d8",
+    "cbObj": "0x26906dc6830",
+    "vptr": "0x7ffa2aee0cd8",
+    "vtable": "MessageSDKBiz.dll+0x690cd8",
+    "slotCount": 2,
+    "slots": [
+      {
+        "idx": 0,
+        "fn": "MessageSDKBiz.dll+0xfab5",
+        "prologue": "e922923e00e975b02100e904775700e9"
+      },
+      {
+        "idx": 1,
+        "fn": "MessageSDKBiz.dll+0x10d0c",
+        "prologue": "e99f9f3e00e9c6d71800e9b5cd1900e9"
+      }
+    ]
+  },
+  {
+    "cbObjOffset": "0x1b30",
+    "cbObj": "0x26908bc9d00",
+    "vptr": "0x7ffa2a6cef60",
+    "vtable": "aim.dll+0x56ef60",
+    "slotCount": 12,
+    "slots": [
+      {
+        "idx": 0,
+        "fn": "aim.dll+0x164870",
+        "prologue": "48895c24084889742410574883ec2048"
+      },
+      {
+        "idx": 1,
+        "fn": "aim.dll+0x15f310",
+        "prologue": "b001c3cccccccccccccccccccccccccc"
+      },
+      {
+        "idx": 2,
+        "fn": "aim.dll+0x1648f0",
+        "prologue": "4883ec38488b49684c894c24484c8944"
+      },
+      {
+        "idx": 3,
+        "fn": "aim.dll+0x164940",
+        "prologue": "4883ec38488b4968488b442460488944"
+      },
+      {
+        "idx": 4,
+        "fn": "aim.dll+0x15fce0",
+        "prologue": "4053564154415541564883ec204533d2"
+      },
+      {
+        "idx": 5,
+        "fn": "aim.dll+0x5a4368",
+        "prologue": "010000000000000000000000d8ef6600"
+      },
+      {
+        "idx": 6,
+        "fn": "aim.dll+0x15f390",
+        "prologue": "48895c2408574883ec20488d05effb40"
+      },
+      {
+        "idx": 7,
+        "fn": "aim.dll+0x15f310",
+        "prologue": "b001c3cccccccccccccccccccccccccc"
+      },
+      {
+        "idx": 8,
+        "fn": "aim.dll+0x5079a6",
+        "prologue": "ff2544fc0500ff2546fc0500ff2558fc"
+      },
+      {
+        "idx": 9,
+        "fn": "aim.dll+0x15f370",
+        "prologue": "488b014d8bd14c8b4c2428498bd04d8b"
+      },
+      {
+        "idx": 10,
+        "fn": "aim.dll+0x15fce0",
+        "prologue": "4053564154415541564883ec204533d2"
+      },
+      {
+        "idx": 11,
+        "fn": "aim.dll+0x5a42c8",
+        "prologue": "01000000000000000000000040f06600"
+      }
+    ]
+  },
+  {
+    "cbObjOffset": "0x1bd0",
+    "cbObj": "0x26908bc9d00",
+    "vptr": "0x7ffa2a6cef60",
+    "vtable": "aim.dll+0x56ef60",
+    "slotCount": 12,
+    "slots": [
+      {
+        "idx": 0,
+        "fn": "aim.dll+0x164870",
+        "prologue": "48895c24084889742410574883ec2048"
+      },
+      {
+        "idx": 1,
+        "fn": "aim.dll+0x15f310",
+        "prologue": "b001c3cccccccccccccccccccccccccc"
+      },
+      {
+        "idx": 2,
+        "fn": "aim.dll+0x1648f0",
+        "prologue": "4883ec38488b49684c894c24484c8944"
+      },
+      {
+        "idx": 3,
+        "fn": "aim.dll+0x164940",
+        "prologue": "4883ec38488b4968488b442460488944"
+      },
+      {
+        "idx": 4,
+        "fn": "aim.dll+0x15fce0",
+        "prologue": "4053564154415541564883ec204533d2"
+      },
+      {
+        "idx": 5,
+        "fn": "aim.dll+0x5a4368",
+        "prologue": "010000000000000000000000d8ef6600"
+      },
+      {
+        "idx": 6,
+        "fn": "aim.dll+0x15f390",
+        "prologue": "48895c2408574883ec20488d05effb40"
+      },
+      {
+        "idx": 7,
+        "fn": "aim.dll+0x15f310",
+        "prologue": "b001c3cccccccccccccccccccccccccc"
+      },
+      {
+        "idx": 8,
+        "fn": "aim.dll+0x5079a6",
+        "prologue": "ff2544fc0500ff2546fc0500ff2558fc"
+      },
+      {
+        "idx": 9,
+        "fn": "aim.dll+0x15f370",
+        "prologue": "488b014d8bd14c8b4c2428498bd04d8b"
+      },
+      {
+        "idx": 10,
+        "fn": "aim.dll+0x15fce0",
+        "prologue": "4053564154415541564883ec204533d2"
+      },
+      {
+        "idx": 11,
+        "fn": "aim.dll+0x5a42c8",
+        "prologue": "01000000000000000000000040f06600"
+      }
+    ]
+  },
+  {
+    "cbObjOffset": "0x1c00",
+    "cbObj": "0x26908bc9d00",
+    "vptr": "0x7ffa2a6cef60",
+    "vtable": "aim.dll+0x56ef60",
+    "slotCount": 12,
+    "slots": [
+      {
+        "idx": 0,
+        "fn": "aim.dll+0x164870",
+        "prologue": "48895c24084889742410574883ec2048"
+      },
+      {
+        "idx": 1,
+        "fn": "aim.dll+0x15f310",
+        "prologue": "b001c3cccccccccccccccccccccccccc"
+      },
+      {
+        "idx": 2,
+        "fn": "aim.dll+0x1648f0",
+        "prologue": "4883ec38488b49684c894c24484c8944"
+      },
+      {
+        "idx": 3,
+        "fn": "aim.dll+0x164940",
+        "prologue": "4883ec38488b4968488b442460488944"
+      },
+      {
+        "idx": 4,
+        "fn": "aim.dll+0x15fce0",
+        "prologue": "4053564154415541564883ec204533d2"
+      },
+      {
+        "idx": 5,
+        "fn": "aim.dll+0x5a4368",
+        "prologue": "010000000000000000000000d8ef6600"
+      },
+      {
+        "idx": 6,
+        "fn": "aim.dll+0x15f390",
+        "prologue": "48895c2408574883ec20488d05effb40"
+      },
+      {
+        "idx": 7,
+        "fn": "aim.dll+0x15f310",
+        "prologue": "b001c3cccccccccccccccccccccccccc"
+      },
+      {
+        "idx": 8,
+        "fn": "aim.dll+0x5079a6",
+        "prologue": "ff2544fc0500ff2546fc0500ff2558fc"
+      },
+      {
+        "idx": 9,
+        "fn": "aim.dll+0x15f370",
+        "prologue": "488b014d8bd14c8b4c2428498bd04d8b"
+      },
+      {
+        "idx": 10,
+        "fn": "aim.dll+0x15fce0",
+        "prologue": "4053564154415541564883ec204533d2"
+      },
+      {
+        "idx": 11,
+        "fn": "aim.dll+0x5a42c8",
+        "prologue": "01000000000000000000000040f06600"
+      }
+    ]
+  }
+]
+
+hookStats:
+  sendRequest: count=0  accs_hits=0  marker_hits=0
+  cb1_slot1_aim_0x376bb0: count=0  accs_hits=0  marker_hits=0  [vtable aim.dll+0x588160 slot 1 → aim.dll+0x376bb0]
+  cb1_slot2_aim_0x376bd0: count=0  accs_hits=0  marker_hits=0  [vtable aim.dll+0x588160 slot 2 → aim.dll+0x376bd0]
+  cb1_slot3_aim_0x5ba2e0: count=0  accs_hits=0  marker_hits=0  [vtable aim.dll+0x588160 slot 3 → aim.dll+0x5ba2e0]
+  cb2_slot1_aim_0xf520: count=0  accs_hits=0  marker_hits=0  [vtable aim.dll+0x58ad58 slot 1 → aim.dll+0xf520]
+  cb2_slot2_aim_0x3ca880: count=0  accs_hits=0  marker_hits=0  [vtable aim.dll+0x58ad58 slot 2 → aim.dll+0x3ca880]
+  cb2_slot3_aim_0x11f0: count=0  accs_hits=0  marker_hits=0  [vtable aim.dll+0x58ad58 slot 3 → aim.dll+0x11f0]
+
+labelHookCounts:
+{
+  "idle": {},
+  "send-out": {},
+  "recv-in": {}
+}
+
+========== diff analysis ==========
+hook                                                        idle          send-out      recv-in       Δ(recv-idle)
+sendRequest                                                 0             0             0             0
+cb1_slot1_aim_0x376bb0                                      0             0             0             0
+cb1_slot2_aim_0x376bd0                                      0             0             0             0
+cb1_slot3_aim_0x5ba2e0                                      0             0             0             0
+cb2_slot1_aim_0xf520                                        0             0             0             0
+cb2_slot2_aim_0x3ca880                                      0             0             0             0
+cb2_slot3_aim_0x11f0                                        0             0             0             0
+
+========== detailed samples ==========
+
+========== verdict ==========
+[!] cb candidates 找到了(27 个),但 hook 后 0 fire
+    挑的 vtable 不是入站消息处理 — 试更多 slot 或别的 cb 候选
+
+[*] log saved: c:\Users\li\Desktop\curosr\qianiu\tools\out\vtable_53976_v29_1777423402.log

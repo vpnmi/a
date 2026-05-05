@@ -1,0 +1,316 @@
+{
+  "api": "mtop.taobao.idle.trade.sold.get",
+  "data": {
+    "ext": {
+      "myConfig": "[]"
+    },
+    "items": [
+      {
+        "actions": [],
+        "alipayNo": "2026020223001105681445327440",
+        "amount": "28.00",
+        "attributes": {
+          "outPaySystem": "PP3"
+        },
+        "auctionId": 1013722987216,
+        "auctionPictUrl": "http://img.alicdn.com/bao/uploaded/i1/O1CN01eTrfx01vooeFpyqq2_!!4611686018427381756-49-fleamarket.webp",
+        "auctionPrice": "28.00",
+        "auctionTitle": "Gemini 3.0 pro 正品激活",
+        "b2cOrder": false,
+        "bidItem": false,
+        "bizCode": "com.taobao.idle",
+        "bizOrderId": "5048883324753908930",
+        "bizType": 200,
+        "buyAmount": 1,
+        "buyerId": "2676903089",
+        "buyerNick": "ai权益批发商",
+        "buyerRateStatus": 5,
+        "canBuy": false,
+        "coinOrder": false,
+        "conformRisk": "NONE",
+        "createTime": "2026-02-02 00:56:12",
+        "creditPay": false,
+        "curLogInUid": 2214333876220,
+        "dapFreezeStatus": 0,
+        "ext": {
+          "isSupportExp": true,
+          "url": "https://page.cainiao.com/guoguo/grab2post-xianyufahuo?bizOrderId=5048883324753908930&isNeedRefresh=0"
+        },
+        "fastRefund": false,
+        "fromDetail": false,
+        "fromWxMiniProgram": false,
+        "h5DetailOrder": false,
+        "idleBizCode": "6",
+        "idleTradeType": "NORMAL",
+        "jiaoyimaoOrder": false,
+        "jiaoyimaoPartRefund": false,
+        "logisticsDO": {
+          "address": "上海上海市松江区泗泾镇沪松公路2517弄丽水豪庭42号楼401 直接送上楼 拒收丰巢和菜鸟柜收货 如无视提醒百分百投诉到邮政 百分百追投诉到底",
+          "addressId": "17520488436",
+          "area": "松江区",
+          "canModify": false,
+          "city": "上海市",
+          "country": "",
+          "dummy": true,
+          "ext": {},
+          "fullName": "周子靖",
+          "logisticsType": "DIRECT",
+          "mobilePhone": "13788990695",
+          "post": "000000",
+          "prov": "上海",
+          "status": 0
+        },
+        "logisticsOrderId": "5048883324753908930",
+        "logisticsStatus": 2,
+        "logisticsStatusMsg": "等待买家确认收货",
+        "longBuyerId": 2676903089,
+        "modifiedTime": "2026-02-02 01:03:05",
+        "needDeleteOrder": true,
+        "orderRefundUrl": "https://h5.m.goofish.com/wow/moyu/moyu-project/idle-reverse/pages/refundDetail?kun=true&orderId=5048883324753908930",
+        "orderStatus": 3,
+        "orderStatusMsg": "宝贝已发出，买家还没确认收货",
+        "originAdjustFee": "28.00",
+        "partConfirmFee": 0,
+        "payOrderId": "5048883324753908930",
+        "payStatus": 2,
+        "payStatusMsg": "等待卖家发货",
+        "postFee": "0.00",
+        "priceNegotiate": false,
+        "rateTimeOut": false,
+        "rateTimeOutStatus": 0,
+        "recycleBizCode": "6",
+        "recycleOrder": false,
+        "refundFee": 0,
+        "refundStatus": 9,
+        "sellerId": "2214333876220",
+        "sellerNick": "gemini会员",
+        "sellerRateStatus": 5,
+        "serviceOrderHasPaid": false,
+        "showCoupon": true,
+        "showTotalFee": true,
+        "skuId": "6185988758164",
+        "skuInfo": "容量:体验一天",
+        "status": 3,
+        "statusMsg": "宝贝已发出，买家还没确认收货",
+        "timeoutSpecDO": {
+          "confirmationSecs": 765305,
+          "rateSecs": 0
+        },
+        "tmallServiceFee": 0,
+        "totalFee": "28.00",
+        "totalWithoutPostFee": "28.00",
+        "tradeAction": {
+          "buyerActions": [
+            "BUYER_CONFIRM",
+            "REFUND",
+            "DELAY_TIMEOUT",
+            "ITEM_DETAIL"
+          ],
+          "sellerActions": [
+            "REMIND_BUYER_TO_CONFIRM",
+            "SELLER_DELAY_CONFIRM",
+            "ITEM_DETAIL"
+          ]
+        },
+        "tradeOrderView": {
+          "auctionView": {
+            "auctionPic": "http://img.alicdn.com/bao/uploaded/i1/O1CN01eTrfx01vooeFpyqq2_!!4611686018427381756-49-fleamarket.webp",
+            "auctionPrice": "28.00",
+            "auctionPriceDesc": "实收款",
+            "auctionTitle": "Gemini 3.0 pro 正品激活",
+            "buyAmount": 1,
+            "skuId": "6185988758164",
+            "skuInfo": "容量:体验一天"
+          },
+          "contactView": {
+            "contactTitle": "联系买家"
+          },
+          "counterpartView": {
+            "userIcon": "http://img.alicdn.com/bao/uploaded/i1/6000000006544/O1CN012Hlua21yDCZg2ENpz_!!6000000006544-0-ggpersonal.jpg",
+            "userId": 2676903089,
+            "userNick": "ai权益批发商"
+          },
+          "orderTags": [
+            {
+              "borderColor": 4294943103,
+              "text": "不满意包退",
+              "textColor": 4294919168
+            }
+          ],
+          "statusViewMsg": "等待见面交易",
+          "totalViewFee": "2800",
+          "tradeActionViews": [
+            {
+              "actionCode": "REMIND_BUYER_TO_CONFIRM",
+              "actionTitle": "提醒收货",
+              "style": 3
+            },
+            {
+              "actionCode": "ITEM_DETAIL",
+              "actionTitle": "宝贝快照"
+            },
+            {
+              "actionCode": "ADD_USER_IMPRESSION",
+              "actionTitle": "添加印象"
+            }
+          ]
+        },
+        "wareHousingModel": false,
+        "wxCcOrder": false,
+        "zfbDk": false
+      },
+      {
+        "actions": [],
+        "alipayNo": "11050600026020190779299903089",
+        "amount": "28.00",
+        "attributes": {
+          "outPaySystem": "PP3"
+        },
+        "auctionId": 1015228541307,
+        "auctionPictUrl": "http://img.alicdn.com/bao/uploaded/i4/O1CN01zIb4QQ1vooeFq9OAE_!!4611686018427381756-49-fleamarket.webp",
+        "auctionPrice": "28.00",
+        "auctionTitle": "Gemini 3.0 pro 官方直充",
+        "b2cOrder": false,
+        "bidItem": false,
+        "bizCode": "com.taobao.idle",
+        "bizOrderId": "5046926545050908930",
+        "bizType": 200,
+        "buyAmount": 1,
+        "buyerId": "2676903089",
+        "buyerNick": "ai权益批发商",
+        "buyerRateStatus": 5,
+        "canBuy": false,
+        "coinOrder": false,
+        "conformRisk": "NONE",
+        "createTime": "2026-02-01 05:47:27",
+        "creditPay": false,
+        "curLogInUid": 2214333876220,
+        "dapFreezeStatus": 0,
+        "endTime": "2026-02-02 05:47:36",
+        "ext": {
+          "isSupportExp": true,
+          "url": "https://page.cainiao.com/guoguo/grab2post-xianyufahuo?bizOrderId=5046926545050908930&isNeedRefresh=0"
+        },
+        "fastRefund": false,
+        "fromDetail": false,
+        "fromWxMiniProgram": false,
+        "h5DetailOrder": false,
+        "idleBizCode": "6",
+        "idleTradeType": "NORMAL",
+        "jiaoyimaoOrder": false,
+        "jiaoyimaoPartRefund": false,
+        "logisticsDO": {
+          "address": "上海上海市松江区泗泾镇沪松公路2517弄丽水豪庭42号楼401 直接送上楼 拒收丰巢和菜鸟柜收货 如无视提醒百分百投诉到邮政 百分百追投诉到底",
+          "addressId": "17520488436",
+          "area": "松江区",
+          "canModify": false,
+          "city": "上海市",
+          "country": "",
+          "dummy": false,
+          "ext": {},
+          "fullName": "周子靖",
+          "mobilePhone": "13788990695",
+          "post": "000000",
+          "prov": "上海",
+          "status": 0
+        },
+        "logisticsOrderId": "5046926545050908930",
+        "logisticsStatus": 8,
+        "logisticsStatusMsg": "还未创建物流订单",
+        "longBuyerId": 2676903089,
+        "modifiedTime": "2026-02-02 05:47:36",
+        "needDeleteOrder": true,
+        "orderRefundUrl": "https://h5.m.goofish.com/wow/moyu/moyu-project/idle-reverse/pages/refundDetail?kun=true&orderId=5046926545050908930",
+        "orderStatus": 7,
+        "orderStatusMsg": "因交易超时，系统关闭了该笔交易",
+        "originAdjustFee": "28.00",
+        "partConfirmFee": 0,
+        "payOrderId": "5046926545050908930",
+        "payStatus": 8,
+        "payStatusMsg": "交易被淘宝关闭",
+        "postFee": "0.00",
+        "priceNegotiate": false,
+        "rateTimeOut": false,
+        "rateTimeOutStatus": 0,
+        "recycleBizCode": "6",
+        "recycleOrder": false,
+        "refundFee": 0,
+        "refundStatus": 9,
+        "sellerId": "2214333876220",
+        "sellerNick": "gemini会员",
+        "sellerRateStatus": 5,
+        "serviceOrderHasPaid": false,
+        "showCoupon": true,
+        "showTotalFee": true,
+        "skuId": "6021562489685",
+        "skuInfo": "容量:体验一天",
+        "status": 7,
+        "statusMsg": "因交易超时，系统关闭了该笔交易",
+        "timeoutSpecDO": {
+          "rateSecs": 0
+        },
+        "tmallServiceFee": 0,
+        "totalFee": "28.00",
+        "totalWithoutPostFee": "28.00",
+        "tradeAction": {
+          "buyerActions": [],
+          "sellerActions": [
+            "DELETE_ORDER"
+          ]
+        },
+        "tradeOrderView": {
+          "auctionView": {
+            "auctionPic": "http://img.alicdn.com/bao/uploaded/i4/O1CN01zIb4QQ1vooeFq9OAE_!!4611686018427381756-49-fleamarket.webp",
+            "auctionPrice": "28.00",
+            "auctionPriceDesc": "实收款",
+            "auctionTitle": "Gemini 3.0 pro 官方直充",
+            "buyAmount": 1,
+            "skuId": "6021562489685",
+            "skuInfo": "容量:体验一天"
+          },
+          "contactView": {
+            "contactTitle": "联系买家"
+          },
+          "counterpartView": {
+            "userIcon": "http://img.alicdn.com/bao/uploaded/i1/6000000006544/O1CN012Hlua21yDCZg2ENpz_!!6000000006544-0-ggpersonal.jpg",
+            "userId": 2676903089,
+            "userNick": "ai权益批发商"
+          },
+          "orderTags": [
+            {
+              "borderColor": 4294943103,
+              "text": "不满意包退",
+              "textColor": 4294919168
+            }
+          ],
+          "statusViewMsg": "因交易超时，系统关闭了该笔交易",
+          "totalViewFee": "2800",
+          "tradeActionViews": [
+            {
+              "actionCode": "DELETE_ORDER",
+              "actionTitle": "删除订单"
+            },
+            {
+              "actionCode": "ADD_USER_IMPRESSION",
+              "actionTitle": "添加印象"
+            }
+          ]
+        },
+        "wareHousingModel": false,
+        "wxCcOrder": false,
+        "zfbDk": false
+      }
+    ],
+    "lastEndRow": 0,
+    "nextPage": false,
+    "resultExt": {
+      "tipNoticeList": []
+    },
+    "totalCount": 0
+  },
+  "ret": [
+    "SUCCESS::调用成功"
+  ],
+  "traceId": "213e07ae17700640806103746e1bd5",
+  "v": "5.0"
+}

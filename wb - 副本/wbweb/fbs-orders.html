@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      try {
+        if (window.self !== window.top) document.documentElement.classList.add("wb-in-iframe");
+      } catch (e) {}
+    </script>
+    <script src="js/session.js?v=ls-3-wb-http"></script>
+    <script src="js/auth-guard.js?v=8-top-only-embed"></script>
+    <title>订单管理 - WB 采集台</title>
+    <link rel="stylesheet" href="css/wb-theme.css?v=1" />
+    <link rel="stylesheet" href="css/wb-state.css?v=1" />
+    <link rel="stylesheet" href="css/collected-products.css?v=embed-web-topbar-7-shop-wide" />
+    <link rel="stylesheet" href="css/wb-bootstrap-shim.css" />
+    <link rel="stylesheet" href="css/wb-app-shell.css?v=3-narrow-180" />
+    <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="vendor/font-awesome/css/font-awesome.min.css" />
+  </head>
+  <body class="wb-app-body">
+    <div class="wb-app d-flex min-vh-100">
+      <aside class="wb-sidebar border-end bg-white d-flex flex-column" aria-label="主导航">
+        <div id="wb-sidebar-nav-mount"></div>
+        <div class="wb-sidebar-auth border-top px-2 py-3 mt-auto small" id="wb-nav-auth-host"></div>
+      </aside>
+      <main class="wb-main flex-grow-1 min-vw-0">
+        <div class="container-fluid py-4 px-4">
+          <h1 class="h4 mb-2">FBS 订单管理</h1>
+          <p class="small text-muted mb-3">
+            Wildberries Marketplace FBS API 需要 <strong>Marketplace</strong> 卖家 Token 才能同步 <strong>订单</strong>、供货单和补发。          </p>
+          <div id="wb-fbs-msg" class="alert py-2 px-3 small d-none" role="alert"></div>
+
+          <ul class="nav nav-tabs mb-3" id="wb-fbs-tabs" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button
+                class="nav-link active"
+                id="tab-orders-btn"
+                data-bs-toggle="tab"
+                data-bs-target="#tab-orders"
+                type="button"
+                role="tab"
+              >
+                订单
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button
+                class="nav-link"
+                id="tab-supplies-btn"
+                data-bs-toggle="tab"
+                data-bs-target="#tab-supplies"
+                type="button"
+                role="tab"
+              >
+                供货单              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button
+                class="nav-link"
+                id="tab-reship-btn"
+                data-bs-toggle="tab"
+                data-bs-target="#tab-reship"
+                type="button"
+                role="tab"
+              >
+                补发
+              </button>
+            </li>
+          </ul>
+
+          <div class="tab-content">
+            <div class="tab-pane fade show active" id="tab-orders" role="tabpanel">
+              <div class="row g-2 align-items-end mb-3">
+                <div class="col-12 col-md-2">
+                  <label class="form-label small mb-0">卖家状态</label>
+                  <select id="wb-fbs-filter-status" class="form-select form-select-sm" title="卖家状态筛选">
+                    <option value="">全部</option>
+                    <option value="new">新单（new）</option>
+                    <option value="confirm">分拣中（confirm）</option>
+                    <option value="complete">配送中（complete）</option>
+                    <option value="cancel">已取消（cancel）</option>
+                  </select>
+                </div>
+                <div class="col-12 col-md-2">
+                  <label class="form-label small mb-0">nm ID</label>
+                  <input type="text" id="wb-fbs-filter-nm" class="form-control form-control-sm" placeholder="请输入 nm ID" />
+                </div>
+                <div class="col-12 col-md-2">
+                  <label class="form-label small mb-0">供货单ID</label>
+                  <input type="text" id="wb-fbs-filter-supply" class="form-control form-control-sm" placeholder="请输入 WB-GI-..." />
+                </div>
+                <div class="col-12 col-md-2">
+                  <label class="form-label small mb-0">订单 ID</label>
+                  <input type="text" id="wb-fbs-filter-oid" class="form-control form-control-sm" placeholder="请输入订单 ID" />
+                </div>
+                <div class="col-12 col-md-2">
+                  <label class="form-label small mb-0">每页</label>
+                  <select id="wb-fbs-page-size" class="form-select form-select-sm">
+                    <option value="20">20</option>
+                    <option value="50">50</option>
+                    <option value="100">100</option>
+                  </select>
+                </div>
+                <div class="col-auto d-flex flex-wrap gap-1">
+                  <button type="button" class="btn btn-sm btn-primary" id="wb-fbs-orders-reload">刷新</button>
+                  <button type="button" class="btn btn-sm btn-success" id="wb-fbs-sync-new">同步新单</button>
+                </div>
+              </div>
+              <div class="row g-2 mb-3">
+                <div class="col-12 col-md-3">
+                  <label class="form-label small mb-0">同步区间起始</label>
+                  <input type="date" id="wb-fbs-range-from" class="form-control form-control-sm" />
+                </div>
+                <div class="col-12 col-md-3">
+                  <label class="form-label small mb-0">同步区间结束</label>
+                  <input type="date" id="wb-fbs-range-to" class="form-control form-control-sm" />
+                </div>
+                <div class="col-auto align-self-end d-flex flex-wrap gap-1">
+                  <button type="button" class="btn btn-sm btn-outline-primary" id="wb-fbs-sync-range">同步区间</button>
+                  <input type="text" class="form-control form-control-sm" style="width: 6rem" id="wb-fbs-sync-run-id" placeholder="任务编号" title="轮询 run_id" />
+                  <button type="button" class="btn btn-sm btn-outline-secondary" id="wb-fbs-sync-poll">轮询任务</button>
+                </div>
+              </div>
+              <div class="mb-2 d-flex flex-wrap gap-1 align-items-center">
+                <button type="button" class="btn btn-sm btn-outline-secondary" id="wb-fbs-status-refresh">刷新状态</button>
+                <button type="button" class="btn btn-sm btn-outline-danger" id="wb-fbs-cancel-sel">取消选中</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" id="wb-fbs-stickers-png">下载 PNG 面单</button>
+                <button type="button" class="btn btn-sm btn-outline-primary" id="wb-fbs-stickers-png-print" title="打开 PNG 面单打印预览">
+                  供货单打印
+                </button>
+                <select id="wb-fbs-sticker-wh" class="form-select form-select-sm" style="width: auto" title="贴纸尺寸（WB）">
+                  <option value="58_40">58×40</option>
+                  <option value="40_30">40×30</option>
+                </select>
+                <button type="button" class="btn btn-sm btn-outline-secondary" id="wb-fbs-stickers-cb">下载 PDF 贴纸</button>
+                <button type="button" class="btn btn-sm btn-outline-primary" id="wb-fbs-stickers-cb-open" title="打开 PDF 贴纸预览">
+                  订单 PDF 预览
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" id="wb-fbs-meta-sel">查看元数据</button>
+                <span class="small text-muted" id="wb-fbs-orders-summary"></span>
+              </div>
+              <p class="small text-muted mb-2 border-start border-3 ps-2">
+                <strong>订单</strong>、<strong>供货单</strong>与 WB
+                <strong>补发</strong>的同步与打印流程。
+                供货单与贴纸打印支持 <strong>PDF</strong> 与 <strong>PNG</strong> 两种方式。
+                供货单状态与 SOP 流程会在这里同步显示。              </p>
+              <div class="table-responsive border rounded bg-white">
+                <table class="table table-sm table-hover mb-0" id="wb-fbs-orders-table">
+                  <thead class="table-light">
+                    <tr>
+                      <th style="width: 2rem"><input type="checkbox" id="wb-fbs-orders-check-all" title="全选" /></th>
+                      <th>订单 / 状态</th>
+                      <th>供货单</th>
+                      <th>卖家 / WB</th>
+                      <th>元数据</th>
+                    </tr>
+                  </thead>
+                  <tbody id="wb-fbs-orders-tbody"></tbody>
+                </table>
+              </div>
+              <div class="d-flex justify-content-between align-items-center mt-2">
+                <span class="small text-muted" id="wb-fbs-orders-page-hint"></span>
+                <div>
+                  <button type="button" class="btn btn-sm btn-outline-secondary" id="wb-fbs-orders-prev">上一页</button>
+                  <button type="button" class="btn btn-sm btn-outline-secondary" id="wb-fbs-orders-next">下一页</button>
+                </div>
+              </div>
+              <pre class="small bg-light border rounded p-2 mt-3 d-none" id="wb-fbs-meta-dump"></pre>
+            </div>
+
+            <div class="tab-pane fade" id="tab-supplies" role="tabpanel">
+              <div class="d-flex flex-wrap gap-2 mb-3 align-items-end">
+                <button type="button" class="btn btn-sm btn-primary" id="wb-fbs-supplies-reload">刷新供货单</button>
+                <button type="button" class="btn btn-sm btn-success" id="wb-fbs-supplies-sync">同步 WB 供货单</button>
+                <button type="button" class="btn btn-sm btn-outline-primary" id="wb-fbs-supply-create">新建供货单</button>
+                <label class="small mb-0"
+                  >仅显示 <input type="checkbox" id="wb-fbs-supplies-open-only" checked
+                /></label>
+              </div>
+              <div class="row g-3">
+                <div class="col-12 col-lg-5">
+                  <div class="table-responsive border rounded bg-white" style="max-height: 420px; overflow-y: auto">
+                    <table class="table table-sm table-hover mb-0">
+                      <thead class="table-light position-sticky top-0">
+                        <tr>
+                          <th>供货单 ID</th>
+                          <th>名称</th>
+                          <th>状态</th>
+                        </tr>
+                      </thead>
+                      <tbody id="wb-fbs-supplies-tbody"></tbody>
+                    </table>
+                  </div>
+                  <div class="d-flex justify-content-between mt-2">
+                    <button type="button" class="btn btn-sm btn-outline-secondary" id="wb-fbs-sup-prev">上一页</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" id="wb-fbs-sup-next">下一页</button>
+                  </div>
+                </div>
+                <div class="col-12 col-lg-7">
+                  <div class="card">
+                    <div class="card-header py-2 small">当前供货单<span id="wb-fbs-supply-cur" class="text-muted">（未选）</span></div>
+                    <div class="card-body py-2 small">
+                      <pre class="mb-2 small bg-light p-2 rounded" id="wb-fbs-supply-detail-pre" style="max-height: 120px; overflow: auto"></pre>
+                      <p class="mb-1"><strong>订单 ID</strong> <span id="wb-fbs-supply-order-ids" class="text-break"></span></p>
+                      <div class="d-flex flex-wrap gap-1 mb-2">
+                        <button type="button" class="btn btn-sm btn-primary" id="wb-fbs-supply-add-checked">加入已选订单</button>
+                        <button type="button" class="btn btn-sm btn-danger" id="wb-fbs-supply-deliver">确认交货</button>
+                        <button type="button" class="btn btn-sm btn-outline-secondary" id="wb-fbs-supply-barcode">下载条码 PNG</button>
+                      </div>
+                      <div class="border-top pt-2 mt-2">
+                        <div class="d-flex flex-wrap gap-1 align-items-center mb-2">
+                          <span>TRBX 箱号</span>
+                          <button type="button" class="btn btn-sm btn-outline-secondary" id="wb-fbs-trbx-reload">刷新</button>
+                          <input type="number" min="1" class="form-control form-control-sm" style="width: 5rem" id="wb-fbs-trbx-amount" value="1" title="数量" />
+                          <button type="button" class="btn btn-sm btn-outline-primary" id="wb-fbs-trbx-add">添加</button>
+                          <button type="button" class="btn btn-sm btn-outline-secondary" id="wb-fbs-trbx-stickers">下载箱贴 PNG</button>
+                        </div>
+                        <div id="wb-fbs-trbx-list" class="small mb-2"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-pane fade" id="tab-reship" role="tabpanel">
+              <button type="button" class="btn btn-sm btn-primary mb-2" id="wb-fbs-reship-load">加载补发</button>
+              <div class="table-responsive border rounded bg-white">
+                <table class="table table-sm table-hover mb-0">
+                  <thead class="table-light">
+                    <tr>
+                      <th>供货单 ID</th>
+                      <th>订单 ID</th>
+                    </tr>
+                  </thead>
+                  <tbody id="wb-fbs-reship-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="js/wb-sidebar-deps-bundle.js?v=3-shop-hid-sync"></script>
+    <script src="js/app-sidebar.js?v=13-impersonate-slot"></script>
+    <script src="js/nav-auth.js?v=8-iframe-dedupe"></script>
+    <script src="js/admin-impersonate.js?v=4-sidebar"></script>
+    <script src="js/fbs-orders.js?v=3"></script>
+  </body>
+</html>

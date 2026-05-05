@@ -1,0 +1,534 @@
+{% extends "base.html" %}
+{% block title %}Token 绠＄悊{% endblock %}
+{% block topbar_title %}Token 绠＄悊{% endblock %}
+
+{% block content %}
+<!-- Tab Bar -->
+<div class="tab-bar">
+  <div class="tab active" data-status="all" onclick="switchTab(this,'all')">鍏ㄩ儴 <span class="count" id="cnt-all">-</span></div>
+  <div class="tab" data-status="active" onclick="switchTab(this,'active')">娲昏穬 <span class="count" id="cnt-active">-</span></div>
+  <div class="tab" data-status="dead" onclick="switchTab(this,'dead')">澶辨晥 <span class="count" id="cnt-dead">-</span></div>
+  <div class="tab" data-status="cooldown" onclick="switchTab(this,'cooldown')">鍐峰嵈 <span class="count" id="cnt-cooldown">-</span></div>
+  <div class="tab" data-status="disabled" onclick="switchTab(this,'disabled')">绂佺敤 <span class="count" id="cnt-disabled">-</span></div>
+</div>
+
+<!-- Toolbar -->
+<div class="toolbar">
+  <div class="toolbar-left">
+    <input type="text" class="form-control search-input" placeholder="鎼滅储 token..." id="searchInput" oninput="debounceSearch()">
+    <select class="form-control" style="width:120px;" id="filterProvider" onchange="loadTokens()">
+      <option value="">鍏ㄩ儴渚涘簲鍟?/option>
+      <option value="gpt">GPT</option>
+      <option value="gemini">Gemini</option>
+      <option value="claude">Claude</option>
+    </select>
+    <select class="form-control" style="width:120px;" id="filterGroup" onchange="loadTokens()">
+      <option value="">鍏ㄩ儴鍒嗙粍</option>
+    </select>
+  </div>
+  <div class="toolbar-right">
+    <button class="btn btn-ghost btn-sm" onclick="syncFiles()">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+      浠庢枃浠跺悓姝?    </button>
+    <button class="btn btn-ghost btn-sm" onclick="exportTokens()">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+      瀵煎嚭
+    </button>
+    <button class="btn btn-primary btn-sm" onclick="openAddModal()">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 4v16m8-8H4"/></svg>
+      娣诲姞 Token
+    </button>
+  </div>
+</div>
+
+<!-- Batch bar -->
+<div id="batchBar" style="display:none;background:#ede9fe;border:1px solid #c4b5fd;border-radius:8px;padding:8px 14px;margin-bottom:12px;display:none;align-items:center;gap:10px;font-size:13px;">
+  <span id="selectedCount">0</span> 涓凡閫?  <button class="btn btn-success btn-sm" onclick="batchAction('enable')">鎵归噺鍚敤</button>
+  <button class="btn btn-ghost btn-sm" onclick="batchAction('disable')">鎵归噺绂佺敤</button>
+  <button class="btn btn-danger btn-sm" onclick="batchAction('delete')">鎵归噺鍒犻櫎</button>
+  <button class="btn btn-ghost btn-sm" onclick="exportSelected()">瀵煎嚭閫変腑</button>
+</div>
+
+<!-- Table -->
+<div class="card">
+  <div class="card-body" style="padding:0;">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="check-col"><input type="checkbox" id="checkAll" onchange="toggleAll(this)"></th>
+            <th>Token</th>
+            <th>渚涘簲鍟?/th>
+            <th>鍒嗙粍</th>
+            <th>鐘舵€?/th>
+            <th>浠ｇ悊</th>
+            <th>鏉冮噸</th>
+            <th>澶辫触娆℃暟</th>
+            <th>浠婃棩鐢诲浘</th>
+            <th>浠婃棩瑙嗛</th>
+            <th>鏈€杩戦敊璇?/th>
+            <th>鏈€鍚庢娴?/th>
+            <th>鎿嶄綔</th>
+          </tr>
+        </thead>
+        <tbody id="tokenTable"></tbody>
+      </table>
+    </div>
+    <div class="pagination" id="pagination"></div>
+  </div>
+</div>
+
+<!-- Add Token Modal -->
+<div class="modal-overlay" id="addModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>娣诲姞 Token</h3>
+      <button class="modal-close" onclick="closeModal('addModal')">&times;</button>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Token 鍒楄〃锛堟瘡琛屼竴涓級</label>
+      <textarea class="form-control" id="addTokens" placeholder="绮樿创 AccessToken 鎴?RefreshToken锛屾瘡琛屼竴涓?.."></textarea>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div class="form-group">
+        <label class="form-label">渚涘簲鍟?/label>
+        <select class="form-control" id="addProvider">
+          <option value="gpt">GPT</option>
+          <option value="gemini">Gemini</option>
+          <option value="claude">Claude</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">鍒嗙粍</label>
+        <input type="text" class="form-control" id="addGroup" value="default" placeholder="default">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">缁戝畾浠ｇ悊锛堝彲閫夛級</label>
+      <input type="text" class="form-control" id="addProxy" placeholder="http://127.0.0.1:7890">
+    </div>
+    <div class="form-group" style="display:flex;align-items:center;gap:10px;">
+      <label class="toggle">
+        <input type="checkbox" id="addGrayMode">
+        <span class="toggle-slider"></span>
+      </label>
+      <div>
+        <div class="form-label" style="margin:0;">鐏板害楠岃瘉妯″紡</div>
+        <div style="font-size:12px;color:var(--text-muted);">寮€鍚悗 token 鍏堝崟鐙祴璇曢€氳繃鍚庢墠鍔犲叆涓绘睜</div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('addModal')">鍙栨秷</button>
+      <button class="btn btn-primary" onclick="submitAdd()">纭娣诲姞</button>
+    </div>
+  </div>
+</div>
+
+<!-- Import File Modal -->
+<div class="modal-overlay" id="importModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>鏂囦欢瀵煎叆</h3>
+      <button class="modal-close" onclick="closeModal('importModal')">&times;</button>
+    </div>
+    <div class="form-group">
+      <label class="form-label">閫夋嫨 .txt 鏂囦欢锛堟瘡琛屼竴涓?token锛?/label>
+      <input type="file" class="form-control" id="importFile" accept=".txt">
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div class="form-group">
+        <label class="form-label">渚涘簲鍟?/label>
+        <select class="form-control" id="importProvider"><option value="gpt">GPT</option></select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">鍒嗙粍</label>
+        <input type="text" class="form-control" id="importGroup" value="default">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('importModal')">鍙栨秷</button>
+      <button class="btn btn-primary" onclick="submitImport()">瀵煎叆</button>
+    </div>
+  </div>
+</div>
+
+<!-- Test Token Modal -->
+<div class="modal-overlay" id="testModal">
+  <div class="modal" style="width:400px;">
+    <div class="modal-header">
+      <h3>鍋ュ悍妫€娴?/h3>
+      <button class="modal-close" onclick="closeModal('testModal')">&times;</button>
+    </div>
+    <div style="margin-bottom:12px;color:var(--text-muted);font-size:13px;">Token: <span id="testTokenDisplay" style="font-family:monospace;color:var(--text);"></span></div>
+    <div class="form-group">
+      <label class="form-label">娴嬭瘯妯″瀷</label>
+      <select class="form-control" id="testModel">
+        <option value="gpt-4o-mini">gpt-4o-mini</option>
+        <option value="gpt-4o">gpt-4o</option>
+        <option value="gpt-3.5-turbo">gpt-3.5-turbo</option>
+        <option value="o1-mini">o1-mini</option>
+        <option value="o3-mini">o3-mini</option>
+      </select>
+    </div>
+    <div id="testResult" style="display:none;padding:12px;border-radius:8px;font-size:13px;margin-top:8px;"></div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('testModal')">鍏抽棴</button>
+      <button class="btn btn-primary" id="testRunBtn" onclick="runTest()">寮€濮嬫娴?/button>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Token Modal -->
+<div class="modal-overlay" id="editModal">
+  <div class="modal" style="width:420px;">
+    <div class="modal-header">
+      <h3>缂栬緫 Token</h3>
+      <button class="modal-close" onclick="closeModal('editModal')">&times;</button>
+    </div>
+    <input type="hidden" id="editId">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div class="form-group">
+        <label class="form-label">渚涘簲鍟?/label>
+        <select class="form-control" id="editProvider">
+          <option value="gpt">GPT</option>
+          <option value="gemini">Gemini</option>
+          <option value="claude">Claude</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">鍒嗙粍</label>
+        <input type="text" class="form-control" id="editGroup">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">浠ｇ悊 URL</label>
+      <input type="text" class="form-control" id="editProxy">
+    </div>
+    <div class="form-group">
+      <label class="form-label">鏉冮噸</label>
+      <input type="number" class="form-control" id="editWeight" min="1" max="100">
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('editModal')">鍙栨秷</button>
+      <button class="btn btn-primary" onclick="submitEdit()">淇濆瓨</button>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+let currentStatus = 'all', currentPage = 1, totalPages = 1;
+let selectedIds = new Set();
+let searchTimer;
+let currentTestId = null;
+let tokenDisplayMap = {};
+
+function switchTab(el, status) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  currentStatus = status;
+  currentPage = 1;
+  selectedIds.clear();
+  loadTokens();
+}
+
+function debounceSearch() {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => { currentPage = 1; loadTokens(); }, 300);
+}
+
+let quotaMap = {};
+async function loadQuota() {
+  try {
+    const items = await api('GET', '/proxy/api/quota/today');
+    quotaMap = {};
+    items.forEach(q => { quotaMap[`${q.token_id}_${q.feature}`] = q; });
+  } catch(e) {}
+}
+
+async function loadTokens() {
+  const q = document.getElementById('searchInput').value;
+  const provider = document.getElementById('filterProvider').value;
+  const group = document.getElementById('filterGroup').value;
+  const params = new URLSearchParams({ status: currentStatus, page: currentPage, page_size: 20 });
+  if (q) params.set('q', q);
+  if (provider) params.set('provider', provider);
+  if (group) params.set('group_name', group);
+  await loadQuota();
+  const d = await api('GET', `/api/tokens?${params}`);
+  renderTable(d.items);
+  totalPages = Math.ceil(d.total / 20);
+  renderPagination(d.total);
+  loadStats();
+}
+
+async function loadStats() {
+  const d = await api('GET', '/api/tokens/stats');
+  document.getElementById('cnt-all').textContent = d.total;
+  document.getElementById('cnt-active').textContent = d.active;
+  document.getElementById('cnt-dead').textContent = d.dead;
+  document.getElementById('cnt-cooldown').textContent = d.cooldown;
+  document.getElementById('cnt-disabled').textContent = d.disabled;
+}
+
+async function loadGroups() {
+  const groups = await api('GET', '/api/tokens/groups');
+  const sel = document.getElementById('filterGroup');
+  groups.forEach(g => {
+    const opt = document.createElement('option');
+    opt.value = g; opt.textContent = g;
+    sel.appendChild(opt);
+  });
+}
+
+function renderTable(items) {
+  const tbody = document.getElementById('tokenTable');
+  tokenDisplayMap = Object.fromEntries((items || []).map(t => [t.id, t.display_token || '']));
+  if (!items.length) {
+    tbody.innerHTML = '<tr><td colspan="11"><div class="empty-state"><p>鏆傛棤鏁版嵁</p></div></td></tr>';
+    return;
+  }
+  tbody.innerHTML = items.map(t => `
+    <tr>
+      <td><input type="checkbox" class="row-check" value="${t.id}" ${selectedIds.has(t.id)?'checked':''} onchange="toggleRow(this, ${t.id})"></td>
+      <td><span class="token-code">${t.display_token}</span></td>
+      <td><span class="badge badge-${t.provider}">${t.provider.toUpperCase()}</span></td>
+      <td><span style="font-size:12px;color:var(--text-muted);">${t.group_name||'-'}</span></td>
+      <td><span class="badge badge-${t.status}">${statusLabel(t.status)}</span></td>
+      <td style="font-size:12px;color:var(--text-muted);">${t.proxy_url ? '<span title="'+t.proxy_url+'">'+t.proxy_url.replace(/^https?:\/\//,'').split(':')[0]+'</span>' : '-'}</td>
+      <td style="text-align:center;">${t.weight}</td>
+      <td style="text-align:center;color:${t.fail_count>0?'var(--danger)':'inherit'};font-weight:${t.fail_count>0?'600':'400'};">${t.fail_count}</td>
+      <td style="text-align:center;">${quotaCell(t.id,'gpt_image')}</td>
+      <td style="text-align:center;">${quotaCell(t.id,'gemini_video')}</td>
+      <td style="font-size:11px;color:var(--text-muted);max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${t.last_error||''}">${t.last_error||'-'}</td>
+      <td style="font-size:11px;color:var(--text-muted);">${t.last_tested_at ? fmtTime(t.last_tested_at) : '-'}</td>
+      <td>
+        <div style="display:flex;gap:4px;">
+          <button class="btn-icon" title="鍋ュ悍妫€娴? onclick="openTest(${t.id})">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </button>
+          <button class="btn-icon" title="缂栬緫" onclick="openEdit(${t.id},'${t.group_name}','${t.proxy_url||''}',${t.weight},'${t.provider}')">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+          </button>
+          ${t.status === 'active' || t.status === 'cooldown'
+            ? `<button class="btn-icon" title="绂佺敤" onclick="setStatus(${t.id},'disabled')"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/></svg></button>`
+            : `<button class="btn-icon" title="鍚敤" onclick="setStatus(${t.id},'active')"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></button>`
+          }
+          <button class="btn-icon" title="鍒犻櫎" style="color:var(--danger);" onclick="deleteToken(${t.id})">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+          </button>
+        </div>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function quotaCell(tokenId, feature) {
+  const q = quotaMap[`${tokenId}_${feature}`];
+  if (!q) return '<span style="color:var(--text-muted);font-size:11px;">-</span>';
+  const color = q.exhausted ? 'var(--danger)' : q.remaining <= 1 ? 'var(--warning)' : 'var(--success)';
+  const label = q.exhausted ? '宸茶€楀敖' : `${q.used}/${q.limit}`;
+  return `<span style="font-size:11px;font-weight:600;color:${color};">${label}</span>`;
+}
+
+function statusLabel(s) {
+  return { active:'娲昏穬', dead:'澶辨晥', cooldown:'鍐峰嵈', disabled:'绂佺敤' }[s] || s;
+}
+
+function fmtTime(iso) {
+  if (!iso) return '-';
+  const d = new Date(iso + (iso.endsWith('Z')?'':'Z'));
+  const now = new Date();
+  const diff = Math.floor((now - d) / 1000);
+  if (diff < 60) return diff + '绉掑墠';
+  if (diff < 3600) return Math.floor(diff/60) + '鍒嗗墠';
+  if (diff < 86400) return Math.floor(diff/3600) + '灏忔椂鍓?;
+  return d.toLocaleDateString('zh-CN');
+}
+
+function renderPagination(total) {
+  const pg = document.getElementById('pagination');
+  const pages = Math.ceil(total / 20);
+  if (pages <= 1) { pg.innerHTML = ''; return; }
+  let html = `<span class="page-info">鍏?${total} 鏉?/span>`;
+  html += `<button class="page-btn" onclick="goPage(${currentPage-1})" ${currentPage<=1?'disabled':''}>涓婁竴椤?/button>`;
+  for (let i = Math.max(1, currentPage-2); i <= Math.min(pages, currentPage+2); i++) {
+    html += `<button class="page-btn ${i===currentPage?'active':''}" onclick="goPage(${i})">${i}</button>`;
+  }
+  html += `<button class="page-btn" onclick="goPage(${currentPage+1})" ${currentPage>=pages?'disabled':''}>涓嬩竴椤?/button>`;
+  pg.innerHTML = html;
+}
+
+function goPage(p) { currentPage = p; loadTokens(); }
+
+function toggleAll(cb) {
+  document.querySelectorAll('.row-check').forEach(c => {
+    c.checked = cb.checked;
+    const id = parseInt(c.value);
+    cb.checked ? selectedIds.add(id) : selectedIds.delete(id);
+  });
+  updateBatchBar();
+}
+
+function toggleRow(cb, id) {
+  cb.checked ? selectedIds.add(id) : selectedIds.delete(id);
+  updateBatchBar();
+}
+
+function updateBatchBar() {
+  const bar = document.getElementById('batchBar');
+  document.getElementById('selectedCount').textContent = selectedIds.size;
+  bar.style.display = selectedIds.size > 0 ? 'flex' : 'none';
+}
+
+async function batchAction(action) {
+  if (!selectedIds.size) return;
+  if (action === 'delete' && !confirm(`纭鍒犻櫎 ${selectedIds.size} 涓?token?`)) return;
+  await api('POST', '/api/tokens/batch', { ids: [...selectedIds], action });
+  showToast(`鎵归噺${action}鎴愬姛`, 'success');
+  selectedIds.clear();
+  updateBatchBar();
+  loadTokens();
+}
+
+async function setStatus(id, status) {
+  await api('PATCH', `/api/tokens/${id}/status`, { status });
+  showToast('鐘舵€佸凡鏇存柊', 'success');
+  loadTokens();
+}
+
+async function deleteToken(id) {
+  if (!confirm('纭鍒犻櫎姝?token?')) return;
+  await api('DELETE', `/api/tokens/${id}`);
+  showToast('宸插垹闄?, 'success');
+  loadTokens();
+}
+
+function openAddModal() {
+  document.getElementById('addTokens').value = '';
+  document.getElementById('addModal').classList.add('open');
+}
+
+async function submitAdd() {
+  const tokens = document.getElementById('addTokens').value;
+  if (!tokens.trim()) { showToast('璇疯緭鍏?token', 'error'); return; }
+  const r = await api('POST', '/api/tokens', {
+    tokens,
+    provider: document.getElementById('addProvider').value,
+    group_name: document.getElementById('addGroup').value || 'default',
+    proxy_url: document.getElementById('addProxy').value || null,
+    gray_mode: document.getElementById('addGrayMode').checked,
+  });
+  showToast(`娣诲姞 ${r.added} 涓紝璺宠繃 ${r.skipped} 涓噸澶峘, 'success');
+  closeModal('addModal');
+  loadTokens();
+}
+
+async function submitImport() {
+  const file = document.getElementById('importFile').files[0];
+  if (!file) { showToast('璇烽€夋嫨鏂囦欢', 'error'); return; }
+  const fd = new FormData();
+  fd.append('file', file);
+  fd.append('provider', document.getElementById('importProvider').value);
+  fd.append('group_name', document.getElementById('importGroup').value);
+  const r = await fetch('/api/tokens/import', { method: 'POST', body: fd });
+  const d = await r.json();
+  showToast(`瀵煎叆 ${d.added} 涓紝璺宠繃 ${d.skipped} 涓猔, 'success');
+  closeModal('importModal');
+  loadTokens();
+}
+
+function openTest(id) {
+  currentTestId = id;
+  document.getElementById('testTokenDisplay').textContent = tokenDisplayMap[id] || '';
+  document.getElementById('testResult').style.display = 'none';
+  document.getElementById('testModal').classList.add('open');
+}
+
+async function runTest() {
+  const model = document.getElementById('testModel').value;
+  const btn = document.getElementById('testRunBtn');
+  const el = document.getElementById('testResult');
+
+  btn.textContent = '检测中...';
+  btn.disabled = true;
+  el.style.display = 'none';
+
+  try {
+    const res = await api('POST', `/api/tokens/${currentTestId}/test`, { model }, 35000);
+    el.style.display = 'block';
+    if (res.success) {
+      el.style.background = '#f0fdf4';
+      el.style.color = '#166534';
+      el.innerHTML = `✓ 成功 | 状态码: ${res.status_code} | 延迟: ${res.latency_ms}ms`;
+    } else {
+      el.style.background = '#fef2f2';
+      el.style.color = '#991b1b';
+      el.innerHTML = `✗ 失败 | 状态码: ${res.status_code} | ${res.error_msg || ''}`;
+    }
+  } catch (e) {
+    el.style.display = 'block';
+    el.style.background = '#fef2f2';
+    el.style.color = '#991b1b';
+    el.textContent = `✗ 请求失败 | ${e?.message || '未知错误'}`;
+  } finally {
+    btn.textContent = '重新检测';
+    btn.disabled = false;
+    loadTokens();
+  }
+}
+
+function openEdit(id, group, proxy, weight, provider) {
+  document.getElementById('editId').value = id;
+  document.getElementById('editGroup').value = group;
+  document.getElementById('editProxy').value = proxy;
+  document.getElementById('editWeight').value = weight;
+  document.getElementById('editProvider').value = provider;
+  document.getElementById('editModal').classList.add('open');
+}
+
+async function submitEdit() {
+  const id = document.getElementById('editId').value;
+  await api('PATCH', `/api/tokens/${id}`, {
+    group_name: document.getElementById('editGroup').value,
+    proxy_url: document.getElementById('editProxy').value || null,
+    weight: parseInt(document.getElementById('editWeight').value),
+    provider: document.getElementById('editProvider').value,
+  });
+  showToast('宸蹭繚瀛?, 'success');
+  closeModal('editModal');
+  loadTokens();
+}
+
+async function syncFiles() {
+  const r = await fetch('/api/tokens/import', {method:'POST', body: (() => { const fd = new FormData(); return fd; })()});
+  // Use dedicated sync endpoint
+  await api('POST', '/api/tokens/sync-files', {});
+  showToast('宸蹭粠鏂囦欢鍚屾', 'success');
+  loadTokens();
+}
+
+function exportTokens() {
+  window.open(`/api/tokens/export?status=${currentStatus}`, '_blank');
+}
+
+function exportSelected() {
+  if (!selectedIds.size) return;
+  // Not yet supported - show info
+  showToast('璇蜂娇鐢ㄥ鍑烘寜閽鍑哄綋鍓嶇姸鎬佺殑鎵€鏈?token', 'info');
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+
+document.querySelectorAll('.modal-overlay').forEach(m => {
+  m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); });
+});
+
+loadTokens();
+loadGroups();
+</script>
+{% endblock %}
+

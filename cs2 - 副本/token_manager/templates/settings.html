@@ -1,0 +1,263 @@
+{% extends "base.html" %}
+{% block title %}设置 - Token 管理{% endblock %}
+{% block topbar_title %}设置{% endblock %}
+
+{% block content %}
+<div style="max-width:800px;">
+
+<!-- 轮询策略 -->
+<div class="card" style="margin-bottom:16px;">
+  <div class="card-header"><h3>轮询策略</h3></div>
+  <div class="card-body">
+    <div class="settings-section">
+      <div class="setting-row">
+        <div>
+          <div class="setting-label">随机轮询</div>
+          <div class="setting-desc">开启：随机选取 token；关闭：按顺序轮询</div>
+        </div>
+        <label class="toggle"><input type="checkbox" id="s-random_token"><span class="toggle-slider"></span></label>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 自动剔除 -->
+<div class="card" style="margin-bottom:16px;">
+  <div class="card-header"><h3>自动剔除 &amp; 冷却</h3></div>
+  <div class="card-body">
+    <div class="form-group">
+      <label class="form-label">自动剔除阈值（连续失败 N 次后标记为 dead）</label>
+      <input type="number" class="form-control" id="s-auto_kick_threshold" min="1" max="100" style="width:120px;">
+    </div>
+    <div class="form-group">
+      <label class="form-label">429/403 冷却时长（分钟）</label>
+      <input type="number" class="form-control" id="s-cooldown_minutes" min="1" max="1440" style="width:120px;">
+    </div>
+  </div>
+</div>
+
+<!-- 配额限制 -->
+<div class="card" style="margin-bottom:16px;">
+  <div class="card-header"><h3>每日配额限制</h3></div>
+  <div class="card-body">
+    <div style="font-size:12px;color:var(--text-muted);margin-bottom:14px;">配置各功能每个 token 每天的最大使用次数。超过次数限制或触发限额错误时自动切换下一个 token。</div>
+    <div class="form-group">
+      <label class="form-label">GPT 画图（DALL-E / gpt-4o 生成图片）次数/天</label>
+      <input type="number" class="form-control" id="s-quota_gpt_image" min="1" max="500" style="width:120px;">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Gemini 图片生成次数/天</label>
+      <input type="number" class="form-control" id="s-quota_gemini_image" min="1" max="500" style="width:120px;">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Gemini 视频生成（Veo）次数/天</label>
+      <input type="number" class="form-control" id="s-quota_gemini_video" min="1" max="50" style="width:120px;">
+    </div>
+    <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">
+      NewAPI 渠道地址改为 <code style="background:#f1f5f9;padding:2px 6px;border-radius:4px;">http://127.0.0.1:5010/proxy</code> 即可启用配额轮询代理。
+    </div>
+  </div>
+</div>
+
+<!-- Grok2API 对接 -->
+<div class="card" style="margin-bottom:16px;">
+  <div class="card-header"><h3>Grok2API 对接</h3></div>
+  <div class="card-body">
+    <div style="font-size:12px;color:var(--text-muted);margin-bottom:12px;line-height:1.55;">
+      供 5010 服务端调用 grok2api 的 <code>/admin/api</code> 拉取账号列表。浏览器打开 Grok 后台仍用侧栏端口（宿主机 <code>:{{ public_grok2api_port }}</code>）。
+    </div>
+    <div class="form-group">
+      <label class="form-label">内部访问地址（5010 进程访问 grok2api）</label>
+      <input type="text" class="form-control" id="s-grok2api_internal_base" placeholder="留空则本机 http://127.0.0.1:8000；Docker 填 http://grok2api:8000">
+    </div>
+    <div class="form-group">
+      <label class="form-label">管理密钥（Bearer，对应 grok2api 的 app.app_key）</label>
+      <input type="password" class="form-control" id="s-grok2api_admin_key" placeholder="默认常为 grok2api" autocomplete="new-password">
+    </div>
+  </div>
+</div>
+
+<!-- 自动复测 -->
+<div class="card" style="margin-bottom:16px;">
+  <div class="card-header"><h3>死 Token 自动复测</h3></div>
+  <div class="card-body">
+    <div class="setting-row" style="margin-bottom:14px;">
+      <div>
+        <div class="setting-label">开启自动复测</div>
+        <div class="setting-desc">每 2 小时定时对 dead token 重新测试，通过后自动回池</div>
+      </div>
+      <label class="toggle"><input type="checkbox" id="s-auto_retest_dead"><span class="toggle-slider"></span></label>
+    </div>
+    <div class="form-group">
+      <label class="form-label">复测使用的模型</label>
+      <select class="form-control" id="s-retest_model" style="width:200px;">
+        <option value="gpt-4o-mini">gpt-4o-mini</option>
+        <option value="gpt-4o">gpt-4o</option>
+        <option value="gpt-3.5-turbo">gpt-3.5-turbo</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<!-- 灰度验证 -->
+<div class="card" style="margin-bottom:16px;">
+  <div class="card-header"><h3>灰度验证</h3></div>
+  <div class="card-body">
+    <div class="setting-row" style="margin-bottom:14px;">
+      <div>
+        <div class="setting-label">开启灰度模式</div>
+        <div class="setting-desc">新添加的 token 先进入灰度测试，通过后才加入主轮询池</div>
+      </div>
+      <label class="toggle"><input type="checkbox" id="s-gray_mode"><span class="toggle-slider"></span></label>
+    </div>
+    <div class="form-group">
+      <label class="form-label">灰度通过所需测试次数</label>
+      <input type="number" class="form-control" id="s-gray_test_count" min="1" max="20" style="width:120px;">
+    </div>
+  </div>
+</div>
+
+<div style="margin-bottom:24px;">
+  <button class="btn btn-primary" onclick="saveSettings()">保存设置</button>
+</div>
+
+<!-- 代理管理 -->
+<div class="card">
+  <div class="card-header">
+    <h3>代理管理</h3>
+    <button class="btn btn-primary btn-sm" onclick="openAddProxy()">添加代理</button>
+  </div>
+  <div class="card-body" style="padding:0;">
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>名称</th><th>代理地址</th><th>状态</th><th>操作</th></tr></thead>
+        <tbody id="proxyTable"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<!-- Add Proxy Modal -->
+<div class="modal-overlay" id="addProxyModal">
+  <div class="modal" style="width:420px;">
+    <div class="modal-header">
+      <h3>添加代理</h3>
+      <button class="modal-close" onclick="closeModal('addProxyModal')">&times;</button>
+    </div>
+    <div class="form-group">
+      <label class="form-label">名称（备注）</label>
+      <input type="text" class="form-control" id="proxyName" placeholder="如：美国节点1">
+    </div>
+    <div class="form-group">
+      <label class="form-label">代理地址</label>
+      <input type="text" class="form-control" id="proxyUrl" placeholder="http://127.0.0.1:7890">
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal('addProxyModal')">取消</button>
+      <button class="btn btn-primary" onclick="submitProxy()">添加</button>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+async function loadSettings() {
+  const d = await api('GET', '/api/settings');
+  const boolFields = ['random_token', 'auto_retest_dead', 'gray_mode'];
+  for (const key of boolFields) {
+    const el = document.getElementById('s-' + key);
+    if (el) el.checked = d[key] === 'true' || d[key] === '1';
+  }
+  const textFields = ['auto_kick_threshold','cooldown_minutes','gray_test_count','retest_model','quota_gpt_image','quota_gemini_image','quota_gemini_video','grok2api_internal_base','grok2api_admin_key'];
+  for (const key of textFields) {
+    const el = document.getElementById('s-' + key);
+    if (el && d[key] !== undefined) el.value = d[key];
+  }
+}
+
+async function saveSettings() {
+  const body = {
+    random_token: document.getElementById('s-random_token').checked,
+    auto_kick_threshold: parseInt(document.getElementById('s-auto_kick_threshold').value),
+    cooldown_minutes: parseInt(document.getElementById('s-cooldown_minutes').value),
+    auto_retest_dead: document.getElementById('s-auto_retest_dead').checked,
+    retest_model: document.getElementById('s-retest_model').value,
+    gray_mode: document.getElementById('s-gray_mode').checked,
+    gray_test_count: parseInt(document.getElementById('s-gray_test_count').value),
+    quota_gpt_image: parseInt(document.getElementById('s-quota_gpt_image').value),
+    quota_gemini_image: parseInt(document.getElementById('s-quota_gemini_image').value),
+    quota_gemini_video: parseInt(document.getElementById('s-quota_gemini_video').value),
+    grok2api_internal_base: document.getElementById('s-grok2api_internal_base').value.trim(),
+    grok2api_admin_key: document.getElementById('s-grok2api_admin_key').value,
+  };
+  await api('POST', '/api/settings', body);
+  showToast('设置已保存', 'success');
+}
+
+async function loadProxies() {
+  const items = await api('GET', '/api/settings/proxies');
+  const tbody = document.getElementById('proxyTable');
+  if (!items.length) {
+    tbody.innerHTML = '<tr><td colspan="4"><div class="empty-state"><p>暂无代理配置</p></div></td></tr>';
+    return;
+  }
+  tbody.innerHTML = items.map(p => `
+    <tr>
+      <td style="font-size:13px;">${p.name||'-'}</td>
+      <td><span class="token-code">${p.url}</span></td>
+      <td>
+        <label class="toggle">
+          <input type="checkbox" ${p.enabled?'checked':''} onchange="toggleProxy(${p.id},this.checked)">
+          <span class="toggle-slider"></span>
+        </label>
+      </td>
+      <td>
+        <button class="btn-icon" style="color:var(--danger);" onclick="deleteProxy(${p.id})">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+        </button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function openAddProxy() {
+  document.getElementById('proxyName').value = '';
+  document.getElementById('proxyUrl').value = '';
+  document.getElementById('addProxyModal').classList.add('open');
+}
+
+async function submitProxy() {
+  const url = document.getElementById('proxyUrl').value.trim();
+  if (!url) { showToast('请输入代理地址', 'error'); return; }
+  await api('POST', '/api/settings/proxies', { name: document.getElementById('proxyName').value, url });
+  showToast('代理已添加', 'success');
+  closeModal('addProxyModal');
+  loadProxies();
+}
+
+async function deleteProxy(id) {
+  if (!confirm('确认删除此代理?')) return;
+  await api('DELETE', `/api/settings/proxies/${id}`);
+  showToast('已删除', 'success');
+  loadProxies();
+}
+
+async function toggleProxy(id, enabled) {
+  await api('PATCH', `/api/settings/proxies/${id}`, { enabled });
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+
+document.querySelectorAll('.modal-overlay').forEach(m => {
+  m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); });
+});
+
+loadSettings();
+loadProxies();
+</script>
+{% endblock %}

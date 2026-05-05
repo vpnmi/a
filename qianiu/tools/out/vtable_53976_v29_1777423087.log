@@ -1,0 +1,1391 @@
+[*] attach pid=53976  marker='QNRECON-V29-VTABLEMARKER-13579'
+[*] log=c:\Users\li\Desktop\curosr\qianiu\tools\out\vtable_53976_v29_1777423087.log
+[*] set_marker: {'ok': True, 'marker': 'QNRECON-V29-VTABLEMARKER-13579'}
+
+>>>> phase: idle  (20s)
+     什么都不做
+     [idle] 10s elapsed...
+     [idle] 20s elapsed...
+<<<< phase done: idle  fire counts: {"cb2_slot1_aim_0xf520": 3}
+
+>>>> phase: send-out  (25s)
+     店铺号给客户发 1-2 条任意消息
+     [send-out] 10s elapsed...
+     [send-out] 20s elapsed...
+     [send-out] 25s elapsed...
+<<<< phase done: send-out  fire counts: {"cb2_slot1_aim_0xf520": 24}
+
+>>>> phase: recv-in  (60s)
+     ★ 第二个号给店铺逐字发: QNRECON-V29-VTABLEMARKER-13579
+     vtable slot 在这里 fire = 入站咽喉真正定位
+     [recv-in] 10s elapsed...
+     [recv-in] 20s elapsed...
+     [recv-in] 30s elapsed...
+     [recv-in] 40s elapsed...
+     [recv-in] 50s elapsed...
+     [recv-in] 60s elapsed...
+<<<< phase done: recv-in  fire counts: {"cb2_slot1_aim_0xf520": 58, "sendRequest": 2}
+
+========== final snapshot ==========
+cbCandidates(发现的 cb 对象 + vtable):
+[
+  {
+    "cbObjOffset": "0x948",
+    "cbObj": "0x26911767bb0",
+    "vptr": "0x7ffa2a6e8160",
+    "vtable": "aim.dll+0x588160",
+    "slotCount": 12,
+    "slots": [
+      {
+        "idx": 0,
+        "fn": "aim.dll+0x360660",
+        "prologue": "48895c240848896c2410488974241857"
+      },
+      {
+        "idx": 1,
+        "fn": "aim.dll+0x376bb0",
+        "prologue": "40534883ec30488b8900010000488bda"
+      },
+      {
+        "idx": 2,
+        "fn": "aim.dll+0x376bd0",
+        "prologue": "40534883ec30488b8900010000488bda"
+      },
+      {
+        "idx": 3,
+        "fn": "aim.dll+0x5ba2e0",
+        "prologue": "01000000000000000000000000896900"
+      },
+      {
+        "idx": 4,
+        "fn": "aim.dll+0x37ac60",
+        "prologue": "4883c108e94713ffffcccccccccccccc"
+      },
+      {
+        "idx": 5,
+        "fn": "aim.dll+0x37ac10",
+        "prologue": "48895c2408574883ec20488bd9b91000"
+      },
+      {
+        "idx": 6,
+        "fn": "aim.dll+0x2b9ad0",
+        "prologue": "48895c2408574883ec20488bd98bfa48"
+      },
+      {
+        "idx": 7,
+        "fn": "aim.dll+0x5bb4b8",
+        "prologue": "01000000000000000000000050c66900"
+      },
+      {
+        "idx": 8,
+        "fn": "aim.dll+0x2f1c0",
+        "prologue": "488b41104883c11033d248ff20cccccc"
+      },
+      {
+        "idx": 9,
+        "fn": "aim.dll+0xf520",
+        "prologue": "4885c9740c488b01ba0100000048ff60"
+      },
+      {
+        "idx": 10,
+        "fn": "aim.dll+0x37c440",
+        "prologue": "40534883ec20488d0553bd2000488bd9"
+      },
+      {
+        "idx": 11,
+        "fn": "aim.dll+0x11f0",
+        "prologue": "33c0c3cccccccccccccccccccccccccc"
+      }
+    ]
+  },
+  {
+    "cbObjOffset": "0x950",
+    "cbObj": "0x26911767ba0",
+    "vptr": "0x7ffa2a6ead58",
+    "vtable": "aim.dll+0x58ad58",
+    "slotCount": 12,
+    "slots": [
+      {
+        "idx": 0,
+        "fn": "aim.dll+0x2f1c0",
+        "prologue": "488b41104883c11033d248ff20cccccc"
+      },
+      {
+        "idx": 1,
+        "fn": "aim.dll+0xf520",
+        "prologue": "4885c9740c488b01ba0100000048ff60"
+      },
+      {
+        "idx": 2,
+        "fn": "aim.dll+0x3ca880",
+        "prologue": "40534883ec20488d05cb041c00488bd9"
+      },
+      {
+        "idx": 3,
+        "fn": "aim.dll+0x11f0",
+        "prologue": "33c0c3cccccccccccccccccccccccccc"
+      },
+      {
+        "idx": 4,
+        "fn": "aim.dll+0x5bc038",
+        "prologue": "01000000000000000000000000986a00"
+      },
+      {
+        "idx": 5,
+        "fn": "aim.dll+0x3c3d00",
+        "prologue": "4883c108e9e76effffcccccccccccccc"
+      },
+      {
+        "idx": 6,
+        "fn": "aim.dll+0x3c3ca0",
+        "prologue": "40534883ec20488bd9b920000000e84d"
+      },
+      {
+        "idx": 7,
+        "fn": "aim.dll+0x116d0",
+        "prologue": "40574883ec2048895c2430488bf9488b"
+      },
+      {
+        "idx": 8,
+        "fn": "aim.dll+0x5bef20",
+        "prologue": "010000000000000000000000e0176a00"
+      },
+      {
+        "idx": 9,
+        "fn": "aim.dll+0x5079a6",
+        "prologue": "ff2544fc0500ff2546fc0500ff2558fc"
+      },
+      {
+        "idx": 10,
+        "fn": "aim.dll+0x5079a6",
+        "prologue": "ff2544fc0500ff2546fc0500ff2558fc"
+      },
+      {
+        "idx": 11,
+        "fn": "aim.dll+0x3c11a0",
+        "prologue": "40534883ec20488d05f39b1c00488bd9"
+      }
+    ]
+  },
+  {
+    "cbObjOffset": "0x958",
+    "cbObj": "0x26911767bb0",
+    "vptr": "0x7ffa2a6e8160",
+    "vtable": "aim.dll+0x588160",
+    "slotCount": 12,
+    "slots": [
+      {
+        "idx": 0,
+        "fn": "aim.dll+0x360660",
+        "prologue": "48895c240848896c2410488974241857"
+      },
+      {
+        "idx": 1,
+        "fn": "aim.dll+0x376bb0",
+        "prologue": "40534883ec30488b8900010000488bda"
+      },
+      {
+        "idx": 2,
+        "fn": "aim.dll+0x376bd0",
+        "prologue": "40534883ec30488b8900010000488bda"
+      },
+      {
+        "idx": 3,
+        "fn": "aim.dll+0x5ba2e0",
+        "prologue": "01000000000000000000000000896900"
+      },
+      {
+        "idx": 4,
+        "fn": "aim.dll+0x37ac60",
+        "prologue": "4883c108e94713ffffcccccccccccccc"
+      },
+      {
+        "idx": 5,
+        "fn": "aim.dll+0x37ac10",
+        "prologue": "48895c2408574883ec20488bd9b91000"
+      },
+      {
+        "idx": 6,
+        "fn": "aim.dll+0x2b9ad0",
+        "prologue": "48895c2408574883ec20488bd98bfa48"
+      },
+      {
+        "idx": 7,
+        "fn": "aim.dll+0x5bb4b8",
+        "prologue": "01000000000000000000000050c66900"
+      },
+      {
+        "idx": 8,
+        "fn": "aim.dll+0x2f1c0",
+        "prologue": "488b41104883c11033d248ff20cccccc"
+      },
+      {
+        "idx": 9,
+        "fn": "aim.dll+0xf520",
+        "prologue": "4885c9740c488b01ba0100000048ff60"
+      },
+      {
+        "idx": 10,
+        "fn": "aim.dll+0x37c440",
+        "prologue": "40534883ec20488d0553bd2000488bd9"
+      },
+      {
+        "idx": 11,
+        "fn": "aim.dll+0x11f0",
+        "prologue": "33c0c3cccccccccccccccccccccccccc"
+      }
+    ]
+  },
+  {
+    "cbObjOffset": "0xa68",
+    "cbObj": "0x26911767bb0",
+    "vptr": "0x7ffa2a6e8160",
+    "vtable": "aim.dll+0x588160",
+    "slotCount": 12,
+    "slots": [
+      {
+        "idx": 0,
+        "fn": "aim.dll+0x360660",
+        "prologue": "48895c240848896c2410488974241857"
+      },
+      {
+        "idx": 1,
+        "fn": "aim.dll+0x376bb0",
+        "prologue": "40534883ec30488b8900010000488bda"
+      },
+      {
+        "idx": 2,
+        "fn": "aim.dll+0x376bd0",
+        "prologue": "40534883ec30488b8900010000488bda"
+      },
+      {
+        "idx": 3,
+        "fn": "aim.dll+0x5ba2e0",
+        "prologue": "01000000000000000000000000896900"
+      },
+      {
+        "idx": 4,
+        "fn": "aim.dll+0x37ac60",
+        "prologue": "4883c108e94713ffffcccccccccccccc"
+      },
+      {
+        "idx": 5,
+        "fn": "aim.dll+0x37ac10",
+        "prologue": "48895c2408574883ec20488bd9b91000"
+      },
+      {
+        "idx": 6,
+        "fn": "aim.dll+0x2b9ad0",
+        "prologue": "48895c2408574883ec20488bd98bfa48"
+      },
+      {
+        "idx": 7,
+        "fn": "aim.dll+0x5bb4b8",
+        "prologue": "01000000000000000000000050c66900"
+      },
+      {
+        "idx": 8,
+        "fn": "aim.dll+0x2f1c0",
+        "prologue": "488b41104883c11033d248ff20cccccc"
+      },
+      {
+        "idx": 9,
+        "fn": "aim.dll+0xf520",
+        "prologue": "4885c9740c488b01ba0100000048ff60"
+      },
+      {
+        "idx": 10,
+        "fn": "aim.dll+0x37c440",
+        "prologue": "40534883ec20488d0553bd2000488bd9"
+      },
+      {
+        "idx": 11,
+        "fn": "aim.dll+0x11f0",
+        "prologue": "33c0c3cccccccccccccccccccccccccc"
+      }
+    ]
+  },
+  {
+    "cbObjOffset": "0xa70",
+    "cbObj": "0x26911767ba0",
+    "vptr": "0x7ffa2a6ead58",
+    "vtable": "aim.dll+0x58ad58",
+    "slotCount": 12,
+    "slots": [
+      {
+        "idx": 0,
+        "fn": "aim.dll+0x2f1c0",
+        "prologue": "488b41104883c11033d248ff20cccccc"
+      },
+      {
+        "idx": 1,
+        "fn": "aim.dll+0xf520",
+        "prologue": "4885c9740c488b01ba0100000048ff60"
+      },
+      {
+        "idx": 2,
+        "fn": "aim.dll+0x3ca880",
+        "prologue": "40534883ec20488d05cb041c00488bd9"
+      },
+      {
+        "idx": 3,
+        "fn": "aim.dll+0x11f0",
+        "prologue": "33c0c3cccccccccccccccccccccccccc"
+      },
+      {
+        "idx": 4,
+        "fn": "aim.dll+0x5bc038",
+        "prologue": "01000000000000000000000000986a00"
+      },
+      {
+        "idx": 5,
+        "fn": "aim.dll+0x3c3d00",
+        "prologue": "4883c108e9e76effffcccccccccccccc"
+      },
+      {
+        "idx": 6,
+        "fn": "aim.dll+0x3c3ca0",
+        "prologue": "40534883ec20488bd9b920000000e84d"
+      },
+      {
+        "idx": 7,
+        "fn": "aim.dll+0x116d0",
+        "prologue": "40574883ec2048895c2430488bf9488b"
+      },
+      {
+        "idx": 8,
+        "fn": "aim.dll+0x5bef20",
+        "prologue": "010000000000000000000000e0176a00"
+      },
+      {
+        "idx": 9,
+        "fn": "aim.dll+0x5079a6",
+        "prologue": "ff2544fc0500ff2546fc0500ff2558fc"
+      },
+      {
+        "idx": 10,
+        "fn": "aim.dll+0x5079a6",
+        "prologue": "ff2544fc0500ff2546fc0500ff2558fc"
+      },
+      {
+        "idx": 11,
+        "fn": "aim.dll+0x3c11a0",
+        "prologue": "40534883ec20488d05f39b1c00488bd9"
+      }
+    ]
+  },
+  {
+    "cbObjOffset": "0xa78",
+    "cbObj": "0x26911767bb0",
+    "vptr": "0x7ffa2a6e8160",
+    "vtable": "aim.dll+0x588160",
+    "slotCount": 12,
+    "slots": [
+      {
+        "idx": 0,
+        "fn": "aim.dll+0x360660",
+        "prologue": "48895c240848896c2410488974241857"
+      },
+      {
+        "idx": 1,
+        "fn": "aim.dll+0x376bb0",
+        "prologue": "40534883ec30488b8900010000488bda"
+      },
+      {
+        "idx": 2,
+        "fn": "aim.dll+0x376bd0",
+        "prologue": "40534883ec30488b8900010000488bda"
+      },
+      {
+        "idx": 3,
+        "fn": "aim.dll+0x5ba2e0",
+        "prologue": "01000000000000000000000000896900"
+      },
+      {
+        "idx": 4,
+        "fn": "aim.dll+0x37ac60",
+        "prologue": "4883c108e94713ffffcccccccccccccc"
+      },
+      {
+        "idx": 5,
+        "fn": "aim.dll+0x37ac10",
+        "prologue": "48895c2408574883ec20488bd9b91000"
+      },
+      {
+        "idx": 6,
+        "fn": "aim.dll+0x2b9ad0",
+        "prologue": "48895c2408574883ec20488bd98bfa48"
+      },
+      {
+        "idx": 7,
+        "fn": "aim.dll+0x5bb4b8",
+        "prologue": "01000000000000000000000050c66900"
+      },
+      {
+        "idx": 8,
+        "fn": "aim.dll+0x2f1c0",
+        "prologue": "488b41104883c11033d248ff20cccccc"
+      },
+      {
+        "idx": 9,
+        "fn": "aim.dll+0xf520",
+        "prologue": "4885c9740c488b01ba0100000048ff60"
+      },
+      {
+        "idx": 10,
+        "fn": "aim.dll+0x37c440",
+        "prologue": "40534883ec20488d0553bd2000488bd9"
+      },
+      {
+        "idx": 11,
+        "fn": "aim.dll+0x11f0",
+        "prologue": "33c0c3cccccccccccccccccccccccccc"
+      }
+    ]
+  },
+  {
+    "cbObjOffset": "0x1028",
+    "cbObj": "0x26906dc6830",
+    "vptr": "0x7ffa2aee0cd8",
+    "vtable": "MessageSDKBiz.dll+0x690cd8",
+    "slotCount": 2,
+    "slots": [
+      {
+        "idx": 0,
+        "fn": "MessageSDKBiz.dll+0xfab5",
+        "prologue": "e922923e00e975b02100e904775700e9"
+      },
+      {
+        "idx": 1,
+        "fn": "MessageSDKBiz.dll+0x10d0c",
+        "prologue": "e99f9f3e00e9c6d71800e9b5cd1900e9"
+      }
+    ]
+  },
+  {
+    "cbObjOffset": "0x1030",
+    "cbObj": "0x26906dc6820",
+    "vptr": "0x7ffa2aee2dd8",
+    "vtable": "MessageSDKBiz.dll+0x692dd8",
+    "slotCount": 4,
+    "slots": [
+      {
+        "idx": 0,
+        "fn": "MessageSDKBiz.dll+0x8ffd",
+        "prologue": "e9620d4000e985b42000e99c1b1e00e9"
+      },
+      {
+        "idx": 1,
+        "fn": "MessageSDKBiz.dll+0x6f19",
+        "prologue": "e9622d4000e9253a1700e9586b0c00e9"
+      },
+      {
+        "idx": 2,
+        "fn": "MessageSDKBiz.dll+0xe98a",
+        "prologue": "e98da23e00e980813700e9eb661600e9"
+      },
+      {
+        "idx": 3,
+        "fn": "MessageSDKBiz.dll+0x3de1",
+        "prologue": "e9ba900400e97dbf2c00e928c42800e9"
+      }
+    ]
+  },
+  {
+    "cbObjOffset": "0x1038",
+    "cbObj": "0x26906dc6830",
+    "vptr": "0x7ffa2aee0cd8",
+    "vtable": "MessageSDKBiz.dll+0x690cd8",
+    "slotCount": 2,
+    "slots": [
+      {
+        "idx": 0,
+        "fn": "MessageSDKBiz.dll+0xfab5",
+        "prologue": "e922923e00e975b02100e904775700e9"
+      },
+      {
+        "idx": 1,
+        "fn": "MessageSDKBiz.dll+0x10d0c",
+        "prologue": "e99f9f3e00e9c6d71800e9b5cd1900e9"
+      }
+    ]
+  },
+  {
+    "cbObjOffset": "0x10c8",
+    "cbObj": "0x26906dc6830",
+    "vptr": "0x7ffa2aee0cd8",
+    "vtable": "MessageSDKBiz.dll+0x690cd8",
+    "slotCount": 2,
+    "slots": [
+      {
+        "idx": 0,
+        "fn": "MessageSDKBiz.dll+0xfab5",
+        "prologue": "e922923e00e975b02100e904775700e9"
+      },
+      {
+        "idx": 1,
+        "fn": "MessageSDKBiz.dll+0x10d0c",
+        "prologue": "e99f9f3e00e9c6d71800e9b5cd1900e9"
+      }
+    ]
+  },
+  {
+    "cbObjOffset": "0x10d0",
+    "cbObj": "0x26906dc6820",
+    "vptr": "0x7ffa2aee2dd8",
+    "vtable": "MessageSDKBiz.dll+0x692dd8",
+    "slotCount": 4,
+    "slots": [
+      {
+        "idx": 0,
+        "fn": "MessageSDKBiz.dll+0x8ffd",
+        "prologue": "e9620d4000e985b42000e99c1b1e00e9"
+      },
+      {
+        "idx": 1,
+        "fn": "MessageSDKBiz.dll+0x6f19",
+        "prologue": "e9622d4000e9253a1700e9586b0c00e9"
+      },
+      {
+        "idx": 2,
+        "fn": "MessageSDKBiz.dll+0xe98a",
+        "prologue": "e98da23e00e980813700e9eb661600e9"
+      },
+      {
+        "idx": 3,
+        "fn": "MessageSDKBiz.dll+0x3de1",
+        "prologue": "e9ba900400e97dbf2c00e928c42800e9"
+      }
+    ]
+  },
+  {
+    "cbObjOffset": "0x10d8",
+    "cbObj": "0x26906dc6830",
+    "vptr": "0x7ffa2aee0cd8",
+    "vtable": "MessageSDKBiz.dll+0x690cd8",
+    "slotCount": 2,
+    "slots": [
+      {
+        "idx": 0,
+        "fn": "MessageSDKBiz.dll+0xfab5",
+        "prologue": "e922923e00e975b02100e904775700e9"
+      },
+      {
+        "idx": 1,
+        "fn": "MessageSDKBiz.dll+0x10d0c",
+        "prologue": "e99f9f3e00e9c6d71800e9b5cd1900e9"
+      }
+    ]
+  },
+  {
+    "cbObjOffset": "0x1208",
+    "cbObj": "0x26906dc6830",
+    "vptr": "0x7ffa2aee0cd8",
+    "vtable": "MessageSDKBiz.dll+0x690cd8",
+    "slotCount": 2,
+    "slots": [
+      {
+        "idx": 0,
+        "fn": "MessageSDKBiz.dll+0xfab5",
+        "prologue": "e922923e00e975b02100e904775700e9"
+      },
+      {
+        "idx": 1,
+        "fn": "MessageSDKBiz.dll+0x10d0c",
+        "prologue": "e99f9f3e00e9c6d71800e9b5cd1900e9"
+      }
+    ]
+  },
+  {
+    "cbObjOffset": "0x1210",
+    "cbObj": "0x26906dc6820",
+    "vptr": "0x7ffa2aee2dd8",
+    "vtable": "MessageSDKBiz.dll+0x692dd8",
+    "slotCount": 4,
+    "slots": [
+      {
+        "idx": 0,
+        "fn": "MessageSDKBiz.dll+0x8ffd",
+        "prologue": "e9620d4000e985b42000e99c1b1e00e9"
+      },
+      {
+        "idx": 1,
+        "fn": "MessageSDKBiz.dll+0x6f19",
+        "prologue": "e9622d4000e9253a1700e9586b0c00e9"
+      },
+      {
+        "idx": 2,
+        "fn": "MessageSDKBiz.dll+0xe98a",
+        "prologue": "e98da23e00e980813700e9eb661600e9"
+      },
+      {
+        "idx": 3,
+        "fn": "MessageSDKBiz.dll+0x3de1",
+        "prologue": "e9ba900400e97dbf2c00e928c42800e9"
+      }
+    ]
+  },
+  {
+    "cbObjOffset": "0x1218",
+    "cbObj": "0x26906dc6830",
+    "vptr": "0x7ffa2aee0cd8",
+    "vtable": "MessageSDKBiz.dll+0x690cd8",
+    "slotCount": 2,
+    "slots": [
+      {
+        "idx": 0,
+        "fn": "MessageSDKBiz.dll+0xfab5",
+        "prologue": "e922923e00e975b02100e904775700e9"
+      },
+      {
+        "idx": 1,
+        "fn": "MessageSDKBiz.dll+0x10d0c",
+        "prologue": "e99f9f3e00e9c6d71800e9b5cd1900e9"
+      }
+    ]
+  },
+  {
+    "cbObjOffset": "0x1348",
+    "cbObj": "0x26906dc6830",
+    "vptr": "0x7ffa2aee0cd8",
+    "vtable": "MessageSDKBiz.dll+0x690cd8",
+    "slotCount": 2,
+    "slots": [
+      {
+        "idx": 0,
+        "fn": "MessageSDKBiz.dll+0xfab5",
+        "prologue": "e922923e00e975b02100e904775700e9"
+      },
+      {
+        "idx": 1,
+        "fn": "MessageSDKBiz.dll+0x10d0c",
+        "prologue": "e99f9f3e00e9c6d71800e9b5cd1900e9"
+      }
+    ]
+  },
+  {
+    "cbObjOffset": "0x1350",
+    "cbObj": "0x26906dc6820",
+    "vptr": "0x7ffa2aee2dd8",
+    "vtable": "MessageSDKBiz.dll+0x692dd8",
+    "slotCount": 4,
+    "slots": [
+      {
+        "idx": 0,
+        "fn": "MessageSDKBiz.dll+0x8ffd",
+        "prologue": "e9620d4000e985b42000e99c1b1e00e9"
+      },
+      {
+        "idx": 1,
+        "fn": "MessageSDKBiz.dll+0x6f19",
+        "prologue": "e9622d4000e9253a1700e9586b0c00e9"
+      },
+      {
+        "idx": 2,
+        "fn": "MessageSDKBiz.dll+0xe98a",
+        "prologue": "e98da23e00e980813700e9eb661600e9"
+      },
+      {
+        "idx": 3,
+        "fn": "MessageSDKBiz.dll+0x3de1",
+        "prologue": "e9ba900400e97dbf2c00e928c42800e9"
+      }
+    ]
+  },
+  {
+    "cbObjOffset": "0x1358",
+    "cbObj": "0x26906dc6830",
+    "vptr": "0x7ffa2aee0cd8",
+    "vtable": "MessageSDKBiz.dll+0x690cd8",
+    "slotCount": 2,
+    "slots": [
+      {
+        "idx": 0,
+        "fn": "MessageSDKBiz.dll+0xfab5",
+        "prologue": "e922923e00e975b02100e904775700e9"
+      },
+      {
+        "idx": 1,
+        "fn": "MessageSDKBiz.dll+0x10d0c",
+        "prologue": "e99f9f3e00e9c6d71800e9b5cd1900e9"
+      }
+    ]
+  },
+  {
+    "cbObjOffset": "0x1528",
+    "cbObj": "0x26906dc6830",
+    "vptr": "0x7ffa2aee0cd8",
+    "vtable": "MessageSDKBiz.dll+0x690cd8",
+    "slotCount": 2,
+    "slots": [
+      {
+        "idx": 0,
+        "fn": "MessageSDKBiz.dll+0xfab5",
+        "prologue": "e922923e00e975b02100e904775700e9"
+      },
+      {
+        "idx": 1,
+        "fn": "MessageSDKBiz.dll+0x10d0c",
+        "prologue": "e99f9f3e00e9c6d71800e9b5cd1900e9"
+      }
+    ]
+  },
+  {
+    "cbObjOffset": "0x1530",
+    "cbObj": "0x26906dc6820",
+    "vptr": "0x7ffa2aee2dd8",
+    "vtable": "MessageSDKBiz.dll+0x692dd8",
+    "slotCount": 4,
+    "slots": [
+      {
+        "idx": 0,
+        "fn": "MessageSDKBiz.dll+0x8ffd",
+        "prologue": "e9620d4000e985b42000e99c1b1e00e9"
+      },
+      {
+        "idx": 1,
+        "fn": "MessageSDKBiz.dll+0x6f19",
+        "prologue": "e9622d4000e9253a1700e9586b0c00e9"
+      },
+      {
+        "idx": 2,
+        "fn": "MessageSDKBiz.dll+0xe98a",
+        "prologue": "e98da23e00e980813700e9eb661600e9"
+      },
+      {
+        "idx": 3,
+        "fn": "MessageSDKBiz.dll+0x3de1",
+        "prologue": "e9ba900400e97dbf2c00e928c42800e9"
+      }
+    ]
+  },
+  {
+    "cbObjOffset": "0x1538",
+    "cbObj": "0x26906dc6830",
+    "vptr": "0x7ffa2aee0cd8",
+    "vtable": "MessageSDKBiz.dll+0x690cd8",
+    "slotCount": 2,
+    "slots": [
+      {
+        "idx": 0,
+        "fn": "MessageSDKBiz.dll+0xfab5",
+        "prologue": "e922923e00e975b02100e904775700e9"
+      },
+      {
+        "idx": 1,
+        "fn": "MessageSDKBiz.dll+0x10d0c",
+        "prologue": "e99f9f3e00e9c6d71800e9b5cd1900e9"
+      }
+    ]
+  },
+  {
+    "cbObjOffset": "0x15c8",
+    "cbObj": "0x26906dc6830",
+    "vptr": "0x7ffa2aee0cd8",
+    "vtable": "MessageSDKBiz.dll+0x690cd8",
+    "slotCount": 2,
+    "slots": [
+      {
+        "idx": 0,
+        "fn": "MessageSDKBiz.dll+0xfab5",
+        "prologue": "e922923e00e975b02100e904775700e9"
+      },
+      {
+        "idx": 1,
+        "fn": "MessageSDKBiz.dll+0x10d0c",
+        "prologue": "e99f9f3e00e9c6d71800e9b5cd1900e9"
+      }
+    ]
+  },
+  {
+    "cbObjOffset": "0x15d0",
+    "cbObj": "0x26906dc6820",
+    "vptr": "0x7ffa2aee2dd8",
+    "vtable": "MessageSDKBiz.dll+0x692dd8",
+    "slotCount": 4,
+    "slots": [
+      {
+        "idx": 0,
+        "fn": "MessageSDKBiz.dll+0x8ffd",
+        "prologue": "e9620d4000e985b42000e99c1b1e00e9"
+      },
+      {
+        "idx": 1,
+        "fn": "MessageSDKBiz.dll+0x6f19",
+        "prologue": "e9622d4000e9253a1700e9586b0c00e9"
+      },
+      {
+        "idx": 2,
+        "fn": "MessageSDKBiz.dll+0xe98a",
+        "prologue": "e98da23e00e980813700e9eb661600e9"
+      },
+      {
+        "idx": 3,
+        "fn": "MessageSDKBiz.dll+0x3de1",
+        "prologue": "e9ba900400e97dbf2c00e928c42800e9"
+      }
+    ]
+  },
+  {
+    "cbObjOffset": "0x15d8",
+    "cbObj": "0x26906dc6830",
+    "vptr": "0x7ffa2aee0cd8",
+    "vtable": "MessageSDKBiz.dll+0x690cd8",
+    "slotCount": 2,
+    "slots": [
+      {
+        "idx": 0,
+        "fn": "MessageSDKBiz.dll+0xfab5",
+        "prologue": "e922923e00e975b02100e904775700e9"
+      },
+      {
+        "idx": 1,
+        "fn": "MessageSDKBiz.dll+0x10d0c",
+        "prologue": "e99f9f3e00e9c6d71800e9b5cd1900e9"
+      }
+    ]
+  },
+  {
+    "cbObjOffset": "0x1bd0",
+    "cbObj": "0x26908bc9d00",
+    "vptr": "0x7ffa2a6cef60",
+    "vtable": "aim.dll+0x56ef60",
+    "slotCount": 12,
+    "slots": [
+      {
+        "idx": 0,
+        "fn": "aim.dll+0x164870",
+        "prologue": "48895c24084889742410574883ec2048"
+      },
+      {
+        "idx": 1,
+        "fn": "aim.dll+0x15f310",
+        "prologue": "b001c3cccccccccccccccccccccccccc"
+      },
+      {
+        "idx": 2,
+        "fn": "aim.dll+0x1648f0",
+        "prologue": "4883ec38488b49684c894c24484c8944"
+      },
+      {
+        "idx": 3,
+        "fn": "aim.dll+0x164940",
+        "prologue": "4883ec38488b4968488b442460488944"
+      },
+      {
+        "idx": 4,
+        "fn": "aim.dll+0x15fce0",
+        "prologue": "4053564154415541564883ec204533d2"
+      },
+      {
+        "idx": 5,
+        "fn": "aim.dll+0x5a4368",
+        "prologue": "010000000000000000000000d8ef6600"
+      },
+      {
+        "idx": 6,
+        "fn": "aim.dll+0x15f390",
+        "prologue": "48895c2408574883ec20488d05effb40"
+      },
+      {
+        "idx": 7,
+        "fn": "aim.dll+0x15f310",
+        "prologue": "b001c3cccccccccccccccccccccccccc"
+      },
+      {
+        "idx": 8,
+        "fn": "aim.dll+0x5079a6",
+        "prologue": "ff2544fc0500ff2546fc0500ff2558fc"
+      },
+      {
+        "idx": 9,
+        "fn": "aim.dll+0x15f370",
+        "prologue": "488b014d8bd14c8b4c2428498bd04d8b"
+      },
+      {
+        "idx": 10,
+        "fn": "aim.dll+0x15fce0",
+        "prologue": "4053564154415541564883ec204533d2"
+      },
+      {
+        "idx": 11,
+        "fn": "aim.dll+0x5a42c8",
+        "prologue": "01000000000000000000000040f06600"
+      }
+    ]
+  }
+]
+
+hookStats:
+  sendRequest: count=3  accs_hits=0  marker_hits=0
+  cb1_slot1_aim_0x376bb0: count=0  accs_hits=0  marker_hits=0  [vtable aim.dll+0x588160 slot 1 → aim.dll+0x376bb0]
+  cb1_slot2_aim_0x376bd0: count=0  accs_hits=0  marker_hits=0  [vtable aim.dll+0x588160 slot 2 → aim.dll+0x376bd0]
+  cb1_slot3_aim_0x5ba2e0: count=0  accs_hits=0  marker_hits=0  [vtable aim.dll+0x588160 slot 3 → aim.dll+0x5ba2e0]
+  cb2_slot1_aim_0xf520: count=87  accs_hits=2  marker_hits=0  [vtable aim.dll+0x58ad58 slot 1 → aim.dll+0xf520]
+  cb2_slot2_aim_0x3ca880: count=0  accs_hits=0  marker_hits=0  [vtable aim.dll+0x58ad58 slot 2 → aim.dll+0x3ca880]
+  cb2_slot3_aim_0x11f0: count=0  accs_hits=0  marker_hits=0  [vtable aim.dll+0x58ad58 slot 3 → aim.dll+0x11f0]
+
+labelHookCounts:
+{
+  "idle": {
+    "cb2_slot1_aim_0xf520": 3
+  },
+  "send-out": {
+    "cb2_slot1_aim_0xf520": 24
+  },
+  "recv-in": {
+    "cb2_slot1_aim_0xf520": 58,
+    "sendRequest": 2
+  }
+}
+
+========== diff analysis ==========
+hook                                                        idle          send-out      recv-in       Δ(recv-idle)
+sendRequest                                                 0             0             2             2
+cb1_slot1_aim_0x376bb0                                      0             0             0             0
+cb1_slot2_aim_0x376bd0                                      0             0             0             0
+cb1_slot3_aim_0x5ba2e0                                      0             0             0             0
+cb2_slot1_aim_0xf520                                        3             24            58            55
+cb2_slot2_aim_0x3ca880                                      0             0             0             0
+cb2_slot3_aim_0x11f0                                        0             0             0             0
+
+========== detailed samples ==========
+
+--- sendRequest samples (3) ---
+{
+  "hit": 1,
+  "ts": "00:38:30.422",
+  "args": [
+    {
+      "idx": 0,
+      "ptr": "0x2691177f620",
+      "cls": "heap?",
+      "asc_u8": "..B.i...p|..i...d.0.5.7.L...3.....D.i..............a...`J.......8...i...b.2.a.a.d.e.2.2.H...3\\r..e.4.7.c...w.i...........F...3...........0.L.i...w0JBhV7sD...A... .w.i...3.c.e.8.d.6.7.2.B...8...x......",
+      "asc_u16": "........d057........................b2aade22....e47c................................3ce8d672............809c....................................0ab7.............con....................................",
+      "hex_head": "101d421169020000707ca5056902000064003000350037004cbcc28c330b0090c0b94405690200000000000000000000f4fe0661fdfe06604abcc48cfe0c009038fff810690200006200320061006100640065003200320048bcc68c330d0088650034003700630080f6771169020000000000000000008046bcf88c330e0090",
+      "printable": 472,
+      "l2_inner_hits": [
+        {
+          "off": "0xc0",
+          "innerPtr": "0x7ffa92840c78",
+          "asc_u8": "`.......p....... V......0...............................................@........................................................................W.......g......",
+          "asc_u16": "......................................................................................................e.........s.......e......t....e...........t.......e.......",
+          "accs": [
+            "serviceId:u8"
+          ]
+        }
+      ]
+    },
+    {
+      "idx": 1,
+      "ptr": "0x269177460a0",
+      "cls": "heap?",
+      "asc_u8": "..o.....`.m.i...........X.o.....x.o.......o.......o.......`.i...........pc`.i...M....... ...&^..0at.i... .......................P.|.i.............XO....yv.p...Lz.V/.C.j..U.W%.C........:...&_..0R..+...",
+      "asc_u16": "........................................M........... ............................................................................................... ...................................................",
+      "hex_head": "10e96f12c400000060ea6d176902000017000000fa7f000058e96f12c400000078e96f12c400000098e96f12c4000000b8e96f12c4000000f0c2600569020000000000000000000070636014690200004d000000000000002085818e265e00903061741769020000200000000200000000000000000000000000000000000000",
+      "printable": 468,
+      "l2_inner_hits": [
+        {
+          "off": "0x0",
+          "innerPtr": "0xc4126fe910",
+          "asc_u8": "accs-impaas.....................`.m.i...........................................................................................................................",
+          "asc_u16": ".....s......................................................................................................t...................................................",
+          "accs": [
+            "accs-impaas:u8"
+          ]
+        },
+        {
+          "off": "0x8",
+          "innerPtr": "0x269176dea60",
+          "asc_u8": "LWP /!\\nmid:00510474 0\\n\\n.....i...8.......................p.m.i....$..i.......i...8.........................m.i....$..i.......i...8.........................m.i",
+          "asc_u16": "................8.......................8.......................8.......................8.......................8.......................8.......................",
+          "accs": [
+            "LWP:u8",
+            "mid::u8"
+          ]
+        }
+      ]
+    },
+    {
+      "idx": 2,
+      "ptr": "0x7ffffffffffffffc",
+      "cls": "unreadable"
+    },
+    {
+      "idx": 3,
+      "ptr": "0xc40b054000",
+      "cls": "heap?",
+      "asc_u8": "..........p.......o..............................@......................$...............P...i.... ......................................................................................................",
+      "asc_u16": "........................................................................................................................................................................................................",
+      "hex_head": "000000000000000000007012c400000000a06f12c40000000000000000000000001e00000000000000000000000000000040050bc40000000000000000000000d8d2000000000000248c000000000000000000000000000050eaac11690200000020160bc4000000000000000000000000000000000000000000000000000000",
+      "printable": 13
+    },
+    {
+      "idx": 4,
+      "ptr": "0x0",
+      "cls": "heap?"
+    }
+  ]
+}
+{
+  "hit": 2,
+  "ts": "00:39:12.635",
+  "args": [
+    {
+      "idx": 0,
+      "ptr": "0x2691177f620",
+      "cls": "heap?",
+      "asc_u8": "..B.i...p|..i...d.0.5.7.L...3.....D.i..............a...`J.......8...i...b.2.a.a.d.e.2.2.H...3\\r..e.4.7.c...w.i...........F...3...........0.L.i...w0JBhV7sD...A... .w.i...3.c.e.8.d.6.7.2.B...8...x......",
+      "asc_u16": "........d057........................b2aade22....e47c................................3ce8d672............809c....................................0ab7.............con....................................",
+      "hex_head": "101d421169020000707ca5056902000064003000350037004cbcc28c330b0090c0b94405690200000000000000000000f4fe0661fdfe06604abcc48cfe0c009038fff810690200006200320061006100640065003200320048bcc68c330d0088650034003700630080f6771169020000000000000000008046bcf88c330e0090",
+      "printable": 472,
+      "l2_inner_hits": [
+        {
+          "off": "0xc0",
+          "innerPtr": "0x7ffa92840c78",
+          "asc_u8": "`.......p....... V......0...............................................@........................................................................W.......g......",
+          "asc_u16": "......................................................................................................e.........s.......e......t....e...........t.......e.......",
+          "accs": [
+            "serviceId:u8"
+          ]
+        }
+      ]
+    },
+    {
+      "idx": 1,
+      "ptr": "0x269145824a0",
+      "cls": "heap?",
+      "asc_u8": "..o.........i...........X.o.....x.o.......o.......o.....P...i...........p...i...........`Ap.i)...'E.i...........................8........(E.i........................... ...............zA...*...1E.i...",
+      "asc_u16": "................................................................8...............................................8.......................................................................................",
+      "hex_head": "10e96f12c4000000d02eca156902000017000000fa7f000058e96f12c400000078e96f12c400000098e96f12c4000000b8e96f12c400000050a3d116690200000000000000000000708b97176902000001020000000000006041708c692900800027451769020000000000000000000000000000000000000f00000000000000",
+      "printable": 328,
+      "l2_inner_hits": [
+        {
+          "off": "0x0",
+          "innerPtr": "0xc4126fe910",
+          "asc_u8": "accs-impaas.........................i...........................................................................................................................",
+          "asc_u16": ".....s......................................................................................................t...................................................",
+          "accs": [
+            "accs-impaas:u8"
+          ]
+        },
+        {
+          "off": "0x8",
+          "innerPtr": "0x26915ca2ed0",
+          "asc_u8": "LWP /!\\nmid:00510475 0\\n\\n.....i...8........a..i............/..i....$..i.......i...8........a..I...........0/..i....$..i.......i...8........a..v..... .i...O..i.",
+          "asc_u16": "................8.......................8.......................8..........................n....................(.......................ect.....................",
+          "accs": [
+            "LWP:u8",
+            "mid::u8"
+          ]
+        },
+        {
+          "off": "0x60",
+          "innerPtr": "0x26917452700",
+          "asc_u8": ".4.3...._...i...{B0E825EA-6C89-4A9C-9073-4B8B5FE76F5F}..@.G.i....4.3....[....\\r..x-s:38647467c2044d3b20860403f6ac07a7f618cd74............W.......{8D0890E0-9AFB-",
+          "asc_u16": "........................................................................................................aliworkbench.exe........................................",
+          "accs": [
+            "@cntaobao:u8"
+          ]
+        },
+        {
+          "off": "0x88",
+          "innerPtr": "0x26917452800",
+          "asc_u8": ".4.3............2208640858225.1-2219804188529.1#11001@cntaobao...4.3................0818.7.......?......@........K........G.i....4.3........i...a.l.i.w.o.r.k.b.",
+          "asc_u16": "........................................................................aliworkbench.exe....................................e...................................",
+          "accs": [
+            "@cntaobao:u8"
+          ]
+        },
+        {
+          "off": "0xc0",
+          "innerPtr": "0x26917453100",
+          "asc_u8": "....i...?.m..4..{B2A4FEB3-55E1-42B0-A92F-90B0DA5B064B}.ntaobao...4.3....;.a..5..............i.......................O..i....i...b.......7.e..6..................",
+          "asc_u16": "................................................................b.........................................................................iw....................",
+          "accs": [
+            "@cntaobao:u8",
+            "mid::u8"
+          ]
+        }
+      ]
+    },
+    {
+      "idx": 2,
+      "ptr": "0x7ffffffffffffffc",
+      "cls": "unreadable"
+    },
+    {
+      "idx": 3,
+      "ptr": "0xc40b054000",
+      "cls": "heap?",
+      "asc_u8": "..........p.......o..............................@......................$...............P...i.... ......................................................................................................",
+      "asc_u16": "........................................................................................................................................................................................................",
+      "hex_head": "000000000000000000007012c400000000a06f12c40000000000000000000000001e00000000000000000000000000000040050bc40000000000000000000000d8d2000000000000248c000000000000000000000000000050eaac11690200000020160bc4000000000000000000000000000000000000000000000000000000",
+      "printable": 13
+    },
+    {
+      "idx": 4,
+      "ptr": "0x0",
+      "cls": "heap?"
+    }
+  ]
+}
+{
+  "hit": 3,
+  "ts": "00:39:54.774",
+  "args": [
+    {
+      "idx": 0,
+      "ptr": "0x2691177f620",
+      "cls": "heap?",
+      "asc_u8": "..B.i...p|..i...d.0.5.7.L...3.....D.i..............a...`J.......8...i...b.2.a.a.d.e.2.2.H...3\\r..e.4.7.c...w.i...........F...3...........0.L.i...w0JBhV7sD...A... .w.i...3.c.e.8.d.6.7.2.B...8...x......",
+      "asc_u16": "........d057........................b2aade22....e47c................................3ce8d672............809c....................................0ab7.............con....................................",
+      "hex_head": "101d421169020000707ca5056902000064003000350037004cbcc28c330b0090c0b94405690200000000000000000000f4fe0661fdfe06604abcc48cfe0c009038fff810690200006200320061006100640065003200320048bcc68c330d0088650034003700630080f6771169020000000000000000008046bcf88c330e0090",
+      "printable": 472,
+      "l2_inner_hits": [
+        {
+          "off": "0xc0",
+          "innerPtr": "0x7ffa92840c78",
+          "asc_u8": "`.......p....... V......0...............................................@........................................................................W.......g......",
+          "asc_u16": "......................................................................................................e.........s.......e......t....e...........t.......e.......",
+          "accs": [
+            "serviceId:u8"
+          ]
+        }
+      ]
+    },
+    {
+      "idx": 1,
+      "ptr": "0x269177462e0",
+      "cls": "heap?",
+      "asc_u8": "..o.....p.m.i...........X.o.....x.o.......o.......o.......`.i............w`.i................d....l*....@...i....Qm*....`$..i.......i...................................Pct.i................e..M.i.c.r.",
+      "asc_u16": "................................................................................................Microsoft Root Certificate Authority 2011........... ...................................................",
+      "hex_head": "10e96f12c400000070e66d176902000017000000fa7f000058e96f12c400000078e96f12c400000098e96f12c4000000b8e96f12c4000000f0c26005690200000000000000000000b07760146902000000000000000000001c85e58ec0640090f8e86c2afa7f000040fdbb0869020000f8516d2afa7f000060248b1669020000",
+      "printable": 443,
+      "l2_inner_hits": [
+        {
+          "off": "0x0",
+          "innerPtr": "0xc4126fe910",
+          "asc_u8": "accs-impaas.....................p.m.i...........................................................................................................................",
+          "asc_u16": ".....s......................................................................................................t...............................................0...",
+          "accs": [
+            "accs-impaas:u8"
+          ]
+        },
+        {
+          "off": "0x8",
+          "innerPtr": "0x269176de670",
+          "asc_u8": "LWP /!\\nmid:00510476 0\\n\\n.....i...8.......F.d.......m.i.....m.i....$..i.......i...8.......C.Y...............m.i....$..i.......i...8.......@.Z.........mtop.comm",
+          "asc_u16": "................8.......................8.......................8.......................8.......................8.......................8.......................",
+          "accs": [
+            "LWP:u8",
+            "mid::u8"
+          ]
+        },
+        {
+          "off": "0x68",
+          "innerPtr": "0x26908bbfd40",
+          "asc_u8": "x.l*......=.i...P3o.i...accs-impaas.........................ulti....................................i.......i.......i.......cpp(`4^.i...P4^.i...?..=7....|J.\\n..",
+          "asc_u16": ".................s........................................................7............................................................................l........",
+          "accs": [
+            "accs-impaas:u8"
+          ]
+        }
+      ]
+    },
+    {
+      "idx": 2,
+      "ptr": "0x7ffffffffffffffc",
+      "cls": "unreadable"
+    },
+    {
+      "idx": 3,
+      "ptr": "0xc40b054000",
+      "cls": "heap?",
+      "asc_u8": "..........p.......o..............................@......................$...............P...i.... ......................................................................................................",
+      "asc_u16": "........................................................................................................................................................................................................",
+      "hex_head": "000000000000000000007012c400000000a06f12c40000000000000000000000001e00000000000000000000000000000040050bc40000000000000000000000d8d2000000000000248c000000000000000000000000000050eaac11690200000020160bc4000000000000000000000000000000000000000000000000000000",
+      "printable": 13
+    },
+    {
+      "idx": 4,
+      "ptr": "0x0",
+      "cls": "heap?"
+    }
+  ]
+}
+
+--- cb2_slot1_aim_0xf520 samples (6) ---
+{
+  "hit": 1,
+  "ts": "00:38:29.893",
+  "args": [
+    {
+      "idx": 0,
+      "ptr": "0x26916142480",
+      "cls": "heap?",
+      "asc_u8": "..m*............0...i...f..../.. .nversaP.1.i...ent.r...d....0......23524755............b....1....,.....................`....2....,.....................~....3.. .,.....................|....4..@%..i...",
+      "asc_u16": "................ ........t..............................................................................................................................................d....................... .......",
+      "hex_head": "10016d2afa7f0000000000000000000030a6ba16690200006681c48a002f039020006e76657273615097310369020000656e7400728801006481c28a0030039408000000323335323437353500000000b0e8b68be58abf006281c08a00310390c0162c92fa7f0000000000000000000000000000000000006081de8a00320390",
+      "printable": 422
+    },
+    {
+      "idx": 1,
+      "ptr": "0x0",
+      "cls": "heap?"
+    },
+    {
+      "idx": 2,
+      "ptr": "0x269031a9180",
+      "cls": "heap?",
+      "asc_u8": "@...i... ...i.....\\r.i...`(..i...0.n.i.......i.......i.....z.i.......i...........................`p..i.......i...........p...i....U..i....v..i...................................................p...i..",
+      "asc_u16": "........................................................................................................................................................................................................",
+      "hex_head": "400e1a036902000020a0151669020000f00e0d15690200006028ec1569020000308c6e1169020000c0191216690200009000e10869020000d0967a1469020000b0909c08690200000000000000000000000000000000000000000000000000006070810569020000001b121669020000000000000000000070b9d90869020000",
+      "printable": 328
+    },
+    {
+      "idx": 3,
+      "ptr": "0x269115c7048",
+      "cls": "heap?",
+      "asc_u8": "........ . . . . . . . . . . .<.p.a.r.a.m.>.n.i.d.<./.p.a.r.a.m.@.@.i.............@.i...........session_dispath..................6o.i.......t.e.\"...\\r0....V.................i...@q\\.i...........FO] qnm",
+      "asc_u16": "....           <param>nid</param.......................h..............te................................................................................................................................",
+      "hex_head": "0000000000000000200020002000200020002000200020002000200020003c0070006100720061006d003e006e00690064003c002f0070006100720061006d0040834011690200000100000000000000a083401169020000000000000000000073657373696f6e5f64697370617468000f000000000000000f00000000000000",
+      "printable": 400
+    },
+    {
+      "idx": 4,
+      "ptr": "0x269177a7100",
+      "cls": "heap?",
+      "asc_u8": ".vz.i....vz.i....D..i...0...i...8.......=d..iU..200\\ndt:p\\nmid:00510446 0\\n\\nd0c11..8.......:d...V..74550390`qz.i...................8.......7d..iW..........ppz.i....D..i...0...i...i.n.g...4d...X...ell",
+      "asc_u16": "................8.......................8.......................8.......................ing.....................8................................................ng.....................ing.............",
+      "hex_head": "10767a176902000010767a1769020000d044a7116902000030fb9d066902000038000000000000003d64b08b695502973230300a64743a700a6d69643a303035313034343620300a0a6430633131000138000000000000003a64b38b00560290373435353033393060717a17690200000000000000000080ffffffff01000000",
+      "printable": 538,
+      "l1_accs": [
+        "mid::u8"
+      ],
+      "l2_inner_hits": [
+        {
+          "off": "0x98",
+          "innerPtr": "0x269177a7070",
+          "asc_u8": "........ppz.i....D..i...0...i...8.......&dG..R...........pz.i...................i.n.g...#d..kS...........pz.i....D..i...0...i...8....... d...T...vz.i....vz.i...",
+          "asc_u16": "................8.......................ing.....................8.......................8.......................8.......................8.......................",
+          "accs": [
+            "mid::u8"
+          ]
+        }
+      ]
+    }
+  ]
+}
+{
+  "hit": 2,
+  "ts": "00:38:30.033",
+  "args": [
+    {
+      "idx": 0,
+      "ptr": "0x269176b5750",
+      "cls": "heap?",
+      "asc_u8": ".em*............pBe.i...Yv.../..cntaobaopWk.i...........Wv...0.....2.....Wk.i.....q.i...Uv...1..cntaobao.Wk.i...........Sv...2..cntaobao.Wk.i...........Qv...3..seller...Wk.i............v...4..cntaobao",
+      "asc_u16": "........................................................................................................................................................................................................",
+      "hex_head": "b8656d2afa7f0000000000000000000070426517690200005976df8c002f0088636e74616f62616f70576b176902000000000000000000805776d18c0030008f9097e732fa7f000090576b176902000000007117690200005576d38c19310088636e74616f62616fb0576b176902000000000000000000805376d58c00320088",
+      "printable": 565,
+      "l2_inner_hits": [
+        {
+          "off": "0x0",
+          "innerPtr": "0x7ffa2a6d65b8",
+          "asc_u8": ".o+*.... ..*.....].*.......*....code=..., local_error=..x.p*....P.2*......2*......2*....P.2*......2*....`.2*......2*......2*....`.2*....p.2*......2*......2*....",
+          "asc_u16": "..................=.............................................................................................................................................",
+          "accs": [
+            "/r/:u8"
+          ]
+        },
+        {
+          "off": "0xf0",
+          "innerPtr": "0x26917719000",
+          "asc_u8": "{B8254BFC-3594-451A-8D75-9161BC85FA7E}.aobao.....4.3....,...iK..a.l.i.w.o.r.k.b.e.n.c.h...e.x.e...001@cntaobao...4.3....(...iL..a.l.i.w.o.r.k.b.e.n.c.h...e.x.e.",
+          "asc_u16": "................................aliworkbench.exe................aliworkbench.exe................................................................................",
+          "accs": [
+            "@cntaobao:u8"
+          ]
+        }
+      ]
+    },
+    {
+      "idx": 1,
+      "ptr": "0x0",
+      "cls": "heap?"
+    },
+    {
+      "idx": 2,
+      "ptr": "0x269031ac3c0",
+      "cls": "heap?",
+      "asc_u8": "....i.......i.....\\r.i...`...i.......i........................................................................................... ...i...@...i...................j.......0A..\".\\r.....................i.",
+      "asc_u16": "......................................................................................\".................................................................................................................",
+      "hex_head": "c00c1a0369020000e0cdb31469020000b0bc0d166902000060e3ea086902000000cb09156902000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "printable": 270
+    },
+    {
+      "idx": 3,
+      "ptr": "0x33",
+      "cls": "unreadable"
+    },
+    {
+      "idx": 4,
+      "ptr": "0xffffffff",
+      "cls": "unreadable"
+    }
+  ]
+}
+{
+  "hit": 3,
+  "ts": "00:38:30.095",
+  "args": [
+    {
+      "idx": 0,
+      "ptr": "0x26916c77550",
+      "cls": "heap?",
+      "asc_u8": "P|l*......................l*.....|M.....................xu..i....u..i....................u..i....u..i............u..i....u..i....bk.i...................(.S.x....|M.....................................",
+      "asc_u16": "..............................................................................x............................................. ...........d...............................................................",
+      "hex_head": "507c6c2afa7f00000000000000000000000000000000000008906c2afa7f0000a87c4d91fa7f0000000000000000000000000000000000007875c716690200008075c71669020000000000000000000000000000000000009875c71669020000a075c716690200000000000000000000b875c71669020000bc75c71669020000",
+      "printable": 583
+    },
+    {
+      "idx": 1,
+      "ptr": "0x0",
+      "cls": "heap?"
+    },
+    {
+      "idx": 2,
+      "ptr": "0x269031a7c80",
+      "cls": "heap?",
+      "asc_u8": "....i.......i....5..i....................................................................s..i.......i.......i...`8..i...pL..i...@.{.i...@...i................................................... ...i...",
+      "asc_u16": "........................................................................................................................................................................................................",
+      "hex_head": "f00f1a0369020000c085931169020000a035d7066902000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000f073d01169020000000e0c156902000010e98905690200006038d70669020000704cda1169020000",
+      "printable": 70
+    },
+    {
+      "idx": 3,
+      "ptr": "0xc4125fdf60",
+      "cls": "heap?",
+      "asc_u8": "...*........i...`u..i...Pu..i...0...i... ...i.......i....................._.....Pu..i...@vz.i............................vz.i............................d......P_..i...@_..i... ._.......(*............",
+      "asc_u16": "........................................................................................................................................................................................................",
+      "hex_head": "d0e0192afa7f000000000000690200006075c716690200005075c7166902000030f0f8106902000020f0f810690200001088b608690200000000000000000000000000000000000098df5f12c40000005075c7166902000040767a176902000000000000000000001a000000000000001f0000000000000000767a1769020000",
+      "printable": 335
+    },
+    {
+      "idx": 4,
+      "ptr": "0xc4125fdf80",
+      "cls": "heap?",
+      "asc_u8": "0...i... ...i.......i....................._.....Pu..i...@vz.i............................vz.i............................d......P_..i...@_..i... ._.......(*.............c .........i....Y-.............",
+      "asc_u16": "........................................................................................................................................................................................................",
+      "hex_head": "30f0f8106902000020f0f810690200001088b608690200000000000000000000000000000000000098df5f12c40000005075c7166902000040767a176902000000000000000000001a000000000000001f0000000000000000767a1769020000000000000000000000000000000000000f00000000000000bc641bc300cf0000",
+      "printable": 330
+    }
+  ]
+}
+
+========== verdict ==========
+[★★] vtable slot 拿到 ACCS 字段(双编码命中)
+        cb2_slot1_aim_0xf520: accs_hits = 2
+
+[*] log saved: c:\Users\li\Desktop\curosr\qianiu\tools\out\vtable_53976_v29_1777423087.log

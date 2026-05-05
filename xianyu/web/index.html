@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>闲鱼助手 - 卖出订单管理</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; margin: 0; padding: 12px; background: #f5f5f5; }
+    .container { max-width: 1400px; margin: 0 auto; background: #fff; padding: 16px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+    h1 { margin: 0 0 8px; font-size: 18px; color: #333; }
+    .tip { color: #666; font-size: 13px; margin-bottom: 12px; }
+    .tool-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .tool-row input[type="text"] { padding: 6px 10px; border: 1px solid #ddd; border-radius: 4px; }
+    .tool-row label { margin-right: 4px; color: #555; }
+    .btn { padding: 6px 14px; border: none; border-radius: 4px; cursor: pointer; font-size: 13px; }
+    .btn-primary { background: #2196F3; color: #fff; }
+    .btn-primary:hover { background: #1976D2; }
+    .btn-default { background: #e0e0e0; color: #333; }
+    .btn-default:hover { background: #d0d0d0; }
+    .btn-tab { padding: 6px 12px; margin-right: 4px; margin-bottom: 6px; }
+    .btn-tab.active { background: #2196F3; color: #fff; }
+    .btn-tab:not(.active) { background: #e0e0e0; color: #333; }
+    .btn-tab.pending_ship:not(.active) { background: #ff9800; color: #fff; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px; }
+    th, td { border: 1px solid #e0e0e0; padding: 8px 10px; text-align: left; }
+    th { background: #f5f5f5; font-weight: 600; color: #333; }
+    tr:nth-child(even) { background: #fafafa; }
+    tr.detail-row td { background: #f0f0f0; font-size: 12px; color: #555; }
+    a.link { color: #0066cc; text-decoration: none; }
+    a.link:hover { text-decoration: underline; }
+    .pagination { display: flex; align-items: center; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+    .page-info { color: #666; font-size: 13px; }
+    #tableWrap { overflow-x: auto; }
+    .empty { color: #999; padding: 24px; text-align: center; }
+    .detail-toggle { padding: 2px 8px; font-size: 12px; }
+    #loginWrap { max-width: 320px; margin: 80px auto; padding: 24px; background: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,.1); }
+    #loginWrap h2 { margin: 0 0 16px; font-size: 16px; color: #333; }
+    #loginWrap input { display: block; width: 100%; padding: 8px 10px; margin-bottom: 12px; border: 1px solid #ddd; border-radius: 4px; }
+    #loginWrap button { width: 100%; padding: 10px; background: #2196F3; color: #fff; border: none; border-radius: 4px; cursor: pointer; font-size: 14px; }
+    #loginWrap button:hover { background: #1976D2; }
+    #loginWrap .err { color: #c00; font-size: 12px; margin-top: 8px; }
+    #loginWrap.hide { display: none; }
+    #mainWrap.hide { display: none; }
+    .page-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px; margin-bottom: 8px; }
+    .page-header .title-block { flex: 1; min-width: 0; }
+    .user-bar { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+    .user-bar .user-info { font-size: 13px; color: #555; }
+    .user-bar .user-info strong { color: #333; }
+    .user-bar .logout-btn { font-size: 13px; color: #c00; text-decoration: none; cursor: pointer; }
+    .user-bar .logout-btn:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div id="mainWrap" class="container">
+    <div class="page-header">
+      <div class="title-block">
+        <h1>闲鱼助手 - 卖出订单管理</h1>
+        <p class="tip">根据店铺 UID 查看已卖出商品。数据来自数据库，请在桌面端点击「同步订单」拉取最新后，本页点击「刷新」查看。</p>
+      </div>
+      <div class="user-bar">
+        <span class="user-info" id="userInfo">—</span>
+        <a href="#" class="logout-btn" id="btnLogout">退出</a>
+      </div>
+    </div>
+
+    <div class="tool-row">
+      <label>店铺：</label>
+      <select id="shopSelect" style="min-width:200px;padding:6px 10px;border:1px solid #ddd;border-radius:4px;font-size:13px;">
+        <option value="">请选择店铺</option>
+      </select>
+      <input type="hidden" id="shopUid" value="">
+      <button class="btn btn-primary" id="btnQuery">查询 / 刷新</button>
+      <button class="btn btn-primary" id="btnSyncOrders" style="background:#4CAF50;">同步订单</button>
+      <span id="syncAckStatus" style="margin-left:8px;color:#666;font-size:13px;"></span>
+      <button class="btn btn-default" id="btnExport">导出</button>
+      <span class="page-info" id="pageInfo"></span>
+    </div>
+
+    <div class="tool-row">
+      <span style="margin-right:8px">状态：</span>
+      <button class="btn btn-tab active" data-status="all" id="tabAll">全部(0)</button>
+      <button class="btn btn-tab pending_ship" data-status="pending_ship">待发货(0)</button>
+      <button class="btn btn-tab" data-status="pending_pay">待付款(0)</button>
+      <button class="btn btn-tab" data-status="shipped">已发货(0)</button>
+      <button class="btn btn-tab" data-status="refunding">退款中(0)</button>
+      <button class="btn btn-tab" data-status="success">已成功(0)</button>
+      <button class="btn btn-tab" data-status="closed">已关闭(0)</button>
+    </div>
+
+    <div class="tool-row">
+      <label>订单号：</label>
+      <input type="text" id="orderIdSearch" placeholder="精确查询订单号" size="20">
+      <span style="margin-left:12px">每页</span>
+      <select id="pageSize">
+        <option value="20" selected>20</option>
+        <option value="50">50</option>
+        <option value="100">100</option>
+      </select>
+      <span>条</span>
+      <button class="btn btn-default" id="btnPrev">上一页</button>
+      <button class="btn btn-default" id="btnNext">下一页</button>
+    </div>
+
+    <div id="tableWrap">
+      <table id="orderTable">
+        <thead>
+          <tr>
+            <th><input type="checkbox" id="checkAll" title="全选"></th>
+            <th>订单号</th>
+            <th>创建时间</th>
+            <th>商品id</th>
+            <th>买家</th>
+            <th>商品信息</th>
+            <th>上家商品id</th>
+            <th>总价</th>
+            <th>数量</th>
+            <th>状态</th>
+            <th>实付</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody id="orderBody"></tbody>
+      </table>
+    </div>
+    <p class="empty" id="emptyTip">请选择店铺查看卖出订单</p>
+  </div>
+
+  <script>
+    let CONFIG = { needLogin: false, replyServerUrl: "" };
+    function authHeaders() {
+      const t = localStorage.getItem("auth_token");
+      return t ? { "Authorization": "Bearer " + t } : {};
+    }
+    var authCheckDone = false;
+    function checkAuthThenInit() {
+      if (authCheckDone) return;
+      authCheckDone = true;
+      var goLogin = function() {
+        var hasNext = window.location.search.indexOf("next=") !== -1;
+        if (hasNext) {
+          try { sessionStorage.setItem("orders_login_redirect", "1"); } catch (e) {}
+        }
+        window.location.replace("/login.html?next=" + encodeURIComponent("/orders"));
+      };
+      var isRedirectLoop = function() {
+        try {
+          if (sessionStorage.getItem("orders_login_redirect") === "1") {
+            sessionStorage.removeItem("orders_login_redirect");
+            return true;
+          }
+        } catch (e) {}
+        return window.location.search.indexOf("next=") !== -1 && !localStorage.getItem("auth_token");
+      };
+      if (isRedirectLoop()) {
+        authCheckDone = false;
+        var tip = document.getElementById("emptyTip");
+        if (tip) {
+          tip.textContent = "未登录。请直接访问 登录页 或联系管理员确认服务器 / 与 /login.html 已正确配置。";
+          tip.style.display = "block";
+        }
+        return;
+      }
+      fetch("/api/config").then(r => r.json()).then(function(c) {
+        CONFIG = c;
+        if (!c.needLogin) {
+          initPage();
+          return;
+        }
+        if (!localStorage.getItem("auth_token")) {
+          goLogin();
+          return;
+        }
+        fetch("/verify", { headers: authHeaders() })
+          .then(function(r) { return r.json(); })
+          .then(function(data) {
+            if (data && data.authenticated) {
+              initPage();
+            } else {
+              localStorage.removeItem("auth_token");
+              goLogin();
+            }
+          })
+          .catch(function() {
+            localStorage.removeItem("auth_token");
+            goLogin();
+          });
+      }).catch(function() {
+        authCheckDone = false;
+        initPage();
+      });
+    }
+    document.getElementById("btnLogout").addEventListener("click", function(e) {
+      e.preventDefault();
+      localStorage.removeItem("auth_token");
+      window.location.href = "/";
+    });
+  </script>
+  <script>
+    const GOOFISH_ITEM_URL = "https://www.goofish.com/item?&id=";
+    const STATUS_LABELS = { all: "全部", pending_ship: "待发货", pending_pay: "待付款", shipped: "已发货", refunding: "退款中", success: "已成功", closed: "已关闭" };
+
+    let state = { shop_uid: "", status: "all", page: 1, page_size: 20, order_id: "", total: 0, counts: {} };
+
+    function getQueryParams() {
+      return new URLSearchParams({
+        shop_uid: state.shop_uid,
+        status: state.status,
+        page: String(state.page),
+        page_size: String(state.page_size),
+        order_id: state.order_id
+      });
+    }
+
+    function fetchOrders() {
+      if (!state.shop_uid.trim()) {
+        document.getElementById("emptyTip").textContent = "请先选择店铺";
+        document.getElementById("emptyTip").style.display = "block";
+        return;
+      }
+      document.getElementById("emptyTip").style.display = "none";
+      fetch("/api/sell_orders?" + getQueryParams().toString(), { headers: authHeaders() })
+        .then(r => {
+          if (r.status === 401) { localStorage.removeItem("auth_token"); window.location.replace("/login.html?next=" + encodeURIComponent("/orders")); return null; }
+          return r.json();
+        })
+        .then(data => {
+          if (!data) return;
+          if (data.error) {
+            document.getElementById("emptyTip").textContent = "错误: " + data.error;
+            document.getElementById("emptyTip").style.display = "block";
+            renderTable([]);
+            return;
+          }
+          state.total = data.total;
+          state.counts = data.counts || {};
+          updateTabs();
+          renderTable(data.orders || []);
+          updatePagination(data.page, data.page_size, data.total);
+        })
+        .catch(e => {
+          document.getElementById("emptyTip").textContent = "请求失败: " + e.message;
+          document.getElementById("emptyTip").style.display = "block";
+          renderTable([]);
+        });
+    }
+
+    function updateTabs() {
+      ["all", "pending_ship", "pending_pay", "shipped", "refunding", "success", "closed"].forEach(key => {
+        const btn = document.querySelector(".btn-tab[data-status='" + key + "']");
+        if (btn) btn.textContent = STATUS_LABELS[key] + "(" + (state.counts[key] || 0) + ")";
+      });
+      document.querySelectorAll(".btn-tab").forEach(b => {
+        b.classList.toggle("active", b.dataset.status === state.status);
+      });
+    }
+
+    function renderTable(orders) {
+      const tbody = document.getElementById("orderBody");
+      tbody.innerHTML = "";
+      if (!orders.length) {
+        document.getElementById("emptyTip").textContent = "暂无订单数据";
+        document.getElementById("emptyTip").style.display = "block";
+        return;
+    }
+      document.getElementById("emptyTip").style.display = "none";
+      orders.forEach(o => {
+        const orderId = (o.orderId || "").trim();
+        const itemId = (o.itemId || "").trim();
+        const srcId = (o.sourceItemId || "-").trim();
+        const title = (o.title || "").slice(0, 80) + ((o.title || "").length > 80 ? "..." : "");
+        const tr = document.createElement("tr");
+        tr.innerHTML =
+          "<td><input type='checkbox' class='row-check'></td>" +
+          "<td>" + escapeHtml(orderId) + "</td>" +
+          "<td>" + escapeHtml(o.tradeTimeStr || "") + "</td>" +
+          "<td>" + escapeHtml(itemId) + "</td>" +
+          "<td>" + escapeHtml(o.shopName || "") + "</td>" +
+          "<td>" + (itemId ? "<a class='link' href='" + GOOFISH_ITEM_URL + itemId + "' target='_blank'>" + escapeHtml(title) + "</a>" : escapeHtml(title)) + "</td>" +
+          "<td>" + (srcId && srcId !== "-" ? "<a class='link' href='" + GOOFISH_ITEM_URL + srcId + "' target='_blank'>" + escapeHtml(srcId) + "</a>" : escapeHtml(srcId)) + "</td>" +
+          "<td>" + escapeHtml(o.amount || "") + "</td>" +
+          "<td>1</td>" +
+          "<td>" + escapeHtml(o.payStatusStr || "") + "</td>" +
+          "<td>" + escapeHtml(o.amount || "") + "</td>" +
+          "<td><button class='btn btn-default detail-toggle' data-order-id='" + escapeHtml(orderId) + "'>详情</button></td>";
+        tr.dataset.order = JSON.stringify(o);
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById("checkAll").checked = false;
+      document.querySelectorAll("#orderBody .row-check").forEach(cb => {
+        cb.addEventListener("change", updateExportHint);
+      });
+      document.getElementById("checkAll").addEventListener("change", function() {
+        document.querySelectorAll("#orderBody .row-check").forEach(cb => { cb.checked = this.checked; });
+        updateExportHint();
+      });
+      document.querySelectorAll("#orderBody .detail-toggle").forEach(btn => {
+        btn.addEventListener("click", function() {
+          const tr = this.closest("tr");
+          const next = tr.nextElementSibling;
+          if (next && next.classList.contains("detail-row")) {
+            next.remove();
+            return;
+          }
+          const order = JSON.parse(tr.dataset.order || "{}");
+          const addr = (order.receiverAddress || "—").trim();
+          const phone = (order.receiverPhone || "—").trim();
+          const name = (order.receiverName || "—").trim();
+          const detailTr = document.createElement("tr");
+          detailTr.className = "detail-row";
+          detailTr.innerHTML = "<td colspan='12'>地址: " + escapeHtml(addr) + "  电话: " + escapeHtml(phone) + "  收货人: " + escapeHtml(name) + "</td>";
+          tr.after(detailTr);
+        });
+      });
+    }
+
+    function updatePagination(page, pageSize, total) {
+      state.page = page;
+      state.page_size = pageSize;
+      const totalPages = Math.max(1, Math.ceil(total / pageSize));
+      document.getElementById("pageInfo").textContent = "第 " + page + " 页（共 " + total + " 条）";
+      document.getElementById("btnPrev").disabled = page <= 1;
+      document.getElementById("btnNext").disabled = page >= totalPages;
+    }
+
+    function updateExportHint() {}
+
+    function escapeHtml(s) {
+      const div = document.createElement("div");
+      div.textContent = s;
+      return div.innerHTML;
+    }
+
+    document.getElementById("btnQuery").addEventListener("click", function() {
+      var unb = (document.getElementById("shopSelect").value || "").trim();
+      state.shop_uid = unb;
+      document.getElementById("shopUid").value = unb;
+      state.status = document.querySelector(".btn-tab.active") ? document.querySelector(".btn-tab.active").dataset.status : "all";
+      state.page = 1;
+      state.order_id = document.getElementById("orderIdSearch").value.trim();
+      state.page_size = parseInt(document.getElementById("pageSize").value, 10);
+      fetchOrders();
+    });
+
+    document.querySelectorAll(".btn-tab").forEach(btn => {
+      btn.addEventListener("click", function() {
+        state.status = this.dataset.status;
+        state.page = 1;
+        updateTabs();
+        fetchOrders();
+      });
+    });
+
+    document.getElementById("orderIdSearch").addEventListener("input", function() {
+      state.order_id = this.value.trim();
+      state.page = 1;
+      if (state.shop_uid) fetchOrders();
+    });
+
+    document.getElementById("pageSize").addEventListener("change", function() {
+      state.page_size = parseInt(this.value, 10);
+      state.page = 1;
+      if (state.shop_uid) fetchOrders();
+    });
+
+    document.getElementById("btnPrev").addEventListener("click", function() {
+      if (state.page > 1) { state.page--; fetchOrders(); }
+    });
+    document.getElementById("btnNext").addEventListener("click", function() {
+      if (state.page < Math.ceil(state.total / state.page_size)) { state.page++; fetchOrders(); }
+    });
+
+    document.getElementById("btnSyncOrders").addEventListener("click", function() {
+      var unb = (document.getElementById("shopSelect").value || "").trim();
+      console.log("[同步订单] 点击, 当前选中 shop_uid:", unb);
+      if (!unb) {
+        alert("请先选择店铺");
+        return;
+      }
+      state.shop_uid = unb;
+      document.getElementById("shopUid").value = unb;
+      var btn = this;
+      btn.disabled = true;
+      console.log("[同步订单] 发送 POST /api/sync_orders_request");
+      fetch("/api/sync_orders_request", {
+        method: "POST",
+        headers: Object.assign({ "Content-Type": "application/json" }, authHeaders()),
+        body: JSON.stringify({ shop_uid: unb })
+      })
+        .then(function(r) {
+          if (r.status === 401) { localStorage.removeItem("auth_token"); window.location.replace("/login.html?next=" + encodeURIComponent("/orders")); return null; }
+          return r.json().then(function(data) { return { r: r, data: data }; }).catch(function() { return { r: r, data: null }; });
+        })
+        .then(function(obj) {
+          if (!obj) return;
+          var r = obj.r, data = obj.data;
+          console.log("[同步订单] 响应:", r.status, data);
+          if (data && data.ok && data.request_id) {
+            var statusEl = document.getElementById("syncAckStatus");
+            var rid = data.request_id;
+            var deadline = Date.now() + 180000;
+            window._syncPolling = true;
+            function poll() {
+              if (Date.now() > deadline) {
+                statusEl.textContent = "";
+                btn.disabled = false;
+                window._syncPolling = false;
+                alert("超时");
+                return;
+              }
+              fetch("/api/sync_orders_ack?request_id=" + encodeURIComponent(rid) + "&t=" + Date.now(), { headers: authHeaders(), cache: "no-store" })
+                .then(function(res) { return res.json(); })
+                .then(function(ack) {
+                  var msg = ack.message || ack.status || "…";
+                  statusEl.textContent = msg;
+                  statusEl.style.visibility = "visible";
+                  // 收到本地上报就把截止时间往后推，有消息就不算超时
+                  if (ack.status && ack.status !== "pending") {
+                    deadline = Date.now() + 90000;
+                  }
+                  if (ack.status === "done") {
+                    statusEl.textContent = "";
+                    btn.disabled = false;
+                    window._syncPolling = false;
+                    if (ack.shop_uid) {
+                      state.shop_uid = ack.shop_uid;
+                      document.getElementById("shopUid").value = ack.shop_uid;
+                      var sel = document.getElementById("shopSelect");
+                      if (sel) sel.value = ack.shop_uid;
+                    }
+                    fetchOrders();
+                    alert(ack.message || "同步完成，已自动刷新。");
+                    return;
+                  }
+                  if (ack.status === "error") {
+                    statusEl.textContent = "";
+                    btn.disabled = false;
+                    window._syncPolling = false;
+                    // 只显示本地上报：服务器兜底文案不算本地上报，一律当超时
+                    var msg = (ack.message || "").trim();
+                    var serverDefault = "本地处理异常或未登录该店铺";
+                    var serverFallback = "本地未登录该店铺或处理异常";
+                    if (msg && msg !== serverDefault && msg !== serverFallback) {
+                      alert(msg);
+                    } else {
+                      alert("超时");
+                    }
+                    return;
+                  }
+                  setTimeout(poll, 1000);
+                })
+                .catch(function() { setTimeout(poll, 1000); });
+            }
+            statusEl.textContent = "等待本地回执…";
+            poll();
+            return;
+          }
+          if (data && data.ok) {
+            alert("已通知本地同步，请保持桌面端打开；完成后在本页点击「查询/刷新」查看。");
+          } else {
+            var msg = (data && data.detail) ? (typeof data.detail === "string" ? data.detail : JSON.stringify(data.detail)) : ("HTTP " + r.status + (r.status >= 500 ? "，请检查服务器 Redis 是否已启动" : ""));
+            alert(msg || "请求失败");
+          }
+        })
+        .catch(function(e) {
+          console.log("[同步订单] 请求异常:", e);
+          alert("请求失败: " + (e && e.message || e));
+        })
+        .finally(function() { if (!window._syncPolling) btn.disabled = false; });
+    });
+
+    document.getElementById("btnExport").addEventListener("click", function() {
+      const rows = [];
+      const checked = document.querySelectorAll("#orderBody .row-check:checked");
+      const toExport = checked.length ? Array.from(checked).map(cb => cb.closest("tr")).filter(tr => tr && !tr.classList.contains("detail-row")) : document.querySelectorAll("#orderBody tr:not(.detail-row)");
+      if (!toExport.length) {
+        alert("没有可导出的订单（可勾选部分行后导出选中，不勾选则导出当前页全部）");
+        return;
+      }
+      const headers = ["订单号","创建时间","商品id","买家","商品信息","上家商品id","总价","数量","状态","实付"];
+      rows.push(headers.join("\t"));
+      toExport.forEach(tr => {
+        const order = JSON.parse(tr.dataset.order || "{}");
+        const title = (order.title || "").replace(/\t|\n/g, " ");
+        rows.push([order.orderId || "", order.tradeTimeStr || "", order.itemId || "", order.shopName || "", title, order.sourceItemId || "-", order.amount || "", "1", order.payStatusStr || "", order.amount || ""].join("\t"));
+      });
+      const blob = new Blob(["\ufeff" + rows.join("\n")], { type: "text/plain;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "卖出订单_" + (state.shop_uid || "export") + "_" + new Date().toISOString().slice(0,10) + ".txt";
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    function initPage() {
+      fetch("/api/me", { headers: authHeaders() })
+        .then(r => r.ok ? r.json() : null)
+        .then(function(me) {
+          var el = document.getElementById("userInfo");
+          if (me && (me.username || me.user_id)) {
+            el.textContent = (me.username || "用户" + (me.user_id || "")) + (me.role ? " (" + me.role + ")" : "");
+          }
+        })
+        .catch(function() {});
+      fetch("/api/shops_with_nicknames", { headers: authHeaders() })
+        .then(r => {
+          if (r.status === 401) { localStorage.removeItem("auth_token"); window.location.replace("/login.html?next=" + encodeURIComponent("/orders")); return null; }
+          return r.json();
+        })
+        .then(function(data) {
+          var sel = document.getElementById("shopSelect");
+          sel.innerHTML = '<option value="">请选择店铺</option>';
+          (data && data.shops || []).forEach(function(s) {
+            var opt = document.createElement("option");
+            opt.value = s.unb || "";
+            opt.textContent = (s.nickname || s.unb || "").trim() || s.unb;
+            sel.appendChild(opt);
+          });
+          if (!document.getElementById("shopSelect").dataset.bound) {
+            document.getElementById("shopSelect").dataset.bound = "1";
+            document.getElementById("shopSelect").addEventListener("change", function() {
+              var unb = this.value || "";
+              state.shop_uid = unb;
+              document.getElementById("shopUid").value = unb;
+              if (unb) fetchOrders();
+            });
+          }
+          initFromUrl();
+        })
+        .catch(function() { initFromUrl(); });
+    }
+
+    function initFromUrl() {
+      var params = new URLSearchParams(window.location.search);
+      var uid = (params.get("uid") || "").trim();
+      if (uid) {
+        var sel = document.getElementById("shopSelect");
+        if (sel) sel.value = uid;
+        document.getElementById("shopUid").value = uid;
+        state.shop_uid = uid;
+        state.page = 1;
+        fetchOrders();
+      }
+    }
+
+    checkAuthThenInit();
+  </script>
+</body>
+</html>

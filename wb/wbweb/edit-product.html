@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      try {
+        if (window.self !== window.top) document.documentElement.classList.add("wb-in-iframe");
+      } catch (e) {}
+    </script>
+    <script src="js/session.js?v=ls-3-wb-http"></script>
+    <script src="js/auth-guard.js?v=8-top-only-embed"></script>
+    <title>编辑采集商品 - WB 采集</title>
+    <link rel="stylesheet" href="css/wb-theme.css?v=1" />
+    <link rel="stylesheet" href="css/collected-products.css?v=embed-web-topbar-7-shop-wide" />
+    <link rel="stylesheet" href="css/wb-bootstrap-shim.css" />
+    <link rel="stylesheet" href="css/wb-app-shell.css?v=3-narrow-180" />
+    <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="vendor/bootstrap-icons/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="vendor/font-awesome/css/font-awesome.min.css" />
+    <link rel="stylesheet" href="css/edit-product.css?v=cat-row-1" />
+  </head>
+  <body class="wb-app-body">
+    <div class="wb-app d-flex min-vh-100">
+      <aside class="wb-sidebar border-end bg-white d-flex flex-column" aria-label="主导航">
+        <div id="wb-sidebar-nav-mount"></div>
+        <div class="wb-sidebar-auth border-top px-2 py-3 mt-auto small" id="wb-nav-auth-host"></div>
+      </aside>
+      <main class="wb-main flex-grow-1 min-vw-0">
+        <div class="page-wrapper">
+          <div class="page-body mt-2">
+            <div class="mx-2">
+          <nav class="mb-2">
+            <a href="collected-products.html" class="text-decoration-none">&larr; 返回采集列表</a>
+          </nav>
+          <div id="wb-edit-alert" class="alert d-none" role="alert"></div>
+          <p class="text-muted small mb-2" id="wb-edit-meta">nm_id </p>
+
+          <div id="collection_box-edit" class="card shadow-sm">
+            <div
+              id="dialogEmitA"
+              class="card-body productEdit modal-xl modal-dialog-scrollable"
+            >
+              <div class="modal-body" style="overflow-y: initial">
+                <div class="row align-items-center mb-2 gx-2 wb-edit-page-head">
+                  <div class="col-auto">
+                    <span
+                      class="avatar avatar-md rounded current-avatar border"
+                      id="wb-header-avatar"
+                    ></span>
+                  </div>
+                  <div class="col min-w-0">
+                    <div class="fw-medium text-truncate current-title" id="wb-header-title">?</div>
+                    <div class="small text-muted">
+                      SKU <span class="current-sku text-body" id="wb-header-sku"></span>
+                    </div>
+                  </div>
+                </div>
+
+                <form id="edit-product-form" class="wb-edit-sheet" onsubmit="return false">
+                  <div class="dimension-box wb-edit-block">
+                    <div class="dimension-title">商品信息</div>
+                    <div class="dimension-body">
+                      <div class="row g-2 mt-1 align-items-end">
+                        <div class="col-12 col-md-5 col-lg-6 min-w-0" id="wb-category-wrap">
+                          <label class="form-label required mb-1" for="wb-field-category">商品类目</label>
+                          <div class="input-group input-group-flat">
+                            <input
+                              type="text"
+                              class="form-control wb-field-category-trigger"
+                              id="wb-field-category"
+                              readonly
+                              placeholder="点击展开类目面板"
+                              autocomplete="off"
+                              title="点击展开 / 收起类目面板"
+                            />
+                            <button
+                              type="button"
+                              class="btn btn-outline-secondary"
+                              id="wb-category-reset"
+                              title="从一级类目重新选择"
+                            >
+                              从根重选
+                            </button>
+                          </div>
+                        </div>
+                        <div class="col-6 col-md-3 col-lg-3">
+                          <label class="form-label small text-muted mb-1" for="wb-claimed-warehouse-select"
+                            >卖家仓库</label
+                          >
+                          <select
+                            class="form-select form-select-sm bg-body-secondary"
+                            id="wb-claimed-warehouse-select"
+                            disabled
+                            title="已关联店铺时可在此补选或修改卖家仓库，保存后写入数据库"
+                          >
+                            <option value="">加载中…</option>
+                          </select>
+                        </div>
+                        <div class="col-12">
+                          <div
+                            id="wb-category-cascade"
+                            class="wb-cat-panel card border overflow-hidden d-none mt-1"
+                          >
+                            <div
+                              id="wb-cat-breadcrumb"
+                              class="px-2 py-1 small text-muted border-bottom bg-body-secondary"
+                            >
+                              请先在左侧选择父类目
+                            </div>
+                            <div id="wb-cat-main-row" class="row g-0 flex-sm-nowrap">
+                              <div
+                                class="col-12 col-sm-5 col-md-4 border-bottom wb-cat-split-left bg-body-secondary"
+                              >
+                                <div
+                                  class="px-2 py-1 small fw-semibold text-muted border-bottom"
+                                >
+                                  左：父类目（先点这里）
+                                </div>
+                                <div
+                                  id="wb-cat-parent-col"
+                                  class="list-group list-group-flush wb-cat-scroll"
+                                  role="listbox"
+                                ></div>
+                              </div>
+                              <div class="col-12 col-sm-7 col-md-8">
+                                <div
+                                  class="px-2 py-1 small fw-semibold text-muted border-bottom"
+                                >
+                                  右：子类目层级；<strong>无下级</strong>的项 = 发布用 subjectId
+                                </div>
+                                <div
+                                  id="wb-cat-child-col"
+                                  class="list-group list-group-flush wb-cat-scroll"
+                                  role="listbox"
+                                ></div>
+                              </div>
+                            </div>
+                            <div id="wb-cat-fallback" class="d-none border-top bg-light">
+                              <div class="p-2">
+                                <p class="small text-muted mb-1">类目仅使用 MySQL，出错时提示如下</p>
+                                <div id="wb-cat-fallback-inner"></div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="row g-2 mt-2 align-items-end">
+                        <div class="col-12 col-lg-8 min-w-0">
+                          <div class="d-flex flex-wrap align-items-center gap-2">
+                            <label class="form-label required mb-0" for="wb-field-title">商品标题</label>
+                            <span class="small pointerLinkTitles text-muted">AI 改写标题（演示）</span>
+                          </div>
+                          <input
+                            type="text"
+                            class="form-control mt-1"
+                            id="wb-field-title"
+                            name="title"
+                            maxlength="500"
+                            autocomplete="off"
+                          />
+                        </div>
+                        <div class="col-12 col-lg-4">
+                          <label class="form-label small mb-1" for="wb-field-vendor-code">卖家商品编码</label>
+                          <input
+                            type="text"
+                            class="form-control form-control-sm"
+                            id="wb-field-vendor-code"
+                            autocomplete="off"
+                            placeholder="保存价/库存/仓库后由平台规则写入"
+                          />
+                        </div>
+                      </div>
+                      <div class="row g-2 mt-2 position-relative">
+                        <div class="col-12">
+                          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                            <label class="form-label mb-0" for="wb-field-description">商品描述</label>
+                            <span class="small text-muted"
+                              ><span class="pointerLink">AI 改写描述</span>（演示）</span
+                            >
+                          </div>
+                          <textarea
+                            rows="5"
+                            class="form-control mt-1 wb-desc-textarea"
+                            id="wb-field-description"
+                            name="description"
+                          ></textarea>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div
+                    class="dimension-box wb-edit-block border-primary border-top border-2"
+                    id="wb-publish-charcs-section"
+                  >
+                    <div class="dimension-title flex-wrap">
+                      <span>发布属性</span>
+                      <span class="text-muted fw-normal small ms-0 ms-sm-2">subject-charcs · 尺码仍在下方 sizes_json</span>
+                    </div>
+                    <details class="wb-edit-details small text-muted mb-0 mt-1">
+                      <summary>字段说明（catalog 与类目属性如何合并）</summary>
+                      <ul class="mb-0 mt-2 ps-3">
+                        <li>
+                          商品属性：<code>catalog_attrs_json.options</code>，与 subject-charcs
+                          <strong>重名</strong>的项会从此区移除，避免重复；保存时与下方表单合并写回。
+                        </li>
+                        <li>
+                          类目属性：来自 <code>/api/wb/subject-charcs</code>（zh+ru），俄文 key 与
+                          <code>charcID</code> 对齐。
+                        </li>
+                      </ul>
+                    </details>
+                    <div class="dimension-body">
+                      <div class="row g-2 mt-2 characteristic-list">
+                        <div class="col-xl-3 col-lg-4 col-md-6 brand-field">
+                          <label class="form-label small mb-1">品牌</label>
+                          <input
+                            type="text"
+                            class="form-control form-control-sm"
+                            id="wb-field-brand"
+                            name="brand"
+                            placeholder="品牌"
+                            autocomplete="off"
+                          />
+                        </div>
+                        <div class="col-12 mt-1" id="wb-catalog-kv-section">
+                          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-1">
+                            <span class="small fw-semibold text-body">商品属性</span>
+                            <div class="d-flex flex-wrap align-items-center gap-1">
+                              <button
+                                type="button"
+                                class="btn btn-sm btn-outline-primary"
+                                id="wb-btn-estimate-package-dims"
+                                title="根据商品标题用 DeepSeek 估算包装；仅填入当前为空的长/宽/高/重量"
+                              >
+                                DeepSeek 估算包装
+                              </button>
+                              <button type="button" class="btn btn-outline-secondary btn-sm" id="wb-catalog-kv-add">
+                                添加属性
+                              </button>
+                            </div>
+                          </div>
+                          <div class="row g-2 mb-1 wb-package-dims-row">
+                            <div class="col-6 col-md-3">
+                              <label class="form-label small mb-1" for="wb-field-dim-length">包装长（cm）</label>
+                              <input
+                                type="number"
+                                step="any"
+                                class="form-control form-control-sm"
+                                id="wb-field-dim-length"
+                                autocomplete="off"
+                              />
+                            </div>
+                            <div class="col-6 col-md-3">
+                              <label class="form-label small mb-1" for="wb-field-dim-width">包装宽（cm）</label>
+                              <input
+                                type="number"
+                                step="any"
+                                class="form-control form-control-sm"
+                                id="wb-field-dim-width"
+                                autocomplete="off"
+                              />
+                            </div>
+                            <div class="col-6 col-md-3">
+                              <label class="form-label small mb-1" for="wb-field-dim-height">包装高（cm）</label>
+                              <input
+                                type="number"
+                                step="any"
+                                class="form-control form-control-sm"
+                                id="wb-field-dim-height"
+                                autocomplete="off"
+                              />
+                            </div>
+                            <div class="col-6 col-md-3">
+                              <label class="form-label small mb-1" for="wb-field-weight">毛重（kg）</label>
+                              <input
+                                type="number"
+                                step="any"
+                                class="form-control form-control-sm"
+                                id="wb-field-weight"
+                                autocomplete="off"
+                              />
+                            </div>
+                          </div>
+                          <div id="wb-catalog-kv-rows" class="row g-2"></div>
+                        </div>
+                        <div class="col-12 mt-2" id="wb-charcs-form-wrap">
+                          <div class="small fw-semibold text-body mb-1">类目属性（接口）</div>
+                          <div id="wb-charcs-dynamic" class="row g-2"></div>
+                          <p class="text-muted small mb-0 mt-1" id="wb-charcs-count-hint"></p>
+                        </div>
+                        <div class="col-12 mt-2">
+                          <button
+                            type="button"
+                            class="btn btn-link btn-sm p-0 text-muted"
+                            id="wb-charcs-raw-toggle"
+                            aria-expanded="false"
+                          >
+                            原始 JSON（高级）
+                          </button>
+                          <div id="wb-charcs-raw-wrap" class="d-none mt-1">
+                            <label class="form-label small">类目属性 JSON（catalog_attrs_json）</label>
+                            <textarea
+                              class="form-control font-monospace small"
+                              rows="3"
+                              id="wb-field-catalog-attrs"
+                              placeholder="请输入 JSON 对象；留空表示不修改"
+                            ></textarea>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="dimension-box wb-edit-block">
+                    <div class="dimension-title">价格与尺码</div>
+                    <p class="small text-muted mt-1 mb-1">
+                      采集卢布与上家折扣%仅供对照；<strong>发布</strong>以下方「发布价格（人民币）」划线 / 折扣率 / 最终价为准，写入
+                      <code class="small">publish_basic_cny</code>、<code class="small">publish_discount_pct</code>、<code class="small">publish_price_cny</code>。
+                    </p>
+                    <p class="small text-muted mb-2">
+                      <code class="small">sizes_json</code> · 发布必填
+                    </p>
+                    <div class="dimension-body">
+                      <div class="row g-2 mt-2 price-field-list" id="price-field-list"></div>
+                      <div class="mt-2">
+                        <a href="javascript:void(0);" class="add-size-item" id="wb-add-size"
+                          >添加尺码</a
+                        >
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="dimension-box wb-edit-block">
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                      <div class="dimension-title mb-0">
+                        <span>商品图片</span>
+                        <div class="numPhoto">
+                          <span class="current-pic-num" id="wb-pic-num">0</span>/<span class="max-pic-num">30</span>
+                        </div>
+                      </div>
+                      <span class="text-muted small wb-edit-inline-hint"
+                        >JPG / PNG / WEBP，可拖拽排序；「+」本地上传（登录）。保存写回 <code>images_json</code></span
+                      >
+                    </div>
+                    <div class="dimension-body">
+                      <div
+                        class="row g-2 align-items-center mt-2 product-photo-list"
+                        id="product-photo-list"
+                      ></div>
+                    </div>
+                  </div>
+
+                  <div class="dimension-box wb-edit-block" id="wb-card-json-section">
+                    <div class="dimension-title d-flex flex-wrap align-items-center gap-2">
+                      <a
+                        href="#"
+                        class="text-decoration-none small text-truncate"
+                        style="max-width: min(100%, 36rem)"
+                        id="wb-card-json-url"
+                        target="_blank"
+                        rel="noopener"
+                        >打开</a
+                      >
+                      <button
+                        type="button"
+                        class="btn btn-sm btn-outline-secondary"
+                        id="wb-card-json-toggle"
+                        aria-expanded="false"
+                      >
+                        展开 JSON
+                      </button>
+                      <button type="button" class="btn btn-sm btn-outline-secondary" id="wb-card-json-copy">
+                        复制全文
+                      </button>
+                    </div>
+                    <div class="dimension-body">
+                      <div id="wb-card-json-wrap" class="d-none mt-2">
+                        <textarea
+                          id="wb-field-card-json"
+                          class="form-control font-monospace small"
+                          rows="18"
+                          readonly
+                          spellcheck="false"
+                          autocomplete="off"
+                          placeholder="暂无 card.json（可重新用采集台拉取该 nm 的卡片）"
+                        ></textarea>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="dimension-box wb-edit-block">
+                    <div class="dimension-title d-flex flex-wrap align-items-center">
+                      <span>商品视频</span>
+                      <div class="numPhoto ms-2">
+                        <span class="current-video-num" id="wb-video-count-num">0</span>/<span
+                          class="max-video-num"
+                          >1</span
+                        >
+                      </div>
+                    </div>
+                    <div class="dimension-body" id="wb-video-section">
+                      <div id="wb-video-player-wrap" class="mb-2"></div>
+                      <div class="row g-2 small align-items-end">
+                        <div class="col-lg-3 col-md-6">
+                          <label class="form-label small mb-0 text-muted" for="wb-video-primary">主视频来源</label>
+                          <select id="wb-video-primary" class="form-select form-select-sm">
+                            <option value="card">card 解析出的链接</option>
+                            <option value="url">自定义 URL</option>
+                            <option value="upload">本地上传（存服务器）</option>
+                          </select>
+                        </div>
+                        <div class="col-lg-3 col-md-6 d-none" id="wb-video-card-idx-wrap">
+                          <label class="form-label small mb-0 text-muted" for="wb-video-card-idx">选用第几条链接</label>
+                          <select id="wb-video-card-idx" class="form-select form-select-sm"></select>
+                        </div>
+                        <div class="col-lg-6 col-md-12 d-none" id="wb-video-url-wrap">
+                          <label class="form-label small mb-0 text-muted" for="wb-video-custom-url">视频地址（https://）</label>
+                          <input
+                            type="url"
+                            class="form-control form-control-sm"
+                            id="wb-video-custom-url"
+                            placeholder="https://..."
+                            autocomplete="off"
+                          />
+                        </div>
+                        <div class="col-lg-6 col-md-12 d-none" id="wb-video-upload-wrap">
+                          <label class="form-label small mb-0 text-muted">本地上传替换</label>
+                          <div class="d-flex flex-wrap align-items-center gap-1">
+                            <input
+                              type="file"
+                              id="wb-video-file"
+                              class="form-control form-control-sm"
+                              style="max-width: 220px"
+                              accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov"
+                            />
+                            <button type="button" class="btn btn-sm btn-outline-primary" id="wb-video-upload-btn">
+                              上传
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                      <p class="text-muted small mt-2 mb-0" id="wb-video-hint"></p>
+                    </div>
+                  </div>
+                </form>
+              </div>
+
+              <div class="modal-footer sticky-edit-footer">
+                <a href="collected-products.html" class="btn btn-outline-secondary confirm-btnBack"
+                  >取消</a
+                >
+                <button
+                  type="button"
+                  class="btn btn-primary confirm-btn"
+                  id="wb-edit-save"
+                  data-type="save-edit-product"
+                >
+                  保存
+                </button>
+                <button type="button" class="btn btn-outline-primary" id="wb-edit-publish">
+                  保存并发布
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+      </main>
+    </div>
+
+    <script
+      src="vendor/bootstrap/js/bootstrap.bundle.min.js"
+    ></script>
+    <script src="js/wb-sidebar-deps-bundle.js?v=3-shop-hid-sync"></script>
+    <script src="js/app-sidebar.js?v=13-impersonate-slot"></script>
+    <script src="js/nav-auth.js?v=8-iframe-dedupe"></script>
+    <script src="js/admin-impersonate.js?v=4-sidebar"></script>
+    <script src="js/wb-publish-failed-session.js?v=1"></script>
+    <script src="js/edit-product.js?v=edit-pending-stock-row-1"></script>
+  </body>
+</html>

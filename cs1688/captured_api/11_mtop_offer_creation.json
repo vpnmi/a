@@ -1,0 +1,9 @@
+{
+  "api": "mtop.1688.new.find.factory.ic.buyer.offer.creation.query",
+  "data": {},
+  "ret": [
+    "SUCCESS::调用成功"
+  ],
+  "traceId": "213e037017737742672536678e1198",
+  "v": "1.0"
+}

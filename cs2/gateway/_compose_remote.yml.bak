@@ -1,0 +1,228 @@
+# ====================================================================
+# tejiaapi.com AI 平台 - Docker Compose 母盘
+#
+#  架构:
+#    OpenWebUI (chat.tejiaapi.com)     ← 用户前端
+#        ↓
+#    New API (api.tejiaapi.com)        ← 网关 / 分发
+#        ↓
+#    ├─ claude-relay (relay.tejiaapi.com)  ← OAuth 订阅池 (Claude Max)
+#    └─ clewdr (claude.tejiaapi.com)       ← Cookie 反代 (Claude.ai)
+#
+#  基础设施:
+#    - MySQL: 宿主机宝塔 (host.docker.internal:3306)
+#    - Redis: 容器内, 不对外
+#
+#  当前版本:
+#    - 使用新数据库 aiapi (重装后)
+#    - 所有容器通过 aizhenghe-net 互通
+# ====================================================================
+
+services:
+  # ==================== 基础设施 ====================
+  redis:
+    image: redis:7-alpine
+    container_name: aizh-redis
+    restart: unless-stopped
+    command: redis-server --save 60 1 --appendonly yes
+    volumes:
+      - ./data/redis:/data
+    networks:
+      - aizhenghe-net
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ==================== 账号池层 ====================
+
+  # claude-relay-service: OAuth 订阅 + 多平台账号池
+  claude-relay:
+    image: weishaw/claude-relay-service:latest
+    container_name: aizh-claude-relay
+    restart: unless-stopped
+    depends_on:
+      redis:
+        condition: service_healthy
+    ports:
+      - "${PORT_CRS}:3000"
+    volumes:
+      - ./data/claude-relay/logs:/app/logs
+      - ./data/claude-relay/data:/app/data
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - HOST=0.0.0.0
+      - REQUEST_MAX_SIZE_MB=60
+      - JWT_SECRET=${CRS_JWT_SECRET}
+      - ENCRYPTION_KEY=${CRS_ENCRYPTION_KEY}
+      - ADMIN_USERNAME=${CRS_ADMIN_USERNAME}
+      - ADMIN_PASSWORD=${CRS_ADMIN_PASSWORD}
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - REDIS_DB=1
+      - LOG_LEVEL=info
+      - TIMEZONE_OFFSET=8
+      - TRUST_PROXY=true
+      - WEB_LOGO_URL=https://relay.tejiaapi.com/logo.png
+      - WEB_TITLE=特价API
+    networks:
+      - aizhenghe-net
+
+  # gemini-api: Gemini 网页版逆向 (Go 版, 支持单进程多账户池 + SOCKS5)
+  gemini-api:
+    image: aizh-gemini-api:v5
+    container_name: aizh-gemini-api
+    restart: unless-stopped
+    ports:
+      - "6100:6100"
+    environment:
+      - PORT=6100
+      - APP_ENV=production
+      - RATE_LIMIT_ENABLED=false
+      - LOG_LEVEL=info
+      - GEMINI_DATA_DIR=/data
+      # 图片代理对外基地址 (Apache webapi.tejiaapi.com 做了 /gemini-images/ → 6100/images/)
+      - PUBLIC_IMAGE_BASE=https://webapi.tejiaapi.com/gemini-images
+      # 全局 SOCKS5 代理 (韩国 VPS 直连 Google 会被风控, 走日本 SOCKS5)
+      # 注: 目前 per-account 代理有 bug (defer env 后丢失), 先用全局
+      - GEMINI_PROXY_URL=${GEMINI_SOCKS5_PROXY}
+      - HTTPS_PROXY=${GEMINI_SOCKS5_PROXY}
+      - HTTP_PROXY=${GEMINI_SOCKS5_PROXY}
+      - ALL_PROXY=${GEMINI_SOCKS5_PROXY}
+    volumes:
+      - ./data/gemini-api:/data
+    networks:
+      - aizhenghe-net
+
+  # clewdr: claude.ai Cookie 反代 (含 Web UI @ 8484)
+  clewdr:
+    image: ghcr.io/xerxes-2/clewdr:latest
+    container_name: aizh-clewdr
+    restart: unless-stopped
+    ports:
+      - "8484:8484"
+    volumes:
+      - ./data/clewdr:/etc/clewdr
+    networks:
+      - aizhenghe-net
+
+  # ==================== 网关 (New API) ====================
+  new-api:
+    image: calciumion/new-api:latest
+    container_name: aizh-newapi
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+    depends_on:
+      redis:
+        condition: service_healthy
+    ports:
+      - "${PORT_NEWAPI}:3000"
+    volumes:
+      - ./data/newapi:/data
+    environment:
+      # ---- 使用新数据库 aiapi (重装后切换) ----
+      - SQL_DSN=aiapi:${MYSQL_AIAPI_PASSWORD}@tcp(host.docker.internal:3306)/aiapi?charset=utf8mb4&parseTime=True&loc=Local
+      - REDIS_CONN_STRING=redis://redis:6379/2
+      - SESSION_SECRET=${NEWAPI_SESSION_SECRET}
+      - TZ=${TZ}
+      - ERROR_LOG_ENABLED=true
+      - STREAMING_TIMEOUT=120
+      - GENERATE_DEFAULT_TOKEN=true
+      - SERVER_ADDRESS=https://api.tejiaapi.com
+      - SYSTEM_NAME=特价API
+      - PASSKEY_RP_ID=api.tejiaapi.com
+      - PASSKEY_ORIGINS=https://api.tejiaapi.com
+      - PASSKEY_DISPLAY_NAME=特价API
+    networks:
+      - aizhenghe-net
+
+  # ==================== 前端 UI (Open WebUI) ====================
+  openwebui:
+    image: ghcr.io/open-webui/open-webui:main
+    container_name: aizh-openwebui
+    restart: unless-stopped
+    depends_on:
+      - new-api
+      - postgres
+    ports:
+      - "3088:8080"
+    volumes:
+      - ./data/openwebui:/app/backend/data
+      - ./data/openwebui-index.html:/app/build/index.html:ro
+    environment:
+      # ---- 连 New API (重装后需要更新为新生成的令牌) ----
+      - OPENAI_API_BASE_URL=http://aizh-gateway:9000/v1
+      - OPENAI_API_KEY=${GATEWAY_TRUST_TOKEN_OWUI}
+      - ENABLE_FORWARD_USER_INFO_HEADERS=true
+      - RAG_OPENAI_API_BASE_URL=http://aizh-newapi:3000/v1
+      - RAG_OPENAI_API_KEY=${OPENWEBUI_API_TOKEN}
+      - AUDIO_STT_OPENAI_API_BASE_URL=http://aizh-newapi:3000/v1
+      - AUDIO_STT_OPENAI_API_KEY=${OPENWEBUI_API_TOKEN}
+      # ---- UI 配置 ----
+      - WEBUI_NAME=特价API
+      - WEBUI_URL=https://chat.tejiaapi.com
+      - WEBUI_SECRET_KEY=${OPENWEBUI_SECRET_KEY}
+      - DEFAULT_MODELS=claude-sonnet-4-5
+      - ENABLE_SIGNUP=true
+      - WEBUI_BANNERS='[{"id":"signup-tip","type":"info","title":"新用户注册","content":"请前往 https://chat.tejiaapi.com/signup 注册（需激活码）","dismissible":true,"timestamp":1777000000}]'
+      # ---- 功能开关 ----
+      - ENABLE_OLLAMA_API=false
+      - BYPASS_MODEL_ACCESS_CONTROL=true
+      - DATABASE_URL=postgresql://openwebui:openwebui@aizh-postgres:5432/openwebui
+      - ENABLE_IMAGE_GENERATION=false
+      - ENABLE_RAG_LOCAL_WEB_FETCH=false
+      - ENABLE_RAG_WEB_LOADER_SSL_VERIFICATION=false
+      # ---- RAG / 语音 ----
+      - RAG_EMBEDDING_ENGINE=openai
+      - RAG_EMBEDDING_MODEL=text-embedding-ada-002
+      - AUDIO_STT_ENGINE=web
+      - AUDIO_TTS_ENGINE=web
+      - AUDIO_STT_MODEL=whisper-1
+      # ---- 遥测关闭 ----
+      - HF_HUB_OFFLINE=1
+      - SCARF_NO_ANALYTICS=true
+      - DO_NOT_TRACK=true
+      - ANONYMIZED_TELEMETRY=false
+    networks:
+      - aizhenghe-net
+
+  # gemini-alias: 路径改写代理 /v1/* -> gemini-api:6100/openai/v1/*
+  # 用于给 New API 等只认 /v1 前缀的客户端提供兼容层
+  gemini-alias:
+    image: nginx:alpine
+    container_name: aizh-gemini-alias
+    restart: unless-stopped
+    depends_on:
+      - gemini-api
+    volumes:
+      - ./data/gemini-alias/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    networks:
+      - aizhenghe-net
+
+  # token-manager: 统一管理 UI (Gemini/GPT/Grok cookie 池)
+  token-manager:
+    image: aizh-token-manager:v1
+    container_name: aizh-token-manager
+    restart: unless-stopped
+    depends_on:
+      - gemini-api
+    ports:
+      - "127.0.0.1:5010:5010"
+    volumes:
+      - ./data/token_manager:/app/data
+    environment:
+      - GEMINI_API_URL=http://gemini-api:6100
+      - PUBLIC_NEWAPI_BASE=https://api.tejiaapi.com
+      - DISABLE_CS2_AUTH=true
+      - PYTHONUNBUFFERED=1
+    networks:
+      - aizhenghe-net
+
+
+networks:
+  aizhenghe-net:
+    driver: bridge
+    name: aizhenghe-net

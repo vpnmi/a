@@ -1,0 +1,14 @@
+*.rar
+*.zip
+*.7z
+*.tar.gz
+*.tgz
+
+dist/
+build/
+venv/
+__pycache__/
+logs/
+.browser_data/
+
+cs2/claudefandai/aizhenghe/data/mysql/mysql.sock

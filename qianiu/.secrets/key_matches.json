@@ -1,0 +1,92 @@
+[
+  {
+    "db": "C:\\Users\\li\\AppData\\Roaming\\aliwangwangData\\MessageSDK\\2\\6e4c59ce55c4ff53c9f2d232b8c19b71\\conversation-1.db",
+    "keyLen": 4,
+    "hex": "31303234",
+    "profile": "v4-default",
+    "key_format": "api-raw",
+    "schema_objects": 7,
+    "key_source": "all-len4"
+  },
+  {
+    "db": "C:\\Users\\li\\AppData\\Roaming\\aliwangwangData\\MessageSDK\\2\\6e4c59ce55c4ff53c9f2d232b8c19b71\\conversation-3.db",
+    "keyLen": 4,
+    "hex": "31303234",
+    "profile": "v4-default",
+    "key_format": "api-raw",
+    "schema_objects": 7,
+    "key_source": "all-len4"
+  },
+  {
+    "db": "C:\\Users\\li\\AppData\\Roaming\\aliwangwangData\\MessageSDK\\2\\6e4c59ce55c4ff53c9f2d232b8c19b71\\group-1.db",
+    "keyLen": 4,
+    "hex": "31303234",
+    "profile": "v4-default",
+    "key_format": "api-raw",
+    "schema_objects": 20,
+    "key_source": "all-len4"
+  },
+  {
+    "db": "C:\\Users\\li\\AppData\\Roaming\\aliwangwangData\\MessageSDK\\2\\6e4c59ce55c4ff53c9f2d232b8c19b71\\group-3.db",
+    "keyLen": 4,
+    "hex": "31303234",
+    "profile": "v4-default",
+    "key_format": "api-raw",
+    "schema_objects": 20,
+    "key_source": "all-len4"
+  },
+  {
+    "db": "C:\\Users\\li\\AppData\\Roaming\\aliwangwangData\\MessageSDK\\2\\6e4c59ce55c4ff53c9f2d232b8c19b71\\profile_relation-1.db",
+    "keyLen": 4,
+    "hex": "31303234",
+    "profile": "v4-default",
+    "key_format": "api-raw",
+    "schema_objects": 31,
+    "key_source": "all-len4"
+  },
+  {
+    "db": "C:\\Users\\li\\AppData\\Roaming\\aliwangwangData\\MessageSDK\\2\\6e4c59ce55c4ff53c9f2d232b8c19b71\\profile_relation-3.db",
+    "keyLen": 4,
+    "hex": "31303234",
+    "profile": "v4-default",
+    "key_format": "api-raw",
+    "schema_objects": 31,
+    "key_source": "all-len4"
+  },
+  {
+    "db": "C:\\Users\\li\\AppData\\Roaming\\aliwangwangData\\MessageSDK\\2\\6e4c59ce55c4ff53c9f2d232b8c19b71\\channelType0\\message-1.db",
+    "keyLen": 4,
+    "hex": "31303234",
+    "profile": "v4-default",
+    "key_format": "api-raw",
+    "schema_objects": 27,
+    "key_source": "all-len4"
+  },
+  {
+    "db": "C:\\Users\\li\\AppData\\Roaming\\aliwangwangData\\MessageSDK\\2\\6e4c59ce55c4ff53c9f2d232b8c19b71\\channelType0\\message-3.db",
+    "keyLen": 4,
+    "hex": "31303234",
+    "profile": "v4-default",
+    "key_format": "api-raw",
+    "schema_objects": 27,
+    "key_source": "all-len4"
+  },
+  {
+    "db": "C:\\Users\\li\\AppData\\Roaming\\aliwangwangData\\MessageSDK\\2\\6e4c59ce55c4ff53c9f2d232b8c19b71\\channelType1\\message-1.db",
+    "keyLen": 4,
+    "hex": "31303234",
+    "profile": "v4-default",
+    "key_format": "api-raw",
+    "schema_objects": 27,
+    "key_source": "all-len4"
+  },
+  {
+    "db": "C:\\Users\\li\\AppData\\Roaming\\aliwangwangData\\MessageSDK\\2\\6e4c59ce55c4ff53c9f2d232b8c19b71\\channelType1\\message-3.db",
+    "keyLen": 4,
+    "hex": "31303234",
+    "profile": "v4-default",
+    "key_format": "api-raw",
+    "schema_objects": 27,
+    "key_source": "all-len4"
+  }
+]

@@ -1,0 +1,56 @@
+# 代理配置（每行一个）
+# 格式示例：
+# socks5://用户名:密码@host:port
+# http://用户名:密码@host:port
+#
+# 挤爆时会自动换 IP 重试，此处留空则仅换指纹不换 IP
+
+socks5://7okz1118792-region-US-st-Alabama-city-Montgomery-sid-n4kUpc5p-t-5:99kddxze@us.arxlabs.io:3010
+socks5://7okz1118792-region-US-st-Alabama-city-Montgomery-sid-FNAjzJVR-t-5:99kddxze@us.arxlabs.io:3010
+socks5://7okz1118792-region-US-st-Alabama-city-Montgomery-sid-kAQKidNF-t-5:99kddxze@us.arxlabs.io:3010
+socks5://7okz1118792-region-US-st-Alabama-city-Montgomery-sid-pSsnJPfy-t-5:99kddxze@us.arxlabs.io:3010
+socks5://7okz1118792-region-US-st-Alabama-city-Montgomery-sid-GfMm13mZ-t-5:99kddxze@us.arxlabs.io:3010
+socks5://7okz1118792-region-US-st-Alabama-city-Montgomery-sid-Rhd4f8iD-t-5:99kddxze@us.arxlabs.io:3010
+socks5://7okz1118792-region-US-st-Alabama-city-Montgomery-sid-DZJX9uxx-t-5:99kddxze@us.arxlabs.io:3010
+socks5://7okz1118792-region-US-st-Alabama-city-Montgomery-sid-ZaJy21YR-t-5:99kddxze@us.arxlabs.io:3010
+socks5://7okz1118792-region-US-st-Alabama-city-Montgomery-sid-BAvy55WN-t-5:99kddxze@us.arxlabs.io:3010
+socks5://7okz1118792-region-US-st-Alabama-city-Montgomery-sid-9RY5BW6t-t-5:99kddxze@us.arxlabs.io:3010
+socks5://7okz1118792-region-US-st-Alabama-city-Montgomery-sid-KsK1aR44-t-5:99kddxze@us.arxlabs.io:3010
+socks5://7okz1118792-region-US-st-Alabama-city-Montgomery-sid-AuDeFmiW-t-5:99kddxze@us.arxlabs.io:3010
+socks5://7okz1118792-region-US-st-Alabama-city-Montgomery-sid-UmnevRHL-t-5:99kddxze@us.arxlabs.io:3010
+socks5://7okz1118792-region-US-st-Alabama-city-Montgomery-sid-4nsNFfbJ-t-5:99kddxze@us.arxlabs.io:3010
+socks5://7okz1118792-region-US-st-Alabama-city-Montgomery-sid-rt899b2H-t-5:99kddxze@us.arxlabs.io:3010
+socks5://7okz1118792-region-US-st-Alabama-city-Montgomery-sid-ePdxvKct-t-5:99kddxze@us.arxlabs.io:3010
+socks5://7okz1118792-region-US-st-Alabama-city-Montgomery-sid-mhRAuEcw-t-5:99kddxze@us.arxlabs.io:3010
+socks5://7okz1118792-region-US-st-Alabama-city-Montgomery-sid-KaF42xNH-t-5:99kddxze@us.arxlabs.io:3010
+socks5://7okz1118792-region-US-st-Alabama-city-Montgomery-sid-Lw8TXbvP-t-5:99kddxze@us.arxlabs.io:3010
+socks5://7okz1118792-region-US-st-Alabama-city-Montgomery-sid-S5RJZFMe-t-5:99kddxze@us.arxlabs.io:3010
+socks5://7okz1118792-region-US-st-Alabama-city-Montgomery-sid-NZdEeJww-t-5:99kddxze@us.arxlabs.io:3010
+socks5://7okz1118792-region-US-st-Alabama-city-Montgomery-sid-4TxMe8cc-t-5:99kddxze@us.arxlabs.io:3010
+socks5://7okz1118792-region-US-st-Alabama-city-Montgomery-sid-uV5fzaeg-t-5:99kddxze@us.arxlabs.io:3010
+socks5://7okz1118792-region-US-st-Alabama-city-Montgomery-sid-AJdesLm8-t-5:99kddxze@us.arxlabs.io:3010
+socks5://7okz1118792-region-US-st-Alabama-city-Montgomery-sid-5VNj719u-t-5:99kddxze@us.arxlabs.io:3010
+socks5://7okz1118792-region-US-st-Alabama-city-Montgomery-sid-ZeYfVQrZ-t-5:99kddxze@us.arxlabs.io:3010
+socks5://7okz1118792-region-US-st-Alabama-city-Montgomery-sid-xuPMqdfg-t-5:99kddxze@us.arxlabs.io:3010
+socks5://7okz1118792-region-US-st-Alabama-city-Montgomery-sid-URGX2F8j-t-5:99kddxze@us.arxlabs.io:3010
+socks5://7okz1118792-region-US-st-Alabama-city-Montgomery-sid-rKYJ88Nn-t-5:99kddxze@us.arxlabs.io:3010
+socks5://7okz1118792-region-US-st-Alabama-city-Montgomery-sid-nT5AkiM3-t-5:99kddxze@us.arxlabs.io:3010
+socks5://7okz1118792-region-US-st-Alabama-city-Montgomery-sid-kCHAztGy-t-5:99kddxze@us.arxlabs.io:3010
+socks5://7okz1118792-region-US-st-Alabama-city-Montgomery-sid-rqVAqibS-t-5:99kddxze@us.arxlabs.io:3010
+socks5://7okz1118792-region-US-st-Alabama-city-Montgomery-sid-JEXvamui-t-5:99kddxze@us.arxlabs.io:3010
+socks5://7okz1118792-region-US-st-Alabama-city-Montgomery-sid-1GDT6RPV-t-5:99kddxze@us.arxlabs.io:3010
+socks5://7okz1118792-region-US-st-Alabama-city-Montgomery-sid-JhtwbtMh-t-5:99kddxze@us.arxlabs.io:3010
+socks5://7okz1118792-region-US-st-Alabama-city-Montgomery-sid-zP9Q3hg5-t-5:99kddxze@us.arxlabs.io:3010
+socks5://7okz1118792-region-US-st-Alabama-city-Montgomery-sid-xwRATtBC-t-5:99kddxze@us.arxlabs.io:3010
+socks5://7okz1118792-region-US-st-Alabama-city-Montgomery-sid-mMfc49fw-t-5:99kddxze@us.arxlabs.io:3010
+socks5://7okz1118792-region-US-st-Alabama-city-Montgomery-sid-d95CaSEM-t-5:99kddxze@us.arxlabs.io:3010
+socks5://7okz1118792-region-US-st-Alabama-city-Montgomery-sid-H2vxxpJX-t-5:99kddxze@us.arxlabs.io:3010
+socks5://7okz1118792-region-US-st-Alabama-city-Montgomery-sid-M4MDcsGG-t-5:99kddxze@us.arxlabs.io:3010
+socks5://7okz1118792-region-US-st-Alabama-city-Montgomery-sid-fgEu4K21-t-5:99kddxze@us.arxlabs.io:3010
+socks5://7okz1118792-region-US-st-Alabama-city-Montgomery-sid-SLKSqbQ1-t-5:99kddxze@us.arxlabs.io:3010
+socks5://7okz1118792-region-US-st-Alabama-city-Montgomery-sid-RAKgz6sh-t-5:99kddxze@us.arxlabs.io:3010
+socks5://7okz1118792-region-US-st-Alabama-city-Montgomery-sid-YmRtWmtS-t-5:99kddxze@us.arxlabs.io:3010
+socks5://7okz1118792-region-US-st-Alabama-city-Montgomery-sid-3LqAEnDm-t-5:99kddxze@us.arxlabs.io:3010
+socks5://7okz1118792-region-US-st-Alabama-city-Montgomery-sid-1fptdNXn-t-5:99kddxze@us.arxlabs.io:3010
+socks5://7okz1118792-region-US-st-Alabama-city-Montgomery-sid-jSPT9jAy-t-5:99kddxze@us.arxlabs.io:3010
+socks5://7okz1118792-region-US-st-Alabama-city-Montgomery-sid-ngrzNpiv-t-5:99kddxze@us.arxlabs.io:3010

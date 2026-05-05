@@ -1,0 +1,23 @@
+# 用法：上传到服务器后
+#   sudo cp deploy/wb-web.service /etc/systemd/system/wb-web.service
+#   sudo systemctl daemon-reload && sudo systemctl restart wb-web.service
+#
+# 若项目不在 /www/wwwroot/wb，请改 WorkingDirectory、ExecStart、PYTHONPATH（为「含 wb 包的那层目录」的父目录）。
+
+[Unit]
+Description=WB Web API Server
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/www/wwwroot/wb
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONPATH=/www/wwwroot
+Environment=WB_WEB_PORT=8765
+ExecStart=/usr/bin/python3 /www/wwwroot/wb/wbweb/api_server.py
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

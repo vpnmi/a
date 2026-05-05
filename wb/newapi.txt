@@ -1,0 +1,6 @@
+
+neiapi启动  
+
+
+cd c:\Users\li\Desktop\curosr\newapi\new-api-main
+& "C:\Program Files\Go\bin\go.exe" run .

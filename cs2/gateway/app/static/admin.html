@@ -1,0 +1,1116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gateway Admin</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif; }
+body { background: #f5f6fa; color: #333; }
+header { background: #1f2937; color: #fff; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 2px 8px rgba(0,0,0,.1); }
+header h1 { font-size: 18px; font-weight: 600; }
+header .user { font-size: 13px; opacity: .85; }
+header .user a { color: #fff; margin-left: 12px; opacity: .7; cursor: pointer; }
+header .user a:hover { opacity: 1; }
+nav { background: #fff; padding: 0 24px; border-bottom: 1px solid #e5e7eb; display: flex; gap: 4px; }
+nav button { background: none; border: none; padding: 14px 18px; font-size: 14px; cursor: pointer; color: #555; border-bottom: 2px solid transparent; }
+nav button.active { color: #4f46e5; border-bottom-color: #4f46e5; }
+nav button:hover { background: #f3f4f6; }
+main { padding: 24px; max-width: 1300px; margin: 0 auto; }
+.card { background: #fff; border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,.06); padding: 20px; margin-bottom: 16px; }
+.card h2 { font-size: 16px; margin-bottom: 14px; color: #1f2937; }
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
+.stat { background: #fff; padding: 18px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+.stat .label { font-size: 12px; color: #6b7280; margin-bottom: 6px; }
+.stat .value { font-size: 24px; font-weight: 600; color: #1f2937; }
+.stat .sub { font-size: 12px; color: #9ca3af; margin-top: 4px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #f3f4f6; }
+th { background: #f9fafb; font-weight: 600; color: #4b5563; font-size: 12px; }
+tr:hover td { background: #fafafa; }
+button.btn { padding: 6px 14px; background: #4f46e5; color: #fff; border: none; border-radius: 6px; font-size: 13px; cursor: pointer; transition: background .15s; }
+button.btn:hover { background: #4338ca; }
+button.btn.sm { padding: 4px 10px; font-size: 12px; }
+button.btn.danger { background: #ef4444; }
+button.btn.danger:hover { background: #dc2626; }
+button.btn.ghost { background: transparent; color: #4f46e5; border: 1px solid #4f46e5; }
+button.btn.ghost:hover { background: #4f46e5; color: #fff; }
+input.form, select.form, textarea.form { padding: 8px 10px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 13px; width: 100%; }
+input.form:focus, select.form:focus, textarea.form:focus { outline: none; border-color: #4f46e5; }
+.row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+.row > * { flex: 1; min-width: 0; }
+.row > .narrow { flex: 0 0 120px; }
+.row > .auto { flex: 0 0 auto; }
+.tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 500; }
+.tag.unused { background: #d1fae5; color: #065f46; }
+.tag.used { background: #fee2e2; color: #991b1b; }
+.tag.revoked { background: #f3f4f6; color: #6b7280; }
+.tag.success { background: #d1fae5; color: #065f46; }
+.tag.failed { background: #fee2e2; color: #991b1b; }
+.modal { position: fixed; inset: 0; background: rgba(0,0,0,.5); display: none; align-items: center; justify-content: center; z-index: 100; }
+.modal.open { display: flex; }
+.modal-card { background: #fff; border-radius: 10px; padding: 24px; width: 460px; max-width: 90vw; max-height: 90vh; overflow-y: auto; }
+.modal-card h3 { margin-bottom: 14px; font-size: 16px; }
+.modal-actions { margin-top: 16px; display: flex; gap: 8px; justify-content: flex-end; }
+.field-label { font-size: 12px; color: #4b5563; margin-bottom: 4px; display: block; }
+.field-group { margin-bottom: 12px; }
+.toast { position: fixed; top: 20px; right: 20px; padding: 12px 18px; border-radius: 6px; color: #fff; z-index: 200; box-shadow: 0 4px 12px rgba(0,0,0,.2); font-size: 13px; }
+.toast.success { background: #10b981; }
+.toast.error { background: #ef4444; }
+.code-list { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 6px; padding: 12px; font-family: ui-monospace, "SF Mono", "Cascadia Mono", monospace; font-size: 12px; max-height: 300px; overflow-y: auto; white-space: pre; }
+.empty { text-align: center; padding: 40px 20px; color: #9ca3af; font-size: 14px; }
+.platform-badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 500; }
+.platform-badge.grok { background: #fef3c7; color: #92400e; }
+.platform-badge.gemini { background: #dbeafe; color: #1e40af; }
+.platform-badge.claude { background: #ede9fe; color: #5b21b6; }
+.platform-badge.openai { background: #d1fae5; color: #065f46; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Gateway Admin</h1>
+  <div class="user">
+    <span id="username">admin</span>
+    <a onclick="logout()">退出</a>
+  </div>
+</header>
+<nav>
+  <button data-tab="dashboard" class="active">仪表盘</button>
+  <button data-tab="codes">激活码</button>
+  <button data-tab="users">用户</button>
+  <button data-tab="platforms">套餐管理</button>
+  <button data-tab="models">模型管理</button>
+  <button data-tab="links">购买地址</button>
+</nav>
+<main id="main"></main>
+
+<div class="modal" id="modal">
+  <div class="modal-card" id="modalCard"></div>
+</div>
+
+<script>
+const TOKEN = localStorage.getItem('admin_token');
+if (!TOKEN) location.href = '/static/login.html';
+document.getElementById('username').textContent = localStorage.getItem('admin_username') || 'admin';
+
+function logout() {
+  localStorage.removeItem('admin_token');
+  localStorage.removeItem('admin_username');
+  location.href = '/static/login.html';
+}
+
+async function api(method, path, body) {
+  const opt = { method, headers: {'Authorization': 'Bearer ' + TOKEN} };
+  if (body !== undefined) {
+    opt.headers['Content-Type'] = 'application/json';
+    opt.body = JSON.stringify(body);
+  }
+  const r = await fetch(path, opt);
+  if (r.status === 401) { logout(); return; }
+  const text = await r.text();
+  let d; try { d = JSON.parse(text); } catch (_) { d = { error: text }; }
+  if (!r.ok) throw new Error(d.detail || d.error?.message || d.error || `HTTP ${r.status}`);
+  return d;
+}
+
+function toast(msg, type = 'success') {
+  const t = document.createElement('div');
+  t.className = 'toast ' + type;
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 2800);
+}
+
+function fmt(cents) { return (cents / 100).toFixed(2); }
+
+function escapeHtml(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function platformTag(p) {
+  return `<span class="platform-badge ${p}">${escapeHtml(p)}</span>`;
+}
+
+function showModal(html) {
+  document.getElementById('modalCard').innerHTML = html;
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal() { document.getElementById('modal').classList.remove('open'); }
+// 点 backdrop 不自动关 — 防止编辑弹窗时误点外部丢失输入. 必须点"取消"或"保存"按钮.
+
+const tabs = {
+  dashboard: renderDashboard,
+  codes: renderCodes,
+  users: renderUsers,
+  platforms: renderPlatforms,
+  models: renderModelsTab,
+  links: renderLinks,
+};
+
+document.querySelectorAll('nav button').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('nav button').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    tabs[b.dataset.tab]();
+  });
+});
+
+// ------ Dashboard ------
+async function renderDashboard() {
+  const main = document.getElementById('main');
+  main.innerHTML = '<div class="card">加载中...</div>';
+  try {
+    const d = await api('GET', '/admin/dashboard');
+    main.innerHTML = `
+      <div class="stats-grid">
+        <div class="stat"><div class="label">今日充值</div><div class="value">¥${fmt(d.today_redeem_cents)}</div><div class="sub">兑换码进账</div></div>
+        <div class="stat"><div class="label">今日调用次数</div><div class="value">${d.today_calls}</div></div>
+        <div class="stat"><div class="label">总持有余额</div><div class="value">¥${fmt(d.outstanding_balance_cents)}</div><div class="sub">递延负债 (用户钱包合计)</div></div>
+        <div class="stat"><div class="label">日期</div><div class="value" style="font-size:18px;">${d.today}</div></div>
+      </div>
+      <div class="card" style="margin-top:16px;">
+        <h2>今日按平台 / 类型</h2>
+        ${d.today_by_platform.length ? `
+          <table>
+            <thead><tr><th>平台</th><th>类型</th><th>次数</th></tr></thead>
+            <tbody>${d.today_by_platform.map(r => `
+              <tr><td>${platformTag(r.platform)}</td><td>${escapeHtml(r.type)}</td><td>${r.count}</td></tr>
+            `).join('')}</tbody>
+          </table>
+        ` : '<div class="empty">今日还没有调用</div>'}
+      </div>
+      <div class="card">
+        <h2>快捷操作</h2>
+        <div class="row">
+          <button class="btn auto" onclick="document.querySelector('nav button[data-tab=codes]').click()">📌 生成激活码</button>
+          <button class="btn ghost auto" onclick="manualCron()">触发日扣费 cron (调试)</button>
+          <button class="btn ghost auto" onclick="openChangePassword()">🔑 修改密码</button>
+        </div>
+      </div>
+    `;
+  } catch (e) {
+    main.innerHTML = `<div class="card"><div class="empty">加载失败: ${escapeHtml(e.message)}</div></div>`;
+  }
+}
+
+async function manualCron() {
+  if (!confirm('立即触发一次"日扣费"任务？(正式情况下每日 0:00 自动跑)')) return;
+  try {
+    const r = await api('POST', '/admin/cron/run-daily-charge');
+    toast(`扣费 ${r.charged} 个 / 停用 ${r.deactivated} 个`);
+  } catch (e) { toast(e.message, 'error'); }
+}
+
+function openChangePassword() {
+  const username = localStorage.getItem('admin_username') || 'admin';
+  showModal(`
+    <h3>修改密码</h3>
+    <div style="font-size:12px;color:#888;margin-bottom:12px;">当前账户: <b>${escapeHtml(username)}</b></div>
+    <div class="field-group">
+      <label class="field-label">旧密码</label>
+      <div style="position:relative;">
+        <input type="password" id="cpOld" class="form" autocomplete="current-password" style="padding-right:38px;">
+        <button type="button" onclick="togglePwdEye('cpOld', this)" tabindex="-1" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:none;padding:6px;cursor:pointer;color:#999;">${eyeSvgOn()}</button>
+      </div>
+    </div>
+    <div class="field-group">
+      <label class="field-label">新密码 (至少 8 位)</label>
+      <div style="position:relative;">
+        <input type="password" id="cpNew" class="form" minlength="8" autocomplete="new-password" style="padding-right:38px;">
+        <button type="button" onclick="togglePwdEye('cpNew', this)" tabindex="-1" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:none;padding:6px;cursor:pointer;color:#999;">${eyeSvgOn()}</button>
+      </div>
+    </div>
+    <div class="field-group">
+      <label class="field-label">再输一次新密码</label>
+      <div style="position:relative;">
+        <input type="password" id="cpNew2" class="form" minlength="8" autocomplete="new-password" style="padding-right:38px;">
+        <button type="button" onclick="togglePwdEye('cpNew2', this)" tabindex="-1" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:none;padding:6px;cursor:pointer;color:#999;">${eyeSvgOn()}</button>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn ghost" onclick="closeModal()">取消</button>
+      <button class="btn" id="cpBtn" onclick="doChangePassword()">提交</button>
+    </div>
+  `);
+}
+
+function eyeSvgOn() {
+  return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+}
+function eyeSvgOff() {
+  return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a19.7 19.7 0 0 1 5.06-5.94M9.9 4.24A10.94 10.94 0 0 1 12 4c7 0 11 8 11 8a19.69 19.69 0 0 1-3.16 4.19M14.12 14.12A3 3 0 1 1 9.88 9.88"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+}
+function togglePwdEye(inputId, btn) {
+  const inp = document.getElementById(inputId);
+  const showing = inp.type === 'text';
+  inp.type = showing ? 'password' : 'text';
+  btn.innerHTML = showing ? eyeSvgOn() : eyeSvgOff();
+}
+
+async function doChangePassword() {
+  const username = localStorage.getItem('admin_username') || 'admin';
+  const oldP = document.getElementById('cpOld').value;
+  const newP = document.getElementById('cpNew').value;
+  const newP2 = document.getElementById('cpNew2').value;
+  if (!oldP || !newP || !newP2) { toast('全部填上', 'error'); return; }
+  if (newP !== newP2) { toast('两次新密码不一致', 'error'); return; }
+  if (newP.length < 8) { toast('新密码至少 8 位', 'error'); return; }
+  if (newP === oldP) { toast('新密码不能跟旧密码一样', 'error'); return; }
+
+  const btn = document.getElementById('cpBtn');
+  btn.disabled = true; btn.textContent = '提交中...';
+  try {
+    // /admin/change-password 不需要 token (老密码即认证)
+    const resp = await fetch('/admin/change-password', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ username, old_password: oldP, new_password: newP }),
+    });
+    if (!resp.ok) {
+      const d = await resp.json().catch(() => ({}));
+      throw new Error(d.detail || `HTTP ${resp.status}`);
+    }
+    toast('密码已修改, 即将退出. 请用新密码登录');
+    closeModal();
+    setTimeout(logout, 1500);
+  } catch (e) {
+    toast(e.message, 'error');
+    btn.disabled = false; btn.textContent = '提交';
+  }
+}
+
+// ------ Codes ------
+let codesPage = 0;
+async function renderCodes() {
+  const main = document.getElementById('main');
+  main.innerHTML = `
+    <div class="card">
+      <h2>激活码管理</h2>
+      <div class="row">
+        <button class="btn auto" onclick="openGenCodes()">+ 批量生成</button>
+        <select id="codeFilterStatus" class="form narrow" onchange="loadCodes()">
+          <option value="">所有状态</option>
+          <option value="unused">未使用</option>
+          <option value="used">已使用</option>
+          <option value="revoked">已作废</option>
+        </select>
+      </div>
+      <div id="codesTable"></div>
+      <div class="row" style="margin-top:12px;justify-content:center;">
+        <button class="btn ghost auto" onclick="codesPrev()">上一页</button>
+        <span class="auto" id="codesPageInfo" style="padding:0 12px;">第 1 页</span>
+        <button class="btn ghost auto" onclick="codesNext()">下一页</button>
+      </div>
+    </div>
+  `;
+  loadCodes();
+}
+
+async function loadCodes() {
+  const status = document.getElementById('codeFilterStatus').value;
+  const limit = 30;
+  const offset = codesPage * limit;
+  const params = new URLSearchParams({ limit, offset });
+  if (status) params.set('status', status);
+  const d = await api('GET', '/admin/codes?' + params);
+  document.getElementById('codesPageInfo').textContent = `第 ${codesPage + 1} 页 (共 ${d.total} 条)`;
+  document.getElementById('codesTable').innerHTML = d.items.length ? `
+    <table>
+      <thead><tr><th>激活码</th><th>面值</th><th>状态</th><th>使用者 / 绑定平台</th><th>使用时间</th><th>批次</th><th>操作</th></tr></thead>
+      <tbody>${d.items.map(r => `
+        <tr>
+          <td style="font-family:ui-monospace,monospace;font-size:12px;">${escapeHtml(r.code)}</td>
+          <td>¥${fmt(r.amount_cents)}</td>
+          <td><span class="tag ${r.status}">${r.status}</span></td>
+          <td style="font-size:11px;">
+            ${r.used_by ? escapeHtml(r.used_by.slice(0,8)) + '…' : '-'}
+            ${r.status === 'used' && r.platform ? ' → ' + platformTag(r.platform) : ''}
+          </td>
+          <td style="font-size:11px;">${r.used_at ? r.used_at.replace('T',' ').slice(0,16) : '-'}</td>
+          <td style="font-size:11px;">${escapeHtml(r.batch_note||'-')}</td>
+          <td>${r.status === 'unused' ? `<button class="btn sm danger" onclick="revokeCode('${r.code}')">作废</button>` : ''}</td>
+        </tr>
+      `).join('')}</tbody>
+    </table>
+  ` : '<div class="empty">暂无</div>';
+}
+function codesPrev() { if (codesPage > 0) { codesPage--; loadCodes(); } }
+function codesNext() { codesPage++; loadCodes(); }
+
+async function revokeCode(code) {
+  if (!confirm(`作废 ${code}？(已使用的码无法作废)`)) return;
+  try { await api('POST', `/admin/codes/${code}/revoke`); toast('已作废'); loadCodes(); }
+  catch (e) { toast(e.message, 'error'); }
+}
+
+async function openGenCodes() {
+  showModal(`
+    <h3>批量生成通用激活码</h3>
+    <div style="background:#eef2ff;border-left:3px solid #4338ca;padding:10px 12px;border-radius:6px;font-size:12px;color:#1e40af;margin-bottom:14px;line-height:1.5;">
+      🌐 <b>通用码模式</b>: 生成的码不绑定任何平台. 用户兑换时自选要开通的平台 (一码绑定一个平台后不可换).
+    </div>
+    <div class="field-group">
+      <label class="field-label">面值 (元)</label>
+      <input type="number" id="genAmount" class="form" min="1" step="0.01" value="10">
+    </div>
+    <div class="field-group">
+      <label class="field-label">数量</label>
+      <input type="number" id="genCount" class="form" min="1" max="500" value="10">
+    </div>
+    <div class="field-group">
+      <label class="field-label">备注 (淘宝订单 / 爱发电等)</label>
+      <input type="text" id="genNote" class="form" placeholder="例: 淘宝-2026-04-25">
+    </div>
+    <div id="genResult"></div>
+    <div class="modal-actions">
+      <button class="btn ghost" onclick="closeModal()">取消</button>
+      <button class="btn" id="genBtn" onclick="doGenCodes()">生成</button>
+    </div>
+  `);
+}
+
+async function doGenCodes() {
+  const amount = Math.round(parseFloat(document.getElementById('genAmount').value) * 100);
+  const count = parseInt(document.getElementById('genCount').value);
+  const note = document.getElementById('genNote').value;
+  const btn = document.getElementById('genBtn');
+  btn.disabled = true; btn.textContent = '生成中...';
+  try {
+    // 固定生成通用码 (platform = _universal)
+    const d = await api('POST', '/admin/codes/batch', { platform: '_universal', amount_cents: amount, count, note });
+    document.getElementById('genResult').innerHTML = `
+      <div style="padding:12px;background:#d1fae5;border-radius:6px;color:#065f46;font-size:13px;margin:12px 0;">
+        ✓ 生成 ${d.count} 张, 批次 ${d.batch_id}
+      </div>
+      <div class="code-list">${d.codes.join('\n')}</div>
+      <button class="btn ghost" style="margin-top:8px;" onclick="copyCodes()">复制全部码</button>
+    `;
+    btn.style.display = 'none';
+    window._lastCodes = d.codes;
+    loadCodes();
+  } catch (e) {
+    toast(e.message, 'error');
+    btn.disabled = false; btn.textContent = '生成';
+  }
+}
+function copyCodes() {
+  navigator.clipboard.writeText(window._lastCodes.join('\n'));
+  toast('已复制 ' + window._lastCodes.length + ' 个码');
+}
+
+// ------ Users ------
+let usersPage = 0;
+async function renderUsers() {
+  document.getElementById('main').innerHTML = `
+    <div class="card">
+      <h2>用户</h2>
+      <div class="row">
+        <input type="text" id="userSearch" class="form" placeholder="user_id 或 邮箱 模糊搜索" oninput="userSearchDebounced()">
+      </div>
+      <div id="usersTable"></div>
+      <div class="row" style="margin-top:12px;justify-content:center;">
+        <button class="btn ghost auto" onclick="usersPrev()">上一页</button>
+        <span class="auto" id="usersPageInfo" style="padding:0 12px;">第 1 页</span>
+        <button class="btn ghost auto" onclick="usersNext()">下一页</button>
+      </div>
+    </div>
+  `;
+  loadUsers();
+}
+let userSearchTimer;
+function userSearchDebounced() {
+  clearTimeout(userSearchTimer);
+  userSearchTimer = setTimeout(() => { usersPage = 0; loadUsers(); }, 300);
+}
+async function loadUsers() {
+  const q = document.getElementById('userSearch').value.trim();
+  const limit = 30;
+  const params = new URLSearchParams({ limit, offset: usersPage * limit });
+  if (q) params.set('q', q);
+  const d = await api('GET', '/admin/users?' + params);
+  document.getElementById('usersPageInfo').textContent = `第 ${usersPage + 1} 页 (共 ${d.total} 条)`;
+  document.getElementById('usersTable').innerHTML = d.items.length ? `
+    <table>
+      <thead><tr>
+        <th>邮箱</th><th>User ID</th><th>余额合计</th><th>累计充值</th><th>累计消费</th><th>最后活跃</th><th>操作</th>
+      </tr></thead>
+      <tbody>${d.items.map(r => `
+        <tr>
+          <td style="font-size:12px;">${r.email ? escapeHtml(r.email) : '<span style="color:#bbb;">(未抓到)</span>'}</td>
+          <td style="font-family:ui-monospace,monospace;font-size:11px;color:#888;">${escapeHtml(r.user_id.slice(0, 8))}…</td>
+          <td>¥${fmt(r.balance_cents)}</td>
+          <td>¥${fmt(r.total_recharged_cents)}</td>
+          <td>¥${fmt(r.total_spent_cents)}</td>
+          <td style="font-size:11px;">${r.last_active ? r.last_active.replace('T',' ').slice(0,16) : '-'}</td>
+          <td>
+            <button class="btn sm" onclick="userDetail('${r.user_id}')">详情</button>
+            <button class="btn sm ghost" onclick="userAdjust('${r.user_id}')">调余额</button>
+          </td>
+        </tr>
+      `).join('')}</tbody>
+    </table>
+  ` : '<div class="empty">暂无</div>';
+}
+function usersPrev() { if (usersPage > 0) { usersPage--; loadUsers(); } }
+function usersNext() { usersPage++; loadUsers(); }
+
+async function userDetail(uid) {
+  try {
+    const d = await api('GET', `/admin/users/${uid}`);
+    showModal(`
+      <h3>用户详情</h3>
+      <div style="margin-bottom:8px;">
+        <div style="font-size:14px;font-weight:600;color:#1f2937;">${d.email ? escapeHtml(d.email) : '<span style="color:#bbb;">(邮箱未抓到)</span>'}</div>
+        <div style="font-family:ui-monospace,monospace;font-size:11px;color:#888;word-break:break-all;">${escapeHtml(d.user_id)}</div>
+        ${d.last_seen_at ? `<div style="font-size:11px;color:#888;">最后见到: ${d.last_seen_at.replace('T',' ').slice(0,16)}</div>` : ''}
+      </div>
+      <h4 style="margin-bottom:8px;">各平台余额</h4>
+      <table>
+        <thead><tr><th>平台</th><th>余额</th><th>今日扣费</th><th>累计充值</th><th>累计消费</th></tr></thead>
+        <tbody>${d.balances.map(b => `
+          <tr>
+            <td>${platformTag(b.platform)}</td>
+            <td>¥${fmt(b.balance_cents)}</td>
+            <td style="font-size:11px;">${b.last_daily_charge_date || '-'}</td>
+            <td>¥${fmt(b.total_recharged_cents)}</td>
+            <td>¥${fmt(b.total_spent_cents)}</td>
+          </tr>
+        `).join('')}</tbody>
+      </table>
+      <h4 style="margin:14px 0 8px;">最近 50 笔流水</h4>
+      <div style="max-height:240px;overflow-y:auto;">
+        <table>
+          <thead><tr><th>时间</th><th>平台</th><th>类型</th><th>金额</th><th>余额</th></tr></thead>
+          <tbody>${d.recent_transactions.map(t => `
+            <tr>
+              <td style="font-size:11px;">${t.created_at?.replace('T',' ').slice(0,16) || '-'}</td>
+              <td>${platformTag(t.platform)}</td>
+              <td style="font-size:11px;">${escapeHtml(t.type)}</td>
+              <td style="color:${t.amount_cents > 0 ? '#10b981' : '#ef4444'};">${t.amount_cents > 0 ? '+' : ''}¥${fmt(t.amount_cents)}</td>
+              <td>¥${fmt(t.balance_after_cents)}</td>
+            </tr>
+          `).join('')}</tbody>
+        </table>
+      </div>
+      <div class="modal-actions"><button class="btn" onclick="closeModal()">关闭</button></div>
+    `);
+  } catch (e) { toast(e.message, 'error'); }
+}
+
+async function userAdjust(uid) {
+  const platforms = await api('GET', '/platforms');
+  const opts = platforms.platforms.map(p => `<option value="${p.code}">${p.display_name}</option>`).join('');
+  showModal(`
+    <h3>手动调整余额</h3>
+    <div style="font-family:ui-monospace,monospace;font-size:11px;color:#666;margin-bottom:12px;word-break:break-all;">${escapeHtml(uid)}</div>
+    <div class="field-group">
+      <label class="field-label">平台</label>
+      <select id="adjPlat" class="form">${opts}</select>
+    </div>
+    <div class="field-group">
+      <label class="field-label">金额 (元) — 正数 = 充值，负数 = 扣减</label>
+      <input type="number" id="adjAmount" class="form" step="0.01" value="0">
+    </div>
+    <div class="field-group">
+      <label class="field-label">备注</label>
+      <input type="text" id="adjNote" class="form" placeholder="例: 客服补偿">
+    </div>
+    <div class="modal-actions">
+      <button class="btn ghost" onclick="closeModal()">取消</button>
+      <button class="btn" onclick="doAdjust('${uid}')">确认</button>
+    </div>
+  `);
+}
+async function doAdjust(uid) {
+  const platform = document.getElementById('adjPlat').value;
+  const amount = Math.round(parseFloat(document.getElementById('adjAmount').value) * 100);
+  const note = document.getElementById('adjNote').value;
+  if (!amount) { toast('金额不能为 0', 'error'); return; }
+  try {
+    const r = await api('POST', `/admin/users/${uid}/adjust`, { platform, amount_cents: amount, note });
+    toast('调整成功，新余额 ¥' + fmt(r.balance_after_cents));
+    closeModal(); loadUsers();
+  } catch (e) { toast(e.message, 'error'); }
+}
+
+// ------ Platforms (套餐管理) — 按图 2 模式: 平台分组卡片, 每平台下面列模型 ------
+let _platformsCache = [];
+let _modelsCache = [];
+
+async function renderPlatforms() {
+  const main = document.getElementById('main');
+  main.innerHTML = '<div class="card">加载中...</div>';
+  try {
+    const [pl, ml] = await Promise.all([
+      api('GET', '/admin/platforms'),
+      api('GET', '/admin/models'),
+    ]);
+    _platformsCache = pl.platforms;
+    _modelsCache = ml.models;
+
+    const unassigned = _modelsCache.filter(m => !m.platform_code);
+    main.innerHTML = `
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+          <h2 style="margin:0;">套餐管理</h2>
+          <div>
+            <button class="btn ghost auto" onclick="syncModels()" style="margin-right:6px;">🔄 同步上游模型</button>
+            <button class="btn auto" onclick="openPlatformEdit(null)">+ 新增平台</button>
+          </div>
+        </div>
+        <div style="font-size:12px;color:#888;">
+          <b>规则</b>: 文本日限额按"模型独立"计数 (NULL = 不限) · 图片/视频按"平台共享池"计数 (整个平台所有图片模型加起来 / 视频同).
+        </div>
+      </div>
+
+      ${_platformsCache.map(renderPlatformCard).join('')}
+
+      ${unassigned.length ? `
+        <div class="card" style="border:1px dashed #f59e0b;background:#fffbeb;">
+          <h2 style="color:#92400e;">⚠️ 未分类模型 (${unassigned.length})</h2>
+          <div style="font-size:12px;color:#92400e;margin-bottom:10px;">这些是同步进来但还没指定平台的模型, 需要点"编辑"指定平台和类型后才能启用.</div>
+          ${renderModelTable(unassigned, true)}
+        </div>` : ''}
+    `;
+  } catch (e) {
+    main.innerHTML = `<div class="card"><div class="empty">加载失败: ${escapeHtml(e.message)}</div></div>`;
+  }
+}
+
+function renderPlatformCard(p) {
+  const myModels = _modelsCache.filter(m => m.platform_code === p.code);
+  const enabledN = myModels.filter(m => m.enabled).length;
+  const overText = p.overage_text_cents == null ? '关' : '¥' + fmt(p.overage_text_cents) + '/条';
+  const overImg = p.overage_image_cents == null ? '关' : '¥' + fmt(p.overage_image_cents) + '/张';
+  const overVid = p.overage_video_cents == null ? '关' : '¥' + fmt(p.overage_video_cents) + '/个';
+  const upstreamLabel = p.upstream_url
+    ? `🔗 直连 <code style="font-size:11px;">${escapeHtml(p.upstream_url)}</code> ${p.upstream_key_set ? '(已配 key)' : '<span style="color:#dc2626;">(未配 key!)</span>'}`
+    : `→ 走 newapi 转发`;
+  return `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;">
+        <div style="flex:1;min-width:300px;">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+            ${platformTag(p.code)}
+            <span style="font-size:18px;font-weight:600;">${escapeHtml(p.display_name)}</span>
+            ${!p.enabled ? '<span class="tag revoked">已停用</span>' : ''}
+          </div>
+          <div style="font-size:13px;color:#555;display:flex;flex-wrap:wrap;gap:14px;">
+            <span>月租 <b>¥${fmt(p.monthly_price_cents)}</b></span>
+            <span>日费 <b>¥${fmt(p.daily_cost_cents)}</b></span>
+            <span>图片日限额 <b>${p.daily_image_limit}</b></span>
+            <span>视频日限额 <b>${p.daily_video_limit}</b></span>
+            <span style="color:#888;">超出: 文本 ${overText} / 图片 ${overImg} / 视频 ${overVid}</span>
+          </div>
+          <div style="font-size:12px;color:#374151;margin-top:8px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;">
+            <span>📦 模型: <b>${enabledN}/${myModels.length}</b> 启用 ·
+              <a onclick="document.querySelector('nav button[data-tab=models]').click();return false;" style="color:#4f46e5;cursor:pointer;text-decoration:underline;">→ 去模型管理</a>
+            </span>
+            <span>🛣️ 上游: ${upstreamLabel}</span>
+          </div>
+        </div>
+        <div>
+          <button class="btn sm ghost" onclick='openPlatformEdit(${JSON.stringify(p.code)})'>编辑平台</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderModelTable(models, showPlatform) {
+  if (!models.length) return '<div class="empty">该平台还没有模型</div>';
+  return `
+    <table>
+      <thead><tr>
+        <th style="width:22%;">模型</th>
+        <th style="width:13%;">显示名</th>
+        ${showPlatform ? '<th style="width:10%;">当前平台</th>' : ''}
+        <th style="width:7%;">类型</th>
+        <th style="width:14%;">上游来源</th>
+        <th style="width:13%;">文本日限额</th>
+        <th style="width:8%;">启用</th>
+        <th>操作</th>
+      </tr></thead>
+      <tbody>${models.map(m => `
+        <tr>
+          <td style="font-family:ui-monospace,monospace;font-size:12px;">${escapeHtml(m.model_code)}</td>
+          <td style="font-size:12px;">${escapeHtml(m.display_name || '-')}</td>
+          ${showPlatform ? `<td>${m.platform_code ? platformTag(m.platform_code) : '<span class="tag revoked">未分类</span>'}</td>` : ''}
+          <td><span class="tag ${m.type === 'text' ? 'unused' : (m.type === 'image' ? 'success' : 'failed')}">${m.type}</span></td>
+          <td style="font-size:11px;">${_modelUpstream(m.platform_code)}</td>
+          <td style="font-size:12px;">
+            ${m.type === 'text' ? (m.daily_text_limit == null ? '<span style="color:#888;">不限</span>' : m.daily_text_limit) : '<span style="color:#bbb;">N/A</span>'}
+          </td>
+          <td><span class="tag ${m.enabled ? 'success' : 'revoked'}">${m.enabled ? '✓' : '×'}</span></td>
+          <td>
+            <button class="btn sm ghost" onclick='openModelEdit(${JSON.stringify(m.model_code)}, null)' title='只能改"显示名"和"启用"; 不能改 model_code (上游真实 ID)'>编辑</button>
+          </td>
+        </tr>
+      `).join('')}</tbody>
+    </table>
+  `;
+}
+
+function openPlatformEdit(code) {
+  const isNew = code == null;
+  const p = isNew ? {
+    code: '', display_name: '', monthly_price_cents: 0, daily_cost_cents: 0,
+    daily_image_limit: 0, daily_video_limit: 0,
+    overage_text_cents: null, overage_image_cents: null, overage_video_cents: null,
+    enabled: true, sort_order: 0,
+  } : _platformsCache.find(x => x.code === code);
+
+  showModal(`
+    <h3>${isNew ? '新增平台' : '编辑平台 ' + escapeHtml(code)}</h3>
+    <div class="field-group">
+      <label class="field-label">平台代码 (lowercase, 唯一)</label>
+      <input id="pf_code" class="form" value="${escapeHtml(p.code)}" ${isNew ? '' : 'disabled'} placeholder="grok / gemini / claude / openai">
+    </div>
+    <div class="row">
+      <div style="flex:1;"><label class="field-label">显示名</label>
+        <input id="pf_display" class="form" value="${escapeHtml(p.display_name)}"></div>
+      <div class="narrow"><label class="field-label">排序</label>
+        <input id="pf_sort" type="number" class="form" value="${p.sort_order}"></div>
+    </div>
+    <div class="row">
+      <div style="flex:1;"><label class="field-label">月租 (元)</label>
+        <input id="pf_monthly" type="number" step="0.01" class="form" value="${fmt(p.monthly_price_cents)}"></div>
+      <div style="flex:1;"><label class="field-label">日费 (元)</label>
+        <input id="pf_daily" type="number" step="0.01" class="form" value="${fmt(p.daily_cost_cents)}"></div>
+    </div>
+    <div class="row">
+      <div style="flex:1;"><label class="field-label">图片日限额 (平台共享池)</label>
+        <input id="pf_img_lim" type="number" class="form" value="${p.daily_image_limit}"></div>
+      <div style="flex:1;"><label class="field-label">视频日限额 (平台共享池)</label>
+        <input id="pf_vid_lim" type="number" class="form" value="${p.daily_video_limit}"></div>
+    </div>
+    <div style="font-size:12px;color:#888;margin-bottom:6px;">超出单价 (元) — 留空 = 不开放超额</div>
+    <div class="row">
+      <div style="flex:1;"><label class="field-label">文本超出 ¥/条</label>
+        <input id="pf_o_text" type="number" step="0.01" class="form" value="${p.overage_text_cents == null ? '' : fmt(p.overage_text_cents)}"></div>
+      <div style="flex:1;"><label class="field-label">图片超出 ¥/张</label>
+        <input id="pf_o_img" type="number" step="0.01" class="form" value="${p.overage_image_cents == null ? '' : fmt(p.overage_image_cents)}"></div>
+      <div style="flex:1;"><label class="field-label">视频超出 ¥/个</label>
+        <input id="pf_o_vid" type="number" step="0.01" class="form" value="${p.overage_video_cents == null ? '' : fmt(p.overage_video_cents)}"></div>
+    </div>
+    <div class="field-group" style="margin-top:6px;">
+      <label><input id="pf_enabled" type="checkbox" ${p.enabled ? 'checked' : ''}> 启用 (用户可见)</label>
+    </div>
+
+    <div style="margin-top:14px;padding:10px;background:#fef3c7;border-left:3px solid #f59e0b;border-radius:4px;font-size:11px;color:#374151;line-height:1.6;">
+      💡 <b>直连上游 (绕开 newapi)</b>: 上游不在 newapi 同内网时填 (如 bridge 在中国家用机 + cloudflared, 走 newapi 等于绕路).
+      留空则继续走 newapi (默认行为, 保留多渠道 failover).
+    </div>
+    <div class="row">
+      <div style="flex:1;"><label class="field-label">上游 Base URL (绕 newapi)</label>
+        <input id="pf_upstream_url" class="form"
+               autocomplete="off" autocorrect="off" spellcheck="false"
+               name="tj-upstream-url-${Date.now()}" data-lpignore="true" data-form-type="other"
+               placeholder="https://gemini-bridge.tejiaapi.com/v1" value="${escapeHtml(p.upstream_url || '')}"></div>
+    </div>
+    <div class="row">
+      <div style="flex:1;"><label class="field-label">上游 Bearer Key${p.upstream_key_set ? ' (已设, 留空保持)' : ''}</label>
+        <input id="pf_upstream_key" type="password" class="form"
+               autocomplete="new-password" autocorrect="off" spellcheck="false"
+               name="tj-upstream-key-${Date.now()}" data-lpignore="true" data-form-type="other"
+               placeholder="${p.upstream_key_set ? '已设, 留空保持' : 'sk-bridge-...'}"></div>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn ghost" onclick="closeModal()">取消</button>
+      <button class="btn" onclick='savePlatform(${isNew ? "true" : "false"}, ${JSON.stringify(code)})'>${isNew ? '创建' : '保存'}</button>
+    </div>
+  `);
+}
+
+function _yuanToCents(v) {
+  if (v === '' || v == null) return null;
+  const n = parseFloat(v);
+  if (isNaN(n)) return null;
+  return Math.round(n * 100);
+}
+
+async function savePlatform(isNew, codeOrig) {
+  const code = document.getElementById('pf_code').value.trim();
+  if (!code) { toast('code 必填', 'error'); return; }
+  const body = {
+    display_name: document.getElementById('pf_display').value.trim() || code,
+    sort_order: parseInt(document.getElementById('pf_sort').value || '0'),
+    monthly_price_cents: _yuanToCents(document.getElementById('pf_monthly').value) || 0,
+    daily_cost_cents: _yuanToCents(document.getElementById('pf_daily').value) || 0,
+    daily_image_limit: parseInt(document.getElementById('pf_img_lim').value || '0'),
+    daily_video_limit: parseInt(document.getElementById('pf_vid_lim').value || '0'),
+    overage_text_cents: _yuanToCents(document.getElementById('pf_o_text').value),
+    overage_image_cents: _yuanToCents(document.getElementById('pf_o_img').value),
+    overage_video_cents: _yuanToCents(document.getElementById('pf_o_vid').value),
+    enabled: document.getElementById('pf_enabled').checked,
+    upstream_url: document.getElementById('pf_upstream_url').value.trim(),
+    upstream_key: document.getElementById('pf_upstream_key').value,   // 留空 = 不改 (后端处理)
+  };
+  try {
+    if (isNew) {
+      await api('POST', '/admin/platforms', { code, ...body });
+    } else {
+      await api('PUT', `/admin/platforms/${encodeURIComponent(codeOrig)}`, body);
+    }
+    toast('已保存');
+    closeModal();
+    renderPlatforms();
+  } catch (e) { toast(e.message, 'error'); }
+}
+
+async function deletePlatform(code) {
+  if (!confirm(`确认删除平台 ${code}? 该平台所有模型会变成"未分类". 用户余额不为零时拒绝删除.`)) return;
+  try {
+    await api('DELETE', `/admin/platforms/${encodeURIComponent(code)}`);
+    toast('已删除');
+    renderPlatforms();
+  } catch (e) { toast(e.message, 'error'); }
+}
+
+function openModelEdit(modelCode, defaultPlatform) {
+  const isNew = modelCode == null;
+  const m = isNew ? {
+    model_code: '', platform_code: defaultPlatform || '',
+    type: 'text', display_name: '', daily_text_limit: null,
+    enabled: true, sort_order: 0,
+  } : _modelsCache.find(x => x.model_code === modelCode);
+  if (!isNew && !m) { toast('模型不存在', 'error'); return; }
+
+  const platOpts = [
+    `<option value="">(未分类)</option>`,
+    ..._platformsCache.map(p => `<option value="${p.code}" ${m.platform_code === p.code ? 'selected' : ''}>${escapeHtml(p.display_name)} (${p.code})</option>`),
+  ].join('');
+  const typeOpts = ['text', 'image', 'video', 'audio']
+    .map(t => `<option value="${t}" ${m.type === t ? 'selected' : ''}>${t}</option>`).join('');
+
+  showModal(`
+    <h3>${isNew ? '新增模型' : '编辑模型'}</h3>
+    <div class="field-group">
+      <label class="field-label">model_code (上游传入的 model 名, 唯一)</label>
+      <input id="md_code" class="form" value="${escapeHtml(m.model_code)}" ${isNew ? '' : 'disabled'} placeholder="例: gemini-2.5-flash">
+    </div>
+    <div class="row">
+      <div style="flex:2;"><label class="field-label">显示名 (UI 中文友好)</label>
+        <input id="md_display" class="form" value="${escapeHtml(m.display_name || '')}" placeholder="例: Gemini 2.5 极速"></div>
+      <div class="narrow"><label class="field-label">排序</label>
+        <input id="md_sort" type="number" class="form" value="${m.sort_order || 0}"></div>
+    </div>
+    <div class="row">
+      <div style="flex:1;"><label class="field-label">所属平台</label>
+        <select id="md_plat" class="form">${platOpts}</select></div>
+      <div style="flex:1;"><label class="field-label">类型</label>
+        <select id="md_type" class="form" onchange="_toggleTextLimit()">${typeOpts}</select></div>
+    </div>
+    <div class="field-group" id="md_text_lim_wrap">
+      <label class="field-label">文本日限额 (留空 = 不限)</label>
+      <input id="md_text_lim" type="number" class="form" value="${m.daily_text_limit == null ? '' : m.daily_text_limit}" placeholder="留空 = 不限">
+      <div style="font-size:11px;color:#888;margin-top:4px;">仅 text 类型生效. image/video 走平台共享池, 此处忽略.</div>
+    </div>
+    <div class="field-group">
+      <label><input id="md_enabled" type="checkbox" ${m.enabled ? 'checked' : ''}> 启用 (用户菜单可见)</label>
+    </div>
+    <div class="modal-actions">
+      <button class="btn ghost" onclick="closeModal()">取消</button>
+      <button class="btn" onclick='saveModel(${isNew ? "true" : "false"}, ${JSON.stringify(modelCode)})'>${isNew ? '创建' : '保存'}</button>
+    </div>
+  `);
+  _toggleTextLimit();
+}
+
+function _toggleTextLimit() {
+  const t = document.getElementById('md_type').value;
+  document.getElementById('md_text_lim_wrap').style.opacity = t === 'text' ? '1' : '0.4';
+  document.getElementById('md_text_lim').disabled = t !== 'text';
+}
+
+async function saveModel(isNew, codeOrig) {
+  const code = document.getElementById('md_code').value.trim();
+  if (!code) { toast('model_code 必填', 'error'); return; }
+  const tl = document.getElementById('md_text_lim').value.trim();
+  const body = {
+    platform_code: document.getElementById('md_plat').value || null,
+    type: document.getElementById('md_type').value,
+    display_name: document.getElementById('md_display').value.trim() || null,
+    daily_text_limit: tl === '' ? null : parseInt(tl),
+    enabled: document.getElementById('md_enabled').checked,
+    sort_order: parseInt(document.getElementById('md_sort').value || '0'),
+  };
+  try {
+    if (isNew) {
+      await api('POST', '/admin/models', { model_code: code, ...body });
+    } else {
+      await api('PUT', `/admin/models/${encodeURIComponent(codeOrig)}`, body);
+    }
+    toast('已保存');
+    closeModal();
+    renderPlatforms();
+  } catch (e) { toast(e.message, 'error'); }
+}
+
+async function deleteModel(code) {
+  if (!confirm(`确认删除模型 ${code}?`)) return;
+  try {
+    await api('DELETE', `/admin/models/${encodeURIComponent(code)}`);
+    toast('已删除');
+    renderPlatforms();
+  } catch (e) { toast(e.message, 'error'); }
+}
+
+async function syncModels() {
+  if (!confirm('从上游 newapi 拉取所有模型?\n新模型会以"未分类/禁用"加入, 需要手动指派平台和类型再启用. 已存在的模型不动.')) return;
+  toast('同步中...', 'success');
+  try {
+    const r = await api('POST', '/admin/models/sync');
+    toast(`上游 ${r.upstream_total} 个模型, 新增 ${r.added_count}, 已存在 ${r.existing_count}`);
+    renderPlatforms();
+  } catch (e) { toast(e.message, 'error'); }
+}
+
+// 看 model 的实际上游路径 (按 platforms.upstream_url 决定)
+function _modelUpstream(platCode) {
+  if (!platCode) return '<span class="muted">未分类</span>';
+  const p = (_platformsCache || []).find(x => x.code === platCode);
+  if (!p) return '<span class="muted">?</span>';
+  if (p.upstream_url) {
+    // 短显示, 完整 URL 放 title
+    let host = '';
+    try { host = new URL(p.upstream_url).host; } catch { host = p.upstream_url; }
+    return `<span title="${escapeHtml(p.upstream_url)}" style="color:#0369a1;">🔗 直连 ${escapeHtml(host)}</span>`;
+  }
+  return '<span style="color:#9ca3af;">→ newapi 转发</span>';
+}
+
+// ------ 独立"模型管理" tab (按平台分组完整列表 + 行内启用切换 + CRUD) ------
+async function renderModelsTab() {
+  const main = document.getElementById('main');
+  main.innerHTML = `<div class="card"><h2>📋 模型管理 — 加载中...</h2></div>`;
+  try {
+    const [pl, mo] = await Promise.all([
+      api('GET', '/admin/platforms'),
+      api('GET', '/admin/models'),
+    ]);
+    _platformsCache = pl.platforms;
+    _modelsCache = mo.models || [];
+    renderModelsTabContent();
+  } catch (e) {
+    main.innerHTML = `<div class="card" style="color:#dc2626;">加载失败: ${escapeHtml(e.message)}</div>`;
+  }
+}
+
+function renderModelsTabContent() {
+  const main = document.getElementById('main');
+  const total = _modelsCache.length;
+  const enabled = _modelsCache.filter(m => m.enabled).length;
+  // 分组
+  const groups = {};
+  for (const m of _modelsCache) {
+    const k = m.platform_code || '__null__';
+    (groups[k] ||= []).push(m);
+  }
+  // 按 platform.sort_order 显示, 末尾未分类
+  const platOrder = _platformsCache.slice().sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0));
+  const platCodes = platOrder.map(p => p.code);
+  if (groups['__null__']) platCodes.push('__null__');
+
+  let html = `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h2 style="margin:0;">📋 模型管理</h2>
+        <div>
+          <span class="stat-pill" style="margin-right:10px;">总数 <b>${total}</b></span>
+          <span class="stat-pill" style="margin-right:10px;">启用 <b>${enabled}</b></span>
+          <button class="btn" onclick="syncModels()" title="自动从各平台的 upstream_url 拉模型列表同步进库">🔄 从上游同步</button>
+        </div>
+      </div>
+      <div style="font-size:11px;color:#6b7280;background:#fef3c7;border-left:3px solid #f59e0b;padding:8px 10px;border-radius:4px;margin-bottom:10px;line-height:1.6;">
+        💡 模型来源 = <b>上游 (bridge / newapi) 实际暴露的</b>, admin 不应该手动加/删. 你能控制的是:<br>
+        &nbsp;&nbsp;1. <b>启用切换</b> — 立即生效, 决定该 model 在 OpenWebUI dropdown 是否对用户可见<br>
+        &nbsp;&nbsp;2. <b>编辑显示名</b> — 改用户在 dropdown 看到的中文友好名 (model_code 不可改, 必须跟上游对齐)<br>
+        &nbsp;&nbsp;3. <b>从上游同步</b> — 上游有新模型 → 自动拉进来 (默认禁用, 你启用后才暴露)
+      </div>
+  `;
+  for (const pc of platCodes) {
+    const list = (groups[pc] || []).slice().sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0));
+    if (list.length === 0) continue;
+    const platLabel = pc === '__null__' ? '(未分类)' : pc;
+    const en = list.filter(m => m.enabled).length;
+    html += `
+      <h3 style="margin-top:16px;margin-bottom:8px;font-size:14px;color:#374151;">
+        ${platformTag(pc === '__null__' ? 'unknown' : pc)} ${escapeHtml(platLabel)}
+        <span class="muted" style="font-weight:normal;">${en}/${list.length} 启用</span>
+      </h3>
+      <table style="margin-bottom:12px;">
+        <thead><tr>
+          <th style="width:50px;">排序</th>
+          <th>model_code (上游真实 ID)</th>
+          <th>显示名 (UI 友好名)</th>
+          <th style="width:70px;">类型</th>
+          <th style="width:170px;">上游来源</th>
+          <th style="width:70px;">启用</th>
+          <th style="width:80px;">操作</th>
+        </tr></thead>
+        <tbody>
+    `;
+    for (const m of list) {
+      const cls = m.enabled ? '' : 'style="opacity:0.45;"';
+      html += `
+        <tr ${cls}>
+          <td>${m.sort_order || 0}</td>
+          <td><code style="font-size:11px;">${escapeHtml(m.model_code)}</code></td>
+          <td>${escapeHtml(m.display_name || '')}</td>
+          <td><span class="tag ${m.type || 'text'}">${m.type || 'text'}</span></td>
+          <td style="font-size:11px;">${_modelUpstream(pc === '__null__' ? null : pc)}</td>
+          <td>
+            <label style="cursor:pointer;display:flex;align-items:center;gap:4px;">
+              <input type="checkbox" ${m.enabled ? 'checked' : ''}
+                     onchange="toggleModelEnabled('${escapeHtml(m.model_code)}', this.checked)">
+            </label>
+          </td>
+          <td>
+            <button class="btn ghost sm" onclick="openModelEdit('${escapeHtml(m.model_code)}', '${pc === '__null__' ? '' : pc}')" title="只能改显示名">编辑</button>
+          </td>
+        </tr>
+      `;
+    }
+    html += `</tbody></table>`;
+  }
+  html += `</div>`;
+  main.innerHTML = html;
+}
+
+async function toggleModelEnabled(code, enabled) {
+  try {
+    await api('PUT', `/admin/models/${encodeURIComponent(code)}`, { enabled });
+    toast(enabled ? `✓ ${code} 已启用` : `${code} 已禁用`);
+    // 更新本地 cache 然后重渲, 避免完全 reload
+    const m = _modelsCache.find(x => x.model_code === code);
+    if (m) m.enabled = enabled;
+    renderModelsTabContent();
+  } catch (e) { toast(e.message, 'error'); renderModelsTab(); }
+}
+
+async function deleteModelInTab(code) {
+  if (!confirm(`确认删除模型 ${code}? 该 model_code 在 usage_log 里仍会保留作历史. 不可恢复.`)) return;
+  try {
+    await api('DELETE', `/admin/models/${encodeURIComponent(code)}`);
+    toast('已删除');
+    renderModelsTab();
+  } catch (e) { toast(e.message, 'error'); }
+}
+
+// ------ Models tab (兼容老 nav, 跳转 platforms) ------
+async function renderModels() {
+  // 模型管理已合并到"套餐管理"卡片. 这里直接跳转过去.
+  document.querySelector('nav button[data-tab=platforms]').click();
+}
+
+// ------ 购买地址管理 ------
+let _linksDraft = [];
+
+async function renderLinks() {
+  const main = document.getElementById('main');
+  main.innerHTML = '<div class="card">加载中...</div>';
+  try {
+    const d = await api('GET', '/admin/purchase-links');
+    _linksDraft = (d.links || []).map(l => ({ ...l }));
+    renderLinksUI();
+  } catch (e) {
+    main.innerHTML = `<div class="card"><div class="empty">加载失败: ${escapeHtml(e.message)}</div></div>`;
+  }
+}
+
+function renderLinksUI() {
+  document.getElementById('main').innerHTML = `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h2 style="margin:0;">激活码购买地址</h2>
+        <div>
+          <button class="btn ghost auto" onclick="addLinkRow()">+ 添加地址</button>
+          <button class="btn auto" onclick="saveLinks()" id="saveLinksBtn">保存</button>
+        </div>
+      </div>
+      <div style="font-size:12px;color:#888;margin-bottom:12px;">
+        这些链接显示在用户 my 页面顶部 (chat.tejiaapi.com/my).
+        建议名称用"淘宝店铺/爱发电/微信小店"等. 用户点击直接跳转购买激活码.
+      </div>
+      <div id="linksRows"></div>
+      ${_linksDraft.length === 0 ? '<div class="empty">还没配置购买地址 — 点上方"添加地址"开始</div>' : ''}
+    </div>
+  `;
+  drawLinksRows();
+}
+
+function drawLinksRows() {
+  const wrap = document.getElementById('linksRows');
+  if (!wrap) return;
+  if (_linksDraft.length === 0) { wrap.innerHTML = ''; return; }
+  wrap.innerHTML = `
+    <table>
+      <thead><tr>
+        <th style="width:60px;">顺序</th>
+        <th style="width:25%;">显示名</th>
+        <th>URL</th>
+        <th style="width:120px;">操作</th>
+      </tr></thead>
+      <tbody>${_linksDraft.map((l, i) => `
+        <tr>
+          <td>
+            <button class="btn sm ghost" onclick="moveLink(${i}, -1)" ${i === 0 ? 'disabled style="opacity:.4;"' : ''}>↑</button>
+            <button class="btn sm ghost" onclick="moveLink(${i}, 1)" ${i === _linksDraft.length - 1 ? 'disabled style="opacity:.4;"' : ''}>↓</button>
+          </td>
+          <td><input type="text" class="form" value="${escapeHtml(l.name)}" oninput="_linksDraft[${i}].name = this.value" placeholder="例: 淘宝店铺"></td>
+          <td><input type="url" class="form" value="${escapeHtml(l.url)}" oninput="_linksDraft[${i}].url = this.value" placeholder="https://..."></td>
+          <td><button class="btn sm danger" onclick="removeLink(${i})">删除</button></td>
+        </tr>
+      `).join('')}</tbody>
+    </table>
+  `;
+}
+
+function addLinkRow() {
+  _linksDraft.push({ name: '', url: '' });
+  renderLinksUI();
+}
+
+function removeLink(i) {
+  _linksDraft.splice(i, 1);
+  renderLinksUI();
+}
+
+function moveLink(i, dir) {
+  const j = i + dir;
+  if (j < 0 || j >= _linksDraft.length) return;
+  [_linksDraft[i], _linksDraft[j]] = [_linksDraft[j], _linksDraft[i]];
+  renderLinksUI();
+}
+
+async function saveLinks() {
+  const cleaned = _linksDraft
+    .map(l => ({ name: (l.name || '').trim(), url: (l.url || '').trim() }))
+    .filter(l => l.name && l.url);
+  for (const l of cleaned) {
+    if (!/^https?:\/\//.test(l.url)) {
+      toast(`URL 必须以 http:// 或 https:// 开头: ${l.name}`, 'error');
+      return;
+    }
+  }
+  const btn = document.getElementById('saveLinksBtn');
+  btn.disabled = true; btn.textContent = '保存中...';
+  try {
+    const r = await api('PUT', '/admin/purchase-links', { links: cleaned });
+    _linksDraft = (r.links || []).map(l => ({ ...l }));
+    toast(`已保存 ${cleaned.length} 个地址`);
+    drawLinksRows();
+  } catch (e) {
+    toast(e.message, 'error');
+  } finally {
+    btn.disabled = false; btn.textContent = '保存';
+  }
+}
+
+// 默认仪表盘
+renderDashboard();
+</script>
+</body>
+</html>

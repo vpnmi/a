@@ -1,0 +1,74 @@
+[*] attach pid=53976
+[*] log=c:\Users\li\Desktop\curosr\qianiu\tools\out\static_53976_v28_1777422761.log
+
+========== HIGH 候选(★★★)==========
+total: 1
+{"name": "?registerPushCb@ACCSClient@@QEAAXPEBDPEAVMessageReceiveCallback@@@Z", "addr": "0x7ffa92812750", "rva": "0x2750", "src": "export", "type": "function", "tier": "HIGH", "score": 3, "kw": "messagereceive", "mod": "libaccs.dll"}
+
+========== MED 候选(★★)==========
+total: 16
+{"name": "fts_notify_db_ready", "addr": "0x7ffa2a36ad20", "rva": "0x20ad20", "src": "export", "type": "function", "tier": "MED", "score": 2, "kw": "notify", "mod": "aim.dll"}
+{"name": "fts_notify_table_ready", "addr": "0x7ffa2a36be90", "rva": "0x20be90", "src": "export", "type": "function", "tier": "MED", "score": 2, "kw": "notify", "mod": "aim.dll"}
+{"name": "fts_notify_after_transaction_begin", "addr": "0x7ffa2a36c950", "rva": "0x20c950", "src": "export", "type": "function", "tier": "MED", "score": 2, "kw": "notify", "mod": "aim.dll"}
+{"name": "fts_notify_transaction_insert_for_table", "addr": "0x7ffa2a36ce10", "rva": "0x20ce10", "src": "export", "type": "function", "tier": "MED", "score": 2, "kw": "notify", "mod": "aim.dll"}
+{"name": "fts_notify_before_transaction_commit", "addr": "0x7ffa2a36d3c0", "rva": "0x20d3c0", "src": "export", "type": "function", "tier": "MED", "score": 2, "kw": "notify", "mod": "aim.dll"}
+{"name": "fts_notify_after_transaction_rollback", "addr": "0x7ffa2a36d960", "rva": "0x20d960", "src": "export", "type": "function", "tier": "MED", "score": 2, "kw": "notify", "mod": "aim.dll"}
+{"name": "fts_notify_db_close", "addr": "0x7ffa2a36ead0", "rva": "0x20ead0", "src": "export", "type": "function", "tier": "MED", "score": 2, "kw": "notify", "mod": "aim.dll"}
+{"name": "SetLogHandler", "addr": "0x7ffa2a182db0", "rva": "0x22db0", "src": "export", "type": "function", "tier": "MED", "score": 2, "kw": "handle", "mod": "aim.dll"}
+{"name": "?registerConnectCb@ACCSClient@@QEAAXPEAVConnectCallback@@@Z", "addr": "0x7ffa92812af0", "rva": "0x2af0", "src": "export", "type": "function", "tier": "MED", "score": 2, "kw": "callback", "mod": "libaccs.dll"}
+{"name": "?bindApp@ACCSClient@@QEAAXPEAVBindCallback@@@Z", "addr": "0x7ffa92812b40", "rva": "0x2b40", "src": "export", "type": "function", "tier": "MED", "score": 2, "kw": "callback", "mod": "libaccs.dll"}
+{"name": "?IsEnable@log@messagesdk@@YA_NW4LogLevel@1prglite@@@Z", "addr": "0x7ffa2a863a6b", "rva": "0x13a6b", "src": "export", "type": "function", "tier": "MED", "score": 2, "kw": "message", "mod": "MessageSDKBiz.dll"}
+{"name": "GetMessageSDKBizMgr", "addr": "0x7ffa2a8657c6", "rva": "0x157c6", "src": "export", "type": "function", "tier": "MED", "score": 2, "kw": "message", "mod": "MessageSDKBiz.dll"}
+{"name": "?GetGlobalConfigMgr@@YA?AV?$shared_ptr@VIConfigMgr@biz@messagesdk@@@std@@XZ", "addr": "0x7ffa2a85ea1b", "rva": "0xea1b", "src": "export", "type": "function", "tier": "MED", "score": 2, "kw": "message", "mod": "MessageSDKBiz.dll"}
+{"name": "?IsEnable@log@messagesdk@@YA_NW4LogLevel@1prglite@@@Z", "addr": "0x7ffa2b8c14a0", "rva": "0x114a0", "src": "export", "type": "function", "tier": "MED", "score": 2, "kw": "message", "mod": "MessageSDKModel.dll"}
+{"name": "?GetModelMgr@@YAPEAVIModelMgr@model@messagesdk@@XZ", "addr": "0x7ffa2b8c246d", "rva": "0x1246d", "src": "export", "type": "function", "tier": "MED", "score": 2, "kw": "message", "mod": "MessageSDKModel.dll"}
+{"name": "NAL_set_thread_callback", "addr": "0x7ffa90ad1532", "rva": "0x1532", "src": "export", "type": "function", "tier": "MED", "score": 2, "kw": "callback", "mod": "wtnet.dll"}
+
+========== full candidates JSON ==========
+summary:
+{
+  "aim.dll": {
+    "total_exports": 19,
+    "total_symbols": 19,
+    "high": 0,
+    "med": 8,
+    "low": 3
+  },
+  "libaccs.dll": {
+    "total_exports": 19,
+    "total_symbols": 19,
+    "high": 1,
+    "med": 2,
+    "low": 1
+  },
+  "MessageSDKBiz.dll": {
+    "total_exports": 10,
+    "total_symbols": 10,
+    "high": 0,
+    "med": 3,
+    "low": 0
+  },
+  "MessageSDKModel.dll": {
+    "total_exports": 8,
+    "total_symbols": 8,
+    "high": 0,
+    "med": 2,
+    "low": 0
+  },
+  "wtnet.dll": {
+    "total_exports": 31,
+    "total_symbols": 31,
+    "high": 0,
+    "med": 1,
+    "low": 13
+  },
+  "syncsdkbiz.dll": {
+    "total_exports": 1,
+    "total_symbols": 1,
+    "high": 0,
+    "med": 0,
+    "low": 1
+  }
+}
+
+[*] log saved: c:\Users\li\Desktop\curosr\qianiu\tools\out\static_53976_v28_1777422761.log

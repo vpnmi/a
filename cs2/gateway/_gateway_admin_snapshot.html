@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>Gateway Admin · 数据快照 (本地查看)</title>
+<style>
+* { box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,"PingFang SC",sans-serif; }
+body { background:#f5f6fa; padding:20px; max-width:1400px; margin:0 auto; }
+h1 { font-size:22px; margin-bottom:6px; }
+.sub { color:#666; font-size:13px; margin-bottom:20px; }
+.card { background:#fff; padding:18px; border-radius:8px; box-shadow:0 1px 3px rgba(0,0,0,.06); margin-bottom:16px; }
+.card h2 { font-size:16px; margin-bottom:12px; color:#1f2937; }
+table { width:100%; border-collapse:collapse; font-size:13px; }
+th, td { padding:8px 10px; text-align:left; border-bottom:1px solid #f0f0f0; vertical-align:middle; }
+th { background:#f9fafb; font-weight:600; color:#4b5563; font-size:12px; }
+tr:hover td { background:#fafafa; }
+.tag { display:inline-block; padding:2px 8px; border-radius:4px; font-size:11px; font-weight:500; }
+.tag.gemini { background:#dbeafe; color:#1e40af; }
+.tag.grok { background:#fef3c7; color:#92400e; }
+.tag.claude { background:#ede9fe; color:#5b21b6; }
+.tag.openai { background:#d1fae5; color:#065f46; }
+.tag.null { background:#f3f4f6; color:#6b7280; }
+.tag.text { background:#e0f2fe; color:#075985; }
+.tag.image { background:#fce7f3; color:#9f1239; }
+.tag.video { background:#fef3c7; color:#92400e; }
+.tag.audio { background:#ddd6fe; color:#5b21b6; }
+.disabled { opacity:0.45; }
+.upstream-url { font-family:ui-monospace,monospace; font-size:11px; color:#0369a1; }
+.empty { color:#9ca3af; }
+.stat { display:inline-block; padding:6px 12px; background:#fff; border:1px solid #e5e7eb; border-radius:6px; font-size:12px; margin-right:8px; }
+.stat b { color:#4f46e5; font-size:14px; }
+.muted { color:#9ca3af; font-size:11px; }
+.status-ok { color:#065f46; font-weight:600; }
+.status-off { color:#9ca3af; }
+</style></head><body>
+
+<h1>🏢 Gateway 管理后台 · 数据快照</h1>
+<div class="sub">从 chat MySQL 库实时拉取 · 修改请走 admin UI (SSH tunnel) 或 SQL · 生成时间: <span id="ts"></span></div>
+
+<div class="card">
+  <h2>📊 总览</h2>
+  <span class="stat">平台总数 <b>4</b></span>
+  <span class="stat">模型总数 <b>47</b></span>
+  <span class="stat">启用模型 <b>28</b></span>
+  <span class="stat">已激活用户(余额>0) <b>9</b></span>
+</div>
+
+<div class="card">
+  <h2>🌐 平台 (含 直连上游 配置)</h2>
+  <table>
+    <thead><tr>
+      <th>code</th><th>显示名</th><th>启用</th><th>月价</th><th>日费</th>
+      <th>路由方式</th><th>upstream_url</th><th>key</th>
+    </tr></thead>
+    <tbody>
+      <tr class="">
+        <td><span class="tag claude">claude</span></td>
+        <td>Claude</td>
+        <td>✓</td>
+        <td>¥30.00</td>
+        <td>¥1.00</td>
+        <td><span class="status-off">→ 走 newapi</span></td>
+        <td class="upstream-url"><span class="empty">(空)</span></td>
+        <td><span class="empty">-</span></td>
+      </tr>
+      <tr class="">
+        <td><span class="tag gemini">gemini</span></td>
+        <td>Gemini</td>
+        <td>✓</td>
+        <td>¥19.00</td>
+        <td>¥0.63</td>
+        <td><span class="status-ok">✓ 直连上游</span></td>
+        <td class="upstream-url">https://gemini-bridge.tejiaapi.com/v1</td>
+        <td>🔑 已配</td>
+      </tr>
+      <tr class="">
+        <td><span class="tag grok">grok</span></td>
+        <td>Grok</td>
+        <td>✓</td>
+        <td>¥10.00</td>
+        <td>¥0.33</td>
+        <td><span class="status-off">→ 走 newapi</span></td>
+        <td class="upstream-url"><span class="empty">(空)</span></td>
+        <td><span class="empty">-</span></td>
+      </tr>
+      <tr class="">
+        <td><span class="tag openai">openai</span></td>
+        <td>OpenAI</td>
+        <td>✓</td>
+        <td>¥30.00</td>
+        <td>¥1.00</td>
+        <td><span class="status-off">→ 走 newapi</span></td>
+        <td class="upstream-url"><span class="empty">(空)</span></td>
+        <td><span class="empty">-</span></td>
+      </tr>
+</tbody></table></div>
+<div class="card">
+  <h2><span class="tag null">NULL</span> 模型清单 (0/15 启用)</h2>
+  <table>
+    <thead><tr>
+      <th>排序</th><th>model_code (调用 ID)</th><th>display_name</th><th>type</th><th>启用</th>
+    </tr></thead>
+    <tbody>
+      <tr class="disabled">
+        <td>0</td>
+        <td><code>claude-haiku-4-5</code></td>
+        <td>claude-haiku-4-5</td>
+        <td><span class="tag text">text</span></td>
+        <td><span class="empty">-</span></td>
+      </tr>
+      <tr class="disabled">
+        <td>0</td>
+        <td><code>claude-opus-4-5-web</code></td>
+        <td>claude-opus-4-5-web</td>
+        <td><span class="tag text">text</span></td>
+        <td><span class="empty">-</span></td>
+      </tr>
+      <tr class="disabled">
+        <td>0</td>
+        <td><code>claude-opus-4-6</code></td>
+        <td>claude-opus-4-6</td>
+        <td><span class="tag text">text</span></td>
+        <td><span class="empty">-</span></td>
+      </tr>
+      <tr class="disabled">
+        <td>0</td>
+        <td><code>claude-opus-4-6-web</code></td>
+        <td>claude-opus-4-6-web</td>
+        <td><span class="tag text">text</span></td>
+        <td><span class="empty">-</span></td>
+      </tr>
+      <tr class="disabled">
+        <td>0</td>
+        <td><code>claude-opus-4-6-web-1M</code></td>
+        <td>claude-opus-4-6-web-1M</td>
+        <td><span class="tag text">text</span></td>
+        <td><span class="empty">-</span></td>
+      </tr>
+      <tr class="disabled">
+        <td>0</td>
+        <td><code>claude-opus-4-6-web-thinking</code></td>
+        <td>claude-opus-4-6-web-thinking</td>
+        <td><span class="tag text">text</span></td>
+        <td><span class="empty">-</span></td>
+      </tr>
+      <tr class="disabled">
+        <td>0</td>
+        <td><code>claude-opus-4-7</code></td>
+        <td>claude-opus-4-7</td>
+        <td><span class="tag text">text</span></td>
+        <td><span class="empty">-</span></td>
+      </tr>
+      <tr class="disabled">
+        <td>0</td>
+        <td><code>claude-opus-4-7-web</code></td>
+        <td>claude-opus-4-7-web</td>
+        <td><span class="tag text">text</span></td>
+        <td><span class="empty">-</span></td>
+      </tr>
+      <tr class="disabled">
+        <td>0</td>
+        <td><code>claude-opus-4-7-web-thinking</code></td>
+        <td>claude-opus-4-7-web-thinking</td>
+        <td><span class="tag text">text</span></td>
+        <td><span class="empty">-</span></td>
+      </tr>
+      <tr class="disabled">
+        <td>0</td>
+        <td><code>claude-sonnet-4-5</code></td>
+        <td>claude-sonnet-4-5</td>
+        <td><span class="tag text">text</span></td>
+        <td><span class="empty">-</span></td>
+      </tr>
+      <tr class="disabled">
+        <td>0</td>
+        <td><code>claude-sonnet-4-5-web</code></td>
+        <td>claude-sonnet-4-5-web</td>
+        <td><span class="tag text">text</span></td>
+        <td><span class="empty">-</span></td>
+      </tr>
+      <tr class="disabled">
+        <td>0</td>
+        <td><code>claude-sonnet-4-6</code></td>
+        <td>claude-sonnet-4-6</td>
+        <td><span class="tag text">text</span></td>
+        <td><span class="empty">-</span></td>
+      </tr>
+      <tr class="disabled">
+        <td>0</td>
+        <td><code>claude-sonnet-4-6-web</code></td>
+        <td>claude-sonnet-4-6-web</td>
+        <td><span class="tag text">text</span></td>
+        <td><span class="empty">-</span></td>
+      </tr>
+      <tr class="disabled">
+        <td>0</td>
+        <td><code>claude-sonnet-4-6-web-1M</code></td>
+        <td>claude-sonnet-4-6-web-1M</td>
+        <td><span class="tag text">text</span></td>
+        <td><span class="empty">-</span></td>
+      </tr>
+      <tr class="disabled">
+        <td>0</td>
+        <td><code>claude-sonnet-4-6-web-thinking</code></td>
+        <td>claude-sonnet-4-6-web-thinking</td>
+        <td><span class="tag text">text</span></td>
+        <td><span class="empty">-</span></td>
+      </tr>
+</tbody></table></div>
+<div class="card">
+  <h2><span class="tag gemini">gemini</span> 模型清单 (14/18 启用)</h2>
+  <table>
+    <thead><tr>
+      <th>排序</th><th>model_code (调用 ID)</th><th>display_name</th><th>type</th><th>启用</th>
+    </tr></thead>
+    <tbody>
+      <tr class="disabled">
+        <td>0</td>
+        <td><code>gemini-2.5-flash-image</code></td>
+        <td>[旧] Gemini 2.5 画图 (改用 image-preview)</td>
+        <td><span class="tag image">image</span></td>
+        <td><span class="empty">-</span></td>
+      </tr>
+      <tr class="disabled">
+        <td>0</td>
+        <td><code>gemini-2.5-pro</code></td>
+        <td>Gemini 2.5 Pro</td>
+        <td><span class="tag text">text</span></td>
+        <td><span class="empty">-</span></td>
+      </tr>
+      <tr class="disabled">
+        <td>0</td>
+        <td><code>gemini-3-pro-preview</code></td>
+        <td>Gemini 3 Pro 预览</td>
+        <td><span class="tag text">text</span></td>
+        <td><span class="empty">-</span></td>
+      </tr>
+      <tr class="disabled">
+        <td>0</td>
+        <td><code>gemini-3.1-pro-preview</code></td>
+        <td>Gemini 3.1 Pro 预览</td>
+        <td><span class="tag text">text</span></td>
+        <td><span class="empty">-</span></td>
+      </tr>
+      <tr class="">
+        <td>10</td>
+        <td><code>gemini</code></td>
+        <td>Gemini (自动)</td>
+        <td><span class="tag text">text</span></td>
+        <td>✓</td>
+      </tr>
+      <tr class="">
+        <td>11</td>
+        <td><code>gemini-fast</code></td>
+        <td>Gemini 极速</td>
+        <td><span class="tag text">text</span></td>
+        <td>✓</td>
+      </tr>
+      <tr class="">
+        <td>12</td>
+        <td><code>gemini-pro</code></td>
+        <td>Gemini Pro</td>
+        <td><span class="tag text">text</span></td>
+        <td>✓</td>
+      </tr>
+      <tr class="">
+        <td>20</td>
+        <td><code>gemini-2.0-flash</code></td>
+        <td>Gemini 2.0 极速</td>
+        <td><span class="tag text">text</span></td>
+        <td>✓</td>
+      </tr>
+      <tr class="">
+        <td>21</td>
+        <td><code>gemini-2.5-flash</code></td>
+        <td>Gemini 2.5 极速</td>
+        <td><span class="tag text">text</span></td>
+        <td>✓</td>
+      </tr>
+      <tr class="">
+        <td>22</td>
+        <td><code>gemini-2.5-flash-preview-04-17</code></td>
+        <td>Gemini 2.5 极速 0417</td>
+        <td><span class="tag text">text</span></td>
+        <td>✓</td>
+      </tr>
+      <tr class="">
+        <td>23</td>
+        <td><code>gemini-2.5-flash-preview-05-20</code></td>
+        <td>Gemini 2.5 极速 0520</td>
+        <td><span class="tag text">text</span></td>
+        <td>✓</td>
+      </tr>
+      <tr class="">
+        <td>24</td>
+        <td><code>gemini-2.5-flash-preview-09-2025</code></td>
+        <td>Gemini 2.5 极速 0925</td>
+        <td><span class="tag text">text</span></td>
+        <td>✓</td>
+      </tr>
+      <tr class="">
+        <td>25</td>
+        <td><code>gemini-3-flash-preview</code></td>
+        <td>Gemini 3 极速</td>
+        <td><span class="tag text">text</span></td>
+        <td>✓</td>
+      </tr>
+      <tr class="">
+        <td>30</td>
+        <td><code>gemini-advanced</code></td>
+        <td>Gemini 高级</td>
+        <td><span class="tag text">text</span></td>
+        <td>✓</td>
+      </tr>
+      <tr class="">
+        <td>40</td>
+        <td><code>gemini-2.5-flash-image-preview</code></td>
+        <td>Gemini 2.5 画图</td>
+        <td><span class="tag image">image</span></td>
+        <td>✓</td>
+      </tr>
+      <tr class="">
+        <td>41</td>
+        <td><code>gemini-3-pro-image-preview-11-2025</code></td>
+        <td>Gemini 3 画图 (高级)</td>
+        <td><span class="tag image">image</span></td>
+        <td>✓</td>
+      </tr>
+      <tr class="">
+        <td>50</td>
+        <td><code>gemini-2.5-flash-preview-tts</code></td>
+        <td>Gemini 2.5 音频</td>
+        <td><span class="tag audio">audio</span></td>
+        <td>✓</td>
+      </tr>
+      <tr class="">
+        <td>99</td>
+        <td><code>gemini-apps-while-signed-out</code></td>
+        <td>Gemini 匿名兜底</td>
+        <td><span class="tag text">text</span></td>
+        <td>✓</td>
+      </tr>
+</tbody></table></div>
+<div class="card">
+  <h2><span class="tag grok">grok</span> 模型清单 (14/14 启用)</h2>
+  <table>
+    <thead><tr>
+      <th>排序</th><th>model_code (调用 ID)</th><th>display_name</th><th>type</th><th>启用</th>
+    </tr></thead>
+    <tbody>
+      <tr class="">
+        <td>0</td>
+        <td><code>grok-4.20-0309</code></td>
+        <td>Grok 4.20 标准</td>
+        <td><span class="tag text">text</span></td>
+        <td>✓</td>
+      </tr>
+      <tr class="">
+        <td>0</td>
+        <td><code>grok-4.20-0309-non-reasoning</code></td>
+        <td>Grok 4.20 非推理</td>
+        <td><span class="tag text">text</span></td>
+        <td>✓</td>
+      </tr>
+      <tr class="">
+        <td>0</td>
+        <td><code>grok-4.20-0309-non-reasoning-super</code></td>
+        <td>Grok 4.20 非推理增强</td>
+        <td><span class="tag text">text</span></td>
+        <td>✓</td>
+      </tr>
+      <tr class="">
+        <td>0</td>
+        <td><code>grok-4.20-0309-reasoning</code></td>
+        <td>Grok 4.20 推理</td>
+        <td><span class="tag text">text</span></td>
+        <td>✓</td>
+      </tr>
+      <tr class="">
+        <td>0</td>
+        <td><code>grok-4.20-0309-reasoning-super</code></td>
+        <td>Grok 4.20 推理增强</td>
+        <td><span class="tag text">text</span></td>
+        <td>✓</td>
+      </tr>
+      <tr class="">
+        <td>0</td>
+        <td><code>grok-4.20-0309-super</code></td>
+        <td>Grok 4.20 增强</td>
+        <td><span class="tag text">text</span></td>
+        <td>✓</td>
+      </tr>
+      <tr class="">
+        <td>0</td>
+        <td><code>grok-4.20-auto</code></td>
+        <td>Grok 4.20 自动</td>
+        <td><span class="tag text">text</span></td>
+        <td>✓</td>
+      </tr>
+      <tr class="">
+        <td>0</td>
+        <td><code>grok-4.20-expert</code></td>
+        <td>Grok 4.20 专家</td>
+        <td><span class="tag text">text</span></td>
+        <td>✓</td>
+      </tr>
+      <tr class="">
+        <td>0</td>
+        <td><code>grok-4.20-fast</code></td>
+        <td>Grok 4.20 极速</td>
+        <td><span class="tag text">text</span></td>
+        <td>✓</td>
+      </tr>
+      <tr class="">
+        <td>0</td>
+        <td><code>grok-imagine-image</code></td>
+        <td>Grok 画图</td>
+        <td><span class="tag image">image</span></td>
+        <td>✓</td>
+      </tr>
+      <tr class="">
+        <td>0</td>
+        <td><code>grok-imagine-image-edit</code></td>
+        <td>Grok 图片编辑</td>
+        <td><span class="tag image">image</span></td>
+        <td>✓</td>
+      </tr>
+      <tr class="">
+        <td>0</td>
+        <td><code>grok-imagine-image-lite</code></td>
+        <td>Grok 画图简版</td>
+        <td><span class="tag image">image</span></td>
+        <td>✓</td>
+      </tr>
+      <tr class="">
+        <td>0</td>
+        <td><code>grok-imagine-image-pro</code></td>
+        <td>Grok 画图高级</td>
+        <td><span class="tag image">image</span></td>
+        <td>✓</td>
+      </tr>
+      <tr class="">
+        <td>0</td>
+        <td><code>grok-imagine-video</code></td>
+        <td>Grok 视频</td>
+        <td><span class="tag video">video</span></td>
+        <td>✓</td>
+      </tr>
+</tbody></table></div>
+<div class="card">
+  <h2>👥 已激活用户余额 (total_recharged_cents > 0, 即"曾经付过钱"的)</h2>
+  <table>
+    <thead><tr><th>user_id</th><th>平台</th><th>当前余额</th><th>累计充值</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><code>00aa2409...</code></td>
+        <td><span class="tag grok">grok</span></td>
+        <td>¥29.01</td>
+        <td>¥30.00</td>
+      </tr>
+      <tr>
+        <td><code>17b5ce81...</code></td>
+        <td><span class="tag gemini">gemini</span></td>
+        <td>¥4998.74</td>
+        <td>¥5000.00</td>
+      </tr>
+      <tr>
+        <td><code>17b5ce81...</code></td>
+        <td><span class="tag grok">grok</span></td>
+        <td>¥149.34</td>
+        <td>¥210.00</td>
+      </tr>
+      <tr>
+        <td><code>1e862a5f...</code></td>
+        <td><span class="tag claude">claude</span></td>
+        <td>¥499.00</td>
+        <td>¥500.00</td>
+      </tr>
+      <tr>
+        <td><code>1e862a5f...</code></td>
+        <td><span class="tag gemini">gemini</span></td>
+        <td>¥4998.74</td>
+        <td>¥5000.00</td>
+      </tr>
+      <tr>
+        <td><code>1e862a5f...</code></td>
+        <td><span class="tag grok">grok</span></td>
+        <td>¥24.34</td>
+        <td>¥30.00</td>
+      </tr>
+      <tr>
+        <td><code>387bc096...</code></td>
+        <td><span class="tag grok">grok</span></td>
+        <td>¥29.34</td>
+        <td>¥30.00</td>
+      </tr>
+      <tr>
+        <td><code>afd38619...</code></td>
+        <td><span class="tag grok">grok</span></td>
+        <td>¥29.01</td>
+        <td>¥30.00</td>
+      </tr>
+      <tr>
+        <td><code>c0aba584...</code></td>
+        <td><span class="tag grok">grok</span></td>
+        <td>¥100.00</td>
+        <td>¥100.00</td>
+      </tr>
+    </tbody></table>
+  <div class="muted" style="margin-top:8px;">显示前 50 条 (共 9 条)</div>
+</div>
+
+<script>document.getElementById('ts').textContent = new Date().toLocaleString('zh-CN');</script>
+</body></html>

@@ -1,0 +1,28 @@
+{
+  "shops": {
+    "从玉服务旗舰店": {
+      "ai_enabled": true,
+      "cookie_text": "unb=2221078287475; lgc=%5Cu4ECE%5Cu7389%5Cu670D%5Cu52A1%5Cu65D7%5Cu8230%5Cu5E97; cancelledSubSites=empty; cookie17=UUpjN4kMFFHhZOj3IA%3D%3D; dnk=%5Cu4ECE%5Cu7389%5Cu670D%5Cu52A1%5Cu65D7%5Cu8230%5Cu5E97; tracknick=%5Cu4ECE%5Cu7389%5Cu670D%5Cu52A1%5Cu65D7%5Cu8230%5Cu5E97; _l_g_=Ug%3D%3D; sg=%E5%BA%9754; _nk_=%5Cu4ECE%5Cu7389%5Cu670D%5Cu52A1%5Cu65D7%5Cu8230%5Cu5E97; cookie1=WvEIlDA9WVY6Nxsk5tbdgE6T8SlXnZcHCwJl%2B1lIYFk%3D; lid=%E4%BB%8E%E7%8E%89%E6%9C%8D%E5%8A%A1%E6%97%97%E8%88%B0%E5%BA%97; cna=itJ5Ij0X53MCAXJcdd+dJiwx; xlly_s=1; thw=cn; visitorid=afPkuCwk+M4ABnJcdd+vm0jv; lc=Vv7MXj7KidvnCfE7v2rOBYepOw%3D%3D; cookie2=14d8dd5cf223929f63e9816008b6c94b; _tb_token_=ee059b5eea73e; tbcp=e=EA%2BZS6AyETPsStRZW%2Btlnh0DuQ%3D%3D&f=UUjZelmOjB8DYs5111I359XZMm8%3D; mt=ci=0_1; uc1=pas=0&cookie16=UtASsssmPlP%2Ff1IHDsDaPRu%2BPw%3D%3D&cookie14=UoYZbYxNk%2FVSeg%3D%3D&cookie21=UtASsssmfuQi&tmb=1&existShop=true&cookie15=UIHiLt3xD8xYTw%3D%3D; sn=; uc3=lg2=WqG3DMC9VAQiUQ%3D%3D&id2=UUpjN4kMFFHhZOj3IA%3D%3D&nk2=1x9V3D%2BucIZbRNax%2Bds%3D&vt3=F8dD1NBv083bnRzrqMU%3D; csg=790ed828; t=4b1b73d2b4e4a0f1970afeb5f7c43b79; skt=4e13bd0cab17e57d; existShop=MTc3NzY5NjgzMA%3D%3D; uc4=id4=0%40U2gp9xyHYzukMjM8DgFOJNAW712bcKnt&nk4=0%401dBj0xKMLyuEsZ8Tw1TAPkwrVh5C%2FYM0dg%3D%3D; publishItemObj=; _cc_=U%2BGCWk%2F7og%3D%3D; sgcookie=P1005GWodOyz41l6nFJHjoME5OlMBWUVC%2Ba7lCoLRz1%2FIg07nyh%2FI7ndsCt95XZiduzJQgPajq2Ri%2BrXXU4YbDhCD3ZSK7eIeF4NP%2FQpRhxMB6bUviy8HbgNIB4H7d2DNR96; v=0; _samesite_flag_=true; mtop_partitioned_detect=1; _m_h5_tk=005d840094125ae7d50a56eda60306cf_1777789867639; _m_h5_tk_enc=b18664b16b280fd4d827efe08ba5660d; isg=BGdnQEKGwohHA0YAzYjFTFjt7psx7DvOPmmzLTnVVvYdKIfqQbw_HvOqTii2wBNG; tfstk=gYUn2k4_XkoBUZpNoLuCXdzhl_j9R2gSZ8L-e4HPbAks90Fre42uE8DK49gLrR2QCDELazhzrAr7v4e8O4que-ZKL2F8BYy8QkeuN6GrU8yoekIOkWNIP4WvrZQYOpS206yH8eRNablyU1nFO0m574WAHNK9_D6KzWKYfNkwbjMZTbkra1DZwburT0kPsAloG3JUU45GsblX83oraFRZ9bgrU8oFs5ksZ4lUU45g_AGrL9-EHzr47tRmhtuIYJ4itDD4siTkzOlBHxFeMULzSlmn32DMzUziO7-AbTYc2xrjpmngQNLnr5luFmaRheMEmPZo0rBk55ojp2UEog9q3lwgG0zN3Uc_s5r-qPBcScUaOlngfO_Yn22o0yoMa_Ngslugq4jW3xr_ISiz7t8o1l2QSVUFwMgLDSUS0y7HhAnjZ8ibytTIL0SrPh-4KTTS__UwV3iE1fDxD19_zdJLfhCGsnFSYfGjH1fM2M9XzEzVs1x47DlsOOf..",
+      "ai_provider": "",
+      "rate_per_buyer_min_s": 2,
+      "ai_mode": "auto"
+    },
+    "学位211": {
+      "ai_mode": "auto",
+      "ai_enabled": true
+    }
+  },
+  "ui": {
+    "default_tab": "pending",
+    "show_avatar": true
+  },
+  "ai_providers": [
+    {
+      "name": "FastGPT-从玉旗舰店",
+      "base_url": "https://kf.tejiaapi.com/api/v1",
+      "api_key": "fastgpt-hf8oR3NIFOAiKqwBtzqSxsqcEcPBkEjNGxkqcaTZCji9d6BgV3DJXdjHF",
+      "model": "deepseek-chat"
+    }
+  ],
+  "ai_active": "FastGPT-从玉旗舰店"
+}

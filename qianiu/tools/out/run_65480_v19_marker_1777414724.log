@@ -1,0 +1,63 @@
+[*] attach pid=65480 marker='QNRECON-V19-MARKER-XYZ789'
+[*] log=c:\Users\li\Desktop\curosr\qianiu\tools\out\run_65480_v19_marker_1777414724.log
+
+========== rw_summary() ==========
+{
+  "all": {
+    "ranges": 738,
+    "bytes": 133890048,
+    "mb": "127.7"
+  },
+  "modules": {
+    "ranges": 115,
+    "bytes": 5566464,
+    "mb": "5.3"
+  },
+  "heap": {
+    "ranges": 623,
+    "bytes": 128323584,
+    "mb": "122.4"
+  }
+}
+
+========== marker step ==========
+[*] 用第二个号给店铺发这条消息(逐字复制): QNRECON-V19-MARKER-XYZ789
+[*] 消息出现在千牛聊天窗后,触发 scan
+[*] 等待 trigger 文件出现(统一模式):
+        c:\Users\li\Desktop\curosr\qianiu\tools\out\scan_trigger.flag
+[*] 在另一个 shell 创建该文件触发 scan(选一种):
+        PowerShell:  New-Item -ItemType File "c:\Users\li\Desktop\curosr\qianiu\tools\out\scan_trigger.flag" -Force
+        cmd:         echo. > "c:\Users\li\Desktop\curosr\qianiu\tools\out\scan_trigger.flag"
+[*] (10 分钟超时,超时后自动 scan)
+[*] still waiting... (30s elapsed)
+[*] still waiting... (60s elapsed)
+[*] still waiting... (90s elapsed)
+[*] still waiting... (120s elapsed)
+[*] still waiting... (150s elapsed)
+[*] still waiting... (180s elapsed)
+[*] still waiting... (210s elapsed)
+[*] still waiting... (240s elapsed)
+[*] still waiting... (270s elapsed)
+[*] still waiting... (300s elapsed)
+[*] still waiting... (330s elapsed)
+[*] still waiting... (360s elapsed)
+[*] still waiting... (390s elapsed)
+[*] still waiting... (420s elapsed)
+[*] still waiting... (450s elapsed)
+[*] still waiting... (480s elapsed)
+[*] still waiting... (510s elapsed)
+[*] still waiting... (540s elapsed)
+[*] still waiting... (570s elapsed)
+[!] 10 分钟超时,无 trigger,继续 scan
+
+========== scan_heap() ==========
+[*] heap hits: 0
+
+========== scan_quick() (modules-only) ==========
+[*] module hits: 0
+
+========== scan() (full RW, slow) ==========
+[*] full hits: 0
+
+[*] done. total hits=0
+[*] log saved: c:\Users\li\Desktop\curosr\qianiu\tools\out\run_65480_v19_marker_1777414724.log

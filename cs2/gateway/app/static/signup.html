@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>注册账号 · 特价 API</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif; }
+body { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 20px; }
+.card { background: #fff; padding: 40px 36px; border-radius: 12px; box-shadow: 0 20px 60px rgba(0,0,0,.18); width: 420px; max-width: 100%; }
+h1 { font-size: 22px; margin-bottom: 6px; color: #222; }
+.subtitle { color: #666; font-size: 13px; margin-bottom: 24px; }
+.tip { background: #fef3c7; color: #92400e; padding: 10px 12px; border-radius: 8px; font-size: 12px; margin-bottom: 18px; line-height: 1.5; }
+.field { margin-bottom: 14px; }
+.field label { display: block; font-size: 13px; color: #555; margin-bottom: 5px; font-weight: 500; }
+.field input { width: 100%; padding: 10px 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 14px; transition: border-color .15s; }
+.field input:focus { outline: none; border-color: #667eea; }
+.field.code input { font-family: ui-monospace, monospace; text-transform: uppercase; }
+button { width: 100%; padding: 12px; background: #667eea; color: #fff; border: none; border-radius: 8px; font-size: 14px; cursor: pointer; transition: background .15s; margin-top: 6px; }
+button:hover { background: #5568d3; }
+button:disabled { background: #aaa; cursor: not-allowed; }
+.error { color: #d33; font-size: 13px; margin-top: 12px; min-height: 18px; }
+.bottom { text-align: center; margin-top: 18px; font-size: 12px; color: #888; }
+.bottom a { color: #4f46e5; text-decoration: none; }
+.success { background: #d1fae5; color: #065f46; padding: 14px 16px; border-radius: 8px; font-size: 14px; line-height: 1.6; }
+.success strong { color: #047857; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>注册账号</h1>
+  <div class="subtitle">注册即开通会员（必须有激活码）</div>
+
+  <div class="tip" id="defaultTip">
+    <div id="defaultTipText">
+      <strong>新用户必读：</strong><br>
+      1. 在淘宝 / 爱发电购买激活码<br>
+      2. 在下面填写邮箱密码 + 激活码<br>
+      3. 注册成功立刻可用，自动充值到对应平台
+    </div>
+    <div id="purchaseLinksWrap" style="display:none;">
+      <strong>激活码购买地址：</strong>
+      <div id="purchaseLinks" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;"></div>
+    </div>
+  </div>
+  <div class="tip" id="lockedTip" style="display:none;background:#dbeafe;color:#1e40af;border-left:3px solid #1e40af;padding-left:14px;">
+    <strong>邀请激活：开通 <span id="lockedPlatformName" style="text-transform:uppercase;font-size:14px;">-</span> 平台</strong><br>
+    URL 里已带激活码, 填邮箱 / 用户名 / 密码即可注册并自动激活该平台.
+  </div>
+
+  <form id="form" autocomplete="on">
+    <div class="field">
+      <label>邮箱 *</label>
+      <input type="email" id="email" required autocomplete="email">
+    </div>
+    <div class="field">
+      <label>用户名 *</label>
+      <input type="text" id="name" required autocomplete="name" placeholder="例: 小明">
+    </div>
+    <div class="field">
+      <label>密码 *（≥ 6 位）</label>
+      <input type="password" id="password" required autocomplete="new-password" minlength="6">
+    </div>
+    <!-- 仅当 URL 没带 platform 时显示: 用户手动选要开通的平台 (通用码必选) -->
+    <div class="field" id="platformField" style="display:none;">
+      <label>开通平台 *</label>
+      <select id="platformSelect" class="form" required style="width:100%;padding:10px 12px;border:1px solid #ddd;border-radius:8px;font-size:14px;background:#fff;">
+        <option value="">— 请选择要开通的平台 —</option>
+      </select>
+      <div style="font-size:11px;color:#888;margin-top:4px;">通用激活码 (UNIV-...) 必选. 平台绑定码 (例: GROK-...) 选啥都按码本身的平台扣.</div>
+    </div>
+    <div class="field code">
+      <label id="codeLabel">激活码 *</label>
+      <input type="text" id="code" required placeholder="GROK-XXXX-XXXX-XXXX-XXXX" autocomplete="off">
+    </div>
+    <button type="submit" id="btn">注册并激活</button>
+    <div class="error" id="err"></div>
+  </form>
+  <div id="result" style="display:none;"></div>
+
+  <div class="bottom">
+    已有账号？<a href="/auth">去登录</a>
+  </div>
+</div>
+
+<script>
+// 解析 URL 路径: /signup/<platform>/<code>  或  /signup/<platform>  或  /signup
+// Apache 反代会把整段 path 透传过来.
+function parseUrlPath() {
+  const parts = location.pathname.split('/').filter(x => x);
+  // ['signup', 'grok', 'UNIV-XXXX-...']
+  if (parts[0] !== 'signup') return { platform: null, code: null };
+  return {
+    platform: parts[1] ? parts[1].toLowerCase() : null,
+    code: parts[2] ? parts[2].toUpperCase() : null,
+  };
+}
+
+const _urlInfo = parseUrlPath();
+
+async function applyUrlInfo() {
+  // 拉所有 enabled 平台 (公开端点)
+  let platforms = [];
+  try {
+    const r = await fetch('/user/platforms', { cache: 'no-store' });
+    const d = await r.json();
+    platforms = d.platforms || [];
+  } catch (_) {
+    try { const r2 = await fetch('/platforms'); platforms = (await r2.json()).platforms || []; } catch (_2) {}
+  }
+
+  // 如果 URL 带激活码 → 自动填充 + 只读
+  if (_urlInfo.code) {
+    const cInp = document.getElementById('code');
+    cInp.value = _urlInfo.code;
+    cInp.readOnly = true;
+    cInp.style.background = '#f3f4f6';
+    cInp.style.color = '#6b7280';
+    document.getElementById('codeLabel').textContent = '激活码 (来自邀请链接, 自动填入)';
+  }
+
+  if (_urlInfo.platform) {
+    // URL 已锁定平台 → 显示蓝色提示, 不出选择框
+    const matched = platforms.find(p => p.code === _urlInfo.platform);
+    const display = matched ? matched.display_name : _urlInfo.platform.toUpperCase();
+    document.getElementById('lockedPlatformName').textContent = display;
+    document.getElementById('lockedTip').style.display = 'block';
+    document.getElementById('defaultTip').style.display = 'none';
+  } else {
+    // URL 没带平台 → 显示用户选平台下拉
+    const sel = document.getElementById('platformSelect');
+    platforms.forEach(p => {
+      const opt = document.createElement('option');
+      opt.value = p.code;
+      opt.textContent = p.display_name + ' (月卡 ¥' + (p.monthly_price_cents/100).toFixed(2) + ')';
+      sel.appendChild(opt);
+    });
+    document.getElementById('platformField').style.display = 'block';
+  }
+
+  // URL 没带平台也没带激活码 → 顶部 tip 换成购买地址列表 (admin 后台配的)
+  if (!_urlInfo.platform && !_urlInfo.code) {
+    try {
+      const r = await fetch('/user/purchase-links', { cache: 'no-store' });
+      const d = await r.json();
+      const links = d.links || [];
+      if (links.length) {
+        const wrap = document.getElementById('purchaseLinks');
+        wrap.innerHTML = links.map(l => `
+          <a href="${escapeAttr(l.url)}" target="_blank" rel="noopener noreferrer"
+             style="display:inline-flex;align-items:center;gap:4px;padding:6px 12px;background:#fff;color:#92400e;border-radius:6px;font-size:13px;font-weight:500;text-decoration:none;border:1px solid #fbbf24;">
+            ${escapeText(l.name)} <span style="opacity:.6;font-size:11px;">↗</span>
+          </a>
+        `).join('');
+        document.getElementById('defaultTipText').style.display = 'none';
+        document.getElementById('purchaseLinksWrap').style.display = 'block';
+      }
+    } catch (_) {}
+  }
+}
+function escapeText(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function escapeAttr(s) { return escapeText(s); }
+applyUrlInfo();
+
+document.getElementById('form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn = document.getElementById('btn');
+  const err = document.getElementById('err');
+  btn.disabled = true; btn.textContent = '注册中…'; err.textContent = '';
+
+  const code = document.getElementById('code').value.trim().toUpperCase();
+  document.getElementById('code').value = code;
+
+  try {
+    const body = {
+      email: document.getElementById('email').value.trim().toLowerCase(),
+      name: document.getElementById('name').value.trim(),
+      password: document.getElementById('password').value,
+      code: code,
+    };
+    // platform 优先级: URL > 用户在下拉里选的
+    const selectedPlat = _urlInfo.platform || document.getElementById('platformSelect').value;
+    if (selectedPlat) body.platform = selectedPlat;
+
+    const resp = await fetch('/user/signup', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(body),
+    });
+    if (!resp.ok) {
+      const e = await resp.json().catch(() => ({}));
+      throw new Error(e.detail || `HTTP ${resp.status}`);
+    }
+    const d = await resp.json();
+
+    // 把 OpenWebUI 的 token 存好, 直接进 chat
+    localStorage.setItem('token', d.token);
+    document.cookie = `token=${d.token}; path=/; max-age=${30*86400}; SameSite=Lax`;
+
+    // 显示成功提示
+    document.getElementById('form').style.display = 'none';
+    document.getElementById('result').innerHTML = `
+      <div class="success">
+        <strong>✓ 注册成功！${d.redeemed.was_universal ? '🌐 通用码已绑定' : ''}</strong><br>
+        平台: <b>${d.redeemed.platform.toUpperCase()}</b>
+        充值: <b>¥${(d.redeemed.amount_cents/100).toFixed(2)}</b>
+        余额: <b>¥${(d.redeemed.balance_after_cents/100).toFixed(2)}</b>
+        <div style="margin-top: 12px; font-size: 13px;">即将跳转到聊天页…</div>
+      </div>
+    `;
+    document.getElementById('result').style.display = 'block';
+
+    setTimeout(() => { location.href = '/'; }, 1500);
+  } catch (e) {
+    err.textContent = '注册失败: ' + e.message;
+    btn.disabled = false; btn.textContent = '注册并激活';
+  }
+});
+</script>
+</body>
+</html>

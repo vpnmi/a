@@ -1,0 +1,38 @@
+[*] attach pid=65480 marker='QNRECON-V19-MARKER-XYZ789'
+[*] log=c:\Users\li\Desktop\curosr\qianiu\tools\out\run_65480_v19_marker_1777414701.log
+
+========== rw_summary() ==========
+{
+  "all": {
+    "ranges": 832,
+    "bytes": 133083136,
+    "mb": "126.9"
+  },
+  "modules": {
+    "ranges": 121,
+    "bytes": 5566464,
+    "mb": "5.3"
+  },
+  "heap": {
+    "ranges": 711,
+    "bytes": 127516672,
+    "mb": "121.6"
+  }
+}
+
+========== marker step ==========
+[*] 用第二个号给店铺发这条消息(逐字复制): QNRECON-V19-MARKER-XYZ789
+[*] 消息出现在千牛聊天窗后,触发 scan
+[*] TTY 模式: 按回车开始 scan
+
+========== scan_heap() ==========
+[*] heap hits: 0
+
+========== scan_quick() (modules-only) ==========
+[*] module hits: 0
+
+========== scan() (full RW, slow) ==========
+[*] full hits: 0
+
+[*] done. total hits=0
+[*] log saved: c:\Users\li\Desktop\curosr\qianiu\tools\out\run_65480_v19_marker_1777414701.log

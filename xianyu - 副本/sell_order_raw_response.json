@@ -1,0 +1,1833 @@
+{
+  "api": "mtop.taobao.idle.trade.sold.get",
+  "data": {
+    "ext": {
+      "myConfig": "[]"
+    },
+    "items": [
+      {
+        "actions": [],
+        "alipayNo": "2026031222001191221419594472",
+        "amount": "24.70",
+        "attributes": {
+          "outPaySystem": "PP3"
+        },
+        "auctionId": 1029551577497,
+        "auctionPictUrl": "http://img.alicdn.com/bao/uploaded/i1/O1CN01sW1ecc29YEvwzLJHk_!!4611686018427387359-0-fleamarket.jpg",
+        "auctionPrice": "24.70",
+        "auctionTitle": "九阳破壁机豆浆机 家用全自动多功能料理机 榨汁机一体 小型便",
+        "b2cOrder": false,
+        "bidItem": false,
+        "bizCode": "com.taobao.idle",
+        "bizOrderId": "2701719769054016483",
+        "bizType": 200,
+        "buyAmount": 1,
+        "buyerId": "89296892",
+        "buyerNick": "大肥肉屁股的臭爸爸",
+        "buyerRateStatus": 5,
+        "canBuy": false,
+        "coinOrder": false,
+        "conformRisk": "NONE",
+        "createTime": "2026-03-12 22:48:24",
+        "creditPay": false,
+        "curLogInUid": 2214333876220,
+        "dapFreezeStatus": 0,
+        "data": {
+          "commonData": {
+            "conformRisk": "NONE",
+            "itemId": 1029551577497,
+            "orderDetailUrl": "fleamarket://order_detail?id=2701719769054016483",
+            "orderId": 2701719769054016483,
+            "peerUserId": 89296892,
+            "seller": true,
+            "utArgs": {
+              "globalBizCode": null,
+              "orderStatusName": "买家拍下了宝贝，并且已经付款",
+              "orderId": "2701719769054016483",
+              "xGlobalBizCode": null,
+              "orderStatus": "2",
+              "_F_idle_pd": "c2c",
+              "idleBizCode": "6"
+            }
+          },
+          "content": {
+            "data": {
+              "detailInfo": {
+                "auctionPic": "http://img.alicdn.com/bao/uploaded/i1/O1CN01sW1ecc29YEvwzLJHk_!!4611686018427387359-0-fleamarket.jpg",
+                "auctionTitle": "九阳破壁机豆浆机 家用全自动多功能料理机 榨汁机一体 小型便",
+                "fromWxMiniProgram": false
+              },
+              "priceInfo": {
+                "auctionPriceDesc": "实收款",
+                "buyAmount": 1,
+                "price": "24.70"
+              }
+            },
+            "render": "common"
+          },
+          "head": {
+            "data": {
+              "createTime": "2026-03-12 22:48:24",
+              "statusViewMsg": "等待卖家发货",
+              "userInfo": {
+                "jumpUrl": "fleamarket://personalPage?userId=89296892",
+                "userIcon": "http://gtms03.alicdn.com/tps/i3/TB1LFGeKVXXXXbCaXXX07tlTXXX-200-200.png",
+                "userNick": "大肥肉屁股的臭爸爸"
+              }
+            },
+            "render": "common"
+          },
+          "tail": {
+            "data": {
+              "btnList": [
+                {
+                  "buttonDisable": false,
+                  "clickEvent": {
+                    "data": {
+                      "url": "https://h5.m.goofish.com/wow/moyu/moyu-project/idle-logistics/pages/idleDeliver?kun=true&titleVisible=false&useCusFont=true&orderId=2701719769054016483"
+                    },
+                    "type": "openPage",
+                    "utParam": {
+                      "arg1": "Deliver"
+                    }
+                  },
+                  "expanded": true,
+                  "ext": {},
+                  "name": "去发货",
+                  "style": "yellow",
+                  "tradeAction": "LOGISTICS_SEND"
+                },
+                {
+                  "buttonDisable": false,
+                  "clickEvent": {
+                    "data": {
+                      "code": "CLOSE_ORDER",
+                      "params": {
+                        "orderId": "2701719769054016483",
+                        "isSeller": "true"
+                      }
+                    },
+                    "type": "actionCode",
+                    "utParam": {
+                      "arg1": "CancelOrder"
+                    }
+                  },
+                  "expanded": false,
+                  "ext": {},
+                  "name": "取消订单",
+                  "style": "grey",
+                  "tradeAction": "CLOSE_ORDER"
+                },
+                {
+                  "clickEvent": {
+                    "data": {
+                      "code": "CHAT"
+                    },
+                    "type": "actionCode",
+                    "utParam": {
+                      "arg1": "chat"
+                    }
+                  },
+                  "expanded": true,
+                  "name": "联系买家",
+                  "tradeAction": "CONTACT_SELLER"
+                },
+                {
+                  "buttonDisable": false,
+                  "clickEvent": {
+                    "data": {
+                      "url": "fleamarket://item?isSnapshot=true&orderId=2701719769054016483&id=1029551577497"
+                    },
+                    "type": "openPage",
+                    "utParam": {
+                      "arg1": ""
+                    }
+                  },
+                  "expanded": false,
+                  "ext": {},
+                  "name": "宝贝快照",
+                  "style": "grey",
+                  "tradeAction": "ITEM_DETAIL"
+                },
+                {
+                  "clickEvent": {
+                    "data": {
+                      "url": "fleamarket://personalPage?openLabelPublish=sellerOrderList&userid=89296892"
+                    },
+                    "type": "openPage",
+                    "utParam": {
+                      "arg1": "addUserImpression"
+                    }
+                  },
+                  "expanded": false,
+                  "name": "添加印象",
+                  "tradeAction": "ADD_USER_IMPRESSION"
+                }
+              ]
+            },
+            "render": "common"
+          }
+        },
+        "ext": {
+          "isSupportExp": true,
+          "url": "https://h5.m.goofish.com/wow/moyu/moyu-project/idle-logistics/pages/deliver?kun=true&orderId=2701719769054016483"
+        },
+        "fastRefund": false,
+        "fromDetail": false,
+        "fromWxMiniProgram": false,
+        "h5DetailOrder": false,
+        "idleBizCode": "6",
+        "idleTradeType": "NORMAL",
+        "jiaoyimaoOrder": false,
+        "jiaoyimaoPartRefund": false,
+        "logisticsDO": {
+          "address": "江西省上饶市信州区北门街道吉阳路凤凰星城小区4栋102室（限本人签收）",
+          "addressId": "16112530539",
+          "area": "信州区",
+          "canModify": false,
+          "city": "上饶市",
+          "country": "",
+          "dummy": false,
+          "ext": {},
+          "fullName": "戴建军",
+          "mobilePhone": "13870352977",
+          "post": "334000",
+          "prov": "江西省",
+          "status": 0
+        },
+        "logisticsOrderId": "2701719769054016483",
+        "logisticsStatus": 1,
+        "logisticsStatusMsg": "等待卖家发货",
+        "longBuyerId": 89296892,
+        "modifiedTime": "2026-03-12 22:48:31",
+        "needDeleteOrder": true,
+        "orderRefundUrl": "https://h5.m.goofish.com/wow/moyu/moyu-project/idle-reverse/pages/refundDetail?kun=true&orderId=2701719769054016483",
+        "orderStatus": 2,
+        "orderStatusMsg": "买家拍下了宝贝，并且已经付款",
+        "originAdjustFee": "24.70",
+        "partConfirmFee": 0,
+        "payOrderId": "2701719769054016483",
+        "payStatus": 2,
+        "payStatusMsg": "等待卖家发货",
+        "postFee": "0.00",
+        "priceNegotiate": false,
+        "rateTimeOut": false,
+        "rateTimeOutStatus": 0,
+        "recycleBizCode": "6",
+        "recycleOrder": false,
+        "refundFee": 0,
+        "refundStatus": 9,
+        "sellerId": "2214333876220",
+        "sellerNick": "gemini会员2",
+        "sellerRateStatus": 5,
+        "serviceOrderHasPaid": false,
+        "showCoupon": true,
+        "showTotalFee": true,
+        "status": 2,
+        "statusMsg": "买家拍下了宝贝，并且已经付款",
+        "timeoutSpecDO": {
+          "rateSecs": 0
+        },
+        "tmallServiceFee": 0,
+        "totalFee": "24.70",
+        "totalWithoutPostFee": "24.70",
+        "tradeAction": {
+          "buyerActions": [
+            "REMIND_SELLER_TO_SEND",
+            "REFUND",
+            "ITEM_DETAIL"
+          ],
+          "sellerActions": [
+            "LOGISTICS_SEND",
+            "CLOSE_ORDER",
+            "ITEM_DETAIL"
+          ]
+        },
+        "tradeOrderView": {
+          "auctionView": {
+            "auctionPic": "http://img.alicdn.com/bao/uploaded/i1/O1CN01sW1ecc29YEvwzLJHk_!!4611686018427387359-0-fleamarket.jpg",
+            "auctionPrice": "24.70",
+            "auctionPriceDesc": "实收款",
+            "auctionTitle": "九阳破壁机豆浆机 家用全自动多功能料理机 榨汁机一体 小型便",
+            "buyAmount": 1
+          },
+          "contactView": {
+            "contactTitle": "联系买家"
+          },
+          "counterpartView": {
+            "userIcon": "http://gtms03.alicdn.com/tps/i3/TB1LFGeKVXXXXbCaXXX07tlTXXX-200-200.png",
+            "userId": 89296892,
+            "userNick": "大肥肉屁股的臭爸爸"
+          },
+          "orderTags": [],
+          "statusViewMsg": "等待卖家发货",
+          "totalViewFee": "2470",
+          "tradeActionViews": [
+            {
+              "actionCode": "LOGISTICS_SEND",
+              "actionTitle": "去发货",
+              "style": 3
+            },
+            {
+              "actionCode": "CLOSE_ORDER",
+              "actionTitle": "取消订单"
+            },
+            {
+              "actionCode": "ITEM_DETAIL",
+              "actionTitle": "宝贝快照"
+            },
+            {
+              "actionCode": "ADD_USER_IMPRESSION",
+              "actionTitle": "添加印象"
+            }
+          ]
+        },
+        "wareHousingModel": false,
+        "wxCcOrder": false,
+        "zfbDk": false
+      },
+      {
+        "actions": [],
+        "alipayNo": "2026031223001102481401263920",
+        "amount": "293.80",
+        "attributes": {},
+        "auctionId": 1029257915263,
+        "auctionPictUrl": "http://img.alicdn.com/bao/uploaded/i4/1722363312/O1CN01IIwBay1aKwsyhFbXc_!!4611686018427383216-0-xy_item.jpg",
+        "auctionPrice": "293.80",
+        "auctionTitle": "GAN智能魔方还原机器人 全新未拆封 自动解魔方 益智玩具",
+        "b2cOrder": false,
+        "bidItem": false,
+        "bizCode": "com.taobao.idle",
+        "bizOrderId": "4502108019215005209",
+        "bizType": 200,
+        "buyAmount": 1,
+        "buyerId": "830852920",
+        "buyerNick": "TB_09246131",
+        "buyerRateStatus": 5,
+        "canBuy": false,
+        "coinOrder": false,
+        "conformRisk": "NONE",
+        "createTime": "2026-03-12 21:47:09",
+        "creditPay": false,
+        "curLogInUid": 2214333876220,
+        "dapFreezeStatus": 0,
+        "endTime": "2026-03-14 08:58:02",
+        "ext": {
+          "isSupportExp": true,
+          "url": "https://page.cainiao.com/guoguo/grab2post-xianyufahuo?bizOrderId=4502108019215005209&isNeedRefresh=0"
+        },
+        "fastRefund": false,
+        "fromDetail": false,
+        "fromWxMiniProgram": false,
+        "h5DetailOrder": false,
+        "idleBizCode": "6",
+        "idleTradeType": "NORMAL",
+        "jiaoyimaoOrder": false,
+        "jiaoyimaoPartRefund": false,
+        "logisticsDO": {
+          "address": "江苏省南京市玄武区锁金村街道龙蟠路赞成湖畔居09栋二单元504室",
+          "addressId": "17192057618",
+          "area": "玄武区",
+          "canModify": false,
+          "city": "南京市",
+          "country": "",
+          "dummy": false,
+          "ext": {},
+          "fullName": "陶艳玲",
+          "mobilePhone": "15850681505",
+          "post": "210018",
+          "prov": "江苏省",
+          "status": 0
+        },
+        "logisticsOrderId": "4502108019215005209",
+        "logisticsStatus": 1,
+        "logisticsStatusMsg": "等待卖家发货",
+        "longBuyerId": 830852920,
+        "modifiedTime": "2026-03-14 08:58:02",
+        "needDeleteOrder": true,
+        "orderRefundUrl": "https://h5.m.goofish.com/wow/moyu/moyu-project/idle-reverse/pages/refundDetail?kun=true&orderId=4502108019215005209",
+        "orderStatus": 12,
+        "orderStatusMsg": "退款成功",
+        "originAdjustFee": "293.80",
+        "partConfirmFee": 0,
+        "payOrderId": "4502108019215005209",
+        "payStatus": 4,
+        "payStatusMsg": "交易关闭",
+        "postFee": "0.00",
+        "priceNegotiate": false,
+        "rateTimeOut": false,
+        "rateTimeOutStatus": 0,
+        "recycleBizCode": "6",
+        "recycleOrder": false,
+        "refundFee": 29380,
+        "refundStatus": 5,
+        "sellerId": "2214333876220",
+        "sellerNick": "gemini会员2",
+        "sellerRateStatus": 5,
+        "serviceOrderHasPaid": false,
+        "showCoupon": true,
+        "showTotalFee": true,
+        "status": 12,
+        "statusMsg": "退款成功",
+        "timeoutSpecDO": {
+          "rateSecs": 0
+        },
+        "tmallServiceFee": 0,
+        "totalFee": "293.80",
+        "totalWithoutPostFee": "293.80",
+        "tradeAction": {
+          "buyerActions": [
+            "VIEW_CASH",
+            "ITEM_DETAIL"
+          ],
+          "sellerActions": [
+            "VIEW_CASH",
+            "ITEM_DETAIL",
+            "DELETE_ORDER"
+          ]
+        },
+        "tradeOrderView": {
+          "auctionView": {
+            "auctionPic": "http://img.alicdn.com/bao/uploaded/i4/1722363312/O1CN01IIwBay1aKwsyhFbXc_!!4611686018427383216-0-xy_item.jpg",
+            "auctionPrice": "293.80",
+            "auctionPriceDesc": "实收款",
+            "auctionTitle": "GAN智能魔方还原机器人 全新未拆封 自动解魔方 益智玩具",
+            "buyAmount": 1
+          },
+          "contactView": {
+            "contactTitle": "联系买家"
+          },
+          "counterpartView": {
+            "userIcon": "http://gtms03.alicdn.com/tps/i3/TB1LFGeKVXXXXbCaXXX07tlTXXX-200-200.png",
+            "userId": 830852920,
+            "userNick": "TB_09246131"
+          },
+          "orderTags": [],
+          "statusViewMsg": "退款成功",
+          "totalViewFee": "29380",
+          "tradeActionViews": [
+            {
+              "actionCode": "VIEW_CASH",
+              "actionTitle": "查看钱款"
+            },
+            {
+              "actionCode": "ITEM_DETAIL",
+              "actionTitle": "宝贝快照"
+            },
+            {
+              "actionCode": "DELETE_ORDER",
+              "actionTitle": "删除订单"
+            },
+            {
+              "actionCode": "ADD_USER_IMPRESSION",
+              "actionTitle": "添加印象"
+            }
+          ]
+        },
+        "wareHousingModel": false,
+        "wxCcOrder": false,
+        "zfbDk": false
+      },
+      {
+        "actions": [],
+        "alipayNo": "11180600026031285283585904003",
+        "amount": "24.70",
+        "attributes": {
+          "outPaySystem": "PP3"
+        },
+        "auctionId": 1029551577497,
+        "auctionPictUrl": "http://img.alicdn.com/bao/uploaded/i1/O1CN01sW1ecc29YEvwzLJHk_!!4611686018427387359-0-fleamarket.jpg",
+        "auctionPrice": "24.70",
+        "auctionTitle": "九阳破壁机豆浆机 家用全自动多功能料理机 榨汁机一体 小型便",
+        "b2cOrder": false,
+        "bidItem": false,
+        "bizCode": "com.taobao.idle",
+        "bizOrderId": "4502119863188008328",
+        "bizType": 200,
+        "buyAmount": 1,
+        "buyerId": "13904003",
+        "buyerNick": "染靛街站桩的秋葵夹子",
+        "buyerRateStatus": 5,
+        "canBuy": false,
+        "coinOrder": false,
+        "conformRisk": "NONE",
+        "createTime": "2026-03-12 18:48:57",
+        "creditPay": false,
+        "curLogInUid": 2214333876220,
+        "dapFreezeStatus": 0,
+        "endTime": "2026-03-12 18:49:18",
+        "ext": {
+          "isSupportExp": true,
+          "url": "https://page.cainiao.com/guoguo/grab2post-xianyufahuo?bizOrderId=4502119863188008328&isNeedRefresh=0"
+        },
+        "fastRefund": false,
+        "fromDetail": false,
+        "fromWxMiniProgram": false,
+        "h5DetailOrder": false,
+        "idleBizCode": "6",
+        "idleTradeType": "NORMAL",
+        "jiaoyimaoOrder": false,
+        "jiaoyimaoPartRefund": false,
+        "logisticsDO": {
+          "address": "上海上海市闵行区江川路街道沧源路755弄京浦花园29号楼602室",
+          "addressId": "16141469678",
+          "area": "闵行区",
+          "canModify": false,
+          "city": "上海市",
+          "country": "",
+          "dummy": false,
+          "ext": {},
+          "fullName": "萧承平",
+          "mobilePhone": "13795296765",
+          "post": "000000",
+          "prov": "上海",
+          "status": 0
+        },
+        "logisticsOrderId": "4502119863188008328",
+        "logisticsStatus": 8,
+        "logisticsStatusMsg": "还未创建物流订单",
+        "longBuyerId": 13904003,
+        "modifiedTime": "2026-03-12 18:53:57",
+        "needDeleteOrder": true,
+        "orderRefundUrl": "https://h5.m.goofish.com/wow/moyu/moyu-project/idle-reverse/pages/refundDetail?kun=true&orderId=4502119863188008328",
+        "orderStatus": 6,
+        "orderStatusMsg": "买家关闭了这笔交易",
+        "originAdjustFee": "24.70",
+        "partConfirmFee": 0,
+        "payOrderId": "4502119863188008328",
+        "payStatus": 8,
+        "payStatusMsg": "交易被淘宝关闭",
+        "postFee": "0.00",
+        "priceNegotiate": false,
+        "rateTimeOut": false,
+        "rateTimeOutStatus": 0,
+        "recycleBizCode": "6",
+        "recycleOrder": false,
+        "refundFee": 0,
+        "refundStatus": 9,
+        "sellerId": "2214333876220",
+        "sellerNick": "gemini会员2",
+        "sellerRateStatus": 5,
+        "serviceOrderHasPaid": false,
+        "showCoupon": true,
+        "showTotalFee": true,
+        "status": 6,
+        "statusMsg": "买家关闭了这笔交易",
+        "timeoutSpecDO": {
+          "rateSecs": 0
+        },
+        "tmallServiceFee": 0,
+        "totalFee": "24.70",
+        "totalWithoutPostFee": "24.70",
+        "tradeAction": {
+          "buyerActions": [],
+          "sellerActions": [
+            "DELETE_ORDER"
+          ]
+        },
+        "tradeOrderView": {
+          "auctionView": {
+            "auctionPic": "http://img.alicdn.com/bao/uploaded/i1/O1CN01sW1ecc29YEvwzLJHk_!!4611686018427387359-0-fleamarket.jpg",
+            "auctionPrice": "24.70",
+            "auctionPriceDesc": "实收款",
+            "auctionTitle": "九阳破壁机豆浆机 家用全自动多功能料理机 榨汁机一体 小型便",
+            "buyAmount": 1
+          },
+          "contactView": {
+            "contactTitle": "联系买家"
+          },
+          "counterpartView": {
+            "userIcon": "http://img.alicdn.com/bao/uploaded/i8/T1H9VoXXRwXXaH.X6X.JPEG",
+            "userId": 13904003,
+            "userNick": "染靛街站桩的秋葵夹子"
+          },
+          "orderTags": [],
+          "statusViewMsg": "买家关闭了这笔交易",
+          "totalViewFee": "2470",
+          "tradeActionViews": [
+            {
+              "actionCode": "DELETE_ORDER",
+              "actionTitle": "删除订单"
+            },
+            {
+              "actionCode": "ADD_USER_IMPRESSION",
+              "actionTitle": "添加印象"
+            }
+          ]
+        },
+        "wareHousingModel": false,
+        "wxCcOrder": false,
+        "zfbDk": false
+      },
+      {
+        "actions": [],
+        "alipayNo": "2026031223001139431417855910",
+        "amount": "221.00",
+        "attributes": {},
+        "auctionId": 1029938190250,
+        "auctionPictUrl": "http://img.alicdn.com/bao/uploaded/i1/680956838/TB2mkMzmVXXXXXaXFXXXXXXXXXX_!!680956838.jpg",
+        "auctionPrice": "221.00",
+        "auctionTitle": "希捷睿品1TB移动硬盘 USB3.0高速传输 便携存储 个人",
+        "b2cOrder": false,
+        "bidItem": false,
+        "bizCode": "com.taobao.idle",
+        "bizOrderId": "2701721895035029863",
+        "bizType": 200,
+        "buyAmount": 1,
+        "buyerId": "2222101935710",
+        "buyerNick": "批发旧手机",
+        "buyerRateStatus": 5,
+        "canBuy": false,
+        "coinOrder": false,
+        "conformRisk": "NONE",
+        "createTime": "2026-03-12 17:25:17",
+        "creditPay": false,
+        "curLogInUid": 2214333876220,
+        "dapFreezeStatus": 0,
+        "endTime": "2026-03-13 17:25:23",
+        "ext": {
+          "isSupportExp": true,
+          "url": "https://page.cainiao.com/guoguo/grab2post-xianyufahuo?bizOrderId=2701721895035029863&isNeedRefresh=0"
+        },
+        "fastRefund": false,
+        "fromDetail": false,
+        "fromWxMiniProgram": false,
+        "h5DetailOrder": false,
+        "idleBizCode": "6",
+        "idleTradeType": "NORMAL",
+        "jiaoyimaoOrder": false,
+        "jiaoyimaoPartRefund": false,
+        "logisticsDO": {
+          "address": "重庆重庆市沙坪坝区沙坪坝街道沙滨路66号华宇秋水长天。小区大门口往磁器口方向最后一个门市",
+          "addressId": "25415906885",
+          "area": "沙坪坝区",
+          "canModify": false,
+          "city": "重庆市",
+          "country": "",
+          "dummy": false,
+          "ext": {},
+          "fullName": "余汉山",
+          "mobilePhone": "17783903075",
+          "post": "000000",
+          "prov": "重庆",
+          "status": 0
+        },
+        "logisticsOrderId": "2701721895035029863",
+        "logisticsStatus": 8,
+        "logisticsStatusMsg": "还未创建物流订单",
+        "longBuyerId": 2222101935710,
+        "modifiedTime": "2026-03-13 17:25:23",
+        "needDeleteOrder": true,
+        "orderRefundUrl": "https://h5.m.goofish.com/wow/moyu/moyu-project/idle-reverse/pages/refundDetail?kun=true&orderId=2701721895035029863",
+        "orderStatus": 7,
+        "orderStatusMsg": "因交易超时，系统关闭了该笔交易",
+        "originAdjustFee": "221.00",
+        "partConfirmFee": 0,
+        "payOrderId": "2701721895035029863",
+        "payStatus": 8,
+        "payStatusMsg": "交易被淘宝关闭",
+        "postFee": "0.00",
+        "priceNegotiate": false,
+        "rateTimeOut": false,
+        "rateTimeOutStatus": 0,
+        "recycleBizCode": "6",
+        "recycleOrder": false,
+        "refundFee": 0,
+        "refundStatus": 9,
+        "sellerId": "2214333876220",
+        "sellerNick": "gemini会员2",
+        "sellerRateStatus": 5,
+        "serviceOrderHasPaid": false,
+        "showCoupon": true,
+        "showTotalFee": true,
+        "status": 7,
+        "statusMsg": "因交易超时，系统关闭了该笔交易",
+        "timeoutSpecDO": {
+          "rateSecs": 0
+        },
+        "tmallServiceFee": 0,
+        "totalFee": "221.00",
+        "totalWithoutPostFee": "221.00",
+        "tradeAction": {
+          "buyerActions": [],
+          "sellerActions": [
+            "DELETE_ORDER"
+          ]
+        },
+        "tradeOrderView": {
+          "auctionView": {
+            "auctionPic": "http://img.alicdn.com/bao/uploaded/i1/680956838/TB2mkMzmVXXXXXaXFXXXXXXXXXX_!!680956838.jpg",
+            "auctionPrice": "221.00",
+            "auctionPriceDesc": "实收款",
+            "auctionTitle": "希捷睿品1TB移动硬盘 USB3.0高速传输 便携存储 个人",
+            "buyAmount": 1
+          },
+          "contactView": {
+            "contactTitle": "联系买家"
+          },
+          "counterpartView": {
+            "userIcon": "http://img.alicdn.com/bao/uploaded/i2/O1CN01Zbh4rR1s3Ef5GjWKI_!!4611686018427385438-0-mtopupload.jpg",
+            "userId": 2222101935710,
+            "userNick": "批发旧手机"
+          },
+          "orderTags": [],
+          "statusViewMsg": "因交易超时，系统关闭了该笔交易",
+          "totalViewFee": "22100",
+          "tradeActionViews": [
+            {
+              "actionCode": "DELETE_ORDER",
+              "actionTitle": "删除订单"
+            },
+            {
+              "actionCode": "ADD_USER_IMPRESSION",
+              "actionTitle": "添加印象"
+            }
+          ]
+        },
+        "wareHousingModel": false,
+        "wxCcOrder": false,
+        "zfbDk": false
+      },
+      {
+        "actions": [],
+        "alipayNo": "2026031023001105821451482933",
+        "amount": "52.00",
+        "attributes": {
+          "outPaySystem": "PP3"
+        },
+        "auctionId": 1030365684753,
+        "auctionPictUrl": "http://img.alicdn.com/bao/uploaded/i4/O1CN0163pDHb2HPYG3RG51l_!!4611686018427386663-53-fleamarket.heic",
+        "auctionPrice": "52.00",
+        "auctionTitle": "全新德国破壁机家用静音多功能豆浆机榨汁机 1.6L 2600",
+        "b2cOrder": false,
+        "bidItem": false,
+        "bizCode": "com.taobao.idle",
+        "bizOrderId": "4502112663118054643",
+        "bizType": 200,
+        "buyAmount": 1,
+        "buyerId": "2200679332874",
+        "buyerNick": "tbNick_ggrwd",
+        "buyerRateStatus": 5,
+        "canBuy": false,
+        "coinOrder": false,
+        "conformRisk": "NONE",
+        "createTime": "2026-03-10 15:31:10",
+        "creditPay": false,
+        "curLogInUid": 2214333876220,
+        "dapFreezeStatus": 0,
+        "data": {
+          "commonData": {
+            "conformRisk": "NONE",
+            "itemId": 1030365684753,
+            "orderDetailUrl": "fleamarket://order_detail?id=4502112663118054643",
+            "orderId": 4502112663118054643,
+            "peerUserId": 2200679332874,
+            "seller": true,
+            "utArgs": {
+              "globalBizCode": null,
+              "orderStatusName": "买家拍下了宝贝，并且已经付款",
+              "orderId": "4502112663118054643",
+              "xGlobalBizCode": null,
+              "orderStatus": "2",
+              "_F_idle_pd": "c2c",
+              "idleBizCode": "6"
+            }
+          },
+          "content": {
+            "data": {
+              "detailInfo": {
+                "auctionPic": "http://img.alicdn.com/bao/uploaded/i4/O1CN0163pDHb2HPYG3RG51l_!!4611686018427386663-53-fleamarket.heic",
+                "auctionTitle": "全新德国破壁机家用静音多功能豆浆机榨汁机 1.6L 2600",
+                "fromWxMiniProgram": false
+              },
+              "priceInfo": {
+                "auctionPriceDesc": "实收款",
+                "buyAmount": 1,
+                "price": "52.00"
+              }
+            },
+            "render": "common"
+          },
+          "head": {
+            "data": {
+              "createTime": "2026-03-10 15:31:10",
+              "statusViewMsg": "等待卖家发货",
+              "userInfo": {
+                "jumpUrl": "fleamarket://personalPage?userId=2200679332874",
+                "userIcon": "http://gtms03.alicdn.com/tps/i3/TB1LFGeKVXXXXbCaXXX07tlTXXX-200-200.png",
+                "userNick": "tbNick_ggrwd"
+              }
+            },
+            "render": "common"
+          },
+          "tail": {
+            "data": {
+              "btnList": [
+                {
+                  "buttonDisable": false,
+                  "clickEvent": {
+                    "data": {
+                      "url": "https://h5.m.goofish.com/wow/moyu/moyu-project/idle-logistics/pages/idleDeliver?kun=true&titleVisible=false&useCusFont=true&orderId=4502112663118054643"
+                    },
+                    "type": "openPage",
+                    "utParam": {
+                      "arg1": "Deliver"
+                    }
+                  },
+                  "expanded": true,
+                  "ext": {},
+                  "name": "去发货",
+                  "style": "yellow",
+                  "tradeAction": "LOGISTICS_SEND"
+                },
+                {
+                  "buttonDisable": false,
+                  "clickEvent": {
+                    "data": {
+                      "code": "CLOSE_ORDER",
+                      "params": {
+                        "orderId": "4502112663118054643",
+                        "isSeller": "true"
+                      }
+                    },
+                    "type": "actionCode",
+                    "utParam": {
+                      "arg1": "CancelOrder"
+                    }
+                  },
+                  "expanded": false,
+                  "ext": {},
+                  "name": "取消订单",
+                  "style": "grey",
+                  "tradeAction": "CLOSE_ORDER"
+                },
+                {
+                  "clickEvent": {
+                    "data": {
+                      "code": "CHAT"
+                    },
+                    "type": "actionCode",
+                    "utParam": {
+                      "arg1": "chat"
+                    }
+                  },
+                  "expanded": true,
+                  "name": "联系买家",
+                  "tradeAction": "CONTACT_SELLER"
+                },
+                {
+                  "buttonDisable": false,
+                  "clickEvent": {
+                    "data": {
+                      "url": "fleamarket://item?isSnapshot=true&orderId=4502112663118054643&id=1030365684753"
+                    },
+                    "type": "openPage",
+                    "utParam": {
+                      "arg1": ""
+                    }
+                  },
+                  "expanded": false,
+                  "ext": {},
+                  "name": "宝贝快照",
+                  "style": "grey",
+                  "tradeAction": "ITEM_DETAIL"
+                },
+                {
+                  "clickEvent": {
+                    "data": {
+                      "url": "fleamarket://personalPage?openLabelPublish=sellerOrderList&userid=2200679332874"
+                    },
+                    "type": "openPage",
+                    "utParam": {
+                      "arg1": "addUserImpression"
+                    }
+                  },
+                  "expanded": false,
+                  "name": "添加印象",
+                  "tradeAction": "ADD_USER_IMPRESSION"
+                }
+              ]
+            },
+            "render": "common"
+          }
+        },
+        "ext": {
+          "isSupportExp": true,
+          "url": "https://h5.m.goofish.com/wow/moyu/moyu-project/idle-logistics/pages/deliver?kun=true&orderId=4502112663118054643"
+        },
+        "fastRefund": false,
+        "fromDetail": false,
+        "fromWxMiniProgram": false,
+        "h5DetailOrder": false,
+        "idleBizCode": "6",
+        "idleTradeType": "NORMAL",
+        "jiaoyimaoOrder": false,
+        "jiaoyimaoPartRefund": false,
+        "logisticsDO": {
+          "address": "山东省聊城市莘县柿子园乡康源冷鲜肉店",
+          "addressId": "16616585129",
+          "area": "莘县",
+          "canModify": false,
+          "city": "聊城市",
+          "country": "",
+          "dummy": false,
+          "ext": {},
+          "fullName": "王月荣",
+          "mobilePhone": "17854457996",
+          "post": "000000",
+          "prov": "山东省",
+          "status": 0
+        },
+        "logisticsOrderId": "4502112663118054643",
+        "logisticsStatus": 1,
+        "logisticsStatusMsg": "等待卖家发货",
+        "longBuyerId": 2200679332874,
+        "modifiedTime": "2026-03-13 19:25:52",
+        "needDeleteOrder": true,
+        "orderRefundUrl": "https://h5.m.goofish.com/wow/moyu/moyu-project/idle-reverse/pages/refundDetail?kun=true&orderId=4502112663118054643",
+        "orderStatus": 2,
+        "orderStatusMsg": "买家拍下了宝贝，并且已经付款",
+        "originAdjustFee": "52.00",
+        "partConfirmFee": 0,
+        "payOrderId": "4502112663118054643",
+        "payStatus": 2,
+        "payStatusMsg": "等待卖家发货",
+        "postFee": "0.00",
+        "priceNegotiate": false,
+        "rateTimeOut": false,
+        "rateTimeOutStatus": 0,
+        "recycleBizCode": "6",
+        "recycleOrder": false,
+        "refundFee": 0,
+        "refundStatus": 9,
+        "sellerId": "2214333876220",
+        "sellerNick": "gemini会员2",
+        "sellerRateStatus": 5,
+        "serviceOrderHasPaid": false,
+        "showCoupon": true,
+        "showTotalFee": true,
+        "status": 2,
+        "statusMsg": "买家拍下了宝贝，并且已经付款",
+        "timeoutSpecDO": {
+          "rateSecs": 0
+        },
+        "tmallServiceFee": 0,
+        "totalFee": "52.00",
+        "totalWithoutPostFee": "52.00",
+        "tradeAction": {
+          "buyerActions": [
+            "REMIND_SELLER_TO_SEND",
+            "REFUND",
+            "ITEM_DETAIL"
+          ],
+          "sellerActions": [
+            "LOGISTICS_SEND",
+            "CLOSE_ORDER",
+            "ITEM_DETAIL"
+          ]
+        },
+        "tradeOrderView": {
+          "auctionView": {
+            "auctionPic": "http://img.alicdn.com/bao/uploaded/i4/O1CN0163pDHb2HPYG3RG51l_!!4611686018427386663-53-fleamarket.heic",
+            "auctionPrice": "52.00",
+            "auctionPriceDesc": "实收款",
+            "auctionTitle": "全新德国破壁机家用静音多功能豆浆机榨汁机 1.6L 2600",
+            "buyAmount": 1
+          },
+          "contactView": {
+            "contactTitle": "联系买家"
+          },
+          "counterpartView": {
+            "userIcon": "http://gtms03.alicdn.com/tps/i3/TB1LFGeKVXXXXbCaXXX07tlTXXX-200-200.png",
+            "userId": 2200679332874,
+            "userNick": "tbNick_ggrwd"
+          },
+          "orderTags": [],
+          "statusViewMsg": "等待卖家发货",
+          "totalViewFee": "5200",
+          "tradeActionViews": [
+            {
+              "actionCode": "LOGISTICS_SEND",
+              "actionTitle": "去发货",
+              "style": 3
+            },
+            {
+              "actionCode": "CLOSE_ORDER",
+              "actionTitle": "取消订单"
+            },
+            {
+              "actionCode": "ITEM_DETAIL",
+              "actionTitle": "宝贝快照"
+            },
+            {
+              "actionCode": "ADD_USER_IMPRESSION",
+              "actionTitle": "添加印象"
+            }
+          ]
+        },
+        "wareHousingModel": false,
+        "wxCcOrder": false,
+        "zfbDk": false
+      },
+      {
+        "actions": [],
+        "alipayNo": "2026030922001175381458255955",
+        "amount": "2.51",
+        "attributes": {
+          "outPaySystem": "PP3"
+        },
+        "auctionId": 1028405414437,
+        "auctionPictUrl": "http://img.alicdn.com/bao/uploaded/i2/2218683778291/O1CN01xhzWWk2B7Ku8xoC4u_!!4611686018427380979-53-xy_item.heic",
+        "auctionPrice": "2.51",
+        "auctionTitle": "Gemini 3.0Pro/Flash API 官方渠道 满",
+        "b2cOrder": false,
+        "bidItem": false,
+        "bizCode": "com.taobao.idle",
+        "bizOrderId": "3286034403645738597",
+        "bizType": 200,
+        "buyAmount": 1,
+        "buyerId": "3590739785",
+        "buyerNick": "陈大鹅鹅鹅",
+        "buyerRateStatus": 5,
+        "canBuy": false,
+        "coinOrder": false,
+        "conformRisk": "NONE",
+        "createTime": "2026-03-09 20:32:57",
+        "creditPay": false,
+        "curLogInUid": 2214333876220,
+        "dapFreezeStatus": 0,
+        "data": {
+          "commonData": {
+            "conformRisk": "NONE",
+            "itemId": 1028405414437,
+            "orderDetailUrl": "fleamarket://order_detail?id=3286034403645738597",
+            "orderId": 3286034403645738597,
+            "peerUserId": 3590739785,
+            "seller": true,
+            "utArgs": {
+              "globalBizCode": null,
+              "orderStatusName": "买家拍下了宝贝，并且已经付款",
+              "orderId": "3286034403645738597",
+              "xGlobalBizCode": null,
+              "orderStatus": "2",
+              "_F_idle_pd": "c2c",
+              "idleBizCode": "6"
+            }
+          },
+          "content": {
+            "data": {
+              "detailInfo": {
+                "auctionPic": "http://img.alicdn.com/bao/uploaded/i2/2218683778291/O1CN01xhzWWk2B7Ku8xoC4u_!!4611686018427380979-53-xy_item.heic",
+                "auctionTitle": "Gemini 3.0Pro/Flash API 官方渠道 满",
+                "fromWxMiniProgram": false,
+                "skuInfo": "次数:220"
+              },
+              "priceInfo": {
+                "auctionPriceDesc": "实收款",
+                "buyAmount": 1,
+                "price": "2.51"
+              }
+            },
+            "render": "common"
+          },
+          "head": {
+            "data": {
+              "createTime": "2026-03-09 20:32:57",
+              "statusViewMsg": "等待卖家发货",
+              "userInfo": {
+                "jumpUrl": "fleamarket://personalPage?userId=3590739785",
+                "userIcon": "http://gtms03.alicdn.com/tps/i3/TB1LFGeKVXXXXbCaXXX07tlTXXX-200-200.png",
+                "userNick": "陈大鹅鹅鹅"
+              }
+            },
+            "render": "common"
+          },
+          "tail": {
+            "data": {
+              "btnList": [
+                {
+                  "buttonDisable": false,
+                  "clickEvent": {
+                    "data": {
+                      "url": "https://h5.m.goofish.com/wow/moyu/moyu-project/idle-logistics/pages/idleDeliver?kun=true&titleVisible=false&useCusFont=true&orderId=3286034403645738597"
+                    },
+                    "type": "openPage",
+                    "utParam": {
+                      "arg1": "Deliver"
+                    }
+                  },
+                  "expanded": true,
+                  "ext": {},
+                  "name": "去发货",
+                  "style": "yellow",
+                  "tradeAction": "LOGISTICS_SEND"
+                },
+                {
+                  "buttonDisable": false,
+                  "clickEvent": {
+                    "data": {
+                      "code": "CLOSE_ORDER",
+                      "params": {
+                        "orderId": "3286034403645738597",
+                        "isSeller": "true"
+                      }
+                    },
+                    "type": "actionCode",
+                    "utParam": {
+                      "arg1": "CancelOrder"
+                    }
+                  },
+                  "expanded": false,
+                  "ext": {},
+                  "name": "取消订单",
+                  "style": "grey",
+                  "tradeAction": "CLOSE_ORDER"
+                },
+                {
+                  "clickEvent": {
+                    "data": {
+                      "code": "CHAT"
+                    },
+                    "type": "actionCode",
+                    "utParam": {
+                      "arg1": "chat"
+                    }
+                  },
+                  "expanded": true,
+                  "name": "联系买家",
+                  "tradeAction": "CONTACT_SELLER"
+                },
+                {
+                  "buttonDisable": false,
+                  "clickEvent": {
+                    "data": {
+                      "url": "fleamarket://item?isSnapshot=true&orderId=3286034403645738597&id=1028405414437"
+                    },
+                    "type": "openPage",
+                    "utParam": {
+                      "arg1": ""
+                    }
+                  },
+                  "expanded": false,
+                  "ext": {},
+                  "name": "宝贝快照",
+                  "style": "grey",
+                  "tradeAction": "ITEM_DETAIL"
+                },
+                {
+                  "clickEvent": {
+                    "data": {
+                      "url": "fleamarket://personalPage?openLabelPublish=sellerOrderList&userid=3590739785"
+                    },
+                    "type": "openPage",
+                    "utParam": {
+                      "arg1": "addUserImpression"
+                    }
+                  },
+                  "expanded": false,
+                  "name": "添加印象",
+                  "tradeAction": "ADD_USER_IMPRESSION"
+                }
+              ]
+            },
+            "render": "common"
+          }
+        },
+        "ext": {
+          "isSupportExp": true,
+          "url": "https://h5.m.goofish.com/wow/moyu/moyu-project/idle-logistics/pages/deliver?kun=true&orderId=3286034403645738597"
+        },
+        "fastRefund": false,
+        "fromDetail": false,
+        "fromWxMiniProgram": false,
+        "h5DetailOrder": false,
+        "idleBizCode": "6",
+        "idleTradeType": "NORMAL",
+        "jiaoyimaoOrder": false,
+        "jiaoyimaoPartRefund": false,
+        "logisticsDO": {
+          "address": "广东省中山市坦洲镇中澳世纪城1座1单元201（不要放菜鸟驿站，直接放门口）",
+          "addressId": "21536626398",
+          "canModify": false,
+          "city": "中山市",
+          "country": "",
+          "dummy": false,
+          "ext": {},
+          "fullName": "陈大鹅",
+          "mobilePhone": "18098687780",
+          "post": "000000",
+          "prov": "广东省",
+          "status": 0
+        },
+        "logisticsOrderId": "3286034403645738597",
+        "logisticsStatus": 1,
+        "logisticsStatusMsg": "等待卖家发货",
+        "longBuyerId": 3590739785,
+        "modifiedTime": "2026-03-09 20:33:46",
+        "needDeleteOrder": true,
+        "orderRefundUrl": "https://h5.m.goofish.com/wow/moyu/moyu-project/idle-reverse/pages/refundDetail?kun=true&orderId=3286034403645738597",
+        "orderStatus": 2,
+        "orderStatusMsg": "买家拍下了宝贝，并且已经付款",
+        "originAdjustFee": "2.51",
+        "partConfirmFee": 0,
+        "payOrderId": "3286034403645738597",
+        "payStatus": 2,
+        "payStatusMsg": "等待卖家发货",
+        "postFee": "0.00",
+        "priceNegotiate": false,
+        "rateTimeOut": false,
+        "rateTimeOutStatus": 0,
+        "recycleBizCode": "6",
+        "recycleOrder": false,
+        "refundFee": 0,
+        "refundStatus": 9,
+        "sellerId": "2214333876220",
+        "sellerNick": "gemini会员2",
+        "sellerRateStatus": 5,
+        "serviceOrderHasPaid": false,
+        "showCoupon": true,
+        "showTotalFee": true,
+        "skuId": "6206366331417",
+        "skuInfo": "次数:220",
+        "status": 2,
+        "statusMsg": "买家拍下了宝贝，并且已经付款",
+        "timeoutSpecDO": {
+          "rateSecs": 0
+        },
+        "tmallServiceFee": 0,
+        "totalFee": "2.51",
+        "totalWithoutPostFee": "2.51",
+        "tradeAction": {
+          "buyerActions": [
+            "REMIND_SELLER_TO_SEND",
+            "REFUND",
+            "ITEM_DETAIL"
+          ],
+          "sellerActions": [
+            "LOGISTICS_SEND",
+            "CLOSE_ORDER",
+            "ITEM_DETAIL"
+          ]
+        },
+        "tradeOrderView": {
+          "auctionView": {
+            "auctionPic": "http://img.alicdn.com/bao/uploaded/i2/2218683778291/O1CN01xhzWWk2B7Ku8xoC4u_!!4611686018427380979-53-xy_item.heic",
+            "auctionPrice": "2.51",
+            "auctionPriceDesc": "实收款",
+            "auctionTitle": "Gemini 3.0Pro/Flash API 官方渠道 满",
+            "buyAmount": 1,
+            "skuId": "6206366331417",
+            "skuInfo": "次数:220"
+          },
+          "contactView": {
+            "contactTitle": "联系买家"
+          },
+          "counterpartView": {
+            "userIcon": "http://gtms03.alicdn.com/tps/i3/TB1LFGeKVXXXXbCaXXX07tlTXXX-200-200.png",
+            "userId": 3590739785,
+            "userNick": "陈大鹅鹅鹅"
+          },
+          "orderTags": [],
+          "statusViewMsg": "等待卖家发货",
+          "totalViewFee": "251",
+          "tradeActionViews": [
+            {
+              "actionCode": "LOGISTICS_SEND",
+              "actionTitle": "去发货",
+              "style": 3
+            },
+            {
+              "actionCode": "CLOSE_ORDER",
+              "actionTitle": "取消订单"
+            },
+            {
+              "actionCode": "ITEM_DETAIL",
+              "actionTitle": "宝贝快照"
+            },
+            {
+              "actionCode": "ADD_USER_IMPRESSION",
+              "actionTitle": "添加印象"
+            }
+          ]
+        },
+        "wareHousingModel": false,
+        "wxCcOrder": false,
+        "zfbDk": false
+      },
+      {
+        "actions": [],
+        "alipayNo": "11160600026030713815327117037",
+        "amount": "247.00",
+        "attributes": {
+          "outPaySystem": "PP3"
+        },
+        "auctionId": 1028828721360,
+        "auctionPictUrl": "http://img.alicdn.com/bao/uploaded/i3/2221602939873/O1CN0137klsV2MntTxTgoje_!!4611686018427380705-53-xy_item.heic",
+        "auctionPrice": "247.00",
+        "auctionTitle": "全新金士顿NV2 1t固态硬盘M.2固态NVME协议 M2接",
+        "b2cOrder": false,
+        "bidItem": false,
+        "bizCode": "com.taobao.idle",
+        "bizOrderId": "2701717287005013387",
+        "bizType": 200,
+        "buyAmount": 1,
+        "buyerId": "3168117037",
+        "buyerNick": "幻彩跑马流水灯带厂家",
+        "buyerRateStatus": 5,
+        "canBuy": false,
+        "coinOrder": false,
+        "conformRisk": "NONE",
+        "createTime": "2026-03-07 16:58:39",
+        "creditPay": false,
+        "curLogInUid": 2214333876220,
+        "dapFreezeStatus": 0,
+        "endTime": "2026-03-07 18:25:47",
+        "ext": {
+          "isSupportExp": true,
+          "url": "https://page.cainiao.com/guoguo/grab2post-xianyufahuo?bizOrderId=2701717287005013387&isNeedRefresh=0"
+        },
+        "fastRefund": false,
+        "fromDetail": false,
+        "fromWxMiniProgram": false,
+        "h5DetailOrder": false,
+        "idleBizCode": "6",
+        "idleTradeType": "NORMAL",
+        "jiaoyimaoOrder": false,
+        "jiaoyimaoPartRefund": false,
+        "logisticsDO": {
+          "address": "广东省广州市海珠区琶洲街道明哥\\n15014405068\\n默认\\n广东省 广州市 海珠区 琶洲街道环秀里6号5巷1号菜鸟驿站",
+          "addressId": "20293498013",
+          "area": "海珠区",
+          "canModify": false,
+          "city": "广州市",
+          "country": "",
+          "dummy": false,
+          "ext": {},
+          "fullName": "明哥",
+          "mobilePhone": "15014405068",
+          "post": "000000",
+          "prov": "广东省",
+          "status": 0
+        },
+        "logisticsOrderId": "2701717287005013387",
+        "logisticsStatus": 8,
+        "logisticsStatusMsg": "还未创建物流订单",
+        "longBuyerId": 3168117037,
+        "modifiedTime": "2026-03-07 18:25:47",
+        "needDeleteOrder": true,
+        "orderRefundUrl": "https://h5.m.goofish.com/wow/moyu/moyu-project/idle-reverse/pages/refundDetail?kun=true&orderId=2701717287005013387",
+        "orderStatus": 6,
+        "orderStatusMsg": "买家关闭了这笔交易",
+        "originAdjustFee": "247.00",
+        "partConfirmFee": 0,
+        "payOrderId": "2701717287005013387",
+        "payStatus": 8,
+        "payStatusMsg": "交易被淘宝关闭",
+        "postFee": "0.00",
+        "priceNegotiate": false,
+        "rateTimeOut": false,
+        "rateTimeOutStatus": 0,
+        "recycleBizCode": "6",
+        "recycleOrder": false,
+        "refundFee": 0,
+        "refundStatus": 9,
+        "sellerId": "2214333876220",
+        "sellerNick": "gemini会员2",
+        "sellerRateStatus": 5,
+        "serviceOrderHasPaid": false,
+        "showCoupon": true,
+        "showTotalFee": true,
+        "status": 6,
+        "statusMsg": "买家关闭了这笔交易",
+        "timeoutSpecDO": {
+          "rateSecs": 0
+        },
+        "tmallServiceFee": 0,
+        "totalFee": "247.00",
+        "totalWithoutPostFee": "247.00",
+        "tradeAction": {
+          "buyerActions": [],
+          "sellerActions": [
+            "DELETE_ORDER"
+          ]
+        },
+        "tradeOrderView": {
+          "auctionView": {
+            "auctionPic": "http://img.alicdn.com/bao/uploaded/i3/2221602939873/O1CN0137klsV2MntTxTgoje_!!4611686018427380705-53-xy_item.heic",
+            "auctionPrice": "247.00",
+            "auctionPriceDesc": "实收款",
+            "auctionTitle": "全新金士顿NV2 1t固态硬盘M.2固态NVME协议 M2接",
+            "buyAmount": 1
+          },
+          "contactView": {
+            "contactTitle": "联系买家"
+          },
+          "counterpartView": {
+            "userIcon": "http://img.alicdn.com/bao/uploaded/i2/O1CN01FTD7pk21r09FmytCL_!!4611686018427380013-0-mtopupload.jpg",
+            "userId": 3168117037,
+            "userNick": "幻彩跑马流水灯带厂家"
+          },
+          "orderTags": [],
+          "statusViewMsg": "买家关闭了这笔交易",
+          "totalViewFee": "24700",
+          "tradeActionViews": [
+            {
+              "actionCode": "DELETE_ORDER",
+              "actionTitle": "删除订单"
+            },
+            {
+              "actionCode": "ADD_USER_IMPRESSION",
+              "actionTitle": "添加印象"
+            }
+          ]
+        },
+        "wareHousingModel": false,
+        "wxCcOrder": false,
+        "zfbDk": false
+      },
+      {
+        "actions": [],
+        "alipayNo": "2026030523001108591406881913",
+        "amount": "39.00",
+        "attributes": {
+          "outPaySystem": "PP3"
+        },
+        "auctionId": 1026325497164,
+        "auctionPictUrl": "http://img.alicdn.com/bao/uploaded/i3/1774336622/O1CN01RBB0xy1ymvs9sQBi3_!!4611686018427386478-53-xy_item.heic",
+        "auctionPrice": "39.00",
+        "auctionTitle": "HP 680黑色墨盒 打印机原装墨盒 适用多型号惠普打印机",
+        "b2cOrder": false,
+        "bidItem": false,
+        "bizCode": "com.taobao.idle",
+        "bizOrderId": "2701703355023023878",
+        "bizType": 200,
+        "buyAmount": 1,
+        "buyerId": "2965396478",
+        "buyerNick": "用户_95844615",
+        "buyerRateStatus": 5,
+        "canBuy": false,
+        "coinOrder": false,
+        "conformRisk": "NONE",
+        "createTime": "2026-03-05 18:41:26",
+        "creditPay": false,
+        "curLogInUid": 2214333876220,
+        "dapFreezeStatus": 0,
+        "endTime": "2026-03-06 13:04:05",
+        "ext": {
+          "isSupportExp": true,
+          "url": "https://page.cainiao.com/guoguo/grab2post-xianyufahuo?bizOrderId=2701703355023023878&isNeedRefresh=0"
+        },
+        "fastRefund": false,
+        "fromDetail": false,
+        "fromWxMiniProgram": false,
+        "h5DetailOrder": false,
+        "idleBizCode": "6",
+        "idleTradeType": "NORMAL",
+        "jiaoyimaoOrder": false,
+        "jiaoyimaoPartRefund": false,
+        "logisticsDO": {
+          "address": "四川省眉山市彭山区谢家街道072县道石化小区",
+          "addressId": "23300952042",
+          "area": "彭山区",
+          "canModify": false,
+          "city": "眉山市",
+          "country": "",
+          "dummy": false,
+          "ext": {},
+          "fullName": "衡富钏",
+          "mobilePhone": "18227361695",
+          "post": "000000",
+          "prov": "四川省",
+          "status": 0
+        },
+        "logisticsOrderId": "2701703355023023878",
+        "logisticsStatus": 1,
+        "logisticsStatusMsg": "等待卖家发货",
+        "longBuyerId": 2965396478,
+        "modifiedTime": "2026-03-06 13:04:15",
+        "needDeleteOrder": true,
+        "orderRefundUrl": "https://h5.m.goofish.com/wow/moyu/moyu-project/idle-reverse/pages/refundDetail?kun=true&orderId=2701703355023023878",
+        "orderStatus": 12,
+        "orderStatusMsg": "退款成功",
+        "originAdjustFee": "39.00",
+        "partConfirmFee": 0,
+        "payOrderId": "2701703355023023878",
+        "payStatus": 4,
+        "payStatusMsg": "交易关闭",
+        "postFee": "0.00",
+        "priceNegotiate": false,
+        "rateTimeOut": false,
+        "rateTimeOutStatus": 0,
+        "recycleBizCode": "6",
+        "recycleOrder": false,
+        "refundFee": 3900,
+        "refundStatus": 5,
+        "sellerId": "2214333876220",
+        "sellerNick": "gemini会员2",
+        "sellerRateStatus": 5,
+        "serviceOrderHasPaid": false,
+        "showCoupon": true,
+        "showTotalFee": true,
+        "status": 12,
+        "statusMsg": "退款成功",
+        "timeoutSpecDO": {
+          "rateSecs": 0
+        },
+        "tmallServiceFee": 0,
+        "totalFee": "39.00",
+        "totalWithoutPostFee": "39.00",
+        "tradeAction": {
+          "buyerActions": [
+            "VIEW_CASH",
+            "ITEM_DETAIL"
+          ],
+          "sellerActions": [
+            "VIEW_CASH",
+            "ITEM_DETAIL",
+            "DELETE_ORDER"
+          ]
+        },
+        "tradeOrderView": {
+          "auctionView": {
+            "auctionPic": "http://img.alicdn.com/bao/uploaded/i3/1774336622/O1CN01RBB0xy1ymvs9sQBi3_!!4611686018427386478-53-xy_item.heic",
+            "auctionPrice": "39.00",
+            "auctionPriceDesc": "实收款",
+            "auctionTitle": "HP 680黑色墨盒 打印机原装墨盒 适用多型号惠普打印机",
+            "buyAmount": 1
+          },
+          "contactView": {
+            "contactTitle": "联系买家"
+          },
+          "counterpartView": {
+            "userIcon": "http://gtms03.alicdn.com/tps/i3/TB1LFGeKVXXXXbCaXXX07tlTXXX-200-200.png",
+            "userId": 2965396478,
+            "userNick": "用户_95844615"
+          },
+          "orderTags": [],
+          "statusViewMsg": "退款成功",
+          "totalViewFee": "3900",
+          "tradeActionViews": [
+            {
+              "actionCode": "VIEW_CASH",
+              "actionTitle": "查看钱款"
+            },
+            {
+              "actionCode": "ITEM_DETAIL",
+              "actionTitle": "宝贝快照"
+            },
+            {
+              "actionCode": "DELETE_ORDER",
+              "actionTitle": "删除订单"
+            },
+            {
+              "actionCode": "ADD_USER_IMPRESSION",
+              "actionTitle": "添加印象"
+            }
+          ]
+        },
+        "wareHousingModel": false,
+        "wxCcOrder": false,
+        "zfbDk": false
+      },
+      {
+        "actions": [],
+        "alipayNo": "2026030522001179671416897811",
+        "amount": "65.00",
+        "attributes": {
+          "outPaySystem": "PP3"
+        },
+        "auctionId": 1026212690023,
+        "auctionPictUrl": "http://img.alicdn.com/bao/uploaded/i4/2216913243753/O1CN01DT5T7q1davYee5XsM_!!4611686018427383401-53-xy_item.heic",
+        "auctionPrice": "65.00",
+        "auctionTitle": "安锐AR210D电动碎纸机 大容量A4纸碎纸机 办公保密文件",
+        "b2cOrder": false,
+        "bidItem": false,
+        "bizCode": "com.taobao.idle",
+        "bizOrderId": "4502107837021003520",
+        "bizType": 200,
+        "buyAmount": 1,
+        "buyerId": "2212565780275",
+        "buyerNick": "t***7",
+        "buyerRateStatus": 5,
+        "canBuy": false,
+        "coinOrder": false,
+        "conformRisk": "NONE",
+        "createTime": "2026-03-05 07:59:26",
+        "creditPay": false,
+        "curLogInUid": 2214333876220,
+        "dapFreezeStatus": 0,
+        "endTime": "2026-03-05 08:01:25",
+        "ext": {
+          "isSupportExp": true,
+          "url": "https://page.cainiao.com/guoguo/grab2post-xianyufahuo?bizOrderId=4502107837021003520&isNeedRefresh=0"
+        },
+        "fastRefund": false,
+        "fromDetail": false,
+        "fromWxMiniProgram": false,
+        "h5DetailOrder": false,
+        "idleBizCode": "6",
+        "idleTradeType": "NORMAL",
+        "jiaoyimaoOrder": false,
+        "jiaoyimaoPartRefund": false,
+        "logisticsDO": {
+          "address": "上海上海市普陀区长征镇梅川路1111弄52号101",
+          "addressId": "21115655927",
+          "area": "普陀区",
+          "canModify": false,
+          "city": "上海市",
+          "country": "",
+          "dummy": false,
+          "ext": {},
+          "fullName": "珍先生",
+          "mobilePhone": "17621171260",
+          "post": "000000",
+          "prov": "上海",
+          "status": 0
+        },
+        "logisticsOrderId": "4502107837021003520",
+        "logisticsStatus": 1,
+        "logisticsStatusMsg": "等待卖家发货",
+        "longBuyerId": 2212565780275,
+        "modifiedTime": "2026-03-06 12:01:04",
+        "needDeleteOrder": true,
+        "orderRefundUrl": "https://h5.m.goofish.com/wow/moyu/moyu-project/idle-reverse/pages/refundDetail?kun=true&orderId=4502107837021003520",
+        "orderStatus": 12,
+        "orderStatusMsg": "退款成功",
+        "originAdjustFee": "65.00",
+        "partConfirmFee": 0,
+        "payOrderId": "4502107837021003520",
+        "payStatus": 4,
+        "payStatusMsg": "交易关闭",
+        "postFee": "0.00",
+        "priceNegotiate": false,
+        "rateTimeOut": false,
+        "rateTimeOutStatus": 0,
+        "recycleBizCode": "6",
+        "recycleOrder": false,
+        "refundFee": 6500,
+        "refundStatus": 5,
+        "sellerId": "2214333876220",
+        "sellerNick": "gemini会员2",
+        "sellerRateStatus": 5,
+        "serviceOrderHasPaid": false,
+        "showCoupon": true,
+        "showTotalFee": true,
+        "status": 12,
+        "statusMsg": "退款成功",
+        "timeoutSpecDO": {
+          "rateSecs": 0
+        },
+        "tmallServiceFee": 0,
+        "totalFee": "65.00",
+        "totalWithoutPostFee": "65.00",
+        "tradeAction": {
+          "buyerActions": [
+            "VIEW_CASH",
+            "ITEM_DETAIL"
+          ],
+          "sellerActions": [
+            "VIEW_CASH",
+            "ITEM_DETAIL",
+            "DELETE_ORDER"
+          ]
+        },
+        "tradeOrderView": {
+          "auctionView": {
+            "auctionPic": "http://img.alicdn.com/bao/uploaded/i4/2216913243753/O1CN01DT5T7q1davYee5XsM_!!4611686018427383401-53-xy_item.heic",
+            "auctionPrice": "65.00",
+            "auctionPriceDesc": "实收款",
+            "auctionTitle": "安锐AR210D电动碎纸机 大容量A4纸碎纸机 办公保密文件",
+            "buyAmount": 1
+          },
+          "contactView": {
+            "contactTitle": "联系买家"
+          },
+          "counterpartView": {
+            "userIcon": "http://gtms03.alicdn.com/tps/i3/TB1LFGeKVXXXXbCaXXX07tlTXXX-200-200.png",
+            "userId": 2212565780275,
+            "userNick": "t***7"
+          },
+          "orderTags": [],
+          "statusViewMsg": "退款成功",
+          "totalViewFee": "6500",
+          "tradeActionViews": [
+            {
+              "actionCode": "VIEW_CASH",
+              "actionTitle": "查看钱款"
+            },
+            {
+              "actionCode": "ITEM_DETAIL",
+              "actionTitle": "宝贝快照"
+            },
+            {
+              "actionCode": "DELETE_ORDER",
+              "actionTitle": "删除订单"
+            },
+            {
+              "actionCode": "ADD_USER_IMPRESSION",
+              "actionTitle": "添加印象"
+            }
+          ]
+        },
+        "wareHousingModel": false,
+        "wxCcOrder": false,
+        "zfbDk": false
+      },
+      {
+        "actions": [],
+        "alipayNo": "2026030523001138621402230850",
+        "amount": "32.50",
+        "attributes": {
+          "outPaySystem": "PP3"
+        },
+        "auctionId": 1027011524256,
+        "auctionPictUrl": "http://img.alicdn.com/bao/uploaded/i2/O1CN019WUcPd1fwZVbGn94D_!!4611686018427387207-0-fleamarket.jpg",
+        "auctionPrice": "32.50",
+        "auctionTitle": "锐族X02粉色MP3播放器 4GB内存 支持扩展 听歌看视频",
+        "b2cOrder": false,
+        "bidItem": false,
+        "bizCode": "com.taobao.idle",
+        "bizOrderId": "2701704506007015386",
+        "bizType": 200,
+        "buyAmount": 1,
+        "buyerId": "2214955747741",
+        "buyerNick": "用户_G20SD173",
+        "buyerRateStatus": 5,
+        "canBuy": false,
+        "coinOrder": false,
+        "conformRisk": "NONE",
+        "createTime": "2026-03-05 00:09:49",
+        "creditPay": false,
+        "curLogInUid": 2214333876220,
+        "dapFreezeStatus": 0,
+        "endTime": "2026-03-06 22:46:20",
+        "ext": {
+          "isSupportExp": true,
+          "url": "https://page.cainiao.com/guoguo/grab2post-xianyufahuo?bizOrderId=2701704506007015386&isNeedRefresh=0"
+        },
+        "fastRefund": false,
+        "fromDetail": false,
+        "fromWxMiniProgram": false,
+        "h5DetailOrder": false,
+        "idleBizCode": "6",
+        "idleTradeType": "NORMAL",
+        "jiaoyimaoOrder": false,
+        "jiaoyimaoPartRefund": false,
+        "logisticsDO": {
+          "address": "江西省南昌市南昌县小蓝经济开发区汇仁大道南昌力迈学校丰巢",
+          "addressId": "24498098164",
+          "area": "南昌县",
+          "canModify": false,
+          "city": "南昌市",
+          "country": "",
+          "dummy": false,
+          "ext": {},
+          "fullName": "川生",
+          "mobilePhone": "13870897615",
+          "post": "000000",
+          "prov": "江西省",
+          "status": 0
+        },
+        "logisticsOrderId": "2701704506007015386",
+        "logisticsStatus": 1,
+        "logisticsStatusMsg": "等待卖家发货",
+        "longBuyerId": 2214955747741,
+        "modifiedTime": "2026-03-06 22:46:29",
+        "needDeleteOrder": true,
+        "orderRefundUrl": "https://h5.m.goofish.com/wow/moyu/moyu-project/idle-reverse/pages/refundDetail?kun=true&orderId=2701704506007015386",
+        "orderStatus": 12,
+        "orderStatusMsg": "退款成功",
+        "originAdjustFee": "32.50",
+        "partConfirmFee": 0,
+        "payOrderId": "2701704506007015386",
+        "payStatus": 4,
+        "payStatusMsg": "交易关闭",
+        "postFee": "0.00",
+        "priceNegotiate": false,
+        "rateTimeOut": false,
+        "rateTimeOutStatus": 0,
+        "recycleBizCode": "6",
+        "recycleOrder": false,
+        "refundFee": 3250,
+        "refundStatus": 5,
+        "sellerId": "2214333876220",
+        "sellerNick": "gemini会员2",
+        "sellerRateStatus": 5,
+        "serviceOrderHasPaid": false,
+        "showCoupon": true,
+        "showTotalFee": true,
+        "status": 12,
+        "statusMsg": "退款成功",
+        "timeoutSpecDO": {
+          "rateSecs": 0
+        },
+        "tmallServiceFee": 0,
+        "totalFee": "32.50",
+        "totalWithoutPostFee": "32.50",
+        "tradeAction": {
+          "buyerActions": [
+            "VIEW_CASH",
+            "ITEM_DETAIL"
+          ],
+          "sellerActions": [
+            "VIEW_CASH",
+            "ITEM_DETAIL",
+            "DELETE_ORDER"
+          ]
+        },
+        "tradeOrderView": {
+          "auctionView": {
+            "auctionPic": "http://img.alicdn.com/bao/uploaded/i2/O1CN019WUcPd1fwZVbGn94D_!!4611686018427387207-0-fleamarket.jpg",
+            "auctionPrice": "32.50",
+            "auctionPriceDesc": "实收款",
+            "auctionTitle": "锐族X02粉色MP3播放器 4GB内存 支持扩展 听歌看视频",
+            "buyAmount": 1
+          },
+          "contactView": {
+            "contactTitle": "联系买家"
+          },
+          "counterpartView": {
+            "userIcon": "http://img.alicdn.com/bao/uploaded/i1/O1CN01JhDuNH273QoAVV4vD_!!0-mtopupload.jpg",
+            "userId": 2214955747741,
+            "userNick": "用户_G20SD173"
+          },
+          "orderTags": [],
+          "statusViewMsg": "退款成功",
+          "totalViewFee": "3250",
+          "tradeActionViews": [
+            {
+              "actionCode": "VIEW_CASH",
+              "actionTitle": "查看钱款"
+            },
+            {
+              "actionCode": "ITEM_DETAIL",
+              "actionTitle": "宝贝快照"
+            },
+            {
+              "actionCode": "DELETE_ORDER",
+              "actionTitle": "删除订单"
+            },
+            {
+              "actionCode": "ADD_USER_IMPRESSION",
+              "actionTitle": "添加印象"
+            }
+          ]
+        },
+        "wareHousingModel": false,
+        "wxCcOrder": false,
+        "zfbDk": false
+      }
+    ],
+    "lastEndRow": 0,
+    "nextPage": true,
+    "resultExt": {
+      "tipNoticeList": []
+    },
+    "totalCount": 0
+  },
+  "ret": [
+    "SUCCESS::调用成功"
+  ],
+  "traceId": "213e001a17734509610684567e1b51",
+  "v": "5.0"
+}

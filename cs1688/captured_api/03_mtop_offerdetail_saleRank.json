@@ -1,0 +1,11 @@
+{
+  "api": "mtop.1688.mmga.offerdetail.service",
+  "data": {
+    "resultCode": "ok"
+  },
+  "ret": [
+    "SUCCESS::调用成功"
+  ],
+  "traceId": "213e033f17737742647845342e1bb6",
+  "v": "1.0"
+}

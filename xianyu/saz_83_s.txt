@@ -1,0 +1,30 @@
+HTTP/1.1 200 OK
+Date: Sat, 07 Mar 2026 19:12:34 GMT
+Content-Type: application/json;charset=UTF-8
+Content-Length: 251
+Connection: keep-alive
+Vary: Accept-Encoding
+Server: Tengine
+s_read_unit: [CN:CENTER]
+s_tid: 213e07c917729107543013653e19a7
+x-node: a73791d88c7fd92d48c789741e939921
+s_ip: 45707956497036594e31496c48446f2f66673d3d
+x-eagleeye-id: 213e07c917729107543013653e19a7
+MTOP-x-provider: c8c703b31f091f175965bdcf600bf5d752159d7b3ddba1a26cf0323d67f65e55
+s_v: 4.0.10-fix
+Pragma: no-cache
+s_tag: 285873024827392|134217728^0|^xianyu:2214333876220:^xianyu#45106365017915392|0
+Cache-Control: no-cache
+s_group: tao-session
+s_status: STATUS_NORMAL
+s_ucode: CN:CENTER
+X-Powered-By: m.taobao.com
+Ups-Target-Key: mtop.uncenter.mbis
+X-protocol: HTTP/1.1
+EagleEye-TraceId: 213e07c917729107543013653e19a7
+Strict-Transport-Security: max-age=0
+s-brt: 49
+s-rt: 57
+s-cunit: 0
+
+ mtopjsonp9({"api":"mtop.taobao.mbis.updatedeliveraddress","data":{"code":"0","message":"操作成功","returnValue":"{\"deliverId\":24675697041}","success":"true"},"ret":["SUCCESS::调用成功"],"traceId":"213e07c917729107543013653e19a7","v":"2.0"})

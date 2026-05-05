@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>千牛 AI 知识库管理</title>
+<script defer src="https://unpkg.com/alpinejs@3.13.5/dist/cdn.min.js"></script>
+<style>
+:root {
+  --primary: #FF6600;
+  --primary-hover: #FF8533;
+  --primary-light: #fff0e0;
+  --bg: #f5f6f8;
+  --panel: #ffffff;
+  --border: #e6e8eb;
+  --border-strong: #d0d3d8;
+  --text: #1f2329;
+  --text-dim: #4e5969;
+  --text-muted: #8a93a6;
+  --success: #00B42A;
+  --warn: #FF9F1C;
+  --error: #F53F3F;
+  --info: #1677FF;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; }
+body {
+  font-family: "Microsoft YaHei UI", "Segoe UI", "Microsoft YaHei", sans-serif;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.5;
+}
+
+/* ===== App layout ===== */
+.app { display: flex; flex-direction: column; height: 100vh; min-height: 100vh; }
+
+.header {
+  background: linear-gradient(90deg, #FF6600, #FF8C42);
+  color: white;
+  padding: 12px 24px;
+  display: flex; align-items: center; gap: 16px;
+  box-shadow: var(--shadow-md);
+  z-index: 10;
+}
+.header h1 { margin: 0; font-size: 16px; font-weight: 600; }
+.header .meta { margin-left: auto; display: flex; gap: 12px; align-items: center; font-size: 12px; }
+.header select, .header .chip {
+  background: rgba(255,255,255,0.2); color: white; border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 4px; padding: 4px 10px; font-size: 12px;
+}
+.header select option { color: var(--text); }
+.header .chip strong { font-weight: 600; }
+
+.tabs {
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+  display: flex; gap: 4px;
+}
+.tabs button {
+  background: transparent; border: none;
+  padding: 12px 20px; font-size: 14px; color: var(--text-dim);
+  cursor: pointer; border-bottom: 2px solid transparent;
+  font-family: inherit; transition: all 0.15s;
+}
+.tabs button:hover { color: var(--text); background: var(--primary-light); }
+.tabs button.active { color: var(--primary); border-bottom-color: var(--primary); font-weight: 600; }
+
+.main { flex: 1; overflow: auto; padding: 24px; }
+
+/* ===== Common UI ===== */
+.btn {
+  background: var(--panel); color: var(--text);
+  border: 1px solid var(--border); border-radius: 6px;
+  padding: 7px 14px; font-size: 13px; cursor: pointer;
+  font-family: inherit; transition: all 0.12s;
+}
+.btn:hover { background: var(--primary-light); border-color: var(--primary); color: var(--primary); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn-primary { background: var(--primary); color: white; border: none; font-weight: 600; }
+.btn-primary:hover { background: var(--primary-hover); color: white; }
+.btn-danger { color: var(--error); border-color: var(--error); }
+.btn-danger:hover { background: #ffeaea; color: var(--error); border-color: var(--error); }
+.btn-sm { padding: 4px 10px; font-size: 12px; }
+.btn-icon { padding: 4px 8px; min-width: 28px; }
+
+input[type=text], input[type=number], textarea, select {
+  width: 100%; padding: 8px 10px; font-size: 13px;
+  background: white; color: var(--text);
+  border: 1px solid var(--border); border-radius: 6px;
+  font-family: inherit;
+}
+input:focus, textarea:focus, select:focus {
+  outline: none; border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(255, 102, 0, 0.1);
+}
+textarea { resize: vertical; min-height: 60px; }
+label { font-size: 12px; color: var(--text-dim); display: block; margin-bottom: 4px; font-weight: 500; }
+
+.chip {
+  display: inline-block; padding: 2px 9px;
+  border-radius: 10px; font-size: 11px; font-weight: 500;
+  white-space: nowrap;
+}
+.chip-primary  { background: var(--primary-light); color: var(--primary); }
+.chip-success  { background: #e8f7ee; color: var(--success); }
+.chip-warn     { background: #fff4e0; color: var(--warn); }
+.chip-error    { background: #ffeaea; color: var(--error); }
+.chip-info     { background: #e8f0ff; color: var(--info); }
+.chip-muted    { background: #f0f1f4; color: var(--text-muted); }
+
+.card {
+  background: var(--panel); border: 1px solid var(--border);
+  border-radius: 8px; padding: 16px;
+}
+
+.empty {
+  text-align: center; color: var(--text-muted); padding: 40px;
+  font-size: 13px;
+}
+
+/* ===== Tab: tree ===== */
+.tree-layout { display: flex; gap: 16px; height: calc(100vh - 130px); }
+.tree-side {
+  width: 320px; min-width: 320px;
+  background: var(--panel); border: 1px solid var(--border);
+  border-radius: 8px; padding: 12px;
+  overflow: auto;
+}
+.tree-detail {
+  flex: 1; background: var(--panel); border: 1px solid var(--border);
+  border-radius: 8px; padding: 20px; overflow: auto;
+}
+.tree-toolbar {
+  display: flex; gap: 6px; margin-bottom: 8px; padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.tree-node {
+  display: flex; align-items: center; gap: 4px; padding: 4px 6px;
+  border-radius: 4px; cursor: pointer; font-size: 13px;
+}
+.tree-node:hover { background: var(--primary-light); }
+.tree-node.selected { background: var(--primary-light); color: var(--primary); font-weight: 500; }
+.tree-node .icon { width: 16px; text-align: center; }
+.tree-node .name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tree-node .count { color: var(--text-muted); font-size: 11px; }
+.tree-children { padding-left: 16px; }
+
+/* ===== Tab: items ===== */
+.items-toolbar { display: flex; gap: 8px; margin-bottom: 16px; align-items: center; flex-wrap: wrap; }
+.items-toolbar > * { flex: 0 0 auto; }
+.items-toolbar input[type=text] { flex: 1; min-width: 200px; }
+.items-toolbar select { width: auto; min-width: 120px; }
+
+.item-row {
+  background: var(--panel); border: 1px solid var(--border);
+  border-radius: 8px; padding: 12px 16px; margin-bottom: 8px;
+  cursor: pointer; transition: all 0.12s;
+}
+.item-row:hover { border-color: var(--primary); box-shadow: var(--shadow-sm); }
+.item-row.expanded { border-color: var(--primary); }
+.item-row-head { display: flex; gap: 12px; align-items: center; }
+.item-row-head .q { flex: 1; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.item-row-head .meta { display: flex; gap: 4px; flex-shrink: 0; }
+.item-row-preview { color: var(--text-muted); font-size: 12px; margin-top: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.item-row-form { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
+.form-row { display: grid; grid-template-columns: 120px 1fr; gap: 12px; margin-bottom: 12px; align-items: start; }
+.form-row label { padding-top: 8px; }
+.form-actions { display: flex; gap: 8px; justify-content: flex-end; padding-top: 8px; border-top: 1px solid var(--border); margin-top: 8px; }
+
+/* ===== Tab: prompt ===== */
+.prompt-layout { max-width: 900px; margin: 0 auto; }
+.prompt-actual {
+  font-size: 12px; padding: 8px 12px; margin-bottom: 12px;
+  border-radius: 6px;
+}
+.prompt-actual.global { background: #e8f0ff; color: var(--info); }
+.prompt-actual.shop   { background: #e8f7ee; color: var(--success); }
+.prompt-actual.default{ background: #fff4e0; color: var(--warn); }
+
+.prompt-card { margin-bottom: 16px; }
+.prompt-card h3 { margin: 0 0 12px; font-size: 14px; font-weight: 600; color: var(--primary); }
+.tags-input {
+  display: flex; flex-wrap: wrap; gap: 4px;
+  border: 1px solid var(--border); border-radius: 6px; padding: 6px;
+  background: white; min-height: 40px;
+}
+.tags-input .chip { cursor: pointer; }
+.tags-input .chip:hover::after { content: " ✕"; }
+.tags-input input { flex: 1; min-width: 100px; border: none; padding: 4px; outline: none; background: transparent; }
+
+/* ===== Tab: dry_run ===== */
+.dryrun-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.dryrun-card { padding: 16px; }
+.dryrun-output {
+  background: #fafbfc; border: 1px solid var(--border); border-radius: 6px;
+  padding: 12px; font-family: 'Consolas', 'Menlo', monospace; font-size: 12px;
+  white-space: pre-wrap; word-break: break-all; max-height: 400px; overflow: auto;
+}
+.dryrun-reply { background: #e8f7ee; border-color: var(--success); }
+.dryrun-error { background: #ffeaea; border-color: var(--error); color: var(--error); }
+.muted { color: var(--text-muted); }
+
+/* ===== Modal-like inline ===== */
+.dialog-bg {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 100;
+  display: flex; align-items: center; justify-content: center;
+}
+.dialog {
+  background: var(--panel); border-radius: 10px; padding: 20px;
+  min-width: 440px; max-width: 600px; box-shadow: var(--shadow-md);
+}
+.dialog h3 { margin: 0 0 16px; }
+
+/* ===== Toast ===== */
+.toast {
+  position: fixed; bottom: 24px; right: 24px;
+  padding: 10px 20px; border-radius: 6px; box-shadow: var(--shadow-md);
+  z-index: 200; font-size: 13px; font-weight: 500;
+}
+.toast.success { background: var(--success); color: white; }
+.toast.error { background: var(--error); color: white; }
+</style>
+</head>
+<body>
+
+<div class="app" x-data="kbApp()" x-init="init()">
+
+<!-- ============ HEADER ============ -->
+<div class="header">
+  <h1>📚 千牛 AI 知识库</h1>
+  <div class="meta">
+    <span class="chip" x-show="stats">
+      📂 <strong x-text="stats?.groups || 0"></strong> 分组 ·
+      📦 <strong x-text="stats?.products || 0"></strong> 商品 ·
+      🏷 <strong x-text="stats?.skus || 0"></strong> SKU ·
+      📝 <strong x-text="stats?.items || 0"></strong> 知识
+    </span>
+    <span>店铺:</span>
+    <select x-model="shopId" @change="onShopChange()">
+      <option value="">(选店铺)</option>
+      <template x-for="s in shops" :key="s">
+        <option :value="s" x-text="s"></option>
+      </template>
+    </select>
+    <span class="chip" x-show="provider?.name">
+      🧠 <strong x-text="provider?.name"></strong> · <span x-text="provider?.model"></span>
+    </span>
+    <span class="chip" x-show="!provider?.name" style="background:rgba(245,63,63,0.2)">
+      ⚠ 未设 AI provider
+    </span>
+  </div>
+</div>
+
+<!-- ============ TABS ============ -->
+<div class="tabs">
+  <button :class="{active: tab==='tree'}"   @click="tab='tree'">🌳 商品树</button>
+  <button :class="{active: tab==='items'}"  @click="tab='items'; loadItems()">📝 知识条目</button>
+  <button :class="{active: tab==='prompt'}" @click="tab='prompt'; loadPrompt()">💬 Prompt</button>
+  <button :class="{active: tab==='dryrun'}" @click="tab='dryrun'">🧪 试运行</button>
+</div>
+
+<!-- ============ MAIN ============ -->
+<div class="main">
+
+<!-- ===== Tab: tree ===== -->
+<div x-show="tab==='tree'" class="tree-layout">
+
+  <!-- LEFT: tree -->
+  <div class="tree-side">
+    <div class="tree-toolbar">
+      <button class="btn btn-sm btn-primary" @click="newGroup(null)" :disabled="!shopId">+ 新建分组</button>
+      <button class="btn btn-sm" @click="newProduct(null)" :disabled="!shopId">+ 商品(未分组)</button>
+      <button class="btn btn-sm btn-icon" @click="loadTree()" title="刷新">↻</button>
+    </div>
+
+    <template x-if="!shopId">
+      <div class="empty">先在头部选店铺</div>
+    </template>
+
+    <template x-if="shopId">
+      <div>
+        <!-- 全店通用节点 -->
+        <div class="tree-node" :class="{selected: selected?.kind==='shop'}"
+             @click="selectShop()">
+          <span class="icon">🏪</span>
+          <span class="name">全店通用</span>
+          <span class="count" x-text="`(${shopStats?.global_items||0})`"></span>
+        </div>
+
+        <!-- 分组树 (顶层 parent_id=null) -->
+        <template x-for="g in topGroups()" :key="g.id">
+          <div x-data="{ open: true }">
+            <div class="tree-node" :class="{selected: selected?.kind==='group' && selected.id===g.id}"
+                 @click="selectGroup(g)">
+              <span class="icon" @click.stop="open=!open" x-text="open?'▼':'▶'"></span>
+              <span class="icon">📂</span>
+              <span class="name" x-text="g.name"></span>
+              <span class="count" x-text="`(${productsInGroup(g.id).length})`"></span>
+            </div>
+            <div class="tree-children" x-show="open">
+              <!-- 子分组 -->
+              <template x-for="sg in childGroups(g.id)" :key="sg.id">
+                <div class="tree-node" :class="{selected: selected?.kind==='group' && selected.id===sg.id}"
+                     @click="selectGroup(sg)">
+                  <span class="icon">📁</span>
+                  <span class="name" x-text="sg.name"></span>
+                </div>
+              </template>
+              <!-- 商品 -->
+              <template x-for="p in productsInGroup(g.id)" :key="p.id">
+                <div x-data="{ openP: false }">
+                  <div class="tree-node" :class="{selected: selected?.kind==='product' && selected.id===p.id}"
+                       @click="selectProduct(p)">
+                    <span class="icon" @click.stop="openP=!openP; if(openP)loadSkus(p.id)" x-text="openP?'▼':'▶'"></span>
+                    <span class="icon">📦</span>
+                    <span class="name" x-text="p.title"></span>
+                  </div>
+                  <div class="tree-children" x-show="openP">
+                    <template x-for="s in skusOf[p.id] || []" :key="s.id">
+                      <div class="tree-node" :class="{selected: selected?.kind==='sku' && selected.id===s.id}"
+                           @click="selectSku(s, p)">
+                        <span class="icon">🏷</span>
+                        <span class="name" x-text="s.sku_keyword"></span>
+                        <span class="count" x-show="s.price" x-text="`¥${s.price}`"></span>
+                      </div>
+                    </template>
+                  </div>
+                </div>
+              </template>
+            </div>
+          </div>
+        </template>
+
+        <!-- 未分组商品 -->
+        <template x-if="ungroupedProducts().length">
+          <div x-data="{open: false}">
+            <div class="tree-node" @click="open=!open">
+              <span class="icon" x-text="open?'▼':'▶'"></span>
+              <span class="icon">📂</span>
+              <span class="name">(未分组)</span>
+              <span class="count" x-text="`(${ungroupedProducts().length})`"></span>
+            </div>
+            <div class="tree-children" x-show="open">
+              <template x-for="p in ungroupedProducts()" :key="p.id">
+                <div class="tree-node" @click="selectProduct(p)">
+                  <span class="icon">📦</span>
+                  <span class="name" x-text="p.title"></span>
+                </div>
+              </template>
+            </div>
+          </div>
+        </template>
+      </div>
+    </template>
+  </div>
+
+  <!-- RIGHT: detail -->
+  <div class="tree-detail">
+    <template x-if="!selected">
+      <div class="empty">← 选个节点开始管理</div>
+    </template>
+
+    <!-- 全店通用 -->
+    <template x-if="selected?.kind==='shop'">
+      <div>
+        <h2 style="margin-top:0">🏪 <span x-text="shopId"></span> · 全店通用</h2>
+        <p class="muted">这里管理全店通用的知识条目(scope=global)。具体编辑去 [📝 知识条目] tab。</p>
+        <button class="btn btn-primary" @click="tab='items'; selectedScope='global'; loadItems()">→ 编辑全店通用知识</button>
+      </div>
+    </template>
+
+    <!-- 分组 -->
+    <template x-if="selected?.kind==='group'">
+      <div>
+        <h2 style="margin-top:0">📂 <span x-text="selected.name"></span></h2>
+        <div class="form-row">
+          <label>分组名:</label>
+          <input type="text" x-model="selected.name" @blur="saveGroup()">
+        </div>
+        <div class="form-row">
+          <label>描述:</label>
+          <textarea x-model="selected.description" @blur="saveGroup()"></textarea>
+        </div>
+        <div style="display:flex; gap:8px; margin-top:16px;">
+          <button class="btn" @click="newGroup(selected.id)">+ 子分组</button>
+          <button class="btn" @click="newProduct(selected.id)">+ 添加商品</button>
+          <button class="btn btn-primary" @click="tab='items'; loadItems()">→ 该分组的知识</button>
+          <button class="btn btn-danger" style="margin-left:auto" @click="deleteGroup(selected)">🗑 删除分组</button>
+        </div>
+      </div>
+    </template>
+
+    <!-- 商品 -->
+    <template x-if="selected?.kind==='product'">
+      <div>
+        <h2 style="margin-top:0">📦 <span x-text="selected.title"></span></h2>
+        <div class="form-row">
+          <label>标题:</label>
+          <input type="text" x-model="selected.title" @blur="saveProduct()">
+        </div>
+        <div class="form-row">
+          <label>淘宝 item_id:</label>
+          <input type="text" x-model="selected.item_id" @blur="saveProduct()" placeholder="可空">
+        </div>
+        <div class="form-row">
+          <label>卖点 / 摘要:</label>
+          <textarea x-model="selected.summary" @blur="saveProduct()" placeholder="商品核心卖点,会塞进 prompt"></textarea>
+        </div>
+        <div class="form-row">
+          <label>启用:</label>
+          <label><input type="checkbox" :checked="selected.enabled==1"
+                @change="selected.enabled = $event.target.checked?1:0; saveProduct()"> 启用</label>
+        </div>
+        <div style="display:flex; gap:8px; margin-top:16px;">
+          <button class="btn" @click="newSku(selected.id)">+ 添加 SKU</button>
+          <button class="btn btn-primary" @click="tab='items'; loadItems()">→ 该商品的知识</button>
+          <button class="btn btn-danger" style="margin-left:auto" @click="deleteProduct(selected)">🗑 删商品</button>
+        </div>
+      </div>
+    </template>
+
+    <!-- SKU -->
+    <template x-if="selected?.kind==='sku'">
+      <div>
+        <h2 style="margin-top:0">🏷 <span x-text="selected.sku_keyword"></span></h2>
+        <p class="muted">所属商品:<span x-text="selected._product?.title"></span></p>
+        <div class="form-row">
+          <label>SKU 关键字:</label>
+          <input type="text" x-model="selected.sku_keyword" @blur="saveSku()" placeholder="月卡 / 季卡 / 七天">
+        </div>
+        <div class="form-row">
+          <label>价格:</label>
+          <input type="number" x-model.number="selected.price" @blur="saveSku()" step="0.01">
+        </div>
+        <div class="form-row">
+          <label>库存:</label>
+          <input type="number" x-model.number="selected.stock" @blur="saveSku()">
+        </div>
+        <div class="form-row">
+          <label>发货模板:</label>
+          <textarea x-model="selected.redeem_format" @blur="saveSku()" placeholder="兑换码 / 账号格式 / 自动发货时用"></textarea>
+        </div>
+        <div style="margin-top:16px; display:flex; gap:8px;">
+          <button class="btn btn-primary" @click="tab='items'; loadItems()">→ 该 SKU 的知识</button>
+          <button class="btn btn-danger" style="margin-left:auto" @click="deleteSku(selected)">🗑 删 SKU</button>
+        </div>
+      </div>
+    </template>
+  </div>
+</div>
+
+<!-- ===== Tab: items ===== -->
+<div x-show="tab==='items'">
+  <div class="items-toolbar">
+    <select x-model="filterIntent" @change="loadItems()">
+      <option value="">全部意图</option>
+      <template x-for="i in meta.intents" :key="i.value">
+        <option :value="i.value" x-text="i.label"></option>
+      </template>
+    </select>
+    <select x-model="filterScope" @change="loadItems()">
+      <option value="">全部 scope</option>
+      <template x-for="s in meta.scopes" :key="s.value">
+        <option :value="s.value" x-text="s.label"></option>
+      </template>
+    </select>
+    <input type="text" x-model="filterQ" @input.debounce.300ms="loadItems()" placeholder="搜索 question / answer">
+    <button class="btn btn-primary" @click="newItem()">+ 新建知识</button>
+  </div>
+
+  <template x-if="!shopId">
+    <div class="empty">先选店铺</div>
+  </template>
+
+  <template x-if="shopId && !items.length">
+    <div class="empty">暂无知识条目,点 [+ 新建知识] 添加</div>
+  </template>
+
+  <template x-for="it in items" :key="it.id">
+    <div class="item-row" :class="{expanded: editingItem?.id===it.id}">
+      <div class="item-row-head" @click="editItem(it)">
+        <span class="q" x-text="(it.question_aliases?.[0]) || '(无问句)'"></span>
+        <div class="meta">
+          <span class="chip chip-info" x-text="intentLabel(it.intent)"></span>
+          <span class="chip chip-muted" x-text="scopeLabel(it.scope)"></span>
+          <template x-if="!it.enabled">
+            <span class="chip chip-error">已禁</span>
+          </template>
+        </div>
+      </div>
+      <div class="item-row-preview" x-text="it.answer"></div>
+
+      <!-- inline edit form -->
+      <div x-show="editingItem?.id===it.id" class="item-row-form" @click.stop>
+        <div class="form-row">
+          <label>scope:</label>
+          <div style="display:flex; gap:8px;">
+            <select x-model="editingItem.scope" style="width:auto">
+              <template x-for="s in meta.scopes" :key="s.value">
+                <option :value="s.value" x-text="s.label"></option>
+              </template>
+            </select>
+            <select x-show="editingItem.scope==='group'" x-model.number="editingItem.scope_target">
+              <option :value="null">(选分组)</option>
+              <template x-for="g in groups" :key="g.id">
+                <option :value="g.id" x-text="g.name"></option>
+              </template>
+            </select>
+            <select x-show="editingItem.scope==='product'" x-model.number="editingItem.scope_target">
+              <option :value="null">(选商品)</option>
+              <template x-for="p in products" :key="p.id">
+                <option :value="p.id" x-text="p.title"></option>
+              </template>
+            </select>
+            <select x-show="editingItem.scope==='sku'" x-model.number="editingItem.scope_target">
+              <option :value="null">(选 SKU)</option>
+              <template x-for="s in allSkus" :key="s.id">
+                <option :value="s.id" x-text="`${s._productTitle} / ${s.sku_keyword}`"></option>
+              </template>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <label>意图:</label>
+          <select x-model="editingItem.intent" style="width:auto">
+            <option value="">(空)</option>
+            <template x-for="i in meta.intents" :key="i.value">
+              <option :value="i.value" x-text="i.label"></option>
+            </template>
+          </select>
+        </div>
+        <div class="form-row">
+          <label>问句别名:</label>
+          <textarea x-model="editingItem._aliases_text" placeholder="一行一个,买家可能这样问"></textarea>
+        </div>
+        <div class="form-row">
+          <label>答复:</label>
+          <textarea x-model="editingItem.answer" rows="4" placeholder="标准回答"></textarea>
+        </div>
+        <div class="form-row">
+          <label>子标签:</label>
+          <input type="text" x-model="editingItem._subtopics_text" placeholder="逗号分隔(price,shipping,refund)">
+        </div>
+        <div class="form-row">
+          <label>优先级:</label>
+          <input type="number" x-model.number="editingItem.priority" style="width:100px">
+        </div>
+        <div class="form-row">
+          <label>启用:</label>
+          <label><input type="checkbox" :checked="editingItem.enabled==1"
+                 @change="editingItem.enabled = $event.target.checked?1:0"> 启用</label>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-danger" @click="deleteItem(editingItem)">🗑 删除</button>
+          <button class="btn" @click="editingItem=null">取消</button>
+          <button class="btn btn-primary" @click="saveItem()">保存</button>
+        </div>
+      </div>
+    </div>
+  </template>
+</div>
+
+<!-- ===== Tab: prompt ===== -->
+<div x-show="tab==='prompt'" class="prompt-layout">
+  <template x-if="!shopId">
+    <div class="empty">先选店铺(可选 — 全局设置时也可不选,会改全局默认)</div>
+  </template>
+
+  <template x-if="prompt">
+    <div>
+      <div class="prompt-actual" :class="prompt._actual">
+        <template x-if="prompt._actual==='global'">
+          <span>📘 当前显示的是 <strong>全局默认 prompt</strong>。该店铺没单独设置 — 保存会创建该店覆盖。</span>
+        </template>
+        <template x-if="prompt._actual==='shop'">
+          <span>🎯 当前显示的是 <strong x-text="shopId"></strong> 的专属 prompt(已覆盖全局默认)。
+            <button class="btn btn-sm btn-danger" style="margin-left:12px" @click="resetShopPrompt()">重置回全局</button>
+          </span>
+        </template>
+        <template x-if="prompt._actual==='default'">
+          <span>⚙ 数据库还没初始化 prompt(理论不应出现,刷新页面)</span>
+        </template>
+      </div>
+
+      <div class="card prompt-card">
+        <h3>🎭 角色 Persona</h3>
+        <textarea x-model="prompt.role_persona" rows="3"
+          placeholder="你是 XX 店铺的资深客服..."></textarea>
+        <p class="muted" style="margin:6px 0 0; font-size:11px">
+          支持变量:<code>{{shop_name}}</code>(自动替换为店铺名)
+        </p>
+      </div>
+
+      <div class="card prompt-card">
+        <h3>⚠ 硬规则(每行一条)</h3>
+        <textarea x-model="prompt._guard_text" rows="6"
+          placeholder="一行一条,如:&#10;绝不承诺优惠&#10;敏感词→[HUMAN]"></textarea>
+      </div>
+
+      <div class="card prompt-card">
+        <h3>📤 输出格式</h3>
+        <textarea x-model="prompt.output_format" rows="3"
+          placeholder="直接给买家回复,禁止 markdown,..."></textarea>
+      </div>
+
+      <div class="card prompt-card">
+        <h3>🚨 转人工触发词</h3>
+        <input type="text" x-model="prompt._escalation_text"
+          placeholder="逗号分隔:投诉,起诉,老板,12315">
+      </div>
+
+      <div class="card prompt-card">
+        <h3>👋 收尾用语</h3>
+        <input type="text" x-model="prompt._close_text"
+          placeholder="逗号分隔:祝您购物愉快~,亲有任何问题随时找我">
+      </div>
+
+      <div class="card prompt-card" style="display:grid; grid-template-columns:1fr 1fr; gap:16px">
+        <div>
+          <label>历史轮数</label>
+          <input type="number" x-model.number="prompt.max_history_turns" min="0" max="50">
+        </div>
+        <div>
+          <label>最多塞 KB chunk 数</label>
+          <input type="number" x-model.number="prompt.max_kb_chunks" min="0" max="50">
+        </div>
+      </div>
+
+      <div style="display:flex; gap:8px; padding:16px 0; justify-content:flex-end">
+        <button class="btn" @click="loadPrompt()">放弃修改</button>
+        <button class="btn btn-primary" @click="savePrompt()">💾 保存</button>
+      </div>
+    </div>
+  </template>
+</div>
+
+<!-- ===== Tab: dryrun ===== -->
+<div x-show="tab==='dryrun'" class="dryrun-layout">
+  <div class="card dryrun-card">
+    <h3 style="margin-top:0">🧪 模拟一条买家消息</h3>
+    <div class="form-row">
+      <label>买家标签:</label>
+      <input type="text" x-model="dryRun.buyer_tags_text" placeholder="逗号分隔:vip,复购3次">
+    </div>
+    <div class="form-row">
+      <label>历史对话:</label>
+      <textarea x-model="dryRun.history_text" rows="4"
+        placeholder="格式:&#10;u: 你好&#10;a: 您好,有什么可以帮您的"></textarea>
+    </div>
+    <div class="form-row">
+      <label>买家发来:</label>
+      <textarea x-model="dryRun.user_msg" rows="3" placeholder="月卡多少钱?"></textarea>
+    </div>
+    <div style="display:flex; gap:8px; padding:8px 0; justify-content:flex-end">
+      <button class="btn btn-primary" @click="runDry()" :disabled="!dryRun.user_msg || dryRun.loading">
+        <span x-show="!dryRun.loading">🚀 试运行</span>
+        <span x-show="dryRun.loading">运行中...</span>
+      </button>
+    </div>
+    <p class="muted" style="font-size:11px">将会用 [<span x-text="provider?.name||'未设'"></span>] · <span x-text="provider?.model||'?'"></span> 实际调用</p>
+  </div>
+
+  <div class="card dryrun-card">
+    <h3 style="margin-top:0">🤖 AI 回复</h3>
+    <template x-if="dryRun.error">
+      <div class="dryrun-output dryrun-error" x-text="dryRun.error"></div>
+    </template>
+    <template x-if="dryRun.reply">
+      <div>
+        <div class="dryrun-output dryrun-reply" x-text="dryRun.reply"></div>
+        <p class="muted" style="font-size:11px; margin:8px 0">⏱ <span x-text="dryRun.latency_s"></span>s</p>
+      </div>
+    </template>
+    <template x-if="!dryRun.reply && !dryRun.error">
+      <div class="empty">还没运行</div>
+    </template>
+
+    <details style="margin-top:16px">
+      <summary class="muted" style="cursor:pointer">📋 完整 prompt(展开)</summary>
+      <div class="dryrun-output" x-show="dryRun.composed">
+        <template x-for="(m, i) in dryRun.composed || []" :key="i">
+          <div style="margin-bottom:8px">
+            <strong x-text="`[${m.role}]`" style="color:var(--primary)"></strong>
+            <pre style="margin:4px 0; white-space:pre-wrap; font-family:inherit" x-text="m.content"></pre>
+          </div>
+        </template>
+      </div>
+    </details>
+  </div>
+</div>
+
+</div><!-- /main -->
+
+<!-- ============ TOAST ============ -->
+<div x-show="toast" class="toast" :class="toast?.type" x-text="toast?.msg" x-cloak></div>
+
+</div><!-- /app -->
+
+<script>
+function kbApp() { return {
+  tab: 'tree',
+  shops: [], shopId: '', provider: null, stats: null,
+  meta: { intents: [], scopes: [] },
+
+  // 商品树状态
+  groups: [], products: [], skusOf: {}, allSkus: [],
+  selected: null, shopStats: null,
+
+  // 知识条目状态
+  items: [], editingItem: null,
+  filterIntent: '', filterScope: '', filterQ: '',
+  selectedScope: '',
+
+  // prompt
+  prompt: null,
+
+  // dry run
+  dryRun: {
+    buyer_tags_text: '', history_text: '',
+    user_msg: '', loading: false,
+    composed: null, reply: null, error: null, latency_s: null,
+  },
+
+  toast: null,
+
+  // ============== init ==============
+
+  async init() {
+    await Promise.all([
+      this.loadShops(),
+      this.loadProvider(),
+      this.loadMeta(),
+    ]);
+    if (this.shops.length) this.shopId = this.shops[0];
+    await this.loadStats();
+    if (this.shopId) await this.loadTree();
+  },
+
+  async loadShops() {
+    this.shops = await this.api('/api/shops');
+  },
+  async loadProvider() {
+    this.provider = await this.api('/api/active_provider');
+  },
+  async loadMeta() {
+    this.meta = await this.api('/api/meta');
+  },
+  async loadStats() {
+    this.stats = await this.api(`/api/stats?shop_id=${encodeURIComponent(this.shopId||'')}`);
+  },
+  async onShopChange() {
+    this.selected = null;
+    this.editingItem = null;
+    this.prompt = null;
+    await this.loadStats();
+    if (this.tab === 'tree') await this.loadTree();
+    if (this.tab === 'items') await this.loadItems();
+    if (this.tab === 'prompt') await this.loadPrompt();
+  },
+
+  // ============== TREE ==============
+
+  async loadTree() {
+    if (!this.shopId) return;
+    const [g, p] = await Promise.all([
+      this.api(`/api/groups?shop_id=${encodeURIComponent(this.shopId)}`),
+      this.api(`/api/products?shop_id=${encodeURIComponent(this.shopId)}`),
+    ]);
+    this.groups = g; this.products = p;
+    // build allSkus by lazy loading per product on expand
+    await this.loadAllSkus();
+    await this.loadStats();
+  },
+  async loadAllSkus() {
+    this.allSkus = [];
+    for (const p of this.products) {
+      try {
+        const skus = await this.api(`/api/skus?product_id=${p.id}`);
+        for (const s of skus) {
+          s._productTitle = p.title;
+          this.allSkus.push(s);
+        }
+        this.skusOf[p.id] = skus;
+      } catch (e) {}
+    }
+  },
+  async loadSkus(productId) {
+    this.skusOf[productId] = await this.api(`/api/skus?product_id=${productId}`);
+  },
+  topGroups() { return this.groups.filter(g => !g.parent_id); },
+  childGroups(pid) { return this.groups.filter(g => g.parent_id === pid); },
+  productsInGroup(gid) { return this.products.filter(p => p.group_id === gid); },
+  ungroupedProducts() { return this.products.filter(p => !p.group_id); },
+
+  selectShop() { this.selected = { kind: 'shop' }; },
+  selectGroup(g) { this.selected = { kind: 'group', ...g }; },
+  selectProduct(p) { this.selected = { kind: 'product', ...p }; },
+  selectSku(s, p) { this.selected = { kind: 'sku', ...s, _product: p }; },
+
+  async newGroup(parentId) {
+    const name = prompt('分组名:');
+    if (!name) return;
+    await this.api('/api/groups', 'POST', {
+      shop_id: this.shopId, parent_id: parentId, name,
+    });
+    await this.loadTree();
+    this.showToast('已添加分组', 'success');
+  },
+  async saveGroup() {
+    if (!this.selected) return;
+    await this.api(`/api/groups/${this.selected.id}`, 'PATCH', {
+      name: this.selected.name, description: this.selected.description,
+    });
+    // refresh group in list
+    const i = this.groups.findIndex(g => g.id === this.selected.id);
+    if (i >= 0) this.groups[i] = { ...this.groups[i], ...this.selected };
+  },
+  async deleteGroup(g) {
+    if (!confirm(`删除分组 ${g.name}?子分组也会一起删,商品保留为未分组`)) return;
+    await this.api(`/api/groups/${g.id}`, 'DELETE');
+    this.selected = null;
+    await this.loadTree();
+  },
+
+  async newProduct(groupId) {
+    const title = prompt('商品标题:');
+    if (!title) return;
+    await this.api('/api/products', 'POST', {
+      shop_id: this.shopId, group_id: groupId, title,
+    });
+    await this.loadTree();
+  },
+  async saveProduct() {
+    if (!this.selected) return;
+    const { id, kind, title, item_id, summary, enabled, group_id } = this.selected;
+    await this.api(`/api/products/${id}`, 'PATCH', { title, item_id, summary, enabled, group_id });
+    const i = this.products.findIndex(p => p.id === id);
+    if (i >= 0) this.products[i] = { ...this.products[i], title, item_id, summary, enabled, group_id };
+  },
+  async deleteProduct(p) {
+    if (!confirm(`删除商品 ${p.title}?对应 SKU 一起删`)) return;
+    await this.api(`/api/products/${p.id}`, 'DELETE');
+    this.selected = null;
+    await this.loadTree();
+  },
+
+  async newSku(productId) {
+    const kw = prompt('SKU 关键字 (例: 月卡 / 季卡 / 七天):');
+    if (!kw) return;
+    await this.api('/api/skus', 'POST', { product_id: productId, sku_keyword: kw });
+    await this.loadSkus(productId);
+    await this.loadAllSkus();
+  },
+  async saveSku() {
+    if (!this.selected) return;
+    const { id, sku_keyword, price, stock, redeem_format } = this.selected;
+    await this.api(`/api/skus/${id}`, 'PATCH', { sku_keyword, price, stock, redeem_format });
+  },
+  async deleteSku(s) {
+    if (!confirm(`删除 SKU ${s.sku_keyword}?`)) return;
+    await this.api(`/api/skus/${s.id}`, 'DELETE');
+    this.selected = null;
+    await this.loadTree();
+  },
+
+  // ============== ITEMS ==============
+
+  async loadItems() {
+    if (!this.shopId) { this.items = []; return; }
+    const params = new URLSearchParams({ shop_id: this.shopId });
+    if (this.filterIntent) params.set('intent', this.filterIntent);
+    if (this.filterScope) params.set('scope', this.filterScope);
+    if (this.filterQ) params.set('q', this.filterQ);
+    this.items = await this.api(`/api/items?${params}`);
+    if (!this.groups.length) await this.loadTree();
+  },
+  newItem() {
+    if (!this.shopId) { this.showToast('先选店铺', 'error'); return; }
+    this.editingItem = {
+      id: 'new', shop_id: this.shopId,
+      scope: 'global', scope_target: null,
+      intent: 'general',
+      question_aliases: [], _aliases_text: '',
+      answer: '',
+      subtopics: [], _subtopics_text: '',
+      priority: 0, enabled: 1,
+    };
+    // 临时插到顶上
+    this.items = [this.editingItem, ...this.items];
+  },
+  editItem(it) {
+    if (this.editingItem?.id === it.id) {
+      this.editingItem = null; return;
+    }
+    // 把 list 字段拼成文本给 textarea
+    this.editingItem = {
+      ...it,
+      _aliases_text: (it.question_aliases || []).join('\n'),
+      _subtopics_text: (it.subtopics || []).join(','),
+    };
+  },
+  async saveItem() {
+    if (!this.editingItem) return;
+    const e = this.editingItem;
+    const aliases = (e._aliases_text || '').split('\n').map(s => s.trim()).filter(Boolean);
+    const subs    = (e._subtopics_text || '').split(',').map(s => s.trim()).filter(Boolean);
+    const body = {
+      scope: e.scope, scope_target: e.scope_target,
+      intent: e.intent || null, answer: e.answer,
+      question_aliases: aliases, subtopics: subs,
+      priority: e.priority, enabled: e.enabled ? 1 : 0,
+    };
+    if (e.id === 'new') {
+      body.shop_id = this.shopId;
+      const r = await this.api('/api/items', 'POST', body);
+      this.showToast(`已创建 #${r.id}`, 'success');
+    } else {
+      await this.api(`/api/items/${e.id}`, 'PATCH', body);
+      this.showToast('已保存', 'success');
+    }
+    this.editingItem = null;
+    await this.loadItems();
+    await this.loadStats();
+  },
+  async deleteItem(it) {
+    if (!confirm('确认删除?')) return;
+    if (it.id !== 'new') {
+      await this.api(`/api/items/${it.id}`, 'DELETE');
+    }
+    this.editingItem = null;
+    await this.loadItems();
+    await this.loadStats();
+  },
+  intentLabel(v) {
+    return (this.meta.intents.find(i => i.value === v) || {}).label || (v || '通用');
+  },
+  scopeLabel(v) {
+    return (this.meta.scopes.find(s => s.value === v) || {}).label || v;
+  },
+
+  // ============== PROMPT ==============
+
+  async loadPrompt() {
+    const p = await this.api(`/api/prompt?shop_id=${encodeURIComponent(this.shopId||'')}`);
+    p._guard_text       = (p.guard_rules || []).join('\n');
+    p._escalation_text  = (p.escalation_keywords || []).join(',');
+    p._close_text       = (p.close_phrases || []).join(',');
+    this.prompt = p;
+  },
+  async savePrompt() {
+    const p = this.prompt;
+    const body = {
+      shop_id: this.shopId || null,
+      role_persona: p.role_persona,
+      guard_rules: (p._guard_text || '').split('\n').map(s => s.trim()).filter(Boolean),
+      output_format: p.output_format,
+      escalation_keywords: (p._escalation_text || '').split(',').map(s => s.trim()).filter(Boolean),
+      close_phrases: (p._close_text || '').split(',').map(s => s.trim()).filter(Boolean),
+      max_history_turns: p.max_history_turns || 8,
+      max_kb_chunks: p.max_kb_chunks || 5,
+    };
+    await this.api('/api/prompt', 'POST', body);
+    this.showToast('Prompt 已保存', 'success');
+    await this.loadPrompt();
+  },
+  async resetShopPrompt() {
+    if (!this.shopId) return;
+    if (!confirm(`删除 ${this.shopId} 的专属 prompt,fallback 回全局默认?`)) return;
+    await this.api(`/api/prompt?shop_id=${encodeURIComponent(this.shopId)}`, 'DELETE');
+    await this.loadPrompt();
+    this.showToast('已重置', 'success');
+  },
+
+  // ============== DRY RUN ==============
+
+  parseHistory(text) {
+    return (text || '').split('\n').map(l => l.trim()).filter(Boolean).map(l => {
+      const m = l.match(/^([uauserAssistantUSERA]+)\s*[:：]\s*(.+)$/);
+      if (!m) return null;
+      const r = m[1].toLowerCase();
+      const role = (r.startsWith('a')) ? 'assistant' : 'user';
+      return { role, content: m[2] };
+    }).filter(Boolean);
+  },
+  async runDry() {
+    if (!this.dryRun.user_msg) return;
+    this.dryRun.loading = true;
+    this.dryRun.error = null;
+    this.dryRun.reply = null;
+    this.dryRun.composed = null;
+    try {
+      const r = await this.apiRaw('/api/dry_run', 'POST', {
+        shop_id: this.shopId,
+        user_msg: this.dryRun.user_msg,
+        sample_history: this.parseHistory(this.dryRun.history_text),
+        buyer_tags: (this.dryRun.buyer_tags_text || '').split(',').map(s => s.trim()).filter(Boolean),
+      });
+      const data = await r.json();
+      this.dryRun.composed = data.composed;
+      this.dryRun.reply = data.reply;
+      this.dryRun.latency_s = data.latency_s;
+      this.dryRun.error = data.error || null;
+    } catch (e) {
+      this.dryRun.error = String(e);
+    } finally {
+      this.dryRun.loading = false;
+    }
+  },
+
+  // ============== util ==============
+
+  showToast(msg, type = 'success') {
+    this.toast = { msg, type };
+    setTimeout(() => { this.toast = null; }, 2500);
+  },
+  async apiRaw(url, method = 'GET', body = null) {
+    const opts = { method, headers: { 'Content-Type': 'application/json' } };
+    if (body) opts.body = JSON.stringify(body);
+    return fetch(url, opts);
+  },
+  async api(url, method = 'GET', body = null) {
+    const r = await this.apiRaw(url, method, body);
+    if (!r.ok) {
+      const t = await r.text();
+      this.showToast(`API ${r.status}: ${t.slice(0, 100)}`, 'error');
+      throw new Error(`${r.status} ${t}`);
+    }
+    return r.json();
+  },
+};}
+</script>
+</body>
+</html>

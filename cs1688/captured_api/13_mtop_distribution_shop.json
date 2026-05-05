@@ -1,0 +1,802 @@
+{
+  "api": "mtop.com.alibaba.cbu.distribution.shop.query",
+  "data": {
+    "bizSuccess": true,
+    "data": {
+      "isvTools": [
+        {
+          "appKey": "9370307",
+          "appName": "妙手分销",
+          "extendInfo": {
+            "shopBundle": "true",
+            "DistributionAiRights": "true",
+            "shopBundleAI": "true",
+            "dingTalkQRCode": "https://img.alicdn.com/imgextra/i4/O1CN01K6ep7D25s9gQo5j1E_!!6000000007581-2-tps-218-218.png",
+            "dingTalkLink": "https://qr.dingtalk.com/action/joingroup?code=v1,k1,+lgX67z97AUArEdNhh1tUVMrmq1pzcip1X037Kqz8jO9AN2XwsPGIg==&_dt_no_comment=1&origin=11"
+          },
+          "helpUrl": "https://peixun.1688.com/space/l2Amo48BwAwpDGdb/detail/Obva6QBXJw9l1Oppu49XD5x4Wn4qY5Pr",
+          "icon": "https://cbu01.alicdn.com/img/ibank/O1CN01PnWSXq1Bs2jvICm1D_!!0-0-cib.jpg",
+          "introduction": "一键铺货/采购、自动发货、自动售后、利润统计 ",
+          "levelCode": "gold_medal",
+          "newApp": false,
+          "official": false,
+          "sales": 2499584,
+          "score": "4.42",
+          "shopBundle": true,
+          "shopBundleAI": true,
+          "supportChannel": [
+            "douyin",
+            "pinduoduo",
+            "thyny",
+            "kuaishou",
+            "xiaohongshu",
+            "youzan",
+            "weixin",
+            "tm",
+            "jingdong"
+          ],
+          "supportCloudWarehouseChannels": [
+            "thyny",
+            "douyin",
+            "kuaishou",
+            "xiaohongshu",
+            "pinduoduo",
+            "jingdong",
+            "weixin"
+          ],
+          "toolExpired": true
+        },
+        {
+          "appKey": "1982354",
+          "appName": "抖掌柜分销",
+          "extendInfo": {
+            "shopBundle": "true",
+            "DistributionAiRights": "true",
+            "shopBundleAI": "true",
+            "dingTalkQRCode": "https://img.alicdn.com/imgextra/i2/O1CN01c3WQ7d1zAkSlmNNFv_!!6000000006674-2-tps-215-215.png",
+            "dingTalkLink": "https://qr.dingtalk.com/action/joingroup?code=v1,k1,K8hvTGkyvprgJ/CJRJebZk72Ajnwhj91/iNiKv7fyhluRVJIwrSsXmL8oFqU5ajJ&_dt_no_comment=1&origin=11"
+          },
+          "icon": "//cbu01.alicdn.com/img/ibank/O1CN01iQuVTV1Bs2y9mSsam_!!0-0-cib.jpg",
+          "introduction": "1688商品一键搬运到你的店铺，一键下单，采用官方接口支持密文全自动下单、自动售后、多店铺管理，物流同步、自动发货、利润统计等，彻底解放双手，无货源商家的首选工具！",
+          "levelCode": "gold_medal",
+          "newApp": false,
+          "official": false,
+          "sales": 362055,
+          "score": "4.85",
+          "shopBundle": true,
+          "shopBundleAI": true,
+          "supportChannel": [
+            "douyin"
+          ],
+          "supportCloudWarehouseChannels": [
+            "douyin"
+          ],
+          "toolExpired": true
+        },
+        {
+          "appKey": "9018264",
+          "appName": "逸淘分销铺货",
+          "extendInfo": {
+            "supportHitLab": "thyny,douyin",
+            "shopBundle": "true",
+            "DistributionAiRights": "true",
+            "shopBundleAI": "true",
+            "dingTalkQRCode": "https://img.alicdn.com/imgextra/i4/O1CN010kGRzf1PegAREwbSc_!!6000000001866-2-tps-216-216.png",
+            "dingTalkLink": "https://qr.dingtalk.com/action/joingroup?code=v1,k1,XDu3HgblVQarhs7PbJFYjvAZgpSQ6RogiG8x6Arun3K9AN2XwsPGIg==&_dt_no_comment=1&origin=11"
+          },
+          "helpUrl": "https://peixun.1688.com/space/l2Amo48BwAwpDGdb/detail/93NwLYZXWygl1zddcEYLOp1nJkyEqBQm",
+          "icon": "https://cbu01.alicdn.com/img/ibank/O1CN01qNvHKO1Bs2s4zV4Re_!!0-0-cib.jpg",
+          "introduction": "AI选品铺货代发利润+批量修改，多店管理一站搞定！支持全平台店铺，从采购、发货、售后、退货云仓到利润核算全自动化，还能批量修改、节省上货时间，搭配小白专属指导，轻松做好精细化多店运营。",
+          "levelCode": "gold_medal",
+          "newApp": false,
+          "official": false,
+          "sales": 8428803,
+          "score": "4.94",
+          "shopBundle": true,
+          "shopBundleAI": true,
+          "supportChannel": [
+            "thyny",
+            "douyin",
+            "tm",
+            "pinduoduo",
+            "xiaohongshu",
+            "weixin",
+            "kuaishou",
+            "jingdong"
+          ],
+          "supportCloudWarehouseChannels": [
+            "thyny",
+            "douyin",
+            "kuaishou",
+            "xiaohongshu",
+            "pinduoduo",
+            "weixin"
+          ],
+          "toolExpired": true
+        },
+        {
+          "appKey": "6541416",
+          "appName": "代发助手王",
+          "extendInfo": {
+            "shopBundle": "true",
+            "DistributionAiRights": "true",
+            "shopBundleAI": "true",
+            "dingTalkQRCode": "https://img.alicdn.com/imgextra/i1/O1CN01eynDiu28DndGXv2Kt_!!6000000007899-2-tps-230-230.png",
+            "dingTalkLink": "https://qr.dingtalk.com/action/joingroup?code=v1,k1,SopzxiQXqymCWOehrEu8zhpqwssdlZBx1X037Kqz8jO9AN2XwsPGIg==&_dt_no_comment=1&origin=11"
+          },
+          "helpUrl": "https://peixun.1688.com/space/l2Amo48BwAwpDGdb/detail/EpGBa2Lm8azvXyrrSlv4YM4YWgN7R35y",
+          "icon": "https://cbu01.alicdn.com/img/ibank/O1CN01z7pBJA1Bs2pbE2vzU_!!0-0-cib.jpg",
+          "introduction": "[免费试用]全自动铺货下单发货，店群必备帮助无货源商家将1688商品铺货到淘宝/天猫/拼多多/抖店/小红书/快手/微信小店/微信小商店/淘特/微店/快团团/有赞等店铺，订单自动回流采购、自动发货物流同步，自动售后，库存实时同步，一站式解决您从铺货到发货的全部问题！",
+          "levelCode": "gold_medal",
+          "newApp": false,
+          "official": false,
+          "sales": 7223373,
+          "score": "4.87",
+          "shopBundle": true,
+          "shopBundleAI": true,
+          "supportChannel": [
+            "pinduoduo",
+            "thyny",
+            "douyin",
+            "xiaohongshu",
+            "tm",
+            "weixin",
+            "kuaituantuan",
+            "youzan",
+            "weidian",
+            "taote",
+            "weixinxiaodian",
+            "kuaishou"
+          ],
+          "supportCloudWarehouseChannels": [
+            "thyny",
+            "douyin",
+            "kuaishou",
+            "xiaohongshu",
+            "pinduoduo",
+            "weixin"
+          ],
+          "toolExpired": true
+        },
+        {
+          "appKey": "2839818",
+          "appName": "1688官方铺淘",
+          "extendInfo": {
+            "shopBundle": "true",
+            "DistributionAiRights": "true",
+            "shopBundleAI": "true",
+            "dingTalkQRCode": "https://img.alicdn.com/imgextra/i4/O1CN0116w6uR1F81m2hpW4s_!!6000000000441-2-tps-220-220.png",
+            "dingTalkLink": "https://qr.dingtalk.com/action/joingroup?code=v1,k1,pevIHPPY1lgSBJrZ5uOjW+amqknUDdC5c6ZvsgPu7sC9AN2XwsPGIg==&_dt_no_comment=1&origin=11"
+          },
+          "helpUrl": "https://peixun.1688.com/space/l2Amo48BwAwpDGdb/detail/ZgpG2NdyVXrO4gddug3Dglmp8MwvDqPk",
+          "icon": "https://cbu01.alicdn.com/img/ibank/O1CN01L2iIax1Bs33GrPF1j_!!0-0-cib.jpg",
+          "introduction": "官方推荐！铺淘、铺小红书免费！自动同步退货地址。可将1688商品一键批量铺到淘宝、抖音、小红书、微信等主流下游平台，支持自动同步库存、自动下单、自动发货、自动售后等全链路铺货分销功能。",
+          "levelCode": "gold_medal",
+          "newApp": false,
+          "official": false,
+          "sales": 3876699,
+          "score": "4.5",
+          "shopBundle": true,
+          "shopBundleAI": true,
+          "supportChannel": [
+            "thyny",
+            "douyin",
+            "xiaohongshu"
+          ],
+          "supportCloudWarehouseChannels": [
+            "thyny",
+            "douyin",
+            "xiaohongshu"
+          ],
+          "toolExpired": true
+        },
+        {
+          "appKey": "9631867",
+          "appName": "智淘分销",
+          "extendInfo": {
+            "shopBundle": "true",
+            "DistributionAiRights": "true",
+            "shopBundleAI": "true",
+            "dingTalkQRCode": "https://img.alicdn.com/imgextra/i1/O1CN01BGe25G1t9w3RCD6G8_!!6000000005860-2-tps-217-217.png",
+            "dingTalkLink": "https://qr.dingtalk.com/action/joingroup?code=v1,k1,si10G0Di0pwVnHM/XM9jueAbIws7OuAP1X037Kqz8jO9AN2XwsPGIg==&_dt_no_comment=1&origin=11"
+          },
+          "helpUrl": "https://peixun.1688.com/space/l2Amo48BwAwpDGdb/detail/Obva6QBXJw9l1Oppu49X0rgpWn4qY5Pr",
+          "icon": "https://cbu01.alicdn.com/img/ibank/O1CN01P6wJwb1Bs2olEyhmz_!!0-0-cib.jpg",
+          "introduction": "分销卖家必备工具，铺货采购全流程自动化【智淘分销】一键铺货，自动代发！0成本，不耗时！工具可一键将1688商品搬运到淘宝、拼多多、抖店、小红书、快手等店铺，用户下单后工具可自动回流采购订单，自动付款，自动发货，自动售后，一站式解决您从铺货到发货的全部问题！让你成为甩手掌柜，轻轻松松挣钱！",
+          "levelCode": "gold_medal",
+          "newApp": false,
+          "official": false,
+          "sales": 786789,
+          "score": "4.79",
+          "shopBundle": true,
+          "shopBundleAI": true,
+          "supportChannel": [
+            "thyny",
+            "pinduoduo",
+            "douyin",
+            "xiaohongshu",
+            "kuaishou",
+            "tm"
+          ],
+          "supportCloudWarehouseChannels": [
+            "thyny",
+            "douyin",
+            "kuaishou",
+            "xiaohongshu",
+            "pinduoduo"
+          ],
+          "toolExpired": true
+        },
+        {
+          "appKey": "9943069",
+          "appName": "店长铺货",
+          "extendInfo": {
+            "shopBundle": "true",
+            "DistributionAiRights": "true",
+            "shopBundleAI": "true",
+            "dingTalkQRCode": "https://img.alicdn.com/imgextra/i3/O1CN01Mw8VSE23PBP0qxHmE_!!6000000007247-2-tps-307-283.png",
+            "dingTalkLink": "https://qr.dingtalk.com/action/joingroup?code=v1,k1,cul5S7ZtgkfGABX8fce6rGlUSmEaKybDjrFgV7viKixuRVJIwrSsXmL8oFqU5ajJ&_dt_no_comment=1&origin=11"
+          },
+          "helpUrl": "https://peixun.1688.com/space/l2Amo48BwAwpDGdb/detail/a9E05BDRVQ6LoGYYsNqLALzdJ63zgkYA",
+          "icon": "https://cbu01.alicdn.com/img/ibank/O1CN01MTvpJm1Bs2jKASZir_!!0-0-cib.jpg",
+          "introduction": "【无货源0成本一件代发】支持拼多多、淘宝、天猫、淘特、抖音、快手等多平台店铺一键铺货、批量下单，店群商家经营神器：精选货源、链接上货、铺货单铺货、多店铺管理、以图搜款、已有商品关联货源（支持套装、赠品、拍一发几）、批量采购、自动发货、导出发货信息（拼多多）、同步物流信息、代发利润统计等数十个功能。",
+          "levelCode": "silver_medal",
+          "newApp": false,
+          "official": false,
+          "sales": 2375531,
+          "score": "4.95",
+          "shopBundle": true,
+          "shopBundleAI": true,
+          "supportChannel": [
+            "thyny",
+            "douyin",
+            "pinduoduo",
+            "tm",
+            "kuaishou"
+          ],
+          "supportCloudWarehouseChannels": [
+            "thyny",
+            "douyin",
+            "kuaishou",
+            "pinduoduo"
+          ],
+          "toolExpired": true
+        },
+        {
+          "appKey": "8884967",
+          "appName": "自动分销",
+          "extendInfo": {
+            "shopBundle": "true",
+            "DistributionAiRights": "true",
+            "shopBundleAI": "true",
+            "dingTalkQRCode": "https://img.alicdn.com/imgextra/i2/O1CN01PAS7DO1vyQxJ8y9Vn_!!6000000006241-2-tps-226-226.png",
+            "dingTalkLink": "https://qr.dingtalk.com/action/joingroup?code=v1,k1,yszrofnmjuUdu6/0hJySQHaIF57h23L51X037Kqz8jO9AN2XwsPGIg==&_dt_no_comment=1&origin=11"
+          },
+          "helpUrl": "https://peixun.1688.com/space/l2Amo48BwAwpDGdb/detail/Obva6QBXJw9l1Oppu49X9LxzWn4qY5Pr",
+          "icon": "https://cbu01.alicdn.com/img/ibank/O1CN019oWell1Bs2h4eL9YG_!!0-0-cib.jpg",
+          "introduction": "销量领先，AI 赋能多渠道铺货，增曝光提效率。融合 AI 技术，集成 AI 视频生成、一键白底图、小红书笔记创作、主图换背景等功能，高效提升商品曝光与引流效果。支持拼多多/小红书/抖音等多主流平台一键铺货，提供订单实时同步、自动采购、关联商品、售后处理及订单解密等全链路服务，助力各类商家高效经营！",
+          "levelCode": "silver_medal",
+          "newApp": false,
+          "official": false,
+          "sales": 9711663,
+          "score": "4.88",
+          "shopBundle": true,
+          "shopBundleAI": true,
+          "supportChannel": [
+            "pinduoduo",
+            "douyin",
+            "thyny",
+            "kuaishou",
+            "kuaituantuan",
+            "xiaohongshu",
+            "weixin",
+            "weidian",
+            "taote",
+            "weixinxiaodian",
+            "youzan",
+            "xianyu",
+            "jingdong",
+            "ele",
+            "tm"
+          ],
+          "supportCloudWarehouseChannels": [
+            "thyny",
+            "douyin",
+            "kuaishou",
+            "xiaohongshu",
+            "pinduoduo"
+          ],
+          "toolExpired": true
+        },
+        {
+          "appKey": "8926777",
+          "appName": "顶卖分销",
+          "extendInfo": {
+            "shopBundle": "true",
+            "DistributionAiRights": "true",
+            "shopBundleAI": "true",
+            "dingTalkQRCode": "https://img.alicdn.com/imgextra/i4/O1CN01khgi9U1VD60spTmG7_!!6000000002618-2-tps-365-370.png",
+            "dingTalkLink": "https://qr.dingtalk.com/action/joingroup?code=v1,k1,oBP5cqdC0tv4eznUFk0YYGlUSmEaKybDzsDCNIkiwRluRVJIwrSsXmL8oFqU5ajJ&_dt_no_comment=1&origin=11"
+          },
+          "helpUrl": "https://peixun.1688.com/space/l2Amo48BwAwpDGdb/detail/14lgGw3P8vvl1PZZcG17YZe085daZ90D",
+          "icon": "//cbu01.alicdn.com/img/ibank/O1CN01zsq5FO1Bs2r4iG8iC_!!0-0-cib.jpg",
+          "introduction": "抖店智能店长_开店必备，一键批量铺货下单",
+          "levelCode": "silver_medal",
+          "newApp": false,
+          "official": false,
+          "sales": 475391,
+          "score": "4.41",
+          "shopBundle": true,
+          "shopBundleAI": true,
+          "supportChannel": [
+            "douyin",
+            "kuaishou",
+            "thyny",
+            "xiaohongshu",
+            "jingdong",
+            "weixin",
+            "pinduoduo"
+          ],
+          "supportCloudWarehouseChannels": [
+            "douyin",
+            "jingdong"
+          ],
+          "toolExpired": true
+        },
+        {
+          "appKey": "6887888",
+          "appName": "晓风分销",
+          "extendInfo": {
+            "shopBundle": "true",
+            "DistributionAiRights": "true",
+            "shopBundleAI": "true",
+            "dingTalkQRCode": "https://img.alicdn.com/imgextra/i2/O1CN01wmr8su1NSC8kAnRot_!!6000000001568-2-tps-216-216.png",
+            "dingTalkLink": "https://qr.dingtalk.com/action/joingroup?code=v1,k1,PZAmajcUgzUpr/3QQfVAqORuOt8Ht36J1X037Kqz8jO9AN2XwsPGIg==&_dt_no_comment=1&origin=11"
+          },
+          "helpUrl": "https://peixun.1688.com/space/l2Amo48BwAwpDGdb/detail/ZX6GRezwJl7DbLkkHkPGq17XVdqbropQ",
+          "icon": "//cbu01.alicdn.com/img/ibank/O1CN01ylgToO1Bs2s5plIGe_!!0-0-cib.jpg",
+          "introduction": "【无货源商家必备】1688商品一键铺货至抖音、快手、拼多多、小红书、等店铺，工具可实现订单自动回流、批量铺货、批量采购、商品关联、搬运配置、自动铺货等功能，一站式解决从铺货到发货的全部问题。",
+          "levelCode": "silver_medal",
+          "newApp": false,
+          "official": false,
+          "sales": 668554,
+          "score": "4.7",
+          "shopBundle": true,
+          "shopBundleAI": true,
+          "supportChannel": [
+            "douyin",
+            "pinduoduo",
+            "kuaishou"
+          ],
+          "supportCloudWarehouseChannels": [],
+          "toolExpired": true
+        },
+        {
+          "appKey": "8076003",
+          "appName": "铺货代发",
+          "extendInfo": {
+            "shopBundle": "true",
+            "shopBundleAI": "true",
+            "dingTalkQRCode": "https://img.alicdn.com/imgextra/i2/O1CN01sC0uaM1DFhAmzgCKv_!!6000000000187-2-tps-217-217.png",
+            "dingTalkLink": "https://qr.dingtalk.com/action/joingroup?code=v1,k1,qeTpoNuz4mEZF0IN0Y9/AYqqVZMB0dp01X037Kqz8jO9AN2XwsPGIg==&_dt_no_comment=1&origin=11"
+          },
+          "helpUrl": "https://peixun.1688.com/space/l2Amo48BwAwpDGdb/detail/AR4GpnMqJzML1lddt0XY4xb5VKe0xjE3",
+          "icon": "https://cbu01.alicdn.com/img/ibank/O1CN01rjWPlL1Bs2jyLmGdJ_!!0-0-cib.jpg",
+          "introduction": "【无货源0成本一件铺货代拍订单】1688货源商品一键铺货到下游抖音、快手、拼多多、淘宝、小红书等平台店铺，无货源一件代发神器。同步订单，批量生成采购订单、批量付款，供应商发货后自动发货抖音、快手、拼多多店铺订单，并同步物流信息",
+          "levelCode": "silver_medal",
+          "newApp": false,
+          "official": false,
+          "sales": 909030,
+          "score": "4.45",
+          "shopBundle": true,
+          "shopBundleAI": true,
+          "supportChannel": [
+            "douyin",
+            "pinduoduo",
+            "kuaishou",
+            "thyny",
+            "xiaohongshu",
+            "youzan",
+            "weixin",
+            "kuaituantuan",
+            "taote",
+            "weimeng"
+          ],
+          "supportCloudWarehouseChannels": [
+            "douyin"
+          ],
+          "toolExpired": true
+        },
+        {
+          "appKey": "7273770",
+          "appName": "甩手易分销",
+          "extendInfo": {
+            "shopBundle": "true",
+            "shopBundleAI": "true",
+            "dingTalkQRCode": "https://img.alicdn.com/imgextra/i2/O1CN01cQR4tf1Vtgqe4fK3k_!!6000000002711-2-tps-294-278.png",
+            "dingTalkLink": "https://qr.dingtalk.com/action/joingroup?code=v1,k1,RKzdAy+YQFEPeOTKcjy6l2lUSmEaKybDMYsxjYh9q0GdR7ksupjDEA==&_dt_no_comment=1&origin=11"
+          },
+          "icon": "https://cbu01.alicdn.com/img/ibank/O1CN01qxhnUS1Bs2jjHUfCS_!!0-0-cib.jpg",
+          "introduction": "一站式解决多平台铺货，一件代发全流程！支持一键铺货、商品管理、订单回流采购、批量发货！支持复制商品上货到淘宝、拼多多、抖音、快手等店铺，支持将下游平台订单回流采购，提升工作效率，让开店变得轻松愉快！",
+          "levelCode": "silver_medal",
+          "newApp": false,
+          "official": false,
+          "sales": 387474,
+          "score": "4.25",
+          "shopBundle": true,
+          "shopBundleAI": true,
+          "supportChannel": [
+            "pinduoduo",
+            "douyin",
+            "kuaishou",
+            "xiaohongshu",
+            "weidian",
+            "weixin"
+          ],
+          "supportCloudWarehouseChannels": [
+            "douyin"
+          ],
+          "toolExpired": true
+        },
+        {
+          "appKey": "8312892",
+          "appName": "无忧分销王",
+          "extendInfo": {
+            "shopBundle": "true",
+            "shopBundleAI": "true",
+            "dingTalkQRCode": "https://img.alicdn.com/imgextra/i4/O1CN01xoeq8O1GXxp8FdkSm_!!6000000000633-2-tps-303-287.png",
+            "dingTalkLink": "https://qr.dingtalk.com/action/joingroup?code=v1,k1,dfnX6UhaGYCDMQGlhDI6Z2lUSmEaKybDbmsao3cYwGpuRVJIwrSsXmL8oFqU5ajJ&_dt_no_comment=1&origin=11"
+          },
+          "helpUrl": "https://peixun.1688.com/space/l2Amo48BwAwpDGdb/detail/a9E05BDRVQ6LoGYYsNqRXPl4J63zgkYA",
+          "icon": "//cbu01.alicdn.com/img/ibank/O1CN01t4VlAt1Bs2qXjQ3l6_!!0-0-cib.jpg",
+          "introduction": "一键铺货到各分销店铺，自动采购、订单回流、自动发货、自动售后等功能，无货源商家经营店铺超好用的工具",
+          "levelCode": "silver_medal",
+          "newApp": false,
+          "official": false,
+          "sales": 222105,
+          "score": "4.53",
+          "shopBundle": true,
+          "shopBundleAI": true,
+          "supportChannel": [
+            "douyin",
+            "duxiaodian",
+            "ele",
+            "jingdong",
+            "kuaishou",
+            "kuaituantuan",
+            "pinduoduo",
+            "suning",
+            "weidian",
+            "weimeng",
+            "weixin",
+            "xiaohongshu",
+            "youzan"
+          ],
+          "supportCloudWarehouseChannels": [
+            "thyny",
+            "douyin",
+            "xiaohongshu"
+          ],
+          "toolExpired": true
+        },
+        {
+          "appKey": "1348761",
+          "appName": "抖大侠分销",
+          "extendInfo": {},
+          "icon": "//cbu01.alicdn.com/img/ibank/O1CN01ADJ7x01NgOPFU1iyy_!!6000000001599-0-cib.jpg",
+          "introduction": "抖大侠分销是一款专业的1688分销代发工具。支持多店管理，实现自动拍单、自动售后，支持密文下单，利润统计，全面提升效率，彻底解放双手！物流自动同步，完美解决代发采购！",
+          "levelCode": "no_medal",
+          "newApp": false,
+          "official": false,
+          "sales": 2226,
+          "score": "5.0",
+          "shopBundle": false,
+          "shopBundleAI": false,
+          "supportChannel": [
+            "douyin"
+          ],
+          "supportCloudWarehouseChannels": [
+            "douyin"
+          ],
+          "toolExpired": true
+        },
+        {
+          "appKey": "7385058",
+          "appName": "大泽云铺货",
+          "extendInfo": {
+            "shopBundle": "true",
+            "shopBundleAI": "true",
+            "dingTalkQRCode": "https://img.alicdn.com/imgextra/i4/O1CN01mRhgUT1y5QEghxgJy_!!6000000006527-2-tps-384-283.png",
+            "dingTalkLink": "https://qr.dingtalk.com/action/joingroup?code=v1,k1,WH+bc/tJoMcQrYJoGjAvA2lUSmEaKybD9Y8rOWp5oDRuRVJIwrSsXmL8oFqU5ajJ&_dt_no_comment=1&origin=11"
+          },
+          "icon": "https://cbu01.alicdn.com/img/ibank/O1CN01xPHcrs1Bs2rZUegQ0_!!0-0-cib.jpg",
+          "introduction": "【助力无货源】大泽云铺货支持将1688商品批量铺货到抖音/拼多多/快手等店铺，拥有关联货源、库存同步、多店管理等功能；可实现订单自动回流采购、自动发货物流同步、自动售后、告别手动发货。一站式解决您从铺货到发货的全部问题，值得信赖与拥有！",
+          "levelCode": "no_medal",
+          "newApp": false,
+          "official": false,
+          "sales": 101527,
+          "score": "4.74",
+          "shopBundle": true,
+          "shopBundleAI": true,
+          "supportChannel": [
+            "pinduoduo",
+            "douyin",
+            "kuaishou"
+          ],
+          "supportCloudWarehouseChannels": [],
+          "toolExpired": true
+        },
+        {
+          "appKey": "2762208",
+          "appName": "麦爆了分销",
+          "extendInfo": {
+            "shopBundle": "true",
+            "shopBundleAI": "true",
+            "dingTalkQRCode": "https://img.alicdn.com/imgextra/i2/O1CN01OHNgvp20hYRtZz0uU_!!6000000006881-2-tps-213-213.png",
+            "dingTalkLink": "https://qr.dingtalk.com/action/joingroup?code=v1,k1,qMEzNE7lfkxFfEfMPBhFmU72Ajnwhj91DynSy0f2l25uRVJIwrSsXmL8oFqU5ajJ&_dt_no_comment=1&origin=11"
+          },
+          "icon": "https://cbu01.alicdn.com/img/ibank/O1CN01MTn2qx1Hpegaora78_!!6000000000807-0-cib.jpg",
+          "introduction": "【无货源电商必备】将1688商品一键铺货到抖店等其他平台的店铺中、工具可实现订单自动回流、批量采购、物流自动同步、关联商品、批量付款、自动发货、自动售后、多店管理等功能，一站式解决从铺货到发货的全部问题，开店轻松便捷。\n",
+          "levelCode": "no_medal",
+          "newApp": false,
+          "official": false,
+          "sales": 15960,
+          "score": "4.0",
+          "shopBundle": true,
+          "shopBundleAI": true,
+          "supportChannel": [
+            "douyin"
+          ],
+          "supportCloudWarehouseChannels": [],
+          "toolExpired": true
+        },
+        {
+          "appKey": "7050404",
+          "appName": "智汇分销",
+          "extendInfo": {
+            "shopBundle": "true",
+            "shopBundleAI": "true",
+            "dingTalkQRCode": "https://img.alicdn.com/imgextra/i4/O1CN01MnXRK1240HU0yoV5L_!!6000000007328-2-tps-356-350.png",
+            "dingTalkLink": "https://qr.dingtalk.com/action/joingroup?code=v1,k1,8Hd5tgb+cfaVvPLPNNwFxmlUSmEaKybD/BZ+9VYBzi5uRVJIwrSsXmL8oFqU5ajJ&_dt_no_comment=1&origin=11"
+          },
+          "icon": "//cbu01.alicdn.com/img/ibank/O1CN01mQBS871Bs32rjcAvT_!!0-0-cib.jpg",
+          "introduction": "智汇分销铺货支持将1688商品一键铺货到淘宝、抖店、等电商平台的商家店铺、自动发货、自动售后、多平台多店管理等功能，一站式解决从铺货到发货的全部问题。",
+          "levelCode": "silver_medal",
+          "newApp": false,
+          "official": false,
+          "sales": 17995,
+          "score": "5.0",
+          "shopBundle": true,
+          "shopBundleAI": true,
+          "supportChannel": [
+            "thyny",
+            "douyin"
+          ],
+          "supportCloudWarehouseChannels": [
+            "thyny",
+            "douyin"
+          ],
+          "toolExpired": true
+        },
+        {
+          "appKey": "7405996",
+          "appName": "百客分销铺货",
+          "extendInfo": {
+            "shopBundleAI": "true"
+          },
+          "icon": "//cbu01.alicdn.com/img/ibank/O1CN01h0Twd71JXuapipKVq_!!6000000001039-0-cib.jpg",
+          "introduction": "支持从货源平台一键铺货商品到多平台，批量上架商品，店铺商品管理，让开店更简单",
+          "levelCode": "no_medal",
+          "newApp": false,
+          "official": false,
+          "sales": 3634,
+          "score": "5.0",
+          "shopBundle": false,
+          "shopBundleAI": true,
+          "supportChannel": [
+            "douyin"
+          ],
+          "supportCloudWarehouseChannels": [],
+          "toolExpired": true
+        },
+        {
+          "appKey": "9310868",
+          "appName": "掌中宝分销",
+          "extendInfo": {
+            "shopBundle": "true",
+            "shopBundleAI": "true",
+            "dingTalkQRCode": "https://img.alicdn.com/imgextra/i1/O1CN01RHdaTR1vfeiUZb9CK_!!6000000006200-2-tps-221-221.png",
+            "dingTalkLink": "https://qr.dingtalk.com/action/joingroup?code=v1,k1,2/FYudvXssOEEsYH1FXnCm7g+eHosCGO1X037Kqz8jO9AN2XwsPGIg==&_dt_no_comment=1&origin=11"
+          },
+          "icon": "https://cbu01.alicdn.com/img/ibank/O1CN01SORN8i1c0SLjB8Hw3_!!6000000003538-0-cib.jpg",
+          "introduction": "铺货工具，铺货采购，铺货代发，无贷源一键采购，拍单软件，采购下单，下单工具，一键铺货，订单回流",
+          "levelCode": "no_medal",
+          "newApp": false,
+          "official": false,
+          "sales": 22203,
+          "score": "4.47",
+          "shopBundle": true,
+          "shopBundleAI": true,
+          "supportCloudWarehouseChannels": [],
+          "toolExpired": true
+        },
+        {
+          "appKey": "6221795",
+          "appName": "尘牛分销",
+          "extendInfo": {},
+          "icon": "//cbu01.alicdn.com/img/ibank/O1CN01i87L951Bs31ahhvXj_!!0-0-cib.jpg",
+          "introduction": "一站式解决多平台铺货。1688货源一键铺货到拼多多、抖店、快手、小红书等店铺分销，商品关联1688货源商品。实现多店铺订单管理，订单自动回流，自动铺货、自动采购、自动发货、自动售后、双端使用。",
+          "official": false,
+          "sales": 6233,
+          "score": "5.0",
+          "shopBundle": false,
+          "shopBundleAI": false,
+          "supportChannel": [
+            "pinduoduo"
+          ],
+          "supportCloudWarehouseChannels": [],
+          "toolExpired": true
+        },
+        {
+          "appKey": "3725317",
+          "appName": "秒搞分销",
+          "extendInfo": {
+            "shopBundleAI": "true",
+            "dingTalkQRCode": "https://img.alicdn.com/imgextra/i3/O1CN01FOzUXX1ujwoj8gSYZ_!!6000000006074-2-tps-344-290.png",
+            "dingTalkLink": "https://qr.dingtalk.com/action/joingroup?code=v1,k1,1g8aoqPy20fRRZrKRUK2gGlUSmEaKybDtN5wgjxn3oduRVJIwrSsXmL8oFqU5ajJ&_dt_no_comment=1&origin=11"
+          },
+          "icon": "//cbu01.alicdn.com/img/ibank/O1CN01ZzK1F81Bs33A8XiDB_!!0-0-cib.jpg",
+          "introduction": "支持链接铺货、批量搬家上货、实时同步库存，商品管理随心编辑修改。全方位提升店铺竞争力，助您轻松开启电商成功之路。",
+          "levelCode": "no_medal",
+          "newApp": false,
+          "official": false,
+          "sales": 731,
+          "score": "0.0",
+          "shopBundle": false,
+          "shopBundleAI": true,
+          "supportChannel": [
+            "douyin"
+          ],
+          "supportCloudWarehouseChannels": [],
+          "toolExpired": true
+        },
+        {
+          "appKey": "9808423",
+          "appName": "微购相册铺货",
+          "extendInfo": {},
+          "icon": "https://cbu01.alicdn.com/img/ibank/O1CN01WBUqGh1oxKgRNqOnF_!!6000000005291-0-cib.jpg",
+          "introduction": "帮助用户铺货到微购相册（原微商相册）。",
+          "levelCode": "no_medal",
+          "newApp": false,
+          "official": false,
+          "sales": 11757,
+          "score": "5.0",
+          "shopBundle": false,
+          "shopBundleAI": false,
+          "supportChannel": [
+            "wgoo"
+          ],
+          "supportCloudWarehouseChannels": [],
+          "toolExpired": true
+        },
+        {
+          "appKey": "7968639",
+          "appName": "马上分销",
+          "extendInfo": {
+            "shopBundle": "true",
+            "shopBundleAI": "true",
+            "dingTalkQRCode": "https://img.alicdn.com/imgextra/i4/O1CN01bR1PJQ1JBTDdbQw7N_!!6000000000990-2-tps-304-284.png",
+            "dingTalkLink": "https://qr.dingtalk.com/action/joingroup?code=v1,k1,3hVzxWv6WtQVSQpgAunvn2lUSmEaKybDT1yGQNf16axuRVJIwrSsXmL8oFqU5ajJ&_dt_no_comment=1&origin=11"
+          },
+          "icon": "//cbu01.alicdn.com/img/ibank/O1CN01ceQuAZ1Bs31haAZO8_!!0-0-cib.jpg",
+          "introduction": "马上分销支持将1688商品快速铺货到京东等店铺，支持关联货源，库存同步，多店管理，自动发货，自动售后等功能，可实现订单自动回流后一键采购，物流信息同步。一站式解决您从铺货到发货的问题，一件代发好帮手！",
+          "levelCode": "no_medal",
+          "newApp": false,
+          "official": false,
+          "sales": 18108,
+          "score": "4.99",
+          "shopBundle": true,
+          "shopBundleAI": true,
+          "supportChannel": [
+            "jingdong"
+          ],
+          "supportCloudWarehouseChannels": [],
+          "toolExpired": true
+        },
+        {
+          "appKey": "4832199",
+          "appName": "水熊分销",
+          "extendInfo": {
+            "shopBundleAI": "true",
+            "dingTalkQRCode": "https://img.alicdn.com/imgextra/i4/O1CN01hdm2Ju27Ri3cg9lBh_!!6000000007794-2-tps-261-256.png",
+            "dingTalkLink": "https://qr.dingtalk.com/action/joingroup?code=v1,k1,Fn2hXyn89HnQmqN8IRw5Nd7rMUxrMJbwICUTOY03bdedR7ksupjDEA==&_dt_no_comment=1&origin=11"
+          },
+          "icon": "//cbu01.alicdn.com/img/ibank/O1CN01bUJG4k1Bs2mKoz278_!!0-0-cib.jpg",
+          "introduction": "无货源一键代发开店，1688铺货到多拼多多店铺分销，拼多多店铺订单回流1688，自动铺货、批量采购、自动发货、多店统管、多端使用",
+          "official": false,
+          "sales": 9054,
+          "score": "4.2",
+          "shopBundle": false,
+          "shopBundleAI": true,
+          "supportChannel": [
+            "pinduoduo",
+            "douyin",
+            "weixin",
+            "kuaishou",
+            "xiaohongshu",
+            "thyny"
+          ],
+          "supportCloudWarehouseChannels": [],
+          "toolExpired": true
+        },
+        {
+          "appKey": "5836391",
+          "appName": "速当家分销",
+          "extendInfo": {
+            "shopBundle": "true",
+            "shopBundleAI": "true",
+            "dingTalkQRCode": "https://img.alicdn.com/imgextra/i2/O1CN01xbQZKN21v7nCBc13B_!!6000000007046-2-tps-366-361.png",
+            "dingTalkLink": "https://qr.dingtalk.com/action/joingroup?code=v1,k1,/ajg/e5KeRgbEjJheSE9z2lUSmEaKybDQw1YAFPdzbduRVJIwrSsXmL8oFqU5ajJ&_dt_no_comment=1&origin=11"
+          },
+          "icon": "//cbu01.alicdn.com/img/ibank/O1CN01slgCCu1Bs2qC93oxy_!!0-0-cib.jpg",
+          "introduction": "支持分销铺货到电商平台，支持在线下单和订单自动回流",
+          "levelCode": "silver_medal",
+          "newApp": false,
+          "official": false,
+          "sales": 223587,
+          "score": "4.77",
+          "shopBundle": true,
+          "shopBundleAI": true,
+          "supportChannel": [
+            "jingdong",
+            "douyin",
+            "xiaohongshu"
+          ],
+          "supportCloudWarehouseChannels": [
+            "douyin",
+            "jingdong"
+          ],
+          "toolExpired": true
+        },
+        {
+          "appKey": "7262529",
+          "appName": "旺分销铺货",
+          "extendInfo": {
+            "shopBundle": "true",
+            "DistributionAiRights": "true",
+            "shopBundleAI": "true",
+            "dingTalkQRCode": "https://img.alicdn.com/imgextra/i1/O1CN0115GYlT1MXrQe3Db10_!!6000000001445-2-tps-323-297.png",
+            "dingTalkLink": "https://qr.dingtalk.com/action/joingroup?code=v1,k1,lgJCTR0IEhiNibTPpo0Ir2lUSmEaKybDdAl28LpTIutuRVJIwrSsXmL8oFqU5ajJ&_dt_no_comment=1&origin=11"
+          },
+          "icon": "//cbu01.alicdn.com/img/ibank/O1CN01cfmtcT1Bs2vzJjkiQ_!!0-0-cib.jpg",
+          "introduction": "旺分销铺货工具, 一键采购，铺货代发，无贷源-键采购，拍单软件，采购下单，下单工具，批量发货，一键铺货，订单回流，自动售后，批量采购，自动发货。",
+          "levelCode": "silver_medal",
+          "newApp": false,
+          "official": false,
+          "sales": 9472,
+          "score": "4.67",
+          "shopBundle": true,
+          "shopBundleAI": true,
+          "supportChannel": [
+            "kuaishou",
+            "pinduoduo",
+            "xiaohongshu",
+            "thyny"
+          ],
+          "supportCloudWarehouseChannels": [],
+          "toolExpired": true
+        }
+      ],
+      "recentlyDistributeShops": {
+        "shop": [],
+        "shopCount": 0
+      }
+    },
+    "errorCode": "0"
+  },
+  "ret": [
+    "SUCCESS::调用成功"
+  ],
+  "traceId": "213e027517737742678503970e1ba1",
+  "v": "1.0"
+}

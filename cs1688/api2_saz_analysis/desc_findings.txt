@@ -1,0 +1,37 @@
+﻿描述相关请求数: 72
+002 GET https://detail.1688.com/offer/603250434320.html?src=zhanwai&pid=301012_0000&ptid=&exp=fx%3AB%3Benquiry%3AB%3BqueryMo
+003 CONNECT detail.1688.com:443 HTTP/1.1
+010 POST https://arms-retcode.aliyuncs.com/r.png?t=health&times=1&page=detail.1688.com%2Foffer%2F**.html&tag=&release=&envir
+011 POST https://arms-retcode.aliyuncs.com/r.png?t=api&times=1&page=detail.1688.com%2Foffer%2F**.html&tag=&release=&environm
+012 GET https://gm.mmstat.com/taobaolive.videox.expose?gmkey=EXP&gokey=app%3Dtbvideo%26media_id%3D425075331199%26ext%3Dmp4%2
+013 GET https://gm.mmstat.com/taobaolive.videox.playtime?gmkey=OTHER&gokey=app%3Dtbvideo%26media_id%3D425075331199%26ext%3Dm
+019 GET https://cbu-pc.cn-zhangjiakou.log.aliyuncs.com/logstores/cbu-pc-dynamic-prod-trace/track_ua.gif?APIVersion=0.6.0&use
+031 GET https://gm.mmstat.com/taobaolive.videox.init?gmkey=CLK&gokey=app%3Dtbvideo%26media_id%3D425075331199%26ext%3Dmp4%26v
+032 GET https://gm.mmstat.com/item.od.module?gmkey=EXP&gokey=module%3Dpc-od-dsc-order%26type%3DCONSIGN_DF%26name%3DBTN_%25E5
+035 GET https://log.mmstat.com/6.gif?logtype=1&title=%E8%B7%A8%E5%A2%836921035070%E8%BD%A6%E9%97%A8%E5%A4%96%E6%8B%89%E6%89%
+038 GET https://gm.mmstat.com/item.od.module?gmkey=EXP&gokey=module%3Dpc-od-dsc-order%26type%3DADD_CONSIGN%26name%3DBTN_%25E
+043 GET https://gm.mmstat.com/item.od.module?gmkey=EXP&gokey=module%3Dpc-od-dsc-order%26type%3DDX_ORDER%26name%3DBTN_%25E4%2
+046 GET https://gm.mmstat.com/1688PCWinport.shuzhiniu.check?gmkey=EXP&gokey=uidaplus%3D2220818564667%26td_page_id%3Dfx-pc%26
+048 GET https://gm.mmstat.com/taobaolive.videox.play?gmkey=CLK&gokey=app%3Dtbvideo%26media_id%3D425075331199%26ext%3Dmp4%26v
+054 GET https://gm.mmstat.com/item.od.expose?gmkey=EXP&gokey=name%3Dmodule-desc%26offerId%3D603250434320%26uidaplus%3D222081
+059 POST https://h5api.m.1688.com/h5/mtop.1688.mmga.offerdetail.service/1.0/?jsv=2.7.4&appKey=12574478&t=1773781305034&sign=
+061 POST https://h5api.m.1688.com/h5/mtop.1688.mmga.offerdetail.service/1.0/?jsv=2.7.4&appKey=12574478&t=1773781305034&sign=
+062 POST https://h5api.m.1688.com/h5/mtop.1688.mmga.offerdetail.service/1.0/?jsv=2.7.4&appKey=12574478&t=1773781305035&sign=
+063 POST https://h5api.m.1688.com/h5/mtop.1688.mmga.offerdetail.service/1.0/?jsv=2.7.4&appKey=12574478&t=1773781305035&sign=
+064 POST https://h5api.m.1688.com/h5/mtop.1688.mmga.offerdetail.service/1.0/?jsv=2.7.4&appKey=12574478&t=1773781305060&sign=
+069 GET https://mwb-fed.cn-shanghai.log.aliyuncs.com/logstores/alibar-pv/track.gif?APIVersion=0.6.0&loginId=%E5%AD%A6%E4%BD%
+078 GET https://h5api.m.1688.com/h5/mtop.1688.mmga.offerdetail.service/1.0/?jsv=2.7.4&appKey=12574478&t=1773781305034&sign=b
+086 GET https://h5api.m.1688.com/h5/mtop.taobao.widgetservice.getjsoncomponentrequirelogin/2.0/?jsv=2.7.4&appKey=12574478&t=
+095 GET https://h5api.m.1688.com/h5/mtop.1688.mmga.offerdetail.service/1.0/?jsv=2.7.4&appKey=12574478&t=1773781305034&sign=6
+096 GET https://h5api.m.1688.com/h5/com.alibaba.china.buy.service.favorite.mtopfavoriteservice.queryfavoritestatus/1.0/?jsv=
+
+GET+desc/detail URL 数: 6
+015 GET https://o.alicdn.com/innovateHub/pcUserVistals/cps.js?ver=detail-td HTTP/1.1
+025 GET https://wp-frontend.cn-hangzhou.log.aliyuncs.com/logstores/shop-new-pc/track?APIVersion=0.6.0&client=pc&env=online&u
+054 GET https://gm.mmstat.com/item.od.expose?gmkey=EXP&gokey=name%3Dmodule-desc%26offerId%3D603250434320%26uidaplus%3D222081
+066 GET https://wp-frontend.cn-hangzhou.log.aliyuncs.com/logstores/shop-new-pc/track?APIVersion=0.6.0&client=pc&env=online&u
+096 GET https://h5api.m.1688.com/h5/com.alibaba.china.buy.service.favorite.mtopfavoriteservice.queryfavoritestatus/1.0/?jsv=
+118 GET https://log.mmstat.com/6.gif?logtype=0&title=&pre=https%3A%2F%2Fdetail.1688.com%2F&scr=2560x1440&_p_url=https%3A%2F%
+
+结果已写入 C:\Users\li\Desktop\curosr\cs1688\api2_saz_analysis
+KW detailDesc ... detailDescription\":{\"dataDesc\":{\"payOrder30DayStr\":\"20+\"},\"deliveryLimit\":10,\"exposeInfo\":{\"exposeArgs\":{\"isYanxuanOffer\":\"false\",\"evo_page_ne

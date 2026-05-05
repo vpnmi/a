@@ -1,0 +1,84 @@
+=== 所有请求（前 200 字符）===
+
+001 POST https://h5api.m.1688.com/h5/mtop.aliyun.fc.api.loginoptional/1.0/?jsv=2.7.4&appKey=12574478&t=1773781303261&sign=93abaa7434fe10a075037abab077c871&v=1.0&type=originaljson&dataType=jsonp&timeout=20
+002 GET https://detail.1688.com/offer/603250434320.html?src=zhanwai&pid=301012_0000&ptid=&exp=fx%3AB%3Benquiry%3AB%3BqueryMobilePhone%3AA%3Bxlyx%3AB&_force_exp_buckets_=2025020702%2C11803%2C2024061701%2C2
+003 CONNECT detail.1688.com:443 HTTP/1.1
+004 CONNECT arms-retcode.aliyuncs.com:443 HTTP/1.1
+005 CONNECT at.alicdn.com:443 HTTP/1.1
+006 CONNECT astyle.alicdn.com:443 HTTP/1.1
+007 CONNECT h5api.m.1688.com:443 HTTP/1.1
+008 POST https://gm.mmstat.com/findfty.common.log_duration HTTP/1.1
+009 CONNECT gm.mmstat.com:443 HTTP/1.1
+010 POST https://arms-retcode.aliyuncs.com/r.png?t=health&times=1&page=detail.1688.com%2Foffer%2F**.html&tag=&release=&environment=prod&begin=1773781303260&errcount=0&apisucc=17&apifail=0&healthy=1&stay=1
+011 POST https://arms-retcode.aliyuncs.com/r.png?t=api&times=1&page=detail.1688.com%2Foffer%2F**.html&tag=&release=&environment=prod&begin=1773781303262&api=h5api.m.1688.com%2Fh5%2Fmtop.aliyun.fc.api.logi
+012 GET https://gm.mmstat.com/taobaolive.videox.expose?gmkey=EXP&gokey=app%3Dtbvideo%26media_id%3D425075331199%26ext%3Dmp4%26video_type%3Dvideo%26from%3Ddetail_main_video%26duration%3D1773781303948%26uida
+013 GET https://gm.mmstat.com/taobaolive.videox.playtime?gmkey=OTHER&gokey=app%3Dtbvideo%26media_id%3D425075331199%26ext%3Dmp4%26video_type%3Dvideo%26from%3Ddetail_main_video%26duration%3D18452%26uidaplus
+014 CONNECT gm.mmstat.com:443 HTTP/1.1
+015 GET https://o.alicdn.com/innovateHub/pcUserVistals/cps.js?ver=detail-td HTTP/1.1
+016 CONNECT o.alicdn.com:443 HTTP/1.1
+017 CONNECT o.alicdn.com:443 HTTP/1.1
+018 GET https://o.alicdn.com/mwb/logist/index.js HTTP/1.1
+019 GET https://cbu-pc.cn-zhangjiakou.log.aliyuncs.com/logstores/cbu-pc-dynamic-prod-trace/track_ua.gif?APIVersion=0.6.0&user=8797739049987&enscrptStr=6577921585320771&deviceId=htpaIN5DfVUCAXJcYBWPg+5e&tr
+020 CONNECT cbu-pc.cn-zhangjiakou.log.aliyuncs.com:443 HTTP/1.1
+021 GET https://wp-frontend.cn-hangzhou.log.aliyuncs.com/logstores/shop-new-pc/track?APIVersion=0.6.0&client=pc&env=online&ua=Mozilla%2F5.0%20(Windows%20NT%2010.0%3B%20Win64%3B%20x64)%20AppleWebKit%2F537.
+022 CONNECT wp-frontend.cn-hangzhou.log.aliyuncs.com:443 HTTP/1.1
+023 CONNECT 2fa.vip:443 HTTP/1.1
+024 GET https://h5api.m.1688.com/h5/mtop.taobao.widgetservice.getjsoncomponent/1.0/?jsv=2.7.4&appKey=12574478&t=1773781304488&sign=ca8cb97f34193c79f27f62a00ec876f5&api=mtop.taobao.widgetService.getJsonCom
+025 GET https://wp-frontend.cn-hangzhou.log.aliyuncs.com/logstores/shop-new-pc/track?APIVersion=0.6.0&client=pc&env=online&ua=Mozilla%2F5.0%20(Windows%20NT%2010.0%3B%20Win64%3B%20x64)%20AppleWebKit%2F537.
+026 GET https://g.alicdn.com/rax.min.js.map HTTP/1.1
+027 CONNECT g.alicdn.com:443 HTTP/1.1
+028 GET https://p4psearch.1688.com/data/ajax/v2/memberQuery.json?sellerLoginId=%E5%A5%87%E6%B1%87%E7%94%B5%E5%AD%90%E7%A7%91%E6%8A%80 HTTP/1.1
+029 CONNECT p4psearch.1688.com:443 HTTP/1.1
+030 GET https://o.alicdn.com/alicn/style-division/address/data.js HTTP/1.1
+031 GET https://gm.mmstat.com/taobaolive.videox.init?gmkey=CLK&gokey=app%3Dtbvideo%26media_id%3D425075331199%26ext%3Dmp4%26video_type%3Dvideo%26from%3Ddetail_main_video%26uidaplus%3D2220818564667%26td_pag
+032 GET https://gm.mmstat.com/item.od.module?gmkey=EXP&gokey=module%3Dpc-od-dsc-order%26type%3DCONSIGN_DF%26name%3DBTN_%25E5%25BF%25AB%25E9%2580%259F%25E9%2593%25BA%25E8%25B4%25A7%26uidaplus%3D22208185646
+033 CONNECT gm.mmstat.com:443 HTTP/1.1
+034 CONNECT cbu-offer.cn-shanghai.log.aliyuncs.com:443 HTTP/1.1
+035 GET https://log.mmstat.com/6.gif?logtype=1&title=%E8%B7%A8%E5%A2%836921035070%E8%BD%A6%E9%97%A8%E5%A4%96%E6%8B%89%E6%89%8B692203502%E9%80%82%E7%94%A8%E4%B8%B0%E7%94%B0%E6%B1%BD%E8%BD%A6%E9%97%A8%E6%8A
+036 CONNECT log.mmstat.com:443 HTTP/1.1
+037 GET https://cbu-offer.cn-shanghai.log.aliyuncs.com/logstores/pc-od-ssr/track?APIVersion=0.6.0 HTTP/1.1
+038 GET https://gm.mmstat.com/item.od.module?gmkey=EXP&gokey=module%3Dpc-od-dsc-order%26type%3DADD_CONSIGN%26name%3DBTN_%25E5%258A%25A0%25E9%2593%25BA%25E8%25B4%25A7%25E5%258D%2595%26uidaplus%3D2220818564
+039 CONNECT gm.mmstat.com:443 HTTP/1.1
+040 GET https://o.alicdn.com/ce/ali-bar/index.js HTTP/1.1
+041 CONNECT gm.mmstat.com:443 HTTP/1.1
+042 POST https://h5api.m.1688.com/h5/mtop.1688.shop.data.get/1.0/?jsv=2.7.4&appKey=12574478&t=1773781305033&sign=936a71c12b43aeb2788cd26f9c3fe79f&api=mtop.1688.shop.data.get&v=1.0&type=json&valueType=stri
+043 GET https://gm.mmstat.com/item.od.module?gmkey=EXP&gokey=module%3Dpc-od-dsc-order%26type%3DDX_ORDER%26name%3DBTN_%25E4%25BB%25A3%25E5%258F%2591%25E4%25B8%258B%25E5%258D%2595%26uidaplus%3D2220818564667
+044 CONNECT h5api.m.1688.com:443 HTTP/1.1
+045 GET https://wp-frontend.cn-hangzhou.log.aliyuncs.com/logstores/shop-new-pc/track?APIVersion=0.6.0&client=pc&env=online&ua=Mozilla%2F5.0%20(Windows%20NT%2010.0%3B%20Win64%3B%20x64)%20AppleWebKit%2F537.
+046 GET https://gm.mmstat.com/1688PCWinport.shuzhiniu.check?gmkey=EXP&gokey=uidaplus%3D2220818564667%26td_page_id%3Dfx-pc%26ipvid%3Dundefined%26plugin%3D0%26jsver%3Daplus_std%26lver%3D8.15.25%26pver%3D0.7
+047 CONNECT gm.mmstat.com:443 HTTP/1.1
+048 GET https://gm.mmstat.com/taobaolive.videox.play?gmkey=CLK&gokey=app%3Dtbvideo%26media_id%3D425075331199%26ext%3Dmp4%26video_type%3Dvideo%26from%3Ddetail_main_video%26uidaplus%3D2220818564667%26td_pag
+049 GET https://h5api.m.1688.com/h5/mtop.alibaba.alisite.cbu.server.moduleasyncservice/1.0/?jsv=2.7.4&appKey=12574478&t=1773781305034&sign=4ce2c3029c38f77e82b64ac9b2076f34&api=mtop.alibaba.alisite.cbu.ser
+050 CONNECT h5api.m.1688.com:443 HTTP/1.1
+051 CONNECT h5api.m.1688.com:443 HTTP/1.1
+052 CONNECT h5api.m.1688.com:443 HTTP/1.1
+053 CONNECT h5api.m.1688.com:443 HTTP/1.1
+054 GET https://gm.mmstat.com/item.od.expose?gmkey=EXP&gokey=name%3Dmodule-desc%26offerId%3D603250434320%26uidaplus%3D2220818564667%26td_page_id%3Dfx-pc%26ipvid%3Dundefined%26plugin%3D0%26jsver%3Daplus_st
+055 GET https://gm.mmstat.com/1688wwgw.light.pv?t=1773781305155&wwnick=cnalichn%E5%AD%A6%E4%BD%8D211 HTTP/1.1
+056 CONNECT dcms.1688.com:443 HTTP/1.1
+057 GET https://wuliu.1688.com/address/ajax/get_children_address_list.jsx?_input_charset=utf-8&callback=jp1773781305172_0&code=441900 HTTP/1.1
+058 CONNECT wuliu.1688.com:443 HTTP/1.1
+059 POST https://h5api.m.1688.com/h5/mtop.1688.mmga.offerdetail.service/1.0/?jsv=2.7.4&appKey=12574478&t=1773781305034&sign=2db8806c486d47e8a45e06adb9073fe1&api=mtop.1688.mmga.offerdetail.service&v=1.0&ty
+060 GET https://dcms.1688.com/open/query.json?app=DCMS&dataId=236&resourceId=1532181&callback=jsonp_uk19w4eemm0wewh HTTP/1.1
+061 POST https://h5api.m.1688.com/h5/mtop.1688.mmga.offerdetail.service/1.0/?jsv=2.7.4&appKey=12574478&t=1773781305034&sign=0a684472c0214370966d3c2ff3a5b146&api=mtop.1688.mmga.offerdetail.service&v=1.0&ty
+062 POST https://h5api.m.1688.com/h5/mtop.1688.mmga.offerdetail.service/1.0/?jsv=2.7.4&appKey=12574478&t=1773781305035&sign=c76cf57dcfb1b3ca329ec3a5feee64e2&api=mtop.1688.mmga.offerdetail.service&v=1.0&ty
+063 POST https://h5api.m.1688.com/h5/mtop.1688.mmga.offerdetail.service/1.0/?jsv=2.7.4&appKey=12574478&t=1773781305035&sign=0a976f0aaf0ddfebe689c9c47f11f730&api=mtop.1688.mmga.offerdetail.service&v=1.0&ty
+064 POST https://h5api.m.1688.com/h5/mtop.1688.mmga.offerdetail.service/1.0/?jsv=2.7.4&appKey=12574478&t=1773781305060&sign=4839a76d07246f3694328144c34f5e90&api=mtop.1688.mmga.offerdetail.service&v=1.0&ty
+065 POST https://h5api.m.1688.com/h5/mtop.aliyun.fc.api.loginoptional/1.0/?jsv=2.7.4&appKey=12574478&t=1773781305158&sign=f6045df9f0beb9c4b5e6adc78dffb02f&v=1.0&type=originaljson&dataType=jsonp&timeout=20
+066 GET https://wp-frontend.cn-hangzhou.log.aliyuncs.com/logstores/shop-new-pc/track?APIVersion=0.6.0&client=pc&env=online&ua=Mozilla%2F5.0%20(Windows%20NT%2010.0%3B%20Win64%3B%20x64)%20AppleWebKit%2F537.
+067 GET https://systemjs.1688.com/krump/schema/2268.html HTTP/1.1
+068 CONNECT systemjs.1688.com:443 HTTP/1.1
+069 GET https://mwb-fed.cn-shanghai.log.aliyuncs.com/logstores/alibar-pv/track.gif?APIVersion=0.6.0&loginId=%E5%AD%A6%E4%BD%8D211&url=https%3A%2F%2Fdetail.1688.com%2Foffer%2F603250434320.html%3Fsrc%3Dzhan
+070 CONNECT mwb-fed.cn-shanghai.log.aliyuncs.com:443 HTTP/1.1
+071 GET https://work.1688.com/home/unReadMsgCount.htm?callback=jQuery0 HTTP/1.1
+072 CONNECT work.1688.com:443 HTTP/1.1
+073 GET https://widget.1688.com/front/getJsonComponent.json?namespace=cbuImUserRedPoint&widgetId=cbuImUserRedPoint&methodName=execute&callback=jQuery1 HTTP/1.1
+074 CONNECT widget.1688.com:443 HTTP/1.1
+075 CONNECT cart.1688.com:443 HTTP/1.1
+076 CONNECT gobuy.1688.com:443 HTTP/1.1
+077 GET https://h5api.m.1688.com/h5/mtop.alibaba.alisite.cbu.server.moduleasyncservice/1.0/?jsv=2.7.4&appKey=12574478&t=1773781305034&sign=4ce2c3029c38f77e82b64ac9b2076f34&api=mtop.alibaba.alisite.cbu.ser
+078 GET https://h5api.m.1688.com/h5/mtop.1688.mmga.offerdetail.service/1.0/?jsv=2.7.4&appKey=12574478&t=1773781305034&sign=b342678af5ca17d92f43e0e2a1f50fab&api=mtop.1688.mmga.offerdetail.service&v=1.0&typ
+079 GET https://h5api.m.1688.com/h5/mtop.alibaba.wireless.live.offer.getliveinfobyofferidwap/1.0/?jsv=2.7.4&appKey=12574478&t=1773781305034&sign=622bd06ce23292018cbf61b4a229759e&api=mtop.alibaba.wireless.
+080 GET https://h5api.m.1688.com/h5/mtop.cbu.user.undertake.common.ltpp/1.0/?jsv=2.7.4&appKey=12574478&t=1773781305034&sign=c70797e11dd59723888be8e64f9f6d27&api=mtop.cbu.user.undertake.common.ltpp&v=1.0&t
+
+... 共 189 条
